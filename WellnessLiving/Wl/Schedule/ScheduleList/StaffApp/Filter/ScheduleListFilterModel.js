@@ -20,9 +20,10 @@ function Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel()
    * @property {string[]} a_location Locations.
    * @property {string[]} a_resource Assets.
    * @property {string[]} a_service Appointment services.
-   * @property {string[]} a_staff Staff members.
+   * @property {string[]} a_staff Staff members, by their staff keys. Deprecated, use `a_uid_staff` instead.
    * @property {number[]} a_type Service types. Constants of {@link RsServiceSid} class (excluding {@link RsServiceSid}).
-   * @property {boolean} is_staff_all `true` to show all staff members. `false` to show only staff members from `a_staff` field.
+   * @property {string[]} a_uid_staff Staff members, by their user keys. Only the staff members of the business are listed.
+   * @property {boolean} is_staff_all `true` to show all staff members. `false` to show only staff members from `a_uid_staff` field.
    * @property {boolean} is_staff_available `true` to show only available staff members; `false` to show any staff member.
    */
 
@@ -90,6 +91,9 @@ Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel.prototype.confi
  * filters restricted to locations the user cannot access. Filter configurations are stored in
  * "mirror" format (deselected elements); this method converts them into the actual list of
  * selected classes, events, locations, assets, services, and staff members expected by the client.
+ *
+ * The selected staff members are returned in `a_uid_staff` by their user keys, and only those who
+ * are staff members of the business. The deprecated `a_staff` repeats them by their staff keys.
  *
  * @function
  * @name Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel.get

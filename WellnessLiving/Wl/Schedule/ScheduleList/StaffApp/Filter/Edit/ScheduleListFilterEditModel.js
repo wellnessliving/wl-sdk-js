@@ -15,9 +15,10 @@ function Wl_Schedule_ScheduleList_StaffApp_Filter_Edit_ScheduleListFilterEditMod
    * @property {string[]} a_location List of locations which must be selected in filter.
    * @property {string[]} a_resource List of assets which must be selected in filter.
    * @property {string[]} a_service List of appointment services which must be selected in filter.
-   * @property {string[]} a_staff List of staff members which must be selected in filter.
+   * @property {string[]} a_staff List of staff members which must be selected in filter, by their staff keys. Deprecated, use `a_uid_staff` instead. Only one of the two lists may be sent.
    * @property {number[]} a_type List of service types which must be selected in filter. Constants of {@link RsServiceSid} class.
-   * @property {boolean} is_staff_all `true` to show all staff members. `false` to show only staff members from `a_staff` field.
+   * @property {string[]} a_uid_staff List of staff members which must be selected in filter, by their user keys. Only one of the two lists, this one or the deprecated `a_staff`, may be sent. Each of them must be a staff member of the business of the filter. A key that is repeated in the list is taken once.
+   * @property {boolean} is_staff_all `true` to show all staff members. `false` to show only the selected staff members: the ones of `a_uid_staff` field, or of the deprecated `a_staff` field.
    * @property {boolean} is_staff_available `true` to show only available staff members; `false` otherwise.
    */
 
@@ -123,6 +124,10 @@ Wl_Schedule_ScheduleList_StaffApp_Filter_Edit_ScheduleListFilterEditModel.protot
  * selections against the full lists available to the user in this business, builds the
  * corresponding schedule config data, and saves it inside a transaction. Also updates the
  * filter's default flag for the user and logs the change.
+ *
+ * The selected staff members are taken from `a_uid_staff` of the filter configuration, or from its
+ * deprecated `a_staff`, and are saved by their user keys. A request that sends both lists, or a
+ * staff member of `a_uid_staff` who does not belong to the business of the filter, is refused.
  *
  * @function
  * @name Wl_Schedule_ScheduleList_StaffApp_Filter_Edit_ScheduleListFilterEditModel.post
