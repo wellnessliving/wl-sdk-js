@@ -14,6 +14,20 @@ function Wl_Location_ListBulkModel()
   this._s_key = "s_business";
 
   /**
+   * Programs of Explorer of each location, on or off.
+   *
+   * Keys refer to location primary keys. 
+   * Every location of the result has an entry. Values refer to sub-arrays with the next keys:
+   *
+   *
+   * The settings of the programs (the fill mode, the spots and the schedules) are not in the result.
+   *
+   * @get result
+   * @type {{}}
+   */
+  this.a_explorer_program = undefined;
+
+  /**
    * Short-form information about locations.
    *
    * Keys refer to location primary keys. Values refer to sub-arrays with the next keys:
@@ -70,7 +84,7 @@ WlSdk_ModelAbstract.extend(Wl_Location_ListBulkModel);
  */
 Wl_Location_ListBulkModel.prototype.config=function()
 {
-  return {"a_field":{"a_location":{"get":{"result":true}},"a_location_full":{"get":{"result":true}},"id_directory":{"get":{"get":true}},"s_business":{"get":{"get":true}},"s_location":{"get":{"get":true}}}};
+  return {"a_field":{"a_explorer_program":{"get":{"result":true}},"a_location":{"get":{"result":true}},"a_location_full":{"get":{"result":true}},"id_directory":{"get":{"get":true}},"s_business":{"get":{"get":true}},"s_location":{"get":{"get":true}}}};
 };
 
 /**

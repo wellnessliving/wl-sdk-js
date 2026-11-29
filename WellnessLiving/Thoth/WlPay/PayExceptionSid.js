@@ -1755,6 +1755,38 @@ Thoth_WlPay_PayExceptionSid.REQUEST_THROTTLE = 172;
 Thoth_WlPay_PayExceptionSid.RETRY = 3;
 
 /**
+ * The sale was approved, but the payment source could not be saved, and the reversal of the sale was not
+ * confirmed.
+ *
+ * The money of the payer may still be held by the payment processor: neither a void nor a refund was confirmed. The
+ * payer must not try again, and the staff of the business must check the sale in the account of the payment
+ * processor.
+ *
+ * The IDs 169-171 belonged to codes of Stripe for one day in trunk (8-9 June 2021, r152926-r153056) and are taken
+ * again: an ID above 255 can not be kept (see the docblock of the interface).
+ *
+ * @type {number}
+ */
+Thoth_WlPay_PayExceptionSid.SAVE_FAIL_CHARGED = 169;
+
+/**
+ * The sale was approved, but the payment source could not be saved, so the sale was refunded.
+ *
+ * Also given for a bank account payment whose sale was voided: when such a void takes effect is not known, so the
+ * payer is told about a reversal that may take a few business days, never that nothing was charged.
+ *
+ * @type {number}
+ */
+Thoth_WlPay_PayExceptionSid.SAVE_FAIL_REFUNDED = 170;
+
+/**
+ * The sale of a card was approved, but the card could not be saved, so the sale was voided: nothing was charged.
+ *
+ * @type {number}
+ */
+Thoth_WlPay_PayExceptionSid.SAVE_FAIL_VOIDED = 171;
+
+/**
  * Payment is blocked due security reasons (because payment amount is too large).
  *
  * @type {number}

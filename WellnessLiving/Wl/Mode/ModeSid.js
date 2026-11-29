@@ -1,7 +1,7 @@
 /**
  * The source of a visit.
  *
- * Last used ID: 35.
+ * Last used ID: 36.
  */
 function Wl_Mode_ModeSid()
 {
@@ -77,6 +77,16 @@ Wl_Mode_ModeSid.CONCERTO = 27;
  * @type {number}
  */
 Wl_Mode_ModeSid.EMAIL = 18;
+
+/**
+ * The booking is made by the application of Explorer.
+ *
+ * The mode is not sent by the application: it is told by the application itself, see
+ * {@link Wl_Mode_ModeSid.getIdByApplication()}: the application of Explorer is in {@link Wl_Mode_ModeSid.APPLICATION_LIST} with this mode.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.EXPLORER = 36;
 
 /**
  * Indicating that the source is Facebook.

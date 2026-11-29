@@ -121,6 +121,24 @@ function Wl_Book_Process_Purchase_PurchaseModel()
   this.a_login_promotion_group = undefined;
 
   /**
+   * @typedef {{}} Wl_Book_Process_Purchase_PurchaseModel_a_program_pass
+   * @property {number} id_pass_prospect The program of the pass. One of {@link Wl_Visit_PassProspectSid} constants.
+   * @property {string} k_login_promotion The purchase of the Discovery Pass of the client.
+   */
+
+  /**
+   * The Discovery Pass of Explorer that pays the session with no purchase to make.
+   *
+   * It is set only for the application of Explorer, only for a class (never for an event), only while the client has
+   * the pass and has not used the free class, and only while the program has a spot left in the session. Empty
+   * otherwise. The pass is not consumed by the booking.
+   *
+   * @get result
+   * @type {Wl_Book_Process_Purchase_PurchaseModel_a_program_pass}
+   */
+  this.a_program_pass = undefined;
+
+  /**
    * @typedef {{}} Wl_Book_Process_Purchase_PurchaseModel_a_purchase_a_installment_template
    * @property {number} i_count The number of payments.
    * @property {number} i_period The number of periods specified by `id_period` between individual payments.
@@ -361,7 +379,7 @@ WlSdk_ModelAbstract.extend(Wl_Book_Process_Purchase_PurchaseModel);
  */
 Wl_Book_Process_Purchase_PurchaseModel.prototype.config=function()
 {
-  return {"a_field":{"a_login_prize":{"get":{"result":true}},"a_login_promotion":{"get":{"result":true}},"a_login_promotion_group":{"get":{"get":true}},"a_purchase":{"get":{"result":true}},"a_reward_prize":{"get":{"result":true}},"a_session":{"get":{"get":true}},"a_session_pass":{"get":{"result":true}},"a_session_wait_list_unpaid":{"get":{"get":true}},"dt_date_gmt":{"get":{"get":true}},"i_image_height":{"get":{"get":true}},"i_image_width":{"get":{"get":true}},"id_mode":{"get":{"get":true}},"is_backend":{"get":{"get":true}},"is_card_authorize":{"get":{"get":true}},"is_credit_card_check":{"get":{"get":true}},"is_single_default":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_class_period":{"get":{"get":true}},"k_promotion_default":{"get":{"result":true}},"show_relation":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
+  return {"a_field":{"a_login_prize":{"get":{"result":true}},"a_login_promotion":{"get":{"result":true}},"a_login_promotion_group":{"get":{"get":true}},"a_program_pass":{"get":{"result":true}},"a_purchase":{"get":{"result":true}},"a_reward_prize":{"get":{"result":true}},"a_session":{"get":{"get":true}},"a_session_pass":{"get":{"result":true}},"a_session_wait_list_unpaid":{"get":{"get":true}},"dt_date_gmt":{"get":{"get":true}},"i_image_height":{"get":{"get":true}},"i_image_width":{"get":{"get":true}},"id_mode":{"get":{"get":true}},"is_backend":{"get":{"get":true}},"is_card_authorize":{"get":{"get":true}},"is_credit_card_check":{"get":{"get":true}},"is_single_default":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_class_period":{"get":{"get":true}},"k_promotion_default":{"get":{"result":true}},"show_relation":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**

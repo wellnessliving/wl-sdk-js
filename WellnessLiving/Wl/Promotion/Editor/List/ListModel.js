@@ -17,12 +17,32 @@ function Wl_Promotion_Editor_List_ListModel()
    * The optional columns whose data is wanted. Empty to read the default columns only.
    *
    * Each item is one of the {@link Wl_Promotion_Editor_List_ListColumnEnum} cases. The data of a column that is not asked is not read, and its
-   * fields are not in the rows.
+   * fields are not in the rows. `null` is the same as an empty list: a request that asks for no column does not send the
+   * parameter at all.
    *
    * @get get
-   * @type {number[]}
+   * @type {?number[]}
    */
-  this.a_column = undefined;
+  this.a_column = null;
+
+  /**
+   * @typedef {{}} Wl_Promotion_Editor_List_ListModel_a_create
+   * @property {number} id_program The program of the new option. One of the {@link RsProgramSid} constants.
+   * @property {string} text_title The title of the type.
+   * @property {string} url The link to the editor of a new option of the type.
+   */
+
+  /**
+   * The types of the Purchase Options that the toolbar can create, in the order of the old page: the session pass, the
+   * membership, the package and the guest pass.
+   *
+   * It does not depend on the filters of the request. Until the dialog of the creation exists, each type is a link to
+   * its editor.
+   *
+   * @get result
+   * @type {Wl_Promotion_Editor_List_ListModel_a_create[]}
+   */
+  this.a_create = undefined;
 
   /**
    * @typedef {{}} Wl_Promotion_Editor_List_ListModel_a_filter_location
@@ -232,6 +252,15 @@ function Wl_Promotion_Editor_List_ListModel()
    */
   this.text_search = null;
 
+  /**
+   * The link to the page that imports Purchase Options from a CSV file. An empty string if the user may not import:
+   * only an admin of WellnessLiving may.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.url_import = undefined;
+
   this.changeInit();
 }
 
@@ -242,7 +271,7 @@ WlSdk_ModelAbstract.extend(Wl_Promotion_Editor_List_ListModel);
  */
 Wl_Promotion_Editor_List_ListModel.prototype.config=function()
 {
-  return {"a_field":{"a_column":{"get":{"get":true}},"a_filter_location":{"get":{"result":true}},"a_filter_program_category":{"get":{"result":true}},"a_filter_shop_category":{"get":{"result":true}},"a_program_category":{"get":{"get":true}},"a_program_type":{"get":{"get":true}},"a_promotion":{"get":{"result":true}},"a_shop_category":{"get":{"get":true}},"i_page":{"get":{"get":true}},"i_page_size":{"get":{"get":true}},"i_total":{"get":{"result":true}},"id_sort":{"get":{"get":true}},"id_status":{"get":{"get":true}},"is_shop_category_none":{"get":{"get":true}},"is_sort_desc":{"get":{"get":true}},"k_business":{"get":{"get":true}},"k_location":{"get":{"get":true}},"text_search":{"get":{"get":true}}}};
+  return {"a_field":{"a_column":{"get":{"get":true}},"a_create":{"get":{"result":true}},"a_filter_location":{"get":{"result":true}},"a_filter_program_category":{"get":{"result":true}},"a_filter_shop_category":{"get":{"result":true}},"a_program_category":{"get":{"get":true}},"a_program_type":{"get":{"get":true}},"a_promotion":{"get":{"result":true}},"a_shop_category":{"get":{"get":true}},"i_page":{"get":{"get":true}},"i_page_size":{"get":{"get":true}},"i_total":{"get":{"result":true}},"id_sort":{"get":{"get":true}},"id_status":{"get":{"get":true}},"is_shop_category_none":{"get":{"get":true}},"is_sort_desc":{"get":{"get":true}},"k_business":{"get":{"get":true}},"k_location":{"get":{"get":true}},"text_search":{"get":{"get":true}},"url_import":{"get":{"result":true}}}};
 };
 
 /**

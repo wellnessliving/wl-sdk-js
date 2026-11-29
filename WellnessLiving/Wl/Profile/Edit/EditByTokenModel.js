@@ -44,6 +44,7 @@ function Wl_Profile_Edit_EditByTokenModel()
    * @typedef {{}} Wl_Profile_Edit_EditByTokenModel_a_family_relation
    * @property {?number} id_family_relation Relation type. One of {@link RsFamilyRelationSid} constants.
    * @property {boolean} is_relative_pay `true` if the relative will pay for this user; `false` or absent otherwise.
+   * @property {boolean} not_virtual `true` if the new user gets a login of their own. When the email of the new user is their own (not inherited) and no {@link Wl_Profile_Edit_EditModel.text_password} is given, the login is created without a password, and the welcome email carries a link to set the password while the welcome notification of the business is on. Ignored when the email is inherited. `false` or absent to create a login of their own only when {@link Wl_Profile_Edit_EditModel.text_password} is given.
    * @property {string} uid_from User key of the relative (must be the currently logged-in user).
    */
 
