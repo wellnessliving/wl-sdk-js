@@ -1067,6 +1067,17 @@ Thoth_WlPay_PayExceptionSid.CARD_SELECT = 44;
 Thoth_WlPay_PayExceptionSid.CARD_UNSUPPORTED = 190;
 
 /**
+ * The bank has declined the payment and asks for a challenge of 3-D Secure.
+ *
+ * The payment was started by the payer, and the issuer of the card wants the payer to confirm it (a soft decline of
+ * Strong Customer Authentication). No money was taken. The payment may be made once again, and the payer
+ * authentication of that attempt has to request a challenge.
+ *
+ * @type {number}
+ */
+Thoth_WlPay_PayExceptionSid.CHALLENGE_REQUIRED = 10;
+
+/**
  * Comment for payment method too long.
  *
  * The maximum length of comment string is {@link \RsPayTransaction::COMMENT_LENGTH} characters.

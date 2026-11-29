@@ -14,6 +14,24 @@ function Wl_Pay_Bank_Card_Widget_WidgetSelectModel()
   this._s_key = "id_pay_method,id_pay_owner,k_id,k_business,k_currency,k_location,id_pay_mode";
 
   /**
+   * Keys of the saved bank cards of {@link Thoth_WlPay_Bank_Card_Widget_WidgetSelectModel.a_pay_card} for which the payment form has to request a
+   * challenge of 3-D Secure.
+   *
+   * A card is here when the bank is known to decline its payment unless the payer confirms it: the bank has
+   * declined a payment with this card and asked for the confirmation, or the card was not saved by a payment of the
+   * payer that has passed 3-D Secure. For such a card the payment form asks the payer authentication of the
+   * processor for a challenge. For NMI it is `challengeIndicator` = `04` of `createUI()`.
+   *
+   * Each element is `k_pay_bank` of an element of {@link Thoth_WlPay_Bank_Card_Widget_WidgetSelectModel.a_pay_card}.
+   *
+   * Empty array if no card needs a challenge.
+   *
+   * @get result
+   * @type {string[]}
+   */
+  this.a_pay_bank_challenge = undefined;
+
+  /**
    * @typedef {{}} Wl_Pay_Bank_Card_Widget_WidgetSelectModel_a_pay_card
    * @property {?number} eid_card_type Payment card type enum case. `null` if card type is not set.
    * @property {number} i_month Card expiration month.
@@ -120,7 +138,7 @@ WlSdk_ModelAbstract.extend(Wl_Pay_Bank_Card_Widget_WidgetSelectModel);
  */
 Wl_Pay_Bank_Card_Widget_WidgetSelectModel.prototype.config=function()
 {
-  return {"a_field":{"a_pay_card":{"get":{"result":true}},"id_pay_method":{"get":{"get":true}},"id_pay_mode":{"get":{"get":true}},"id_pay_owner":{"get":{"get":true}},"k_business":{"get":{"get":true}},"k_currency":{"get":{"get":true}},"k_id":{"get":{"get":true}},"k_location":{"get":{"get":true}}}};
+  return {"a_field":{"a_pay_bank_challenge":{"get":{"result":true}},"a_pay_card":{"get":{"result":true}},"id_pay_method":{"get":{"get":true}},"id_pay_mode":{"get":{"get":true}},"id_pay_owner":{"get":{"get":true}},"k_business":{"get":{"get":true}},"k_currency":{"get":{"get":true}},"k_id":{"get":{"get":true}},"k_location":{"get":{"get":true}}}};
 };
 
 /**
