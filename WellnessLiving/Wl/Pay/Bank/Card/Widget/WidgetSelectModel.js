@@ -20,9 +20,10 @@ function Wl_Pay_Bank_Card_Widget_WidgetSelectModel()
    * A card is here when the bank is known to decline its payment unless the payer confirms it: the bank has
    * declined a payment with this card and asked for the confirmation, or the card was not saved by a payment of the
    * payer that has passed 3-D Secure. For such a card the payment form asks the payer authentication of the
-   * processor for a challenge. For NMI it is `challengeIndicator` = `04` of `createUI()`.
+   * processor for a challenge. 
    *
    * Each element is `k_pay_bank` of an element of {@link Thoth_WlPay_Bank_Card_Widget_WidgetSelectModel.a_pay_card}.
+   *
    *
    * Empty array if no card needs a challenge.
    *

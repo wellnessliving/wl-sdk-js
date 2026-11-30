@@ -18,6 +18,9 @@ function Wl_Profile_Edit_EditModel()
    * Some fields may be strings while others are arrays. If a composite field is changed, all fields should be specified
    * (for example, if you change your address, you'll need to specify the city). Keys are the `k_field` values.
    *
+   * The system field Date of birth is accepted and saved whatever its level for the entry point, also when the
+   * business does not ask for it there. The other fields hidden for the entry point are not accepted.
+   *
    * @put post
    * @type {*[]}
    */
@@ -83,6 +86,9 @@ function Wl_Profile_Edit_EditModel()
   /**
    * A copy of the {@link Wl_Profile_Edit_EditModel.a_change}.
    * This is used for POST requests when creating a new user.
+   *
+   * The system field Date of birth is accepted and saved whatever its level for the entry point, also when the
+   * business does not ask for it there. The other fields hidden for the entry point are not accepted.
    *
    * @post post
    * @type {*[]}

@@ -97,54 +97,6 @@ function Wl_Visit_Kiosk_EvaluateModel()
   this.is_attend = undefined;
 
   /**
-   * Whether the balance of the account of the client (or of the payer of the client) is negative.
-   *
-   * @get result
-   * @type {boolean}
-   */
-  this.is_balance_owing = undefined;
-
-  /**
-   * Whether the client has only expired credit cards.
-   *
-   * @get result
-   * @type {boolean}
-   */
-  this.is_card_expired = undefined;
-
-  /**
-   * Whether a credit card of the client expires in less than a month.
-   *
-   * @get result
-   * @type {boolean}
-   */
-  this.is_card_expiring = undefined;
-
-  /**
-   * Whether the client has a purchase whose contract is not signed.
-   *
-   * @get result
-   * @type {boolean}
-   */
-  this.is_contract = undefined;
-
-  /**
-   * Whether the client is flagged for booking at the location.
-   *
-   * @get result
-   * @type {boolean}
-   */
-  this.is_flag = undefined;
-
-  /**
-   * Whether the client has a required form that is not completed.
-   *
-   * @get result
-   * @type {boolean}
-   */
-  this.is_form_mandatory = undefined;
-
-  /**
    * Whether the pass that the check-in would take has 2 or fewer visits left.
    *
    * `false` when no pass would be taken or the pass is unlimited.
@@ -169,22 +121,6 @@ function Wl_Visit_Kiosk_EvaluateModel()
    * @type {boolean}
    */
   this.is_promotion_hold = undefined;
-
-  /**
-   * Whether the client has unpaid visits.
-   *
-   * @get result
-   * @type {boolean}
-   */
-  this.is_unpaid_visit = undefined;
-
-  /**
-   * Whether the business requires a waiver that the client has not signed.
-   *
-   * @get result
-   * @type {boolean}
-   */
-  this.is_waiver = undefined;
 
   /**
    * Business key.
@@ -223,16 +159,6 @@ function Wl_Visit_Kiosk_EvaluateModel()
   this.k_visit = null;
 
   /**
-   * Balance of the account of the client (or of the payer of the client), for example `-25.00`.
-   *
-   * `null` if the staff member may not see the balances of the clients.
-   *
-   * @get result
-   * @type {?string}
-   */
-  this.m_balance = null;
-
-  /**
    * Key of the client.
    *
    * @get get
@@ -250,7 +176,7 @@ WlSdk_ModelAbstract.extend(Wl_Visit_Kiosk_EvaluateModel);
  */
 Wl_Visit_Kiosk_EvaluateModel.prototype.config=function()
 {
-  return {"a_field":{"a_deny_reason":{"get":{"result":true}},"a_login_promotion":{"get":{"result":true}},"dtl_date":{"get":{"get":true}},"dtu_attend":{"get":{"result":true}},"id_deny_reason":{"get":{"result":true}},"id_unpaid_reason":{"get":{"result":true}},"is_attend":{"get":{"result":true}},"is_balance_owing":{"get":{"result":true}},"is_card_expired":{"get":{"result":true}},"is_card_expiring":{"get":{"result":true}},"is_contract":{"get":{"result":true}},"is_flag":{"get":{"result":true}},"is_form_mandatory":{"get":{"result":true}},"is_pass_last_visit":{"get":{"result":true}},"is_promotion_expired":{"get":{"result":true}},"is_promotion_hold":{"get":{"result":true}},"is_unpaid_visit":{"get":{"result":true}},"is_waiver":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_location":{"get":{"get":true}},"k_location_visit":{"get":{"result":true}},"k_visit":{"get":{"result":true}},"m_balance":{"get":{"result":true}},"uid":{"get":{"get":true}}}};
+  return {"a_field":{"a_deny_reason":{"get":{"result":true}},"a_login_promotion":{"get":{"result":true}},"dtl_date":{"get":{"get":true}},"dtu_attend":{"get":{"result":true}},"id_deny_reason":{"get":{"result":true}},"id_unpaid_reason":{"get":{"result":true}},"is_attend":{"get":{"result":true}},"is_pass_last_visit":{"get":{"result":true}},"is_promotion_expired":{"get":{"result":true}},"is_promotion_hold":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_location":{"get":{"get":true}},"k_location_visit":{"get":{"result":true}},"k_visit":{"get":{"result":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**
@@ -258,8 +184,7 @@ Wl_Visit_Kiosk_EvaluateModel.prototype.config=function()
  *
  * Finds the gym visit of the client on the local day of the location (at any location of the business), every
  * reason why the check-in would be refused, in the order of the check-in, and the reason why the pass of the
- * client would not pay for the visit. Fills the state of the profile: the balance, the unpaid visits, the waiver,
- * the contract, the required forms, the credit cards, the flag, the passes on hold and expired, and the passes that
+ * client would not pay for the visit. Tells whether a pass is on hold or expired, and gives the passes that
  * may pay for the visit. Every reason is given in `a_deny_reason`, and the first one in `id_deny_reason`. Nothing
  * is written: no visit and no failed attempt.
  *

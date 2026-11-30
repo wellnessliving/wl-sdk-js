@@ -191,8 +191,12 @@ function Wl_Task_Edit_EditModel()
    * Whether the task repeats. The other properties of the repeat are read only if it is `true`.
    * On a save, `null` leaves the repeat of the task as it is, and `false` turns it off.
    *
+   * After a save it is the repeat of the saved task as `get()` would show it: `true` if the task or
+   * its series has a rule, `false` otherwise. For a post that adds the task for several staff members, it is the
+   * repeat of the first task, the one of {@link Wl_Task_Edit_EditModel.k_task}.
+   *
    * @get result
-   * @post post
+   * @post post,result
    * @type {?boolean}
    */
   this.is_repeat = null;
@@ -247,6 +251,21 @@ function Wl_Task_Edit_EditModel()
   this.k_task = null;
 
   /**
+   * Key of the next task of the repeat, made because this request completed a task that repeats "when this one is
+   * completed". 
+   *
+   * `null` if the request completed no task, the task does not repeat that way, or no next task was made (the series
+   * has ended, or the occurrence was skipped). Set by `post()` and `put()`; for a post
+   * that adds the task for several staff members, it is the next task of the first of them, the one of
+   * {@link Wl_Task_Edit_EditModel.k_task}.
+   *
+   * @post result
+   * @put result
+   * @type {?string}
+   */
+  this.k_task_next = null;
+
+  /**
    * Task title.
    *
    * @get result
@@ -296,7 +315,7 @@ WlSdk_ModelAbstract.extend(Wl_Task_Edit_EditModel);
  */
 Wl_Task_Edit_EditModel.prototype.config=function()
 {
-  return {"a_field":{"a_k_task":{"post":{"result":true}},"a_repeat_day_week":{"get":{"result":true},"post":{"post":true}},"a_staff":{"get":{"result":true},"post":{"post":true}},"a_uid_staff":{"get":{"result":true},"post":{"post":true}},"dl_due":{"get":{"result":true},"post":{"post":true}},"dl_repeat_end":{"get":{"result":true},"post":{"post":true}},"i_repeat_day_month":{"get":{"result":true},"post":{"post":true}},"i_repeat_end_count":{"get":{"result":true},"post":{"post":true}},"i_repeat_every":{"get":{"result":true},"post":{"post":true}},"i_repeat_month_order":{"get":{"result":true},"post":{"post":true}},"id_repeat_end":{"get":{"result":true},"post":{"post":true}},"id_repeat_mode":{"get":{"result":true},"post":{"post":true}},"id_repeat_month":{"get":{"result":true},"post":{"post":true}},"id_repeat_month_weekday":{"get":{"result":true},"post":{"post":true}},"id_repeat_unit":{"get":{"result":true},"post":{"post":true}},"id_task_status":{"get":{"result":true},"post":{"post":true},"put":{"post":true}},"is_repeat":{"get":{"result":true},"post":{"post":true}},"is_repeat_open":{"post":{"post":true}},"k_business":{"delete":{"get":true},"get":{"get":true},"post":{"get":true},"put":{"get":true}},"k_location":{"get":{"result":true},"post":{"post":true}},"k_task":{"delete":{"get":true},"get":{"get":true},"post":{"get":true,"result":true},"put":{"get":true}},"text_title":{"get":{"result":true},"post":{"post":true}},"tl_due":{"get":{"result":true},"post":{"post":true}},"uid":{"get":{"result":true},"post":{"post":true},"put":{"post":true}},"xml_description":{"get":{"result":true},"post":{"post":true}}}};
+  return {"a_field":{"a_k_task":{"post":{"result":true}},"a_repeat_day_week":{"get":{"result":true},"post":{"post":true}},"a_staff":{"get":{"result":true},"post":{"post":true}},"a_uid_staff":{"get":{"result":true},"post":{"post":true}},"dl_due":{"get":{"result":true},"post":{"post":true}},"dl_repeat_end":{"get":{"result":true},"post":{"post":true}},"i_repeat_day_month":{"get":{"result":true},"post":{"post":true}},"i_repeat_end_count":{"get":{"result":true},"post":{"post":true}},"i_repeat_every":{"get":{"result":true},"post":{"post":true}},"i_repeat_month_order":{"get":{"result":true},"post":{"post":true}},"id_repeat_end":{"get":{"result":true},"post":{"post":true}},"id_repeat_mode":{"get":{"result":true},"post":{"post":true}},"id_repeat_month":{"get":{"result":true},"post":{"post":true}},"id_repeat_month_weekday":{"get":{"result":true},"post":{"post":true}},"id_repeat_unit":{"get":{"result":true},"post":{"post":true}},"id_task_status":{"get":{"result":true},"post":{"post":true},"put":{"post":true}},"is_repeat":{"get":{"result":true},"post":{"post":true,"result":true}},"is_repeat_open":{"post":{"post":true}},"k_business":{"delete":{"get":true},"get":{"get":true},"post":{"get":true},"put":{"get":true}},"k_location":{"get":{"result":true},"post":{"post":true}},"k_task":{"delete":{"get":true},"get":{"get":true},"post":{"get":true,"result":true},"put":{"get":true}},"k_task_next":{"post":{"result":true},"put":{"result":true}},"text_title":{"get":{"result":true},"post":{"post":true}},"tl_due":{"get":{"result":true},"post":{"post":true}},"uid":{"get":{"result":true},"post":{"post":true},"put":{"post":true}},"xml_description":{"get":{"result":true},"post":{"post":true}}}};
 };
 
 /**
@@ -338,6 +357,10 @@ Wl_Task_Edit_EditModel.prototype.config=function()
  * members, and staff members the current user may not assign a task to, are refused; a staff member who is
  * already assigned to the edited task may stay there. The keys of the saved tasks are returned in `a_k_task`.
  *
+ * A save that sets the task to Completed, where the task repeats "when this one is completed", makes the next task
+ * of the repeat, and its key is returned in `k_task_next`. The repeat of the saved task as `get()` would show it
+ * is returned in `is_repeat`.
+ *
  * @function
  * @name Wl_Task_Edit_EditModel.post
  * @returns {WlSdk_Deferred_Promise}
@@ -354,8 +377,8 @@ Wl_Task_Edit_EditModel.prototype.config=function()
  * no reminder, and does not touch the reminder or the due date of the task:  The staff member must be allowed to edit the task to change the client.
  *
  * If the task is set to Completed and repeats "when this one is completed", the next task of the repeat is made,
- * and its staff are notified as of any new task. A status other than Completed, and a task that was Completed
- * already, make nothing.
+ * and its staff are notified as of any new task; its key is returned in `k_task_next`. A status other than
+ * Completed, and a task that was Completed already, make nothing.
  *
  * Access: staff with the privilege to see all tasks and the staff member the task is assigned to; others get `access`.
  *
