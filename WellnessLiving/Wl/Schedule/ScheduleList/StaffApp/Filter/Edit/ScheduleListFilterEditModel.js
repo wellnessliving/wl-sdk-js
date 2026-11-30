@@ -17,10 +17,16 @@ function Wl_Schedule_ScheduleList_StaffApp_Filter_Edit_ScheduleListFilterEditMod
    * @property {*} a_location List of locations which must be selected in filter.
    * @property {*} a_resource List of assets which must be selected in filter.
    * @property {*} a_service List of appointment services which must be selected in filter.
-   * @property {*} a_staff List of staff members which must be selected in filter.
+   * @property {*} a_staff List of staff members which must be selected in filter, by their staff keys.
+   * Deprecated, use <tt>a_uid_staff</tt> instead. Only one of the two lists may be sent.
    * @property {*} a_type List of service types which must be selected in filter. Constants of {@link RsServiceSid} class.
+   * @property {*} a_uid_staff List of staff members which must be selected in filter, by their user keys.
+   * Only one of the two lists, this one or the deprecated <tt>a_staff</tt>, may be sent.
+   * Each of them must be a staff member of the business of the filter.
+   * A key that is repeated in the list is taken once.
    * @property {*} is_staff_all <tt>true</tt> to show all staff members.
-   * <tt>false</tt> to show only staff members from <tt>a_staff</tt> field.
+   * <tt>false</tt> to show only the selected staff members: the ones of <tt>a_uid_staff</tt> field,
+   * or of the deprecated <tt>a_staff</tt> field.
    * @property {*} is_staff_available <tt>true</tt> to show only available staff members; <tt>false</tt> otherwise.
    */
 
@@ -61,7 +67,8 @@ function Wl_Schedule_ScheduleList_StaffApp_Filter_Edit_ScheduleListFilterEditMod
    *     string[] [<var>a_staff</var>]
    *   </dt>
    *   <dd>
-   *     List of staff members which must be selected in filter.
+   *     List of staff members which must be selected in filter, by their staff keys.
+   *     Deprecated, use <var>a_uid_staff</var> instead. Only one of the two lists may be sent.
    *   </dd>
    *   <dt>
    *     number[] [<var>a_type</var>]
@@ -70,11 +77,21 @@ function Wl_Schedule_ScheduleList_StaffApp_Filter_Edit_ScheduleListFilterEditMod
    *     List of service types which must be selected in filter. Constants of {@link RsServiceSid} class.
    *   </dd>
    *   <dt>
+   *     string[] [<var>a_uid_staff</var>]
+   *   </dt>
+   *   <dd>
+   *     List of staff members which must be selected in filter, by their user keys.
+   *     Only one of the two lists, this one or the deprecated <var>a_staff</var>, may be sent.
+   *     Each of them must be a staff member of the business of the filter.
+   *     A key that is repeated in the list is taken once.
+   *   </dd>
+   *   <dt>
    *     bool [<var>is_staff_all</var>]
    *   </dt>
    *   <dd>
    *     <tt>true</tt> to show all staff members.
-   *     <tt>false</tt> to show only staff members from <var>a_staff</var> field.
+   *     <tt>false</tt> to show only the selected staff members: the ones of <var>a_uid_staff</var> field,
+   *     or of the deprecated <var>a_staff</var> field.
    *   </dd>
    *   <dt>
    *     bool [<var>is_staff_available</var>]
