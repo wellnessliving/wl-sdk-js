@@ -17,6 +17,9 @@ function Wl_Location_ListModel()
    * A list of business keys.
    * You can specify this instead of {@link Wl_Location_ListModel.k_business} to load data for many businesses in one call.
    *
+   * Only the listed businesses are used: a franchisor is not expanded into its franchisees here, unlike
+   * {@link Wl_Location_ListModel.k_business}. List the franchisees explicitly, or pass the franchisor in `k_business`.
+   *
    * @get get
    * @type {string[]}
    */
@@ -47,6 +50,7 @@ function Wl_Location_ListModel()
    * You can specify this instead of {@link Wl_Location_ListModel.k_business} to load data for many businesses in one call.
    *
    * This is the same as `$a_business`, but serialized with JSON (to make the URL shorter).
+   * As in `$a_business`, a franchisor is not expanded into its franchisees.
    *
    * @get get
    * @type {string}
