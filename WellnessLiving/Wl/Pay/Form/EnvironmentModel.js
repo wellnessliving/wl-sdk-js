@@ -385,8 +385,8 @@ function Wl_Pay_Form_EnvironmentModel()
    *
    * It is set only for a business that has the card surcharge on and is under the rule of the surcharge of Stripe (the
    * country of the business and the switch of the feature decide). An empty string for any other business and any other
-   * processor: nothing is shown for them. The wording comes from WL-95032, which is not built, so for now it is
-   * `TEXT_SURCHARGE_DISCLOSURE_PLACEHOLDER`. It is a plain text, the widget escapes it.
+   * processor: nothing is shown for them. The wording comes from WL-95032, which is not built, so for now it is a
+   * placeholder text. It is a plain text, the widget escapes it.
    *
    * @get result
    * @type {string}

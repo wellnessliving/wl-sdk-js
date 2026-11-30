@@ -26,8 +26,17 @@ function Wl_Promotion_Editor_List_ListModel()
   this.a_column = null;
 
   /**
+   * @typedef {{}} Wl_Promotion_Editor_List_ListModel_a_create_a_category
+   * @property {number} id_program The program of the new option of the category. One of the {@link RsProgramSid} constants.
+   * @property {number} id_program_category The service category. One of the {@link RsProgramCategorySid} constants.
+   * @property {string} url The link to the editor of a new option of the category.
+   */
+
+  /**
    * @typedef {{}} Wl_Promotion_Editor_List_ListModel_a_create
-   * @property {number} id_program The program of the new option. One of the {@link RsProgramSid} constants.
+   * @property {Wl_Promotion_Editor_List_ListModel_a_create_a_category} a_category The service categories that the dialog offers for the type, in the order of the design. The categories that the business turned off are not in it. Empty for the type that has no service category (the package).
+   * @property {number} id_program The program of the new option when the type has no service category chosen. One of the {@link RsProgramSid} constants.
+   * @property {number} id_type The type of the Purchase Option. One of the {@link Wl_Promotion_Editor_List_ListCreateTypeEnum} cases.
    * @property {string} text_title The title of the type.
    * @property {string} url The link to the editor of a new option of the type.
    */
@@ -36,8 +45,8 @@ function Wl_Promotion_Editor_List_ListModel()
    * The types of the Purchase Options that the toolbar can create, in the order of the old page: the session pass, the
    * membership, the package and the guest pass.
    *
-   * It does not depend on the filters of the request. Until the dialog of the creation exists, each type is a link to
-   * its editor.
+   * It does not depend on the filters of the request. The dialog of the creation (WL-97153) chooses the type and then the
+   * service category, so every type has its categories; a type that has none is a link to its editor.
    *
    * @get result
    * @type {Wl_Promotion_Editor_List_ListModel_a_create[]}

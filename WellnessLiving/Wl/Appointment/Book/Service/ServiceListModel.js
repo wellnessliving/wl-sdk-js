@@ -171,6 +171,16 @@ function Wl_Appointment_Book_Service_ServiceListModel()
   this.is_backend = false;
 
   /**
+   * Whether a client flagged for booking at the location is allowed to retrieve the list of services.
+   * `true` - allowed, the list is returned as for a client without the flag.
+   * `false` - not allowed, the request fails with the `criteria-failure` error.
+   *
+   * @get get
+   * @type {boolean}
+   */
+  this.is_flag_ignore = false;
+
+  /**
    * Whether services allow multiple appointment booking.
    *
    * @get result
@@ -243,7 +253,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Service_ServiceListModel);
  */
 Wl_Appointment_Book_Service_ServiceListModel.prototype.config=function()
 {
-  return {"a_field":{"a_class_tab":{"get":{"get":true}},"a_service":{"get":{"result":true}},"a_service_filter":{"get":{"get":true}},"a_staff":{"get":{"get":true}},"a_uid":{"get":{"get":true}},"i_height":{"get":{"get":true}},"i_width":{"get":{"get":true}},"is_backend":{"get":{"get":true}},"is_multiple_booking":{"get":{"result":true}},"is_tab_all":{"get":{"get":true}},"is_walk_in":{"get":{"get":true}},"k_class_tab":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_service_category":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
+  return {"a_field":{"a_class_tab":{"get":{"get":true}},"a_service":{"get":{"result":true}},"a_service_filter":{"get":{"get":true}},"a_staff":{"get":{"get":true}},"a_uid":{"get":{"get":true}},"i_height":{"get":{"get":true}},"i_width":{"get":{"get":true}},"is_backend":{"get":{"get":true}},"is_flag_ignore":{"get":{"get":true}},"is_multiple_booking":{"get":{"result":true}},"is_tab_all":{"get":{"get":true}},"is_walk_in":{"get":{"get":true}},"k_class_tab":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_service_category":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**

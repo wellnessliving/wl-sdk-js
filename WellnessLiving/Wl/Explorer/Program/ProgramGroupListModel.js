@@ -68,8 +68,8 @@ Wl_Explorer_Program_ProgramGroupListModel.prototype.config=function()
  *
  * Accepts a list of location keys and, optionally, a program, and gives for each location and program the settings
  * that the business made and, as classes, days of the week and start times, the sets of schedules that it chose. A
- * schedule of the location, of a chosen class, on a chosen day, at a chosen time is open to the program. Without a
- * program both are given. The saved settings are given only for the locations whose Explorer Listing is on; any other
+ * schedule of the location, of a chosen class, on a chosen day, at a chosen time is open to the program. The sets of
+ * the classes that are events are not given: a program offers classes only. Without a program both are given. The saved settings are given only for the locations whose Explorer Listing is on; any other
  * location gets the defaults of a program.
  *
  * @function

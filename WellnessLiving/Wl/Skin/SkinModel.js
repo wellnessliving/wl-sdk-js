@@ -84,6 +84,10 @@ Wl_Skin_SkinModel.prototype.config=function()
  *
  * Returns the skin settings and the main widget page URL for the given skin key.
  *
+ * The skin of a schedule widget gives the list of its staff members twice: `filter-show.a_uid_staff` holds the
+ * user keys, and the deprecated `filter-show.a_staff` holds the staff keys of the same staff members, for the
+ * clients that still read it.
+ *
  * @function
  * @name Wl_Skin_SkinModel.get
  * @returns {WlSdk_Deferred_Promise}

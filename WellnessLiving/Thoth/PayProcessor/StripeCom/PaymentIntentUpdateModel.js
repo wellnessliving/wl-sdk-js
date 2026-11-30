@@ -129,6 +129,9 @@ function Thoth_PayProcessor_StripeCom_PaymentIntentUpdateModel()
    * of the card, the country is not one of the rule, or the switch of the feature is off): the call is refused with
    * `payment-method-rule`.
    *
+   * The length is at most `PAYMENT_METHOD_LENGTH_MAX` characters, a longer value is refused with
+   * `payment-method-invalid`.
+   *
    * @post post
    * @type {?string}
    */

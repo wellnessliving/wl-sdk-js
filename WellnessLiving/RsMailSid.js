@@ -9,7 +9,7 @@
  *
  * Pay attention that all `\MailPrioritySid` must start with backslash.
  *
- * Last used ID: 234.
+ * Last used ID: 235.
  */
 function RsMailSid()
 {
@@ -1129,6 +1129,13 @@ RsMailSid.LOGIN_PENALTY_ENROLLMENT = 67;
  * @type {number}
  */
 RsMailSid.LOGIN_PURCHASE_ACCOUNT = 159;
+
+/**
+ * Sent to a staff member when a client has met the criteria for promotion to the next belt.
+ *
+ * @type {number}
+ */
+RsMailSid.LOGIN_RANK_READY_STAFF = 235;
 
 /**
  * Sent to a client when they haven't visited in a set number of days,
