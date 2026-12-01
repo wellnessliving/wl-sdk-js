@@ -39,6 +39,10 @@ function Wl_Location_LocationModel()
    * The key of the time zone.
    * This field is optional.
    *
+   * When the time zone of an existing location changes, the dates of its visits, appointments and staff and resource
+   * busy times are converted to the new time zone, so that their local time stays the same. This can take long for a
+   * big business.
+   *
    * @post post
    * @type {?string}
    */
@@ -55,6 +59,8 @@ function Wl_Location_LocationModel()
 
   /**
    * The mail address.
+   * `null` if the field is not sent: an edit keeps the stored value, and a new location gets no mail address.
+   * An empty string removes the stored value.
    *
    * @post post
    * @type {?string}
@@ -63,6 +69,8 @@ function Wl_Location_LocationModel()
 
   /**
    * The phone number.
+   * `null` if the field is not sent: an edit keeps the stored value, and a new location gets no phone number.
+   * An empty string removes the stored value.
    *
    * @post post
    * @type {?string}
@@ -71,6 +79,8 @@ function Wl_Location_LocationModel()
 
   /**
    * The postal code.
+   * `null` if the field is not sent: an edit keeps the stored value, and a new location gets no postal code.
+   * An empty string removes the stored value.
    *
    * @post post
    * @type {?string}
@@ -106,6 +116,15 @@ Wl_Location_LocationModel.prototype.config=function()
  * {@link Wl_Location_LocationModel.text_address}, and {@link Wl_Location_LocationModel.text_title}.
  * When {@link Wl_Location_LocationModel.k_location} is provided, updates only the supplied fields of the existing location.
  * Returns the key of the created or updated location.
+ * An empty string in {@link Wl_Location_LocationModel.text_email}, {@link Wl_Location_LocationModel.text_phone} or
+ * {@link Wl_Location_LocationModel.text_postal} removes the stored value of that field.
+ * Changing or clearing the city, address, mail address, phone, postal code or title of an existing location needs
+ * the privilege to manage the general information of locations.
+ *
+ * When {@link Wl_Location_LocationModel.k_timezone} of an existing location changes, the dates of its visits, appointments
+ * and staff and resource busy times are converted to the new time zone, so that their local time stays the same.
+ * This can take long for a big business. If the dates cannot be converted, the error `timezone-change-fail` is
+ * returned and nothing is changed.
  *
  * @function
  * @name Wl_Location_LocationModel.post
