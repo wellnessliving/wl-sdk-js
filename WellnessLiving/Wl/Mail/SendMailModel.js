@@ -1860,7 +1860,7 @@ function Wl_Mail_SendMailModel()
    * @property {string} k_login_promotion Optional. ID of the purchased membership. If `k_pay_installment` is not specified then this field is required, otherwise it should not be specified.
    * @property {string} k_pay_installment Optional. ID of an installment plan to charge for. If `k_login_promotion` is not specified then this field is required, otherwise it should not be specified.
    * @property {?string} k_promotion Optional. ID of the purchase option to be converted in, if this is a conversion. `null`, if this is not a conversion. Used only together with `k_login_promotion`.
-   * @property {{}} o_pay_amount Payment amount.
+   * @property {string} o_pay_amount Payment amount. Instance of RsPayAmount.
    * @property {string} s_message Error messages that occurred while payment.
    * @property {string} uid_money Optional. Money owner of the charge. The e-mail is sent to this user. If not set, the e-mail is sent to the payer of the purchase option.
    */
@@ -1869,7 +1869,7 @@ function Wl_Mail_SendMailModel()
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_168
    * @property {string} dt_date Due date.
    * @property {string} k_login_promotion ID of the purchased membership.
-   * @property {{}} o_pay_amount Payment amount.
+   * @property {string} o_pay_amount Payment amount. Instance of RsPayAmount.
    * @property {string} uid_money Optional. Money owner of the charge. The e-mail is sent to this user. If not set, the e-mail is sent to the payer of the purchase option.
    */
 

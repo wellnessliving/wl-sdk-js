@@ -218,9 +218,14 @@ function Wl_Staff_StaffElementModel()
 
   /**
    * The password.
-   * This field is required when creating a new staff member.
    *
-   * If `null`, the current value of the field shouldn't be changed.
+   * A sent password must be equal to {@link Wl_Staff_StaffElementModel.text_password_confirm} and follow the password rules
+   * (the length and the required characters).
+   *
+   * `null` if neither this field nor {@link Wl_Staff_StaffElementModel.text_password_confirm} is sent. When a staff member
+   * is created with a new email, the staff member is created without a password: a staff member who can sign in
+   * ({@link Wl_Staff_StaffElementModel.is_uid}) sets the password later through the password reset. Otherwise the current
+   * password isn't changed.
    *
    * @post post
    * @type {?string}
@@ -229,9 +234,13 @@ function Wl_Staff_StaffElementModel()
 
   /**
    * Confirmation of the password.
-   * This field is required when creating a new staff member.
    *
-   * If `null`, the current value of the field shouldn't be changed.
+   * Must be equal to {@link Wl_Staff_StaffElementModel.text_password}.
+   *
+   * `null` if neither this field nor {@link Wl_Staff_StaffElementModel.text_password} is sent. When a staff member is
+   * created with a new email, the staff member is created without a password: a staff member who can sign in
+   * ({@link Wl_Staff_StaffElementModel.is_uid}) sets the password later through the password reset. Otherwise the current
+   * password isn't changed.
    *
    * @post post
    * @type {?string}

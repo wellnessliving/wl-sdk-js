@@ -162,7 +162,9 @@ Wl_Promotion_PromotionModel.prototype.config=function()
 /**
  * Soft-deletes the specified promotion if it has no associated sales.
  *
- * Validates staff privileges and checks that the promotion has not been sold before marking it as removed.
+ * Validates staff privileges, refuses staff when the business prevents staff from removing Purchase Options, and
+ * checks that the promotion has not been sold before marking it as removed. Writes an entry to the Purchase Option
+ * edit log.
  *
  * @function
  * @name Wl_Promotion_PromotionModel.delete

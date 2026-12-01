@@ -134,6 +134,7 @@ Wl_Video_Category_CategoryElementModel.prototype.config=function()
  *
  * Saves the category title and access restriction settings. When no category key is supplied,
  * a new category is created; when an existing key is supplied, that category is updated.
+ * A category key that is not a category of the business is refused, and nothing is saved.
  * Requires backend access with the video library management privilege.
  *
  * @function
