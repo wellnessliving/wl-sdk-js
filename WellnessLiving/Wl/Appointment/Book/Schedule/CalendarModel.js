@@ -219,6 +219,22 @@ function Wl_Appointment_Book_Schedule_CalendarModel()
   this.is_month_view = true;
 
   /**
+   * `true` if the services of {@link Wl_Appointment_Book_Schedule_DayTimeModel.s_appointment} are booked at one time, as the services of a
+   * service bundle of {@link Wl_Service_Bundle_BundleScheduleEnum} are: a time is offered only when
+   * every service of the list is free at it.
+   *
+   * `false` if they are booked one after another: every next service starts when the previous one ends, plus its
+   * padding and the gap `i_gap` of {@link Wl_Appointment_Book_Schedule_DayTimeModel.s_appointment}.
+   *
+   * Set together with {@link Wl_Appointment_Book_Schedule_DayTimeModel.is_back_to_back}, which says that the list is booked as one request at
+   * all.
+   *
+   * @get get
+   * @type {boolean}
+   */
+  this.is_same_time = false;
+
+  /**
    * `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
    * `false` if the request is made by client; booking policy restrictions are applied.
    *
@@ -226,6 +242,20 @@ function Wl_Appointment_Book_Schedule_CalendarModel()
    * @type {boolean}
    */
   this.is_staff = false;
+
+  /**
+   * `true` if one staff member provides every service of {@link Wl_Appointment_Book_Schedule_DayTimeModel.s_appointment}, as the setting
+   * {@link Wl_Service_Bundle_BundleStaffEnum} of a service bundle asks: a time is offered only when one
+   * staff member who provides every service of the bundle is free for all of them. `false` if every service takes a
+   * staff member of its own.
+   *
+   * Set together with {@link Wl_Appointment_Book_Schedule_DayTimeModel.is_back_to_back}, which says that the list is booked as one request at
+   * all.
+   *
+   * @get get
+   * @type {boolean}
+   */
+  this.is_staff_same = false;
 
   /**
    * `true` - search in all tabs.
@@ -299,6 +329,22 @@ function Wl_Appointment_Book_Schedule_CalendarModel()
    * @type {string}
    */
   this.k_service = "";
+
+  /**
+   * The service bundle whose services are booked by this request. Primary key in the
+   * BundleSql table. An empty string for a booking that is not a bundle.
+   *
+   * It marks the request as a booking of a bundle, which the booking window follows: the window of a bundle is one
+   * for every service of it, the strictest of the windows of its services, and not the window of each service
+   * measured from its own start.
+   *
+   * Set together with {@link Wl_Appointment_Book_Schedule_DayTimeModel.is_back_to_back}, which says that the services are booked as one request
+   * at all.
+   *
+   * @get get
+   * @type {string}
+   */
+  this.k_service_bundle = "";
 
   /**
    * The staff member key used for showing the available appointment booking schedule.
@@ -375,7 +421,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Schedule_CalendarModel);
  */
 Wl_Appointment_Book_Schedule_CalendarModel.prototype.config=function()
 {
-  return {"a_field":{"a_date":{"get":{"result":true}},"a_staff":{"get":{"get":true}},"a_time":{"get":{"result":true}},"a_timezone_data":{"get":{"result":true}},"a_uid":{"get":{"get":true}},"a_week_name":{"get":{"result":true}},"can_backwards":{"get":{"result":true}},"dt_date":{"get":{"get":true,"result":true}},"i_capacity":{"get":{"result":true}},"i_capacity_waitlist":{"get":{"result":true}},"i_duration":{"get":{"get":true}},"i_index":{"get":{"get":true}},"i_week_end":{"get":{"result":true}},"i_week_start":{"get":{"result":true}},"id_gender_staff":{"get":{"get":true}},"is_back_to_back":{"get":{"get":true}},"is_month_view":{"get":{"get":true}},"is_staff":{"get":{"get":true}},"is_tab_all":{"get":{"get":true}},"is_unavailable":{"get":{"get":true}},"is_waitlist":{"get":{"result":true}},"is_walk_in":{"get":{"get":true}},"k_class_tab":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_staff":{"get":{"get":true}},"k_timezone":{"get":{"get":true}},"s_appointment":{"get":{"get":true}},"s_product":{"get":{"get":true}},"uid":{"get":{"get":true}},"uid_staff":{"get":{"get":true}}}};
+  return {"a_field":{"a_date":{"get":{"result":true}},"a_staff":{"get":{"get":true}},"a_time":{"get":{"result":true}},"a_timezone_data":{"get":{"result":true}},"a_uid":{"get":{"get":true}},"a_week_name":{"get":{"result":true}},"can_backwards":{"get":{"result":true}},"dt_date":{"get":{"get":true,"result":true}},"i_capacity":{"get":{"result":true}},"i_capacity_waitlist":{"get":{"result":true}},"i_duration":{"get":{"get":true}},"i_index":{"get":{"get":true}},"i_week_end":{"get":{"result":true}},"i_week_start":{"get":{"result":true}},"id_gender_staff":{"get":{"get":true}},"is_back_to_back":{"get":{"get":true}},"is_month_view":{"get":{"get":true}},"is_same_time":{"get":{"get":true}},"is_staff":{"get":{"get":true}},"is_staff_same":{"get":{"get":true}},"is_tab_all":{"get":{"get":true}},"is_unavailable":{"get":{"get":true}},"is_waitlist":{"get":{"result":true}},"is_walk_in":{"get":{"get":true}},"k_class_tab":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_service_bundle":{"get":{"get":true}},"k_staff":{"get":{"get":true}},"k_timezone":{"get":{"get":true}},"s_appointment":{"get":{"get":true}},"s_product":{"get":{"get":true}},"uid":{"get":{"get":true}},"uid_staff":{"get":{"get":true}}}};
 };
 
 /**

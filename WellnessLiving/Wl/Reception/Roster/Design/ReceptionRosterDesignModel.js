@@ -136,6 +136,14 @@ function Wl_Reception_Roster_Design_ReceptionRosterDesignModel()
   this.k_business = "";
 
   /**
+   * Code of the background color of the attendance web app: a hex code without `#`, for example `b3d2e3`.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.s_color = undefined;
+
+  /**
    * `true` - show business name on attendance web app; `false` - do not show.
    *
    * @get result
@@ -170,7 +178,7 @@ WlSdk_ModelAbstract.extend(Wl_Reception_Roster_Design_ReceptionRosterDesignModel
  */
 Wl_Reception_Roster_Design_ReceptionRosterDesignModel.prototype.config=function()
 {
-  return {"a_field":{"a_image":{"get":{"result":true}},"hide_profile_images":{"get":{"result":true}},"i_attendance_direct_delay":{"get":{"result":true}},"i_book_open":{"get":{"result":true}},"i_book_quick_app":{"get":{"result":true}},"i_confirm_delay":{"get":{"result":true}},"id_attendance_direct":{"get":{"result":true}},"id_book_quick_app":{"get":{"result":true}},"is_attend_free":{"get":{"result":true}},"is_book_open":{"get":{"result":true}},"is_book_optional":{"get":{"result":true}},"is_book_quick_app":{"get":{"result":true}},"k_business":{"get":{"get":true}},"show_business_name":{"get":{"result":true}},"show_confirm_screen":{"get":{"result":true}},"text_business_name":{"get":{"result":true}}}};
+  return {"a_field":{"a_image":{"get":{"result":true}},"hide_profile_images":{"get":{"result":true}},"i_attendance_direct_delay":{"get":{"result":true}},"i_book_open":{"get":{"result":true}},"i_book_quick_app":{"get":{"result":true}},"i_confirm_delay":{"get":{"result":true}},"id_attendance_direct":{"get":{"result":true}},"id_book_quick_app":{"get":{"result":true}},"is_attend_free":{"get":{"result":true}},"is_book_open":{"get":{"result":true}},"is_book_optional":{"get":{"result":true}},"is_book_quick_app":{"get":{"result":true}},"k_business":{"get":{"get":true}},"s_color":{"get":{"result":true}},"show_business_name":{"get":{"result":true}},"show_confirm_screen":{"get":{"result":true}},"text_business_name":{"get":{"result":true}}}};
 };
 
 /**

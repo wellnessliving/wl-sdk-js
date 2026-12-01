@@ -61,7 +61,7 @@ function Thoth_PayProcessor_StripeCom_StripeComPayInitModel()
   /**
    * Items of the sale for the Checkout Session. Every element: 
    *
-   * The total of the items must equal {@link Thoth_PayProcessor_StripeCom_StripeComPayInitModel.m_amount}.
+   * The total of the items must equal the payment amount, `m_amount`.
    * Empty to send one item for the whole amount. Used only if the payment runs on a Checkout Session.
    *
    * @post post
@@ -136,7 +136,7 @@ function Thoth_PayProcessor_StripeCom_StripeComPayInitModel()
    * the client secret of a Payment Intent only. A session is created only if this flag is set, the Stripe Payment
    * Element is used ({@link Thoth_PayProcessor_StripeCom_StripeComPayInitModel.is_stripe_elements}) and the environment allows it. The answer
    * tells which one was created:
-   * {@link Thoth_PayProcessor_StripeCom_StripeComPayInitModel.s_checkout_session}.
+   * `$s_checkout_session`.
    *
    * @post post
    * @type {boolean}
@@ -158,6 +158,20 @@ function Thoth_PayProcessor_StripeCom_StripeComPayInitModel()
    * @type {boolean}
    */
   this.is_stripe_elements = false;
+
+  /**
+   * `true` if the server did not confirm the payment of a saved card, because the surcharge that it decided is above the
+   * surcharge that the form posted (SAL-1411).
+   *
+   * Nothing is charged then, and no payment can be continued: the payment is canceled. The amount and the surcharge of the
+   * answer (`m_amount` and `m_surcharge`) are the total and the surcharge that the server decided. The form shows them to
+   * the payer, and the payer presses the button again, which posts the surcharge that the server decided: the server
+   * confirms the payment then. The payer is never charged a surcharge above the one that the form showed.
+   *
+   * @post result
+   * @type {boolean}
+   */
+  this.is_surcharge_raised = undefined;
 
   /**
    * Key of the business which receives the payment.
@@ -234,8 +248,8 @@ function Thoth_PayProcessor_StripeCom_StripeComPayInitModel()
   /**
    * ID of the Checkout Session when the client card form runs on a Checkout Session.
    *
-   * `null` if the form runs on a Payment Intent. In that case {@link Thoth_PayProcessor_StripeCom_StripeComPayInitModel.s_client_secret} is the
-   * client secret of the session, and {@link Thoth_PayProcessor_StripeCom_StripeComPayInitModel.s_payment_intent} is empty: Stripe creates the
+   * `null` if the form runs on a Payment Intent. In that case `$s_client_secret` is the
+   * client secret of the session, and `$s_payment_intent` is empty: Stripe creates the
    * Payment Intent when the client confirms the session.
    *
    * @post result
@@ -312,7 +326,7 @@ WlSdk_ModelAbstract.extend(Thoth_PayProcessor_StripeCom_StripeComPayInitModel);
  */
 Thoth_PayProcessor_StripeCom_StripeComPayInitModel.prototype.config=function()
 {
-  return {"a_field":{"a_card":{"post":{"post":true}},"a_line_item":{"post":{"post":true}},"id_currency":{"post":{"post":true}},"id_pay_actor":{"post":{"post":true}},"id_pay_method":{"post":{"post":true}},"id_status":{"post":{"result":true}},"is_authorize":{"post":{"post":true}},"is_checkout_session":{"post":{"post":true}},"is_pos":{"post":{"post":true}},"is_stripe_elements":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_business_merchant":{"post":{"post":true}},"k_pay_bank":{"post":{"post":true}},"k_pay_method":{"post":{"post":true}},"k_pay_transaction":{"post":{"result":true}},"m_amount":{"post":{"post":true,"result":true}},"m_surcharge":{"post":{"post":true,"result":true}},"s_checkout_session":{"post":{"result":true}},"s_client_secret":{"post":{"result":true}},"s_payment_intent":{"post":{"result":true}},"s_payment_method":{"post":{"post":true}},"text_mail_payer":{"post":{"result":true}},"text_message":{"post":{"result":true}},"uid_purchase":{"post":{"post":true}}}};
+  return {"a_field":{"a_card":{"post":{"post":true}},"a_line_item":{"post":{"post":true}},"id_currency":{"post":{"post":true}},"id_pay_actor":{"post":{"post":true}},"id_pay_method":{"post":{"post":true}},"id_status":{"post":{"result":true}},"is_authorize":{"post":{"post":true}},"is_checkout_session":{"post":{"post":true}},"is_pos":{"post":{"post":true}},"is_stripe_elements":{"post":{"post":true}},"is_surcharge_raised":{"post":{"result":true}},"k_business":{"post":{"post":true}},"k_business_merchant":{"post":{"post":true}},"k_pay_bank":{"post":{"post":true}},"k_pay_method":{"post":{"post":true}},"k_pay_transaction":{"post":{"result":true}},"m_amount":{"post":{"post":true,"result":true}},"m_surcharge":{"post":{"post":true,"result":true}},"s_checkout_session":{"post":{"result":true}},"s_client_secret":{"post":{"result":true}},"s_payment_intent":{"post":{"result":true}},"s_payment_method":{"post":{"post":true}},"text_mail_payer":{"post":{"result":true}},"text_message":{"post":{"result":true}},"uid_purchase":{"post":{"post":true}}}};
 };
 
 /**

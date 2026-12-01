@@ -24,6 +24,36 @@ function Wl_Staff_StaffElementModel()
   this.a_location = null;
 
   /**
+   * @typedef {{}} Wl_Staff_StaffElementModel_a_service_remove_a_staff_period
+   * @property {?string} dl_end The last date of the period, for example `2026-12-31`. `null` if the period has no end date.
+   * @property {?string} dl_start The first date of the period, for example `2026-01-01`. `null` if the period has no start date.
+   * @property {string} dt_end_time The end time of the period on its day, for example `18:00:00`.
+   * @property {string} dt_start_time The start time of the period on its day, for example `09:00:00`.
+   * @property {number} i_day The day of the week of the period: `1` is Monday, `7` is Sunday.
+   * @property {?string} k_location The key of the location of the period. `null` if the period has no location.
+   * @property {string} k_staff_period The key of the period of the working hours.
+   */
+
+  /**
+   * @typedef {{}} Wl_Staff_StaffElementModel_a_service_remove
+   * @property {Wl_Staff_StaffElementModel_a_service_remove_a_staff_period} a_staff_period The periods of the working hours of the staff member from which the appointment type was removed. Empty if no period of the working hours named the appointment type. Every element is one period, as it is stored:
+   * @property {string} k_service The key of the appointment type.
+   * @property {?string} k_staff_pay The key of the pay rate that the staff member had for the appointment type. `null` if the staff member had no pay rate for it.
+   */
+
+  /**
+   * The appointment types that this call removed from the staff member in the business, because
+   * {@link Wl_Staff_StaffElementModel.is_appointment} was `false`.
+   *
+   * Empty if {@link Wl_Staff_StaffElementModel.is_appointment} was not `false`, or if the staff member had no appointment
+   * types in the business. Every element is one removed appointment type:
+   *
+   * @post result
+   * @type {Wl_Staff_StaffElementModel_a_service_remove[]}
+   */
+  this.a_service_remove = undefined;
+
+  /**
    * Employment end date.
    *
    * `null` means to not change the current value of the field.
@@ -66,6 +96,34 @@ function Wl_Staff_StaffElementModel()
   this.id_role = null;
 
   /**
+   * Whether the staff member conducts appointments.
+   *
+   * `false` also removes the appointment types of the staff member in the business: their pay rates for these
+   * appointment types, and these appointment types in the working hours of the staff member. The removed
+   * appointment types are returned in {@link Wl_Staff_StaffElementModel.a_service_remove}.
+   *
+   * If `null`, the current value of the field shouldn't be changed. A new staff member does not conduct
+   * appointments then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_appointment = null;
+
+  /**
+   * Whether the staff member conducts classes.
+   *
+   * `false` is refused while the staff member has upcoming classes in the business.
+   *
+   * If `null`, the current value of the field shouldn't be changed. A new staff member does not conduct classes
+   * then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_class = null;
+
+  /**
    * Whether the staff is currently employed.
    *
    * `null` means to not change the current value of the field.
@@ -74,6 +132,19 @@ function Wl_Staff_StaffElementModel()
    * @type {?boolean}
    */
   this.is_employ = null;
+
+  /**
+   * Whether the staff member conducts events.
+   *
+   * `false` is refused while the staff member has upcoming events in the business.
+   *
+   * If `null`, the current value of the field shouldn't be changed. A new staff member does not conduct events
+   * then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_event = null;
 
   /**
    * Determines whether the staff member be shown on the directory site of the business.
@@ -313,7 +384,7 @@ WlSdk_ModelAbstract.extend(Wl_Staff_StaffElementModel);
  */
 Wl_Staff_StaffElementModel.prototype.config=function()
 {
-  return {"a_field":{"a_location":{"post":{"post":true}},"dl_end":{"post":{"post":true}},"dl_start":{"post":{"post":true}},"id_gender":{"post":{"post":true}},"id_role":{"post":{"post":true}},"is_employ":{"post":{"post":true}},"is_microsite":{"post":{"post":true}},"is_password_set_disable":{"post":{"post":true}},"is_uid":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_business_role":{"post":{"post":true}},"k_city":{"post":{"post":true}},"k_location":{"post":{"post":true}},"k_staff":{"post":{"get":true,"result":true}},"text_address":{"post":{"post":true}},"text_biography":{"post":{"post":true}},"text_city":{"post":{"post":true}},"text_email":{"post":{"post":true}},"text_first_name":{"post":{"post":true}},"text_last_name":{"post":{"post":true}},"text_password":{"post":{"post":true}},"text_password_confirm":{"post":{"post":true}},"text_phone_home":{"post":{"post":true}},"text_phone_mobile":{"post":{"post":true}},"text_position":{"post":{"post":true}},"text_postal":{"post":{"post":true}},"uid_staff":{"post":{"post":true,"result":true}}}};
+  return {"a_field":{"a_location":{"post":{"post":true}},"a_service_remove":{"post":{"result":true}},"dl_end":{"post":{"post":true}},"dl_start":{"post":{"post":true}},"id_gender":{"post":{"post":true}},"id_role":{"post":{"post":true}},"is_appointment":{"post":{"post":true}},"is_class":{"post":{"post":true}},"is_employ":{"post":{"post":true}},"is_event":{"post":{"post":true}},"is_microsite":{"post":{"post":true}},"is_password_set_disable":{"post":{"post":true}},"is_uid":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_business_role":{"post":{"post":true}},"k_city":{"post":{"post":true}},"k_location":{"post":{"post":true}},"k_staff":{"post":{"get":true,"result":true}},"text_address":{"post":{"post":true}},"text_biography":{"post":{"post":true}},"text_city":{"post":{"post":true}},"text_email":{"post":{"post":true}},"text_first_name":{"post":{"post":true}},"text_last_name":{"post":{"post":true}},"text_password":{"post":{"post":true}},"text_password_confirm":{"post":{"post":true}},"text_phone_home":{"post":{"post":true}},"text_phone_mobile":{"post":{"post":true}},"text_position":{"post":{"post":true}},"text_postal":{"post":{"post":true}},"uid_staff":{"post":{"post":true,"result":true}}}};
 };
 
 /**

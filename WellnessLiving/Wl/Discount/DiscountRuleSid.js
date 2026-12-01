@@ -1,12 +1,19 @@
 /**
  * Discount types.
  *
- * Last used ID: 6.
+ * Last used ID: 7.
  */
 function Wl_Discount_DiscountRuleSid()
 {
   // Empty constructor.
 }
+
+/**
+ * Discount of the service bundle a service is booked as a part of.
+ *
+ * @type {number}
+ */
+Wl_Discount_DiscountRuleSid.BUNDLE = 7;
 
 /**
  * Discount for catalog cart.
