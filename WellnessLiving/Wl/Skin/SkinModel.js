@@ -19,6 +19,9 @@ function Wl_Skin_SkinModel()
    *
    * Value is new field value.
    *
+   * The deprecated option `a_staff` of the field `filter-show` of the skin of a schedule widget, by staff keys, is
+   * still taken: it is saved as the option `a_uid_staff`, by user keys.
+   *
    * @post post
    * @type {*[]}
    */
@@ -99,6 +102,10 @@ Wl_Skin_SkinModel.prototype.config=function()
  *
  * Applies the given field values to the skin data and logs the change when any field value has
  * actually changed.
+ *
+ * The skin of a schedule widget keeps the list of its staff members in the option `a_uid_staff` of the field
+ * `filter-show`, by their user keys. The deprecated option `a_staff`, by their staff keys, is still taken: it is
+ * saved as `a_uid_staff`.
  *
  * @function
  * @name Wl_Skin_SkinModel.post

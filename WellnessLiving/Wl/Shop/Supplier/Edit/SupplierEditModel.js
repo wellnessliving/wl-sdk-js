@@ -15,10 +15,10 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
 
   /**
    * @typedef {{}} Wl_Shop_Supplier_Edit_SupplierEditModel_a_contact
-   * @property {string} s_fax The fax number. An empty string when it is not sent.
-   * @property {string} s_mail The email address. An empty string when it is not sent.
-   * @property {string} s_name The name of the contact person. An empty string when it is not sent.
-   * @property {string} s_phone The phone number. An empty string when it is not sent.
+   * @property {string} s_fax The fax number, a valid phone number of at most 1024 bytes. An empty string when it is not sent.
+   * @property {string} s_mail The email address, a valid one. An empty string when it is not sent.
+   * @property {string} s_name The name of the contact person, at most 1024 bytes. An empty string when it is not sent.
+   * @property {string} s_phone The phone number, a valid one. An empty string when it is not sent.
    */
 
   /**
@@ -70,22 +70,17 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
    * `null` for `post()` creates a new supplier. `delete()` requires
    * the key.
    *
+   * `post()` returns the key of the saved supplier in this field: the key of the new supplier
+   * when a supplier is created.
+   *
    * @delete get
-   * @post get
+   * @post get,result
    * @type {?string}
    */
   this.k_shop_supplier = null;
 
   /**
-   * The key of the saved supplier: the key of the new supplier when a supplier is created.
-   *
-   * @post result
-   * @type {string}
-   */
-  this.k_shop_supplier_save = undefined;
-
-  /**
-   * The address of the supplier.
+   * The address of the supplier, at most 512 characters.
    *
    * `null` keeps the stored address of an edited supplier, and gives a new supplier an empty one.
    *
@@ -95,7 +90,7 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
   this.text_address = null;
 
   /**
-   * The note about the supplier, in the language of the request.
+   * The note about the supplier, in the language of the request, at most 10240 characters.
    *
    * `null` keeps the stored note of an edited supplier, and gives a new supplier an empty one.
    *
@@ -105,7 +100,7 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
   this.text_note = null;
 
   /**
-   * The postal code of the supplier.
+   * The postal code of the supplier, at most 128 characters.
    *
    * `null` keeps the stored postal code of an edited supplier, and gives a new supplier an empty one.
    *
@@ -115,7 +110,8 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
   this.text_postal = null;
 
   /**
-   * The name of the supplier, in the language of the request. The spaces at its start and at its end are removed.
+   * The name of the supplier, in the language of the request. The spaces at its start and at its end are removed,
+   * and the rest is at most 1024 characters.
    *
    * Required for a new supplier. `null` keeps the stored name of an edited supplier.
    *
@@ -125,7 +121,7 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
   this.text_title = null;
 
   /**
-   * The URL of the website of the supplier, for example `https://example.com/`.
+   * The URL of the website of the supplier, at most 1024 characters, for example `https://example.com/`.
    *
    * `null` keeps the stored URL of an edited supplier, and gives a new supplier an empty one.
    *
@@ -144,7 +140,7 @@ WlSdk_ModelAbstract.extend(Wl_Shop_Supplier_Edit_SupplierEditModel);
  */
 Wl_Shop_Supplier_Edit_SupplierEditModel.prototype.config=function()
 {
-  return {"a_field":{"a_contact":{"post":{"post":true}},"is_active":{"post":{"post":true}},"k_business":{"delete":{"get":true},"post":{"get":true}},"k_city":{"post":{"post":true}},"k_shop_supplier":{"delete":{"get":true},"post":{"get":true}},"k_shop_supplier_save":{"post":{"result":true}},"text_address":{"post":{"post":true}},"text_note":{"post":{"post":true}},"text_postal":{"post":{"post":true}},"text_title":{"post":{"post":true}},"url_site":{"post":{"post":true}}}};
+  return {"a_field":{"a_contact":{"post":{"post":true}},"is_active":{"post":{"post":true}},"k_business":{"delete":{"get":true},"post":{"get":true}},"k_city":{"post":{"post":true}},"k_shop_supplier":{"delete":{"get":true},"post":{"get":true,"result":true}},"text_address":{"post":{"post":true}},"text_note":{"post":{"post":true}},"text_postal":{"post":{"post":true}},"text_title":{"post":{"post":true}},"url_site":{"post":{"post":true}}}};
 };
 
 /**
@@ -172,7 +168,7 @@ Wl_Shop_Supplier_Edit_SupplierEditModel.prototype.config=function()
  *
  * Creates a new supplier of the business when no supplier key is sent, and edits the supplier otherwise. An edit
  * changes only the fields that are sent and keeps the stored values of the others. The name and the note are saved
- * in the language of the request. Returns the key of the saved supplier.
+ * in the language of the request. Returns the key of the saved supplier in the field `k_shop_supplier`.
  *
  * @function
  * @name Wl_Shop_Supplier_Edit_SupplierEditModel.post
