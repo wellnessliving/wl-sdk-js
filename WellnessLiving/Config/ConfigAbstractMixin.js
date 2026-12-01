@@ -253,7 +253,6 @@ WlSdk_Config_MixinAbstract.configCsrf = function()
 };
 
 // noinspection JSUnusedLocalSymbols
-
 /**
  * Creates deferred object.
  *
@@ -265,6 +264,7 @@ WlSdk_Config_MixinAbstract.configDeferredCreate = function(s_where,s_comment)
 {
   return new WlSdk_Deferred();
 };
+
 /**
  * Provides always resolved promise.
  *
