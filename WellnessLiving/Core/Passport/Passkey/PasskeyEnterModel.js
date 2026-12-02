@@ -85,6 +85,10 @@ Core_Passport_Passkey_PasskeyEnterModel.prototype.config=function()
  * in the same way a successful password login would. Fails if the caller is already signed in,
  * the credential is unknown or revoked, or the assertion does not verify.
  *
+ * The order of the checks: the credential (`credential-nx`), the configuration (`passkey-disable`), the assertion
+ * (`assertion-invalid`), and only then {@link Core_Passport_Passkey_PasskeyConfigAbstract}, whose refusal (for example
+ * `passkey-login-disable`) does not touch the credential and is not counted as a failure.
+ *
  * @function
  * @name Core_Passport_Passkey_PasskeyEnterModel.post
  * @returns {WlSdk_Deferred_Promise}
