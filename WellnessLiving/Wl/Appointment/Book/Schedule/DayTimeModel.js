@@ -236,8 +236,8 @@ function Wl_Appointment_Book_Schedule_DayTimeModel()
   this.k_service = "";
 
   /**
-   * The service bundle whose services are booked by this request. Primary key in the
-   * BundleSql table. An empty string for a booking that is not a bundle.
+   * The service bundle whose services are booked by this request. Primary key of the service bundle. An empty
+   * string for a booking that is not a bundle.
    *
    * It marks the request as a booking of a bundle, which the booking window follows: the window of a bundle is one
    * for every service of it, the strictest of the windows of its services, and not the window of each service
@@ -348,7 +348,7 @@ Wl_Appointment_Book_Schedule_DayTimeModel.prototype.config=function()
  * @param {boolean} is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
  * @param {boolean} is_same_time `true` if the services of {@link Wl_Appointment_Book_Schedule_DayTimeModel.s_appointment} are booked at one time, as the services of a service bundle of {@link Wl_Service_Bundle_BundleScheduleEnum} are: a time is offered only when every service of the list is free at it. `false` if they are booked one after another: every next service starts when the previous one ends, plus its padding and the gap `i_gap` of {@link Wl_Appointment_Book_Schedule_DayTimeModel.s_appointment}. Set together with {@link Wl_Appointment_Book_Schedule_DayTimeModel.is_back_to_back}, which says that the list is booked as one request at all.
  * @param {boolean} is_staff_same `true` if one staff member provides every service of {@link Wl_Appointment_Book_Schedule_DayTimeModel.s_appointment}, as the setting {@link Wl_Service_Bundle_BundleStaffEnum} of a service bundle asks: a time is offered only when one staff member who provides every service of the bundle is free for all of them. `false` if every service takes a staff member of its own. Set together with {@link Wl_Appointment_Book_Schedule_DayTimeModel.is_back_to_back}, which says that the list is booked as one request at all.
- * @param {string} k_service_bundle The service bundle whose services are booked by this request. Primary key in the BundleSql table. An empty string for a booking that is not a bundle. It marks the request as a booking of a bundle, which the booking window follows: the window of a bundle is one for every service of it, the strictest of the windows of its services, and not the window of each service measured from its own start. Set together with {@link Wl_Appointment_Book_Schedule_DayTimeModel.is_back_to_back}, which says that the services are booked as one request at all.
+ * @param {string} k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. An empty string for a booking that is not a bundle. It marks the request as a booking of a bundle, which the booking window follows: the window of a bundle is one for every service of it, the strictest of the windows of its services, and not the window of each service measured from its own start. Set together with {@link Wl_Appointment_Book_Schedule_DayTimeModel.is_back_to_back}, which says that the services are booked as one request at all.
  * @param {?string} k_timezone Key of timezone. `null` if not set then use default timezone client.
  * @param {?string} k_class_tab Current booking tab. Only used for asset booking with "Allow clients to select a date and time, then the available asset" booking policy enabled. Cannot be set simultaneously with {DayTimeApi::$is_tab_all}.
  * @param {boolean} is_tab_all `true` - search in all tabs. `false` - search only for the selected bookable tab. Cannot be set simultaneously with {DayTimeApi::$k_class_tab}.

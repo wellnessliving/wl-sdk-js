@@ -179,6 +179,17 @@ Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.DetailListReport = 1504
 Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.DetailReport = 1522;
 
 /**
+ * "Leads by location" report of a franchisor on the Next-Gen Dashboard.
+ *
+ * Is developed as microservice. This class only provides access validation and URL generation.
+ * The old report with the same title is {@link \Wl\Lead\Franchise\Report\LeadByLocationReport}: it is not changed and stays in the list of
+ * reports beside this one, and the access to each of them is set by the role separately.
+ *
+ * @type {number}
+ */
+Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.EnterpriseLeadReport = 2570;
+
+/**
  * Example report used to demonstrate report creation in step by step guide.
  *
  * See `namespace.Wl/Report/Generator/doc/how-to-create-a-report.md`.

@@ -144,6 +144,24 @@ function Wl_Location_View_ViewModel()
   this.id_industry = null;
 
   /**
+   * `true` if the program `FitCircle` of Explorer is on for the location, `false` otherwise. It is on only while the
+   * Explorer listing of the location is on too.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_fit_circle = undefined;
+
+  /**
+   * `true` if the program `FitPassport Discovery Pass` of Explorer is on for the location, `false` otherwise. It is on
+   * only while the Explorer listing of the location is on too.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_fit_passport = undefined;
+
+  /**
    * `true` if to display phone number on location page. `false` otherwise.
    *
    * @get result
@@ -395,7 +413,7 @@ WlSdk_ModelAbstract.extend(Wl_Location_View_ViewModel);
  */
 Wl_Location_View_ViewModel.prototype.config=function()
 {
-  return {"a_field":{"a_age":{"get":{"result":true}},"a_amenities":{"get":{"result":true}},"a_level":{"get":{"result":true}},"a_logo":{"get":{"result":true}},"a_slide":{"get":{"result":true}},"a_work":{"get":{"result":true}},"f_latitude":{"get":{"result":true}},"f_longitude":{"get":{"result":true}},"html_description_full":{"get":{"result":true}},"html_description_preview":{"get":{"result":true}},"i_logo_height":{"get":{"get":true}},"i_logo_width":{"get":{"get":true}},"id_industry":{"get":{"result":true}},"is_phone":{"get":{"result":true}},"is_top_choice":{"get":{"result":true}},"k_business":{"get":{"result":true}},"k_business_type":{"get":{"result":true}},"k_location":{"get":{"get":true}},"k_timezone":{"get":{"result":true}},"s_address":{"get":{"result":true}},"s_map":{"get":{"result":true}},"s_phone":{"get":{"result":true}},"s_timezone":{"get":{"result":true}},"s_title":{"get":{"result":true}},"text_address_individual":{"get":{"result":true}},"text_alias":{"get":{"result":true}},"text_business_type":{"get":{"result":true}},"text_city":{"get":{"result":true}},"text_country":{"get":{"result":true}},"text_industry":{"get":{"result":true}},"text_mail":{"get":{"result":true}},"text_postal":{"get":{"result":true}},"text_region":{"get":{"result":true}},"text_region_code":{"get":{"result":true}},"url_facebook":{"get":{"result":true}},"url_instagram":{"get":{"result":true}},"url_linkedin":{"get":{"result":true}},"url_map":{"get":{"result":true}},"url_microsite":{"get":{"result":true}},"url_site":{"get":{"result":true}},"url_twitter":{"get":{"result":true}},"url_web":{"get":{"result":true}},"url_youtube":{"get":{"result":true}}}};
+  return {"a_field":{"a_age":{"get":{"result":true}},"a_amenities":{"get":{"result":true}},"a_level":{"get":{"result":true}},"a_logo":{"get":{"result":true}},"a_slide":{"get":{"result":true}},"a_work":{"get":{"result":true}},"f_latitude":{"get":{"result":true}},"f_longitude":{"get":{"result":true}},"html_description_full":{"get":{"result":true}},"html_description_preview":{"get":{"result":true}},"i_logo_height":{"get":{"get":true}},"i_logo_width":{"get":{"get":true}},"id_industry":{"get":{"result":true}},"is_fit_circle":{"get":{"result":true}},"is_fit_passport":{"get":{"result":true}},"is_phone":{"get":{"result":true}},"is_top_choice":{"get":{"result":true}},"k_business":{"get":{"result":true}},"k_business_type":{"get":{"result":true}},"k_location":{"get":{"get":true}},"k_timezone":{"get":{"result":true}},"s_address":{"get":{"result":true}},"s_map":{"get":{"result":true}},"s_phone":{"get":{"result":true}},"s_timezone":{"get":{"result":true}},"s_title":{"get":{"result":true}},"text_address_individual":{"get":{"result":true}},"text_alias":{"get":{"result":true}},"text_business_type":{"get":{"result":true}},"text_city":{"get":{"result":true}},"text_country":{"get":{"result":true}},"text_industry":{"get":{"result":true}},"text_mail":{"get":{"result":true}},"text_postal":{"get":{"result":true}},"text_region":{"get":{"result":true}},"text_region_code":{"get":{"result":true}},"url_facebook":{"get":{"result":true}},"url_instagram":{"get":{"result":true}},"url_linkedin":{"get":{"result":true}},"url_map":{"get":{"result":true}},"url_microsite":{"get":{"result":true}},"url_site":{"get":{"result":true}},"url_twitter":{"get":{"result":true}},"url_web":{"get":{"result":true}},"url_youtube":{"get":{"result":true}}}};
 };
 
 /**

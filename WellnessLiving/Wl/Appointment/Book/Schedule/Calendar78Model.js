@@ -343,8 +343,8 @@ function Wl_Appointment_Book_Schedule_Calendar78Model()
   this.k_service = "";
 
   /**
-   * The service bundle whose services are booked by this request. Primary key in the
-   * BundleSql table. An empty string for a booking that is not a bundle.
+   * The service bundle whose services are booked by this request. Primary key of the service bundle. An empty
+   * string for a booking that is not a bundle.
    *
    * It marks the request as a booking of a bundle, which the booking window follows: the window of a bundle is one
    * for every service of it, the strictest of the windows of its services, and not the window of each service

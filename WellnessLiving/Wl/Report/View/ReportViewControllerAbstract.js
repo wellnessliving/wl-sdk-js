@@ -178,6 +178,14 @@ Wl_Report_View_ReportViewControllerAbstract.DetailReportChartController = 1527;
 Wl_Report_View_ReportViewControllerAbstract.DetailReportController = 1521;
 
 /**
+ * "Leads by location" report of a franchisor on the Next-Gen Dashboard.
+ * Is developed as microservice. This class only provides access validation and URL generation.
+ *
+ * @type {number}
+ */
+Wl_Report_View_ReportViewControllerAbstract.EnterpriseLeadReportController = 2571;
+
+/**
  * "Example report" view controller. Chart representation.
  *
  * @type {number}
