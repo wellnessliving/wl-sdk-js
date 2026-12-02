@@ -490,6 +490,9 @@ function Wl_Quiz_QuizElementModel()
    *
    * Order of the elements in array corresponds to order of elements on the form.
    *
+   * In a POST request an edit of a quiz (`k_quiz` is given) with an empty list, or without the list, keeps the
+   * questions of the quiz as they are stored.
+   *
    * @get result
    * @post post
    * @type {(Wl_Quiz_QuizElementModel_a_element_A|Wl_Quiz_QuizElementModel_a_element_B|Wl_Quiz_QuizElementModel_a_element_C|Wl_Quiz_QuizElementModel_a_element_D|Wl_Quiz_QuizElementModel_a_element_E|Wl_Quiz_QuizElementModel_a_element_F|Wl_Quiz_QuizElementModel_a_element_G|Wl_Quiz_QuizElementModel_a_element_H|Wl_Quiz_QuizElementModel_a_element_I|Wl_Quiz_QuizElementModel_a_element_J|Wl_Quiz_QuizElementModel_a_element_K|Wl_Quiz_QuizElementModel_a_element_L|Wl_Quiz_QuizElementModel_a_element_M|Wl_Quiz_QuizElementModel_a_element_N)[]}
@@ -531,6 +534,10 @@ function Wl_Quiz_QuizElementModel()
   /**
    * Quiz settings.
    *
+   *
+   * In a POST request that edits a form (`k_quiz` is given) a key that is not sent keeps its stored value, and a key
+   * that is sent replaces the whole stored value: `a_service` and `a_notify_additional` are replaced as whole lists.
+   *
    * @get result
    * @post post
    * @put result
@@ -571,13 +578,16 @@ function Wl_Quiz_QuizElementModel()
    *
    * `true` if quiz is active.
    * `false` if quiz is not active.
+   * `null` if it is not sent in a POST or a PUT request. A POST request then keeps the stored status on an edit of a
+   * quiz (`k_quiz` is given) and makes a new quiz active; a PUT request makes the quiz active.
+   * A GET request always returns `true` or `false`.
    *
    * @get result
    * @post post
    * @put post
-   * @type {boolean}
+   * @type {?boolean}
    */
-  this.is_active = true;
+  this.is_active = null;
 
   /**
    * `true` for request quiz from form builder page, `false` otherwise.
@@ -620,6 +630,9 @@ function Wl_Quiz_QuizElementModel()
    * List of quiz elements in json format.
    *
    * Order of the element in array corresponds to order of elements on the form.
+   *
+   * In a POST request an edit of a quiz (`k_quiz` is given) without the list keeps the questions of the quiz as they
+   * are stored.
    *
    * @post post
    * @type {string}
@@ -693,21 +706,26 @@ function Wl_Quiz_QuizElementModel()
    *
    * `true` to show numbering on the form for elements that supports numbering.
    * `false` to not show numbering.
+   * `null` if it is not sent in a POST request: an edit of a quiz (`k_quiz` is given) then keeps the stored value,
+   * and a new quiz shows numbering. A GET request always returns `true` or `false`.
    *
    * @get result
    * @post post
-   * @type {boolean}
+   * @type {?boolean}
    */
-  this.show_numbering = true;
+  this.show_numbering = null;
 
   /**
    * Quiz form title.
    *
+   * `null` if it is not sent in a POST request: an edit of a quiz (`k_quiz` is given) then keeps the stored title,
+   * and a new quiz gets an empty title, which is not valid. A GET request always returns the title.
+   *
    * @get result
    * @post post
-   * @type {string}
+   * @type {?string}
    */
-  this.text_title = "";
+  this.text_title = null;
 
   /**
    * UID of the client for which quiz requested.

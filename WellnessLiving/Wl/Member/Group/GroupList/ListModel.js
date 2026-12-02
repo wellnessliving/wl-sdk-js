@@ -103,7 +103,8 @@ Wl_Member_Group_GroupList_ListModel.prototype.config=function()
 /**
  * Removes groups.
  *
- * Deletes specified groups and associated search templates.
+ * Deletes specified groups and associated search templates, deletes the related groups on Brivo and writes the
+ * removal of each group into the group log. Requires the privilege to manage client groups.
  *
  * @function
  * @name Wl_Member_Group_GroupList_ListModel.delete
@@ -128,6 +129,7 @@ Wl_Member_Group_GroupList_ListModel.prototype.config=function()
  *
  * Saves the display order of member groups for the business using the positions supplied in
  * `$a_member_group_order`, verifying that all specified group keys belong to the business before writing.
+ * Requires the privilege to manage client groups.
  *
  * @function
  * @name Wl_Member_Group_GroupList_ListModel.put
