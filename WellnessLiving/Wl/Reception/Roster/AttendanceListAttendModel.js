@@ -81,7 +81,8 @@ Wl_Reception_Roster_AttendanceListAttendModel.prototype.config=function()
  * Books a class for the client and marks the visit as attended via the Attendance Kiosk.
  *
  * Validates the Attendance Kiosk secret, books the specified class period for the client, and immediately marks
- * the resulting visit as attended.
+ * the resulting visit as attended. The class period must be one that the staff member who set up the Attendance
+ * Kiosk may view.
  *
  * @function
  * @name Wl_Reception_Roster_AttendanceListAttendModel.post
