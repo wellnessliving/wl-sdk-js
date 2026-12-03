@@ -1,7 +1,5 @@
 /**
- * Views or changes the visit status.
- *
- * This model is generated automatically based on API.
+ * Gets visit status.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -16,18 +14,56 @@ function Wl_Visit_VisitStatusModel()
   this._s_key = "k_visit,k_business";
 
   /**
+   * @typedef {{}} Wl_Visit_VisitStatusModel_a_cancel_a_penalty
+   * @property {boolean} is_flat `true` in a case of flat penalty type; `false` in a case of percentage penalty type.
+   * @property {string} k_currency Currency .
+   * @property {string} m_amount Penalty amount.
+   */
+
+  /**
+   * @typedef {{}} Wl_Visit_VisitStatusModel_a_cancel
+   * @property {?Wl_Visit_VisitStatusModel_a_cancel_a_penalty} a_penalty `null` if penalty must be not applied.
+   * @property {boolean} can_cancel `true` if the booking can be canceled online by the specified user, `false` otherwise.
+   * @property {boolean} is_flag `true` if the client's account will be flagged instead of charging a monetary fee, `false` otherwise.
+   * @property {boolean} is_late `true` if the cancellation would be considered a late cancel, `false` otherwise.
+   * @property {boolean} is_refund `true` if the visit credit (from the purchase option used to book) will be returned    to the user's profile after cancellation, `false` otherwise.
+   */
+
+  /**
+   * Information about whether the given user can cancel an online booking and what
+   * consequences the cancellation would have:
+   *
+   * A client that has come only by {@link Wl_Visit_VisitStatusModel.s_status_secret}, with no login or with no access of its
+   * own to the visit, cannot cancel the visit: it gets `can_cancel` as `false` and the other values as empty.
+   *
+   * @get result
+   * @type {Wl_Visit_VisitStatusModel_a_cancel}
+   */
+  this.a_cancel = undefined;
+
+  /**
    * An array of service resources.
    *
-   * The key refers to the `k_resource_type`. See {@link \RsResourceTypeSql}.
-   * The value is an array with the following key: `k_resource`. See {@link \RsResourceSql}.
-   * The array element contains a nested array with `i_index` and `i_quantity`. See {@link \RsResourceBusySql}.
+   * The key refers to the `k_resource_type`. 
+   * The value is an array with the following key: `k_resource`. 
+   * The array element contains a nested array with `i_index` and `i_quantity`. 
    *
    * This will be empty if not set yet.
    *
    * @get result
-   * @type {*}
+   * @type {?string[]}
    */
-  this.a_resource = [];
+  this.a_resource = null;
+
+  /**
+   * @typedef {{}} Wl_Visit_VisitStatusModel_a_resource_alias
+   * @property {number} i_index Index of the resource on the layout.
+   * @property {number} i_quantity Quantity of the resource on the layout.
+   * @property {string} k_resource Resource .
+   * @property {string} k_resource_type Resource type .
+   * @property {string} text_alias Resource's custom name (alias) on the layout.
+   * @property {string} text_title Resource's title.
+   */
 
   /**
    * An array of service resources.
@@ -35,33 +71,28 @@ function Wl_Visit_VisitStatusModel()
    * Contains an extended data set, as well as a different format than {@link Wl_Visit_VisitStatusModel.a_resource}.
    *
    * Each element contains the following set of data:
-   * <dl>
-   *  <dt>string <var>k_resource</var></dt>
-   *  <dd>Resource primary key in {@link \RsResourceSql} table.</dd>
-   *  <dt>string <var>k_resource_type</var></dt>
-   *  <dd>Resource type primary key in {@link \RsResourceTypeSql} table.</dd>
-   *  <dt>int <var>i_index</var></dt>
-   *  <dd>Index of the resource on the layout.</dd>
-   *  <dt>int <var>i_quantity</var></dt>
-   *  <dd>Quantity of the resource on the layout.</dd>
-   *  <dt>string <var>text_alias</var></dt>
-   *  <dd>Resource's custom name (alias) on the layout.</dd>
-   *  <dt>string <var>text_title</var></dt>
-   *  <dd>Resource's title.</dd>
-   * </dl>
    *
    * @get result
-   * @type {*}
+   * @type {?Wl_Visit_VisitStatusModel_a_resource_alias[]}
    */
-  this.a_resource_alias = [];
+  this.a_resource_alias = null;
 
   /**
    * The list of keys of staff members that conduct the class.
    *
+   * @deprecated This field is deprecated. Use {@link Wl_Visit_VisitStatusModel.a_uid_staff} instead.
    * @get result
    * @type {string[]}
    */
-  this.a_staff = [];
+  this.a_staff = undefined;
+
+  /**
+   * The list of user IDs of staff members that conduct the class.
+   *
+   * @get result
+   * @type {string[]}
+   */
+  this.a_uid_staff = undefined;
 
   /**
    * The visit date and time in UTC and in MySQL format.
@@ -69,7 +100,7 @@ function Wl_Visit_VisitStatusModel()
    * @get result
    * @type {string}
    */
-  this.dt_date = "";
+  this.dt_date = undefined;
 
   /**
    * The visit date in the location's time zone and in MySQL format.
@@ -77,7 +108,7 @@ function Wl_Visit_VisitStatusModel()
    * @get result
    * @type {string}
    */
-  this.dtl_date = "";
+  this.dtl_date = undefined;
 
   /**
    * The service duration (in minutes).
@@ -85,7 +116,7 @@ function Wl_Visit_VisitStatusModel()
    * @get result
    * @type {number}
    */
-  this.i_duration = 0;
+  this.i_duration = undefined;
 
   /**
    * The client's place in a waiting list.
@@ -93,7 +124,7 @@ function Wl_Visit_VisitStatusModel()
    * @get result
    * @type {number}
    */
-  this.i_wait_spot = 0;
+  this.i_wait_spot = undefined;
 
   /**
    * The source of the visit or the visit change.
@@ -102,9 +133,10 @@ function Wl_Visit_VisitStatusModel()
    *
    * @get result
    * @post post
-   * @type {number}
+   * @see Wl_Mode_ModeSid
+   * @type {?number}
    */
-  this.id_mode = 0;
+  this.id_mode = null;
 
   /**
    * The status of the visit.
@@ -112,9 +144,10 @@ function Wl_Visit_VisitStatusModel()
    *
    * @get result
    * @post post
-   * @type {string}
+   * @see Wl_Visit_VisitSid
+   * @type {number}
    */
-  this.id_visit = "0";
+  this.id_visit = 0;
 
   /**
    * The status of the visit from which the transition is made. One of the {@link Wl_Visit_VisitSid} constants.
@@ -124,10 +157,11 @@ function Wl_Visit_VisitStatusModel()
    *
    * If the status of this parameter is out of date, the API call will refresh it.
    *
-   * @post post,error
-   * @type {*}
+   * @post post
+   * @see Wl_Visit_VisitSid
+   * @type {?number}
    */
-  this.id_visit_from = undefined;
+  this.id_visit_from = null;
 
   /**
    * The staff decision to charge (or not charge) a penalty when a client meets late cancel/no-show requirements.
@@ -145,7 +179,71 @@ function Wl_Visit_VisitStatusModel()
    * @get result
    * @type {boolean}
    */
-  this.is_event = false;
+  this.is_event = undefined;
+
+  /**
+   * Whether to send email notification.
+   *
+   * `true` - email notification will be sent.
+   * `false` - email notification will not be sent.
+   *
+   * @post post
+   * @type {boolean}
+   */
+  this.is_mail = false;
+
+  /**
+   * The choice about the make-up pass of an early or a late cancel under the Make-up Passes policy of the business.
+   *
+   * `true` to issue the make-up pass, `false` not to issue it. Accepted only for an early or a late cancel
+   * (`id_visit`). 
+   *
+   * `null` to change the status without make-up passes, as for a visit that does not qualify for a pass.
+   *
+   * Without the privilege "Override make-up passes", which an administrator always has, only the default of the
+   * policy is accepted: to issue the pass for an early cancel of a client below the maximum of active passes and the
+   * purchase limit of the pass, not to issue it otherwise; a choice to issue the pass for a client at the maximum is
+   * accepted too and issues no pass.
+   * The choice to issue the pass is refused when the visit no longer qualifies or the client has reached the
+   * purchase limit of the pass.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_makeup_issue = null;
+
+  /**
+   * Whether to send push notification.
+   *
+   * `true` - push notification will be sent.
+   * `false` - push notification will not be sent.
+   *
+   * @post post
+   * @type {boolean}
+   */
+  this.is_push = false;
+
+  /**
+   * Whether this visit is requested and requires staff confirmation.
+   *
+   * * `true` - visit is requested.
+   * * `false` - visit is confirmed or denied or this is a system request.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_request = undefined;
+
+  /**
+   * Whether to send sms notification.
+   *
+   * `true` - sms notification will be sent.
+   * `false` - sms notification will not be sent.
+   *
+   * @post post
+   * @type {boolean}
+   */
+  this.is_sms = false;
 
   /**
    * The business key.
@@ -154,7 +252,7 @@ function Wl_Visit_VisitStatusModel()
    * @post get
    * @type {string}
    */
-  this.k_business = "0";
+  this.k_business = "";
 
   /**
    * The class key.
@@ -162,7 +260,7 @@ function Wl_Visit_VisitStatusModel()
    * @get result
    * @type {string}
    */
-  this.k_class = "";
+  this.k_class = undefined;
 
   /**
    * The class period key.
@@ -170,7 +268,7 @@ function Wl_Visit_VisitStatusModel()
    * @get result
    * @type {string}
    */
-  this.k_class_period = "";
+  this.k_class_period = undefined;
 
   /**
    * The key of the location where visit provides.
@@ -178,7 +276,7 @@ function Wl_Visit_VisitStatusModel()
    * @get result
    * @type {string}
    */
-  this.k_location = "";
+  this.k_location = undefined;
 
   /**
    * The email pattern key.
@@ -194,14 +292,15 @@ function Wl_Visit_VisitStatusModel()
    * If 'null', the visit isn't from an appointment.
    *
    * @get result
-   * @type {*}
+   * @type {?string}
    */
-  this.k_service = undefined;
+  this.k_service = null;
 
   /**
    * The key of the staff providing the appointment.
    * If `null`, the visit isn't from an appointment (for example, the visit is from an asset).
    *
+   * @deprecated This field is deprecated. Use {@link Wl_Visit_VisitStatusModel.uid_staff} instead.
    * @get result
    * @type {?string}
    */
@@ -210,7 +309,7 @@ function Wl_Visit_VisitStatusModel()
   /**
    * The time zone key.
    *
-   * `null` if not set then use default timezone client. See {@link Wl\Profile\Timezone\ProfileTimezone::createInBusiness()}.
+   * `null` if not set then use default timezone client.
    *
    * @get get
    * @type {?string}
@@ -224,7 +323,7 @@ function Wl_Visit_VisitStatusModel()
    * @post get
    * @type {string}
    */
-  this.k_visit = "0";
+  this.k_visit = "";
 
   /**
    * The .ics file for adding the service to a phone calendar.
@@ -232,7 +331,26 @@ function Wl_Visit_VisitStatusModel()
    * @get result
    * @type {string}
    */
-  this.s_calendar_file_content = "";
+  this.s_calendar_file_content = undefined;
+
+  /**
+   * The temporary secret of the visit, which gives its status to a client that has no login or has no access of its
+   * own to the visit. It is given with the visit by the receipt of the purchase, see
+   * {@link Wl_Purchase_Receipt_PurchaseReceiptModel.a_purchase_item}, and expires in one hour. An empty value, a
+   * secret that has expired or a secret of another visit gives nothing: the access is checked as without it. Only
+   * the status is given by it, the visit cannot be changed, and the link to join a virtual visit is never given.
+   *
+   *
+   * The value is passed in the query of a GET request, so it may be written to the access logs of the web server and
+   * to the referrer of a page. The expiration in one hour and the access to one visit limit what a leaked value gives.
+   *
+   * Example: `1767225600-0f3a...`, where the number is the time of the expiration in UTC, and the rest is the
+   * signature in 64 hexadecimal digits.
+   *
+   * @get get
+   * @type {string}
+   */
+  this.s_status_secret = "";
 
   /**
    * The text abbreviation of the time zone.
@@ -240,7 +358,7 @@ function Wl_Visit_VisitStatusModel()
    * @get result
    * @type {string}
    */
-  this.text_abbr_timezone = "";
+  this.text_abbr_timezone = undefined;
 
   /**
    * The full address of the location for the visit (not the name of the location).
@@ -248,7 +366,7 @@ function Wl_Visit_VisitStatusModel()
    * @get result
    * @type {string}
    */
-  this.text_location = "";
+  this.text_location = undefined;
 
   /**
    * The reason the visit was canceled.
@@ -265,7 +383,7 @@ function Wl_Visit_VisitStatusModel()
    * @get result
    * @type {string}
    */
-  this.text_staff = "";
+  this.text_staff = undefined;
 
   /**
    * The service title.
@@ -273,7 +391,52 @@ function Wl_Visit_VisitStatusModel()
    * @get result
    * @type {string}
    */
-  this.text_title = "";
+  this.text_title = undefined;
+
+  /**
+   * User key who made a visit.
+   * `null` for a guest visit.
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.uid = null;
+
+  /**
+   * The ID of the user who is the staff providing the appointment.
+   * If `null`, the visit isn't from an appointment (for example, the visit is from an asset).
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.uid_staff = null;
+
+  /**
+   * The direct link to start class/event booking on the WellnessLiving website.
+   * `null` for appointments/events/gym visits.
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.url_book_referral = null;
+
+  /**
+   * The shortened direct link to start class/event booking on the WellnessLiving website.
+   * `null` for appointments/events/gym visits.
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.url_book_referral_short = null;
+
+  /**
+   * URL of virtual service. Empty if the visit is not virtual. Also empty for a virtual visit that is opened only by
+   * {@link Wl_Visit_VisitStatusModel.s_status_secret}: the link holds the permanent secret of the visit.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.url_virtual_service = undefined;
 
   this.changeInit();
 }
@@ -285,7 +448,7 @@ WlSdk_ModelAbstract.extend(Wl_Visit_VisitStatusModel);
  */
 Wl_Visit_VisitStatusModel.prototype.config=function()
 {
-  return {"a_field": {"a_resource": {"get": {"result": true}},"a_resource_alias": {"get": {"result": true}},"a_staff": {"get": {"result": true}},"dt_date": {"get": {"result": true}},"dtl_date": {"get": {"result": true}},"i_duration": {"get": {"result": true}},"i_wait_spot": {"get": {"result": true}},"id_mode": {"get": {"result": true},"post": {"post": true}},"id_visit": {"get": {"result": true},"post": {"post": true}},"id_visit_from": {"post": {"post": true,"error": true}},"is_charge_fee": {"post": {"get": true}},"is_event": {"get": {"result": true}},"k_business": {"get": {"get": true},"post": {"get": true}},"k_class": {"get": {"result": true}},"k_class_period": {"get": {"result": true}},"k_location": {"get": {"result": true}},"k_mail_pattern_live": {"post": {"get": true}},"k_service": {"get": {"result": true}},"k_staff": {"get": {"result": true}},"k_timezone": {"get": {"get": true}},"k_visit": {"get": {"get": true},"post": {"get": true}},"s_calendar_file_content": {"get": {"result": true}},"text_abbr_timezone": {"get": {"result": true}},"text_location": {"get": {"result": true}},"text_reason": {"post": {"get": true}},"text_staff": {"get": {"result": true}},"text_title": {"get": {"result": true}}}};
+  return {"a_field":{"a_cancel":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_resource_alias":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"a_uid_staff":{"get":{"result":true}},"dt_date":{"get":{"result":true}},"dtl_date":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_wait_spot":{"get":{"result":true}},"id_mode":{"get":{"result":true},"post":{"post":true}},"id_visit":{"get":{"result":true},"post":{"post":true}},"id_visit_from":{"post":{"post":true}},"is_charge_fee":{"post":{"get":true}},"is_event":{"get":{"result":true}},"is_mail":{"post":{"post":true}},"is_makeup_issue":{"post":{"post":true}},"is_push":{"post":{"post":true}},"is_request":{"get":{"result":true}},"is_sms":{"post":{"post":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_class":{"get":{"result":true}},"k_class_period":{"get":{"result":true}},"k_location":{"get":{"result":true}},"k_mail_pattern_live":{"post":{"get":true}},"k_service":{"get":{"result":true}},"k_staff":{"get":{"result":true}},"k_timezone":{"get":{"get":true}},"k_visit":{"get":{"get":true},"post":{"get":true}},"s_calendar_file_content":{"get":{"result":true}},"s_status_secret":{"get":{"get":true}},"text_abbr_timezone":{"get":{"result":true}},"text_location":{"get":{"result":true}},"text_reason":{"post":{"get":true}},"text_staff":{"get":{"result":true}},"text_title":{"get":{"result":true}},"uid":{"get":{"result":true}},"uid_staff":{"get":{"result":true}},"url_book_referral":{"get":{"result":true}},"url_book_referral_short":{"get":{"result":true}},"url_virtual_service":{"get":{"result":true}}}};
 };
 
 /**
@@ -295,4 +458,34 @@ Wl_Visit_VisitStatusModel.prototype.config=function()
  * @param {string} k_business The business key.
  * @returns {Wl_Visit_VisitStatusModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Gets visit status.
+ *
+ * Returns full details for the specified visit, including date, duration, staff, location,
+ * virtual service join URL, assigned resources, downloadable calendar data, and whether
+ * the visit can still be cancelled. Handles class, appointment, and gym visit types. Used
+ * to render the visit detail view and action buttons in the client portal. A visit of a class can also be read
+ * without a login and without the access of the user by its temporary secret,
+ * {@link Wl_Visit_VisitStatusModel.s_status_secret}. Such a visit has no link to join a virtual service.
+ *
+ * @function
+ * @name Wl_Visit_VisitStatusModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
+ */
+
+/**
+ * Changes visit status.
+ *
+ * Applies a status transition to the specified visit (for example, check-in, no-show, or
+ * cancellation). Supports optimistic concurrency via an expected-from status, optional
+ * late-cancel fee charging, and client notification flags. Requires backend access or
+ * appropriate staff privileges.
+ *
+ * @function
+ * @name Wl_Visit_VisitStatusModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
  */

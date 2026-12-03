@@ -1,25 +1,59 @@
 /**
- * Retrieve the notepad value from the server which is used to log someone in to the SDK.
+ * Generates notepad for user sign in form.
  *
- * This model is generated automatically based on API.
- *
- * @augments WlSdk_ModelAbstract
+ * @augments Core_Passport_Login_Enter_NotepadModelAbstract
  * @constructor
  */
 function Core_Passport_Login_Enter_NotepadModel()
 {
-  WlSdk_ModelAbstract.apply(this);
+  Core_Passport_Login_Enter_NotepadModelAbstract.apply(this);
 
   /**
-   * Type of the hash.
+   * ID of the datacenter which is a preferred datacenter for the user specified in
+   * {@link Core_Passport_Login_Enter_NotepadModel.s_login}.
+   *
+   * One of {@link Core_Amazon_Region_AmazonRegionSid} constants.
+   *
+   * If ID of the datacenter returned in this property differs from the current datacenter, this means that this
+   * API request was forwarded to the datacenter returned here, and the notepad was created there.
+   * So that {@link Core_Passport_Login_Enter_EnterModel} must always go to the datacenter specified in this property.
+   *
+   * `null` if datacenter preference was not evaluated, or it is not known.
+   * In this case, the notepad is created in datacenter where the API request was initially sent.
+   *
+   * @get result
+   * @see Core_Amazon_Region_AmazonRegionSid
+   * @type {number}
+   */
+  this.id_region = undefined;
+
+  /**
+   * The hash type.
    *
    * @get result
    * @type {string}
    */
-  this.s_hash = undefined;
+  this.s_hash = "sha3";
 
   /**
-   * The notepad value, it is used to hash user's the password. Length is {@link Core_Passport_Login_Enter_NotepadModel.NONCE_LENGTH} characters.
+   * User login.
+   *
+   * If specified, additional information about user may be returned such as datacenter of the user.
+   *
+   * This value is only considered when {@link Core_Amazon_Region_AmazonRegionSid} is not empty,
+   * and {@link Core_Amazon_Region_AmazonRegionSid} returns `false`.
+   * In this case, regional cookie may be set, and the request may be forwarded internally to a different datacenter.
+   *
+   * `null` if additional information is not needed.
+   *
+   * @get get
+   * @type {?string}
+   */
+  this.s_login = null;
+
+  /**
+   * The notepad value, which is used to hash the user's password.
+   * The password length is `NONCE_LENGTH` characters.
    *
    * @get result
    * @type {string}
@@ -27,10 +61,9 @@ function Core_Passport_Login_Enter_NotepadModel()
   this.s_notepad = undefined;
 
   /**
-   * Type of session to store notepad in.
+   * The session type to store the notepad in.
    *
-   * Allowed values: <tt>system</tt> to store in system session (this is used to sign in at programmer pages).
-   * Empty string to store in temporary session.
+   * This will be an empty string for a temporary session. Otherwise, you can use `system` for a system session.
    *
    * @get get
    * @type {string}
@@ -40,42 +73,25 @@ function Core_Passport_Login_Enter_NotepadModel()
   this.changeInit();
 }
 
-WlSdk_ModelAbstract.extend(Core_Passport_Login_Enter_NotepadModel);
-
-/**
- * Evaluates hash based on notepad and plain user password.
- *
- * @param {String} s_password Plain user password.
- * @return {String} Password hash, depends on hash, solt, type of the hash and plain user password.
- */
-Core_Passport_Login_Enter_NotepadModel.prototype.hash=function(s_password)
-{
-  return sha3_512(this.s_notepad+this.passwordHash(s_password));
-};
-
-/**
- * Evaluates initial hash based on notepad and plain user password (this is value of hash that is stored in the database).
- *
- * <b>Be attentive!</b> This method has a PHP-side counterpart: {@link \Core\Passport\Login\PassportLogin::passwordHash()}.
- *
- * @param {String} s_password Plain user password.
- * @return {String} Password hash that is stored in the database.
- */
-Core_Passport_Login_Enter_NotepadModel.prototype.passwordHash=function(s_password)
-{
-  var a_delimiter=['r','4S','zqX','zqiOK','TLVS75V','Ue5aLaIIG75','uODJYM2JsCX4G','kt58wZfHHGQkHW4QN','Lh9Fl5989crMU4E7P6E'];
-  var s_hash='';
-
-  for(var i=0;i<9;i++)
-    s_hash=s_hash+a_delimiter[i]+s_password;
-
-  return sha3_512(s_hash);
-};
+Core_Passport_Login_Enter_NotepadModelAbstract.extend(Core_Passport_Login_Enter_NotepadModel);
 
 /**
  * @inheritDoc
  */
 Core_Passport_Login_Enter_NotepadModel.prototype.config=function()
 {
-  return {"a_field": {"s_hash": {"get": {"result": true}},"s_notepad": {"get": {"result": true}},"s_type": {"get": {"get": true}}}};
+  return {"a_field":{"id_region":{"get":{"result":true}},"s_hash":{"get":{"result":true}},"s_login":{"get":{"get":true}},"s_notepad":{"get":{"result":true}},"s_type":{"get":{"get":true}}}};
 };
+
+/**
+ * Generates notepad for user sign in form.
+ *
+ * Generates a cryptographic nonce (one-time random string) and stores it in the session so that the
+ * client can hash the user's password with it before sending it to {@link Core_Passport_Login_Enter_EnterModel}. This prevents
+ * replay attacks and avoids transmitting passwords in plain text.
+ *
+ * @function
+ * @name Core_Passport_Login_Enter_NotepadModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
+ */

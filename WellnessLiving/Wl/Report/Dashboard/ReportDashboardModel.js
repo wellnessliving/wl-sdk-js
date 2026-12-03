@@ -1,12 +1,5 @@
 /**
- * API point to manipulate of the adding reports to a dashboard.
- *
- * <b>Note</b>.
- * Old context and context from {@link Wl_Report_Save_ReportSaveModel} is used here because:
- *  - reason to use 'rs.report.save' context: messages should be the same in both implementations (old and new);
- *  - reason to use context from {@link Wl_Report_Save_ReportSaveModel}: saving and adding to a dashboard in the old implementation uses the same module.
- *
- * This model is generated automatically based on API.
+ * Adds new report to a dashboard.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -18,29 +11,50 @@ function Wl_Report_Dashboard_ReportDashboardModel()
   /**
    * Filter raw data of the report.
    *
+   * Keys are filter field names, values are the raw filter values.
+   *
+   * @deprecated Use {@link Wl_Report_Dashboard_ReportDashboardModel.json_filter}.
+This variable do not get empty values of filters from HTML forms.
    * @post post
    * @put post
    * @type {{}}
    */
-  this.a_filter = undefined;
+  this.a_filter = null;
 
   /**
    * View widget settings raw data of the saved report.
    *
+   * Keys are widget setting names, values are the raw setting values.
+   *
    * @post post
    * @put post
    * @type {{}}
    */
-  this.a_settings = undefined;
+  this.a_settings = null;
 
   /**
-   * CID of the controller class. Subclass of {@link Wl\Report\View\ReportViewControllerAbstract}.
+   * CID of the controller class. Subclass of {@link Wl_Report_View_ReportViewControllerAbstract}.
    *
    * @post post
    * @put post
+   * @see Wl_Report_View_ReportViewControllerAbstract
    * @type {number}
    */
-  this.cid_controller = undefined;
+  this.cid_controller = 0;
+
+  /**
+   * Filter raw data of the saved report. Uses to save empty filter values, actual when empty filter is the same as all
+   * values are chosen.
+   *
+   * Use this value instead of {@link Wl_Report_Dashboard_ReportDashboardModel.a_filter}.
+   *
+   * In this array, key is name of a filter field.
+   *
+   * @post post
+   * @put post
+   * @type {string}
+   */
+  this.json_filter = "[]";
 
   /**
    * Business key of the report.
@@ -49,7 +63,7 @@ function Wl_Report_Dashboard_ReportDashboardModel()
    * @put get
    * @type {string}
    */
-  this.k_business = undefined;
+  this.k_business = "";
 
   /**
    * Report dashboard key to which report should be added.
@@ -58,7 +72,7 @@ function Wl_Report_Dashboard_ReportDashboardModel()
    * @put post
    * @type {string}
    */
-  this.k_report_dashboard = undefined;
+  this.k_report_dashboard = "";
 
   /**
    * Report save key.
@@ -66,7 +80,7 @@ function Wl_Report_Dashboard_ReportDashboardModel()
    * @put get
    * @type {string}
    */
-  this.k_report_save = undefined;
+  this.k_report_save = "";
 
   /**
    * Description of the report.
@@ -75,7 +89,7 @@ function Wl_Report_Dashboard_ReportDashboardModel()
    * @put post
    * @type {string}
    */
-  this.text_description = undefined;
+  this.text_description = "";
 
   /**
    * Title of the report.
@@ -84,7 +98,7 @@ function Wl_Report_Dashboard_ReportDashboardModel()
    * @put post
    * @type {string}
    */
-  this.text_title = undefined;
+  this.text_title = "";
 
   /**
    * UID user's key of the actor.
@@ -93,7 +107,7 @@ function Wl_Report_Dashboard_ReportDashboardModel()
    * @put get
    * @type {string}
    */
-  this.uid_actor = undefined;
+  this.uid_actor = "";
 
   this.changeInit();
 }
@@ -105,5 +119,29 @@ WlSdk_ModelAbstract.extend(Wl_Report_Dashboard_ReportDashboardModel);
  */
 Wl_Report_Dashboard_ReportDashboardModel.prototype.config=function()
 {
-  return {"a_field": {"a_filter": {"post": {"post": true},"put": {"post": true}},"a_settings": {"post": {"post": true},"put": {"post": true}},"cid_controller": {"post": {"post": true},"put": {"post": true}},"k_business": {"post": {"get": true},"put": {"get": true}},"k_report_dashboard": {"post": {"post": true},"put": {"post": true}},"k_report_save": {"put": {"get": true}},"text_description": {"post": {"post": true},"put": {"post": true}},"text_title": {"post": {"post": true},"put": {"post": true}},"uid_actor": {"post": {"get": true},"put": {"get": true}}}};
+  return {"a_field":{"a_filter":{"post":{"post":true},"put":{"post":true}},"a_settings":{"post":{"post":true},"put":{"post":true}},"cid_controller":{"post":{"post":true},"put":{"post":true}},"json_filter":{"post":{"post":true},"put":{"post":true}},"k_business":{"post":{"get":true},"put":{"get":true}},"k_report_dashboard":{"post":{"post":true},"put":{"post":true}},"k_report_save":{"put":{"get":true}},"text_description":{"post":{"post":true},"put":{"post":true}},"text_title":{"post":{"post":true},"put":{"post":true}},"uid_actor":{"post":{"get":true},"put":{"get":true}}}};
 };
+
+/**
+ * Adds new report to a dashboard.
+ *
+ * Creates a saved report from the specified title, description, filters and view widget settings and
+ * attaches it as a widget to the dashboard identified by {@link Wl_Report_Dashboard_ReportDashboardModel.k_report_dashboard}.
+ *
+ * @function
+ * @name Wl_Report_Dashboard_ReportDashboardModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
+ */
+
+/**
+ * Updates added report to a dashboard.
+ *
+ * Rewrites the title, description, filters and view widget settings of the dashboard report identified by
+ * {@link Wl_Report_Dashboard_ReportDashboardModel.k_report_save} within the current business.
+ *
+ * @function
+ * @name Wl_Report_Dashboard_ReportDashboardModel.put
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.put()
+ */

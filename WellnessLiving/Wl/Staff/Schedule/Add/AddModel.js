@@ -1,7 +1,5 @@
 /**
- * Model to add available/unavailable working time for staff.
- *
- * This model is generated automatically based on API.
+ * Saves new time interval.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -14,21 +12,20 @@ function Wl_Staff_Schedule_Add_AddModel()
    * List of working days, constants from {@link ADateWeekSid}.
    *
    * @post post
-   * @see ADateWeekSid
    * @type {number[]}
    */
-  this.a_day = [];
+  this.a_day = undefined;
 
   /**
-   * Services list, each element is a primary key in {@link \RsServiceSql}.
+   * Services list key.
    *
    * Empty list means all services.
-   * <tt>null</tt> means not set.
+   * `null` means not set.
    *
    * @post post
    * @type {string[]}
    */
-  this.a_service = [];
+  this.a_service = undefined;
 
   /**
    * Staff period key.
@@ -73,7 +70,7 @@ function Wl_Staff_Schedule_Add_AddModel()
   /**
    * Count of the periods which specified in {@link Wl_Staff_Schedule_Add_AddModel.id_repeat}.
    *
-   * If this field is absent default value {@link Wl\Classes\Period\Period::REPEAT_COUNT_DEFAULT} is used.
+   * If this field is absent default value  is used.
    *
    * @post post
    * @type {number}
@@ -83,9 +80,10 @@ function Wl_Staff_Schedule_Add_AddModel()
   /**
    * Measuring unit of {@link Wl_Staff_Schedule_Add_AddModel.i_repeat}. One of {@link ADurationSid} constants.
    *
-   * If this field is absent default value {@link Wl\Classes\Period\Period::REPEAT_PERIOD_DEFAULT} is used.
+   * If this field is absent default value  is used.
    *
    * @post post
+   * @see ADurationSid
    * @type {number}
    */
   this.id_repeat = 0;
@@ -93,8 +91,8 @@ function Wl_Staff_Schedule_Add_AddModel()
   /**
    * Whether model works with available working time.
    *
-   * <tt>false</tt> means available working time.
-   * <tt>true</tt> means unavailable working time.
+   * `false` means available working time.
+   * `true` means unavailable working time.
    *
    * @post post
    * @type {boolean}
@@ -104,8 +102,8 @@ function Wl_Staff_Schedule_Add_AddModel()
   /**
    * Whether period is eternal.
    *
-   * <tt>true</tt> means on going.
-   * <tt>false</tt> means end date will be used.
+   * `true` means on going.
+   * `false` means end date will be used.
    *
    * @post post
    * @type {boolean}
@@ -137,8 +135,9 @@ function Wl_Staff_Schedule_Add_AddModel()
   this.k_location = "";
 
   /**
-   * Staff key.
+   * Deprecated staff key.
    *
+   * @deprecated Use {@link Wl_Staff_Schedule_Add_AddModel.uid_staff}.
    * @post post
    * @type {string}
    */
@@ -152,6 +151,14 @@ function Wl_Staff_Schedule_Add_AddModel()
    */
   this.text_note = "";
 
+  /**
+   * Staff user key.
+   *
+   * @post post
+   * @type {string}
+   */
+  this.uid_staff = "";
+
   this.changeInit();
 }
 
@@ -162,5 +169,19 @@ WlSdk_ModelAbstract.extend(Wl_Staff_Schedule_Add_AddModel);
  */
 Wl_Staff_Schedule_Add_AddModel.prototype.config=function()
 {
-  return {"a_field": {"a_day": {"post": {"post": true}},"a_service": {"post": {"post": true}},"a_staff_period": {"post": {"result": true}},"dt_end_date": {"post": {"post": true}},"dt_end_time": {"post": {"post": true}},"dt_start_date": {"post": {"post": true}},"dt_start_time": {"post": {"post": true}},"i_repeat": {"post": {"post": true}},"id_repeat": {"post": {"post": true}},"is_break": {"post": {"post": true}},"is_eternal": {"post": {"post": true}},"is_service_all": {"post": {"post": true}},"k_business": {"post": {"get": true}},"k_location": {"post": {"post": true}},"k_staff": {"post": {"post": true}},"text_note": {"post": {"post": true}}}};
+  return {"a_field":{"a_day":{"post":{"post":true}},"a_service":{"post":{"post":true}},"a_staff_period":{"post":{"result":true}},"dt_end_date":{"post":{"post":true}},"dt_end_time":{"post":{"post":true}},"dt_start_date":{"post":{"post":true}},"dt_start_time":{"post":{"post":true}},"i_repeat":{"post":{"post":true}},"id_repeat":{"post":{"post":true}},"is_break":{"post":{"post":true}},"is_eternal":{"post":{"post":true}},"is_service_all":{"post":{"post":true}},"k_business":{"post":{"get":true}},"k_location":{"post":{"post":true}},"k_staff":{"post":{"post":true}},"text_note":{"post":{"post":true}},"uid_staff":{"post":{"post":true}}}};
 };
+
+/**
+ * Saves new time interval.
+ *
+ * Validates the business, location, and staff identifiers, resolving the deprecated `k_staff`
+ * input to `uid_staff` when needed. Checks that the current staff member has access to edit
+ * the target staff schedule, validates the submitted schedule data, and saves the new working
+ * or unavailable time interval.
+ *
+ * @function
+ * @name Wl_Staff_Schedule_Add_AddModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
+ */

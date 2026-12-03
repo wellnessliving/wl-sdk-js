@@ -1,7 +1,5 @@
 /**
- * Get Stripe public key for a merchant.
- *
- * This model is generated automatically based on API.
+ * Gets the `Stripe` public key for a merchant.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -13,12 +11,11 @@ function Wl_Pay_Processor_StripeCom_StripeComKeyModel()
   /**
    * ID of the actor.
    *
-   * One of {@link RsPayActorSid} constants.
-   *
    * @post post
-   * @type {number}
+   * @see RsPayActorSid
+   * @type {?number}
    */
-  this.id_pay_actor = undefined;
+  this.id_pay_actor = null;
 
   /**
    * Key of the business.
@@ -26,7 +23,7 @@ function Wl_Pay_Processor_StripeCom_StripeComKeyModel()
    * @post post
    * @type {string}
    */
-  this.k_business = undefined;
+  this.k_business = "";
 
   /**
    * Key of the business merchant to get the public key for.
@@ -34,13 +31,13 @@ function Wl_Pay_Processor_StripeCom_StripeComKeyModel()
    * @post post
    * @type {string}
    */
-  this.k_business_merchant = undefined;
+  this.k_business_merchant = "";
 
   /**
    * Merchant public key.
    *
    * `null` before the key is set.
-   * It is set by {@link Wl_Pay_Processor_StripeCom_StripeComKeyModel.post()}.
+   * It is set by `post()`.
    *
    * @post result
    * @type {?string}
@@ -53,7 +50,7 @@ function Wl_Pay_Processor_StripeCom_StripeComKeyModel()
    * @post post
    * @type {string}
    */
-  this.uid_purchase = undefined;
+  this.uid_purchase = "";
 
   this.changeInit();
 }
@@ -65,5 +62,17 @@ WlSdk_ModelAbstract.extend(Wl_Pay_Processor_StripeCom_StripeComKeyModel);
  */
 Wl_Pay_Processor_StripeCom_StripeComKeyModel.prototype.config=function()
 {
-  return {"a_field": {"id_pay_actor": {"post": {"post": true}},"k_business": {"post": {"post": true}},"k_business_merchant": {"post": {"post": true}},"s_public": {"post": {"result": true}},"uid_purchase": {"post": {"post": true}}}};
+  return {"a_field":{"id_pay_actor":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_business_merchant":{"post":{"post":true}},"s_public":{"post":{"result":true}},"uid_purchase":{"post":{"post":true}}}};
 };
+
+/**
+ * Gets the `Stripe` public key for a merchant.
+ *
+ * Returns the publishable key configured for the business merchant, so it can be used by the
+ * frontend to initialize `Stripe` payment elements.
+ *
+ * @function
+ * @name Wl_Pay_Processor_StripeCom_StripeComKeyModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
+ */

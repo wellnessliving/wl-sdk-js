@@ -1,7 +1,5 @@
 /**
- * Methods to accept redemption code or number of gift card.
- *
- * This model is generated automatically based on API.
+ * Applies login code.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -19,9 +17,10 @@ function Wl_Login_Code_CodeModel()
    * Key of source mode. One of {@link Wl_Mode_ModeSid} constants.
    *
    * @post post
-   * @type {number}
+   * @see Wl_Mode_ModeSid
+   * @type {?number}
    */
-  this.id_mode = 0;
+  this.id_mode = null;
 
   /**
    * Key of current business.
@@ -29,7 +28,7 @@ function Wl_Login_Code_CodeModel()
    * @post post
    * @type {string}
    */
-  this.k_business = "0";
+  this.k_business = "";
 
   /**
    * Login code.
@@ -45,7 +44,7 @@ function Wl_Login_Code_CodeModel()
    * @post post
    * @type {string}
    */
-  this.uid = "0";
+  this.uid = "";
 
   this.changeInit();
 }
@@ -57,7 +56,7 @@ WlSdk_ModelAbstract.extend(Wl_Login_Code_CodeModel);
  */
 Wl_Login_Code_CodeModel.prototype.config=function()
 {
-  return {"a_field": {"id_mode": {"post": {"post": true}},"k_business": {"post": {"post": true}},"s_code": {"post": {"post": true}},"uid": {"post": {"post": true}}}};
+  return {"a_field":{"id_mode":{"post":{"post":true}},"k_business":{"post":{"post":true}},"s_code":{"post":{"post":true}},"uid":{"post":{"post":true}}}};
 };
 
 /**
@@ -67,4 +66,21 @@ Wl_Login_Code_CodeModel.prototype.config=function()
  * @param {string} k_business Key of current business.
  * @returns {Wl_Login_Code_CodeModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Applies login code.
+ *
+ * Validates the source mode, business, redemption code, and that the current user has access to
+ * the target profile. Attempts to redeem the code as a coupon first; if the code is not a coupon,
+ * falls back to checking it as another type of redemption code, for example a gift card number,
+ * and logs the change.
+ *
+ * Failed attempts are limited per session, per IP address and per profile, so that codes can not be guessed.
+ * A successful redemption is not counted.
+ *
+ * @function
+ * @name Wl_Login_Code_CodeModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
  */

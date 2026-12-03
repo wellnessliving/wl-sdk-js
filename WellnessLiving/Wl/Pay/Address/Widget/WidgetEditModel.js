@@ -1,7 +1,5 @@
 /**
- * Point to get data for "edit payment address" widget.
- *
- * This model is generated automatically based on API.
+ * Gets data for "edit payment address" widget.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -16,10 +14,27 @@ function Wl_Pay_Address_Widget_WidgetEditModel()
   this._s_key = "k_business";
 
   /**
-   * List of possible regions.
+   * @typedef {{}} Wl_Pay_Address_Widget_WidgetEditModel_a_geo_a_region
+   * @property {boolean} is_select `true` if this region is currently selected; `false` otherwise.
+   * @property {string} k_geo Region key.
+   * @property {string} s_title Region title.
+   * @property {string} text_abbr Region abbreviation.
+   */
+
+  /**
+   * @typedef {{}} Wl_Pay_Address_Widget_WidgetEditModel_a_geo
+   * @property {Wl_Pay_Address_Widget_WidgetEditModel_a_geo_a_region} a_region List of geographic regions within the country. Each element:
+   * @property {boolean} is_select `true` if this country is currently selected; `false` otherwise.
+   * @property {string} k_geo Country key.
+   * @property {string} s_title Country title.
+   * @property {string} text_abbr Country abbreviation.
+   */
+
+  /**
+   * List of countries with their regions, keyed by country geo key. Each element:
    *
    * @get result
-   * @type {{}[]}
+   * @type {Wl_Pay_Address_Widget_WidgetEditModel_a_geo[]}
    */
   this.a_geo = undefined;
 
@@ -32,12 +47,12 @@ function Wl_Pay_Address_Widget_WidgetEditModel()
   this.html_phone_mask = undefined;
 
   /**
-   * Business primary key in {@link \RsBusinessSql} table.
+   * Business key.
    *
    * @get get
    * @type {string}
    */
-  this.k_business = undefined;
+  this.k_business = "";
 
   /**
    * Mask for phone entering.
@@ -57,13 +72,25 @@ WlSdk_ModelAbstract.extend(Wl_Pay_Address_Widget_WidgetEditModel);
  */
 Wl_Pay_Address_Widget_WidgetEditModel.prototype.config=function()
 {
-  return {"a_field": {"a_geo": {"get": {"result": true}},"html_phone_mask": {"get": {"result": true}},"k_business": {"get": {"get": true}},"text_phone_mask": {"get": {"result": true}}}};
+  return {"a_field":{"a_geo":{"get":{"result":true}},"html_phone_mask":{"get":{"result":true}},"k_business":{"get":{"get":true}},"text_phone_mask":{"get":{"result":true}}}};
 };
 
 /**
  * @function
  * @name Wl_Pay_Address_Widget_WidgetEditModel.instanceGet
- * @param {string} k_business Business primary key in {@link \RsBusinessSql} table.
+ * @param {string} k_business Business key.
  * @returns {Wl_Pay_Address_Widget_WidgetEditModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Gets data for "edit payment address" widget.
+ *
+ * Returns the list of geographic regions and phone number format masks configured for the given business locale.
+ * When no business key is provided, system-level defaults are returned.
+ *
+ * @function
+ * @name Wl_Pay_Address_Widget_WidgetEditModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

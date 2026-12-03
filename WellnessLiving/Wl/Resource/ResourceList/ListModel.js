@@ -1,7 +1,5 @@
 /**
- * Resources list.
- *
- * This model is generated automatically based on API.
+ * Returns assets list in the business.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -17,49 +15,22 @@ function Wl_Resource_ResourceList_ListModel()
 
   /**
    * @typedef {{}} Wl_Resource_ResourceList_ListModel_a_resource
-   * @property {boolean} hide_application Whether resource will be hidden in the White Label mobile application.
-   *  <tt>true</tt> means that resource will not be displayed, <tt>false</tt> otherwise.
+   * @property {boolean} hide_application Whether resource will be hidden in the White Label mobile application.  `true` means that resource will not be displayed, `false` otherwise.
    * @property {boolean} is_active Whether resource is active.
-   * @property {string} k_resource Resource key, primary key in {@link \RsResourceSql}.
-   * @property {string} k_resource_type Resource type key, primary key in {@link \RsResourceTypeSql}.
+   * @property {boolean} is_book Whether resource is bookable.
+   * @property {string} k_city Key of the city for off-site locations.}. `null` if the resource is not an off-site location.
+   * @property {string} k_resource Resource key.
+   * @property {string} k_resource_layout Asset layout key.
+   * @property {string} k_resource_type Resource type key.
+   * @property {string} text_address Street address of the resource for off-site locations. Empty string if the resource does not have an off-site address.
+   * @property {string} text_city Name of the city with region and country for off-site locations. Empty string if the resource does not have an off-site address.
+   * @property {string} text_guide Additional directions or access tips for reaching an off-site location. Empty string if not specified.
+   * @property {string} text_postal Postal code of the resource for off-site locations. Empty string if the resource does not have an off-site address.
    * @property {string} text_title Resource name.
    */
 
   /**
    * Resources list:
-   * <dl>
-   *   <dt>
-   *     bool <var>hide_application</var>
-   *   </dt>
-   *   <dd>
-   *      Whether resource will be hidden in the White Label mobile application.
-   *      <tt>true</tt> means that resource will not be displayed, <tt>false</tt> otherwise.
-   *   </dd>
-   *   <dt>
-   *     bool <var>is_active</var>
-   *   </dt>
-   *   <dd>
-   *     Whether resource is active.
-   *   </dd>
-   *   <dt>
-   *     string <var>k_resource</var>
-   *   </dt>
-   *   <dd>
-   *     Resource key, primary key in {@link \RsResourceSql}.
-   *   </dd>
-   *   <dt>
-   *     string <var>k_resource_type</var>
-   *   </dt>
-   *   <dd>
-   *     Resource type key, primary key in {@link \RsResourceTypeSql}.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_title</var>
-   *   </dt>
-   *   <dd>
-   *     Resource name.
-   *   </dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Resource_ResourceList_ListModel_a_resource[]}
@@ -67,8 +38,20 @@ function Wl_Resource_ResourceList_ListModel()
   this.a_resource = undefined;
 
   /**
+   * Type of the resource.
+   *
+   * 1 - if this is a bookable asset.
+   * 2 - if this is an off-site location with its own address.
+   *
+   * @get get
+   * @see Wl_Resource_ResourceCategoryEnum
+   * @type {number}
+   */
+  this.id_category = 0;
+
+  /**
    * Whether to return franchisee-created resources (if business is franchisor).
-   * <tt>true</tt> to include franchisee-created resources.
+   * `true` to include franchisee-created resources.
    *
    * @get get
    * @type {boolean}
@@ -76,7 +59,7 @@ function Wl_Resource_ResourceList_ListModel()
   this.is_franchise = false;
 
   /**
-   * Business key, primary key in {@link \RsBusinessSql}.
+   * Business key.
    *
    * @get get
    * @type {string}
@@ -93,13 +76,25 @@ WlSdk_ModelAbstract.extend(Wl_Resource_ResourceList_ListModel);
  */
 Wl_Resource_ResourceList_ListModel.prototype.config=function()
 {
-  return {"a_field": {"a_resource": {"get": {"result": true}},"is_franchise": {"get": {"get": true}},"k_business": {"get": {"get": true}}}};
+  return {"a_field":{"a_resource":{"get":{"result":true}},"id_category":{"get":{"get":true}},"is_franchise":{"get":{"get":true}},"k_business":{"get":{"get":true}}}};
 };
 
 /**
  * @function
  * @name Wl_Resource_ResourceList_ListModel.instanceGet
- * @param {string} k_business Business key, primary key in {@link \RsBusinessSql}.
+ * @param {string} k_business Business key.
  * @returns {Wl_Resource_ResourceList_ListModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Returns assets list in the business.
+ *
+ * Returns all assets if `$id_category` is not specified or only certain category assets. Includes
+ * main information about assets.
+ *
+ * @function
+ * @name Wl_Resource_ResourceList_ListModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

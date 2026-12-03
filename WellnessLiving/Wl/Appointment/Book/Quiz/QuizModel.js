@@ -1,5 +1,5 @@
 /**
- * An endpoint that manages quizzes for the service, asset, or Purchase Option selected during the booking process.
+ * Gets a list of required quizzes.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -11,40 +11,34 @@ function Wl_Appointment_Book_Quiz_QuizModel()
   /**
    * @inheritDoc
    */
-  this._s_key = "k_business,k_service,k_resource,uid,id_purchase_item,k_id";
+  this._s_key = "k_business,k_service,k_resource,uid,id_purchase_item,k_id,is_all,json_shop_product_option";
 
   /**
    * @typedef {{}} Wl_Appointment_Book_Quiz_QuizModel_a_quiz
-   * @property {boolean} is_require Determines whether the quiz is required.
-   * @property {string} k_quiz The quiz key.
-   * @property {string} text_title The quiz title.
+   * @property {boolean} is_require Whether the quiz is required.
+   * @property {string} k_quiz Quiz key.
+   * @property {string} text_title Quiz title.
    */
 
   /**
-   * A list of required quizzes. Each element has the next structure:<dl>
-   *  <dt>bool <var>is_require</var></dt>
-   *  <dd>Determines whether the quiz is required.</dd>
-   *  <dt>string <var>k_quiz</var></dt>
-   *  <dd>The quiz key.</dd>
-   *  <dt>string <var>text_title</var></dt>
-   *  <dd>The quiz title.</dd>
-   * </dl>
+   * List of required quizzes.
    *
    * @get result
    * @type {Wl_Appointment_Book_Quiz_QuizModel_a_quiz[]}
    */
-  this.a_quiz = [];
+  this.a_quiz = undefined;
 
   /**
-   * The purchase item ID.
+   * Purchase item ID.
    *
    * @get get
+   * @see RsPurchaseItemSid
    * @type {?number}
    */
   this.id_purchase_item = null;
 
   /**
-   * Determines whether all quizzes need to be returned (required and not required).
+   * `true` to return both optional and required forms; `false` to return only required forms.
    *
    * @get get
    * @type {boolean}
@@ -52,15 +46,23 @@ function Wl_Appointment_Book_Quiz_QuizModel()
   this.is_all = false;
 
   /**
-   * The business key.
+   * List of add-ons keys.
    *
    * @get get
    * @type {string}
    */
-  this.k_business = "0";
+  this.json_shop_product_option = "[]";
 
   /**
-   * The promotion or appointment key, depending on {@link Wl_Appointment_Book_Quiz_QuizModel.id_purchase_item}.
+   * Business key.
+   *
+   * @get get
+   * @type {string}
+   */
+  this.k_business = "";
+
+  /**
+   * Promotion key or appointment key. Depends on {@link Wl_Appointment_Book_Quiz_QuizModel.id_purchase_item}.
    *
    * @get get
    * @type {?string}
@@ -68,7 +70,7 @@ function Wl_Appointment_Book_Quiz_QuizModel()
   this.k_id = null;
 
   /**
-   * The resource key.
+   * Resource key.
    *
    * @get get
    * @type {?string}
@@ -76,7 +78,7 @@ function Wl_Appointment_Book_Quiz_QuizModel()
   this.k_resource = null;
 
   /**
-   * The service key.
+   * Service key.
    *
    * @get get
    * @type {?string}
@@ -84,8 +86,8 @@ function Wl_Appointment_Book_Quiz_QuizModel()
   this.k_service = null;
 
   /**
-   * The user key.
-   * Empty if this is a guest profile.
+   * User key.
+   * Empty if guest.
    *
    * @get get
    * @type {?string}
@@ -102,18 +104,31 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Quiz_QuizModel);
  */
 Wl_Appointment_Book_Quiz_QuizModel.prototype.config=function()
 {
-  return {"a_field": {"a_quiz": {"get": {"result": true}},"id_purchase_item": {"get": {"get": true}},"is_all": {"get": {"get": true}},"k_business": {"get": {"get": true}},"k_id": {"get": {"get": true}},"k_resource": {"get": {"get": true}},"k_service": {"get": {"get": true}},"uid": {"get": {"get": true}}}};
+  return {"a_field":{"a_quiz":{"get":{"result":true}},"id_purchase_item":{"get":{"get":true}},"is_all":{"get":{"get":true}},"json_shop_product_option":{"get":{"get":true}},"k_business":{"get":{"get":true}},"k_id":{"get":{"get":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**
  * @function
  * @name Wl_Appointment_Book_Quiz_QuizModel.instanceGet
- * @param {string} k_business The business key.
- * @param {?string} k_service The service key.
- * @param {?string} k_resource The resource key.
- * @param {?string} uid The user key. Empty if this is a guest profile.
- * @param {?number} id_purchase_item The purchase item ID.
- * @param {?string} k_id The promotion or appointment key, depending on {@link Wl_Appointment_Book_Quiz_QuizModel.id_purchase_item}.
+ * @param {string} k_business Business key.
+ * @param {?string} k_service Service key.
+ * @param {?string} k_resource Resource key.
+ * @param {?string} uid User key. Empty if guest.
+ * @param {?number} id_purchase_item Purchase item ID.
+ * @param {?string} k_id Promotion key or appointment key. Depends on {@link Wl_Appointment_Book_Quiz_QuizModel.id_purchase_item}.
+ * @param {boolean} is_all `true` to return both optional and required forms; `false` to return only required forms.
+ * @param {string} json_shop_product_option List of add-ons keys.
  * @returns {Wl_Appointment_Book_Quiz_QuizModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Gets a list of required quizzes.
+ *
+ * Gets a list of required quizzes which associated with requested service/resourse.
+ *
+ * @function
+ * @name Wl_Appointment_Book_Quiz_QuizModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

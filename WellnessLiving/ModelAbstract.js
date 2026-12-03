@@ -154,7 +154,7 @@ WlSdk_ModelAbstract.UTM_KEY = ['s_fbclid','s_gclid','s_utm_campaign','s_utm_cont
  *
  * <tt>null</tt> if not loaded.
  *
- * @type {?{s_key_secret: string}|{s_code: string,s_cookie_persistent: string,s_cookie_transient: string}}
+ * @type {?{s_key_secret: string}|{s_jwt: string}|{s_code: string,s_cookie_persistent: string,s_cookie_transient: string}}
  */
 WlSdk_ModelAbstract.a_credentials = null;
 

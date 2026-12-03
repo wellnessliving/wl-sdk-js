@@ -1,7 +1,6 @@
 /**
- * List of available staff with commission.
- *
- * This model is generated automatically based on API.
+ * Retrieves the list of staff members eligible for commission along with the default staff
+ * commission for the current client.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -17,77 +16,43 @@ function Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel()
 
   /**
    * @typedef {{}} Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel_a_commission_default
-   * @property {string} k_staff Staff key.
+   * @property {string} k_staff **DEPRECATED** Staff key.
    * @property {string} k_staff_pay Staff pay key.
+   * @property {string} uid_staff User key of staff.
    */
 
   /**
-   * Default staff commission for current client. Includes: <dl>
-   *   <dt>string <var>k_staff</var></dt>
-   *   <dd>Staff key.</dd>
-   *   <dt>string <var>k_staff_pay</var></dt>
-   *   <dd>Staff pay key.</dd>
-   * </dl>
+   * Default staff commission for current client. Includes:
    *
    * @get result
    * @type {Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel_a_commission_default[]}
    */
-  this.a_commission_default = [];
+  this.a_commission_default = undefined;
 
   /**
    * @typedef {{}} Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel_a_staff_a_commission
    * @property {string} f_rate Rate of staff commission.
-   * @property {number} id_commission_type One of {@link RsCommissionTypeSid} constants.
-   * @property {boolean} is_default <tt>true</tt> - if it is default commission for the staff,<tt>false</tt> - otherwise.
    * @property {string} html_commission Title of the commission.
+   * @property {number} id_commission_type One of {@link RsCommissionTypeSid} constants.
+   * @property {boolean} is_default `true` - if it is default commission for the staff, `false` - otherwise.
    * @property {string} k_staff_pay Staff pay key.
    */
+
   /**
    * @typedef {{}} Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel_a_staff
-   * @property {Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel_a_staff_a_commission} a_commission List of staff commissions: <dl>
-   * <dt>string <tt>f_rate</tt></dt>
-   * <dd>Rate of staff commission.</dd>
-   * <dt>int <tt>id_commission_type</tt></dt>
-   * <dd>One of {@link RsCommissionTypeSid} constants.</dd>
-   * <dt>bool <tt>is_default</tt></dt>
-   * <dd><tt>true</tt> - if it is default commission for the staff,<tt>false</tt> - otherwise.</dd>
-   * <dt>string <tt>html_commission</tt></dt>
-   * <dd>Title of the commission.</dd>
-   * <dt>string <tt>k_staff_pay</tt></dt>
-   * <dd>Staff pay key.</dd>
-   *   </dl>
-   * @property {string} k_staff Staff key.
+   * @property {Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel_a_staff_a_commission} a_commission List of staff commissions:
    * @property {string} html_name Name of staff.
+   * @property {string} k_staff **DEPRECATED** Staff key.  Use `uid` instead of this field.
    * @property {string} uid User key.
    */
 
   /**
-   * List of staff with commission. Includes: <dl>
-   *   <dt>array <var>a_commission</var></dt>
-   *   <dd>List of staff commissions: <dl>
-   *     <dt>string <var>f_rate</var></dt>
-   *     <dd>Rate of staff commission.</dd>
-   *     <dt>int <var>id_commission_type</var></dt>
-   *     <dd>One of {@link RsCommissionTypeSid} constants.</dd>
-   *     <dt>bool <var>is_default</var></dt>
-   *     <dd><tt>true</tt> - if it is default commission for the staff,<tt>false</tt> - otherwise.</dd>
-   *     <dt>string <var>html_commission</var></dt>
-   *     <dd>Title of the commission.</dd>
-   *     <dt>string <var>k_staff_pay</var></dt>
-   *     <dd>Staff pay key.</dd>
-   *   </dl></dd>
-   *   <dt>string <var>k_staff</var></dt>
-   *   <dd>Staff key.</dd>
-   *   <dt>string <var>html_name</var></dt>
-   *   <dd>Name of staff.</dd>
-   *   <dt>string <var>uid</var></dt>
-   *   <dd>User key.</dd>
-   * </dl>
+   * List of staff with commission. Includes:
    *
    * @get result
    * @type {Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel_a_staff[]}
    */
-  this.a_staff = [];
+  this.a_staff = undefined;
 
   /**
    * Business key.
@@ -95,7 +60,7 @@ function Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel()
    * @get get
    * @type {string}
    */
-  this.k_business = undefined;
+  this.k_business = "";
 
   /**
    * Customer login key.
@@ -103,7 +68,7 @@ function Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel()
    * @get get
    * @type {string}
    */
-  this.uid_customer = undefined;
+  this.uid_customer = "";
 
   this.changeInit();
 }
@@ -115,7 +80,7 @@ WlSdk_ModelAbstract.extend(Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissi
  */
 Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel.prototype.config=function()
 {
-  return {"a_field": {"a_commission_default": {"get": {"result": true}},"a_staff": {"get": {"result": true}},"k_business": {"get": {"get": true}},"uid_customer": {"get": {"get": true}}}};
+  return {"a_field":{"a_commission_default":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"k_business":{"get":{"get":true}},"uid_customer":{"get":{"get":true}}}};
 };
 
 /**
@@ -125,4 +90,20 @@ Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel.prototype.config=fu
  * @param {string} uid_customer Customer login key.
  * @returns {Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Retrieves the list of staff members eligible for commission along with the default staff
+ * commission for the current client.
+ *
+ * Checks that the actor has access to the business and that commission-based payment is
+ * enabled. When enabled, loads the default staff commission assigned to the given client
+ * and the list of staff members with commission enabled, including their commission rates.
+ * For a small set of legacy applications, also returns the deprecated `k_staff` field for
+ * backward compatibility.
+ *
+ * @function
+ * @name Wl_Catalog_StaffApp_CatalogCommission_CatalogCommissionModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

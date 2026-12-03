@@ -1,5 +1,9 @@
 /**
  * A list of client booking flow types.
+ *
+ * 3 - is reserved for deprecated "advanced percent" that was combined with "flat advance" into "ADVANCE".
+ *
+ * Last used ID: 6
  */
 function Wl_Service_ServiceRequireSid()
 {
@@ -8,8 +12,8 @@ function Wl_Service_ServiceRequireSid()
 
 /**
  * Some part of the price is required. Type of the deposit can be flat or percentage.
- * Type of the deposit depends on <b>is_deposit_percent</b>.
- * Size of the deposit is specified in <b>f_deposit</b>.
+ * Type of the deposit depends on `is_deposit_percent`.
+ * Size of the deposit is specified in `f_deposit`
  *
  * @type {number}
  */
@@ -29,8 +33,6 @@ Wl_Service_ServiceRequireSid.FULL = 2;
  * @type {number}
  */
 Wl_Service_ServiceRequireSid.NOTHING = 1;
-
-// 3 - is reserved for deprecated "advanced percent" that was combined with "flat advance" into "ADVANCE".
 
 /**
  * Clients can book, but online purchase is not available.

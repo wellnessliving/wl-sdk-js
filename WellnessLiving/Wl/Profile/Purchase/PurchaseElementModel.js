@@ -1,16 +1,9 @@
 /**
- * An endpoint that gets details of a specified purchase.
- *
- * This endpoint may require different IDs to be specified for different types of purchases.
- * The IDs required for a specific item will be the same IDs returned from the {@link Wl_Profile_PurchaseList_PurchaseListModel}
- * endpoint.
- *
- * This model is generated automatically based on API.
+ * Retrieves information about 1 purchase item.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
- * @deprecated Use {@link Wl_Profile_PurchaseList_PurchaseListElementModel} instead. It provides the same functionality
-and more.
+ * @deprecated Use {@link Wl_Profile_PurchaseList_PurchaseListElementModel} instead. It provides the same functionality and more.
  */
 function Wl_Profile_Purchase_PurchaseElementModel()
 {
@@ -23,36 +16,14 @@ function Wl_Profile_Purchase_PurchaseElementModel()
 
   /**
    * @typedef {{}} Wl_Profile_Purchase_PurchaseElementModel_a_component
-   * @property {*} k_enrollment_book Primary key in {@link RsenrollmentBookSql} table.
-   * @property {*} k_login_product Primary key in {@link \RsLoginProductSql} table.
-   * @property {*} k_login_promotion Primary key in {@link \RsLoginPromotionSql} table.
-   * @property {*} k_session_pass Primary key in {@link \Wl\Session\Pass\Sql} table.
+   * @property {string} k_enrollment_book Key of enrollment book.
+   * @property {string} k_login_product Key of product.
+   * @property {string} k_login_promotion Key of promotion.
+   * @property {string} k_session_pass Session key.
    */
 
   /**
    * List of components (not empty if this purchase element is a package). Every element has keys:
-   * <dl>
-   *   <dt>
-   *     string [<var>k_enrollment_book</var>]
-   *   </dt>
-   *   <dd>
-   *   </dd>
-   *   <dt>
-   *     string [<var>k_login_product</var>]
-   *   </dt>
-   *   <dd>
-   *   </dd>
-   *   <dt>
-   *     string [<var>k_login_promotion</var>]
-   *   </dt>
-   *   <dd>
-   *   </dd>
-   *   <dt>
-   *     string [<var>k_session_pass</var>]
-   *   </dt>
-   *   <dd>
-   *   </dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Profile_Purchase_PurchaseElementModel_a_component[]}
@@ -69,16 +40,6 @@ function Wl_Profile_Purchase_PurchaseElementModel()
 
   /**
    * An array containing information about the image of the purchased item. Every element has the following keys:
-   * <dl>
-   *   <dt>int <var>i_height</var></dt>
-   *   <dd>The height of the image.</dd>
-   *   <dt>int <var>i_width</var></dt>
-   *   <dd>The width of the image.</dd>
-   *   <dt>bool <var>is_empty</var></dt>
-   *   <dd>If `true`, then the purchased item doesn't have image. If `false`, then the item has an image.</dd>
-   *   <dt>string <var>s_url</var></dt>
-   *   <dd>The URL for the image.</dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Profile_Purchase_PurchaseElementModel_a_logo}
@@ -95,14 +56,6 @@ function Wl_Profile_Purchase_PurchaseElementModel()
   /**
    * This field is used only for promotions. It contains restrictions that will
    * apply to bookings made with this promotion. Every element has the following keys:
-   * <dl>
-   *   <dt>int <var>i_limit</var></dt>
-   *   <dd>The number of sessions that may be booked during this period.</dd>
-   *   <dt>int <var>i_remain</var></dt>
-   *   <dd>The number of sessions that remain available.</dd>
-   *   <dt>string <var>s_date</var></dt>
-   *   <dd>The name of the period type.</dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Profile_Purchase_PurchaseElementModel_a_restrict[]}
@@ -117,12 +70,6 @@ function Wl_Profile_Purchase_PurchaseElementModel()
 
   /**
    * The list of taxes paid for the purchased item. Every element has the following fields:
-   * <dl>
-   *   <dt>string <var>f_tax_discount</var></dt>
-   *   <dd>The amount of tax.</dd>
-   *   <dt>string <var>s_tax</var></dt>
-   *   <dd>The name of the tax.</dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Profile_Purchase_PurchaseElementModel_a_tax[]}
@@ -222,6 +169,17 @@ function Wl_Profile_Purchase_PurchaseElementModel()
   this.i_book = undefined;
 
   /**
+   * Displays the number of minutes of sessions that were booked by this promotion.
+   * `0` if the purchase is not a time-based promotion, that is, a promotion whose program is of the
+   * {@link RsProgramTypeSid} type.
+   *
+   * @get result
+   * @see RsProgramTypeSid
+   * @type {number}
+   */
+  this.i_book_duration = undefined;
+
+  /**
    * The number of purchased items bought at the time of purchase.
    * This field will be `0` for purchase items obtained via a redemption code or as a result of an old import.
    *
@@ -239,7 +197,7 @@ function Wl_Profile_Purchase_PurchaseElementModel()
   this.i_discount_count = undefined;
 
   /**
-   * This field is only added for promotions. Duration of promotion. Measurement unit is <var>id_duration</var>.
+   * This field is only added for promotions. Duration of promotion. Measurement unit is `id_duration`.
    *
    * @get result
    * @type {number}
@@ -263,7 +221,7 @@ function Wl_Profile_Purchase_PurchaseElementModel()
   this.i_limit = undefined;
 
   /**
-   * The duration of the regular payments interval. This is used only for “membership” type promotions.
+   * The duration of the regular payments interval. This is used only for "membership" type promotions.
    *
    * @get result
    * @type {number}
@@ -288,7 +246,7 @@ function Wl_Profile_Purchase_PurchaseElementModel()
   this.i_remain_duration = undefined;
 
   /**
-   * Not <tt>0</tt> only for promotions. How many times promotion was updated.
+   * Not `0` only for promotions. How many times promotion was updated.
    *
    * @get result
    * @type {number}
@@ -304,9 +262,21 @@ function Wl_Profile_Purchase_PurchaseElementModel()
   this.i_use = undefined;
 
   /**
+   * The number of minutes the user has already used with this purchase of this promotion.
+   * `0` if the purchase is not a time-based promotion, that is, a promotion whose program is of the
+   * {@link RsProgramTypeSid} type.
+   *
+   * @get result
+   * @see RsProgramTypeSid
+   * @type {number}
+   */
+  this.i_use_duration = undefined;
+
+  /**
    * Activation mode. One on {@link RsActivationSid} constants. This field is only added for promotions.
    *
    * @get result
+   * @see RsActivationSid
    * @type {number}
    */
   this.id_activation = undefined;
@@ -317,16 +287,18 @@ function Wl_Profile_Purchase_PurchaseElementModel()
    * This will be empty if this discount wasn't applied.
    *
    * @get result
+   * @see RsCommissionTypeSid
    * @type {number}
    */
   this.id_discount_commission_type = undefined;
 
   /**
-   * The type of duration for the promotion. This is used only for “membership” type promotions.
+   * The type of duration for the promotion. This is used only for "membership" type promotions.
    * This determines whether the promotion lasts indefinitely, has a fixed duration, or ends on a specific date.
    * One of the {@link RsDurationTypeSid} constants.
    *
    * @get result
+   * @see RsDurationTypeSid
    * @type {number}
    */
   this.id_duration = undefined;
@@ -337,6 +309,7 @@ function Wl_Profile_Purchase_PurchaseElementModel()
    * This is used only for promotions.
    *
    * @get result
+   * @see RsProgramTypeSid
    * @type {number}
    */
   this.id_program_type = undefined;
@@ -346,6 +319,7 @@ function Wl_Profile_Purchase_PurchaseElementModel()
    * One of the {@link RsPurchaseItemSid} constants.
    *
    * @get result
+   * @see RsPurchaseItemSid
    * @type {number}
    */
   this.id_purchase_item = undefined;
@@ -355,9 +329,10 @@ function Wl_Profile_Purchase_PurchaseElementModel()
    * One of the {@link RsSaleSid} constants.
    *
    * @get result
-   * @type {number}
+   * @see RsSaleSid
+   * @type {?number}
    */
-  this.id_sale = undefined;
+  this.id_sale = null;
 
   /**
    * If `true`, then the purchase item is active. If `false`, then the purchase item isn't active.
@@ -468,6 +443,14 @@ function Wl_Profile_Purchase_PurchaseElementModel()
   this.is_transfer = undefined;
 
   /**
+   * The business key. Currently used only with {@link Wl_Profile_Purchase_PurchaseElementModel.k_session_pass} variable.
+   *
+   * @get get
+   * @type {?string}
+   */
+  this.k_business = null;
+
+  /**
    * The key of the redemption code used to obtain some goods.
    * This should be specified only for items obtained via redemption code (not for ordinary purchases or for purchased
    * promotions without purchases). This will be `null` if not set yet.
@@ -475,7 +458,7 @@ function Wl_Profile_Purchase_PurchaseElementModel()
    * @get get
    * @type {string}
    */
-  this.k_code = "0";
+  this.k_code = "";
 
   /**
    * The key of the redemption code. This won't be `0` if the purchased item is obtained via a redemption code
@@ -501,7 +484,7 @@ function Wl_Profile_Purchase_PurchaseElementModel()
    * @get get
    * @type {string}
    */
-  this.k_enrollment_book = "0";
+  this.k_enrollment_book = "";
 
   /**
    * The key of a purchased product.
@@ -510,7 +493,7 @@ function Wl_Profile_Purchase_PurchaseElementModel()
    * @get get
    * @type {string}
    */
-  this.k_login_product = "0";
+  this.k_login_product = "";
 
   /**
    * The key of the user's promotion.
@@ -520,7 +503,7 @@ function Wl_Profile_Purchase_PurchaseElementModel()
    * @get get
    * @type {string}
    */
-  this.k_login_promotion = "0";
+  this.k_login_promotion = "";
 
   /**
    * The key of the purchased promotion. This won't be `0` only for promotions.
@@ -537,7 +520,7 @@ function Wl_Profile_Purchase_PurchaseElementModel()
    * @get get
    * @type {string}
    */
-  this.k_purchase_item = "0";
+  this.k_purchase_item = "";
 
   /**
    * The key of the whole purchase which includes the given purchased item.
@@ -553,7 +536,7 @@ function Wl_Profile_Purchase_PurchaseElementModel()
    * @get get
    * @type {string}
    */
-  this.k_session_pass = "0";
+  this.k_session_pass = "";
 
   /**
    * The cost of the purchased item.
@@ -756,7 +739,7 @@ WlSdk_ModelAbstract.extend(Wl_Profile_Purchase_PurchaseElementModel);
  */
 Wl_Profile_Purchase_PurchaseElementModel.prototype.config=function()
 {
-  return {"a_field": {"a_component": {"get": {"result": true}},"a_logo": {"get": {"result": true}},"a_restrict": {"get": {"result": true}},"a_tax": {"get": {"result": true}},"can_renew": {"get": {"result": true}},"dl_purchase": {"get": {"result": true}},"dl_start": {"get": {"result": true}},"dt_end": {"get": {"result": true}},"dt_hold_end": {"get": {"result": true}},"dt_hold_start": {"get": {"result": true}},"dt_purchase": {"get": {"result": true}},"dt_send": {"get": {"result": true}},"f_discount_login_type_percent": {"get": {"result": true}},"html_description": {"get": {"result": true}},"i_book": {"get": {"result": true}},"i_buy": {"get": {"result": true}},"i_discount_count": {"get": {"result": true}},"i_duration": {"get": {"result": true}},"i_left": {"get": {"result": true}},"i_limit": {"get": {"result": true}},"i_payment_period": {"get": {"result": true}},"i_remain": {"get": {"result": true}},"i_remain_duration": {"get": {"result": true}},"i_renew": {"get": {"result": true}},"i_use": {"get": {"result": true}},"id_activation": {"get": {"result": true}},"id_discount_commission_type": {"get": {"result": true}},"id_duration": {"get": {"result": true}},"id_program_type": {"get": {"result": true}},"id_purchase_item": {"get": {"result": true}},"id_sale": {"get": {"result": true}},"is_active": {"get": {"result": true}},"is_component": {"get": {"result": true}},"is_convert": {"get": {"result": true}},"is_expire": {"get": {"result": true}},"is_hold": {"get": {"result": true}},"is_limit": {"get": {"result": true}},"is_login_type_member": {"get": {"result": true}},"is_mail": {"get": {"result": true}},"is_past": {"get": {"result": true}},"is_redeem": {"get": {"result": true}},"is_renew": {"get": {"result": true}},"is_transfer": {"get": {"result": true}},"k_code": {"get": {"get": true}},"k_code_result": {"get": {"result": true}},"k_currency": {"get": {"result": true}},"k_enrollment_book": {"get": {"get": true}},"k_login_product": {"get": {"get": true}},"k_login_promotion": {"get": {"get": true}},"k_login_promotion_result": {"get": {"result": true}},"k_purchase_item": {"get": {"get": true}},"k_purchase_result": {"get": {"result": true}},"k_session_pass": {"get": {"get": true}},"m_cost_item": {"get": {"result": true}},"m_cost_total": {"get": {"result": true}},"m_discount_amount": {"get": {"result": true}},"m_discount_login_type_amount": {"get": {"result": true}},"m_discount_manual": {"get": {"result": true}},"m_period_price": {"get": {"result": true}},"m_price": {"get": {"result": true}},"m_refund": {"get": {"result": true}},"s_code": {"get": {"result": true}},"s_gift_code": {"get": {"result": true}},"s_gift_recipient": {"get": {"result": true}},"s_limit_actor": {"get": {"result": true}},"s_mail": {"get": {"result": true}},"s_message": {"get": {"result": true}},"s_payer": {"get": {"result": true}},"s_promotion_convert": {"get": {"result": true}},"s_purchase": {"get": {"result": true}},"s_recipient": {"get": {"result": true}},"s_sender": {"get": {"result": true}},"s_title": {"get": {"result": true}},"sid_value": {"get": {"result": true}},"uid_payer": {"get": {"result": true}},"uid_recipient": {"get": {"result": true}}}};
+  return {"a_field":{"a_component":{"get":{"result":true}},"a_logo":{"get":{"result":true}},"a_restrict":{"get":{"result":true}},"a_tax":{"get":{"result":true}},"can_renew":{"get":{"result":true}},"dl_purchase":{"get":{"result":true}},"dl_start":{"get":{"result":true}},"dt_end":{"get":{"result":true}},"dt_hold_end":{"get":{"result":true}},"dt_hold_start":{"get":{"result":true}},"dt_purchase":{"get":{"result":true}},"dt_send":{"get":{"result":true}},"f_discount_login_type_percent":{"get":{"result":true}},"html_description":{"get":{"result":true}},"i_book":{"get":{"result":true}},"i_book_duration":{"get":{"result":true}},"i_buy":{"get":{"result":true}},"i_discount_count":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_left":{"get":{"result":true}},"i_limit":{"get":{"result":true}},"i_payment_period":{"get":{"result":true}},"i_remain":{"get":{"result":true}},"i_remain_duration":{"get":{"result":true}},"i_renew":{"get":{"result":true}},"i_use":{"get":{"result":true}},"i_use_duration":{"get":{"result":true}},"id_activation":{"get":{"result":true}},"id_discount_commission_type":{"get":{"result":true}},"id_duration":{"get":{"result":true}},"id_program_type":{"get":{"result":true}},"id_purchase_item":{"get":{"result":true}},"id_sale":{"get":{"result":true}},"is_active":{"get":{"result":true}},"is_component":{"get":{"result":true}},"is_convert":{"get":{"result":true}},"is_expire":{"get":{"result":true}},"is_hold":{"get":{"result":true}},"is_limit":{"get":{"result":true}},"is_login_type_member":{"get":{"result":true}},"is_mail":{"get":{"result":true}},"is_past":{"get":{"result":true}},"is_redeem":{"get":{"result":true}},"is_renew":{"get":{"result":true}},"is_transfer":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_code":{"get":{"get":true}},"k_code_result":{"get":{"result":true}},"k_currency":{"get":{"result":true}},"k_enrollment_book":{"get":{"get":true}},"k_login_product":{"get":{"get":true}},"k_login_promotion":{"get":{"get":true}},"k_login_promotion_result":{"get":{"result":true}},"k_purchase_item":{"get":{"get":true}},"k_purchase_result":{"get":{"result":true}},"k_session_pass":{"get":{"get":true}},"m_cost_item":{"get":{"result":true}},"m_cost_total":{"get":{"result":true}},"m_discount_amount":{"get":{"result":true}},"m_discount_login_type_amount":{"get":{"result":true}},"m_discount_manual":{"get":{"result":true}},"m_period_price":{"get":{"result":true}},"m_price":{"get":{"result":true}},"m_refund":{"get":{"result":true}},"s_code":{"get":{"result":true}},"s_gift_code":{"get":{"result":true}},"s_gift_recipient":{"get":{"result":true}},"s_limit_actor":{"get":{"result":true}},"s_mail":{"get":{"result":true}},"s_message":{"get":{"result":true}},"s_payer":{"get":{"result":true}},"s_promotion_convert":{"get":{"result":true}},"s_purchase":{"get":{"result":true}},"s_recipient":{"get":{"result":true}},"s_sender":{"get":{"result":true}},"s_title":{"get":{"result":true}},"sid_value":{"get":{"result":true}},"uid_payer":{"get":{"result":true}},"uid_recipient":{"get":{"result":true}}}};
 };
 
 /**
@@ -770,4 +753,17 @@ Wl_Profile_Purchase_PurchaseElementModel.prototype.config=function()
  * @param {string} k_session_pass The key of the make-up session used to attend an event.
  * @returns {Wl_Profile_Purchase_PurchaseElementModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Retrieves information about 1 purchase item.
+ *
+ * Loads the full details of a single purchase item for display on the client profile, including
+ * pricing, discounts, taxes, refunds, and current status. The item can be identified by
+ * purchase item key, redemption code, or login promotion key.
+ *
+ * @function
+ * @name Wl_Profile_Purchase_PurchaseElementModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

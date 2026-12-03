@@ -1,7 +1,6 @@
 /**
- * Retrieves information about current user and his relationship with sub accounts.
- *
- * This model is generated automatically based on API.
+ * Retrieves information about user specified in {@link Wl_Profile_Account_Select_SelectModel.uid}
+ * and his relationship with sub accounts.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -16,10 +15,17 @@ function Wl_Profile_Account_Select_SelectModel()
   this._s_key = "uid,k_business";
 
   /**
+   * @typedef {{}} Wl_Profile_Account_Select_SelectModel_a_user
+   * @property {?number} id_family_relation ID of relationship between current user and sub account from {@link RsFamilyRelationSid}.
+   * @property {string} s_name Name of sub account.
+   * @property {string} uid UID of sub account.
+   */
+
+  /**
    * Array with information about current user and his relationship with sub accounts.
    *
    * @get result
-   * @type {{}}
+   * @type {Wl_Profile_Account_Select_SelectModel_a_user}
    */
   this.a_user = undefined;
 
@@ -59,7 +65,7 @@ WlSdk_ModelAbstract.extend(Wl_Profile_Account_Select_SelectModel);
  */
 Wl_Profile_Account_Select_SelectModel.prototype.config=function()
 {
-  return {"a_field": {"a_user": {"get": {"result": true}},"k_business": {"get": {"get": true},"post": {"get": true}},"uid": {"get": {"get": true},"post": {"get": true}},"uid_in": {"post": {"post": true}}}};
+  return {"a_field":{"a_user":{"get":{"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"uid":{"get":{"get":true},"post":{"get":true}},"uid_in":{"post":{"post":true}}}};
 };
 
 /**
@@ -69,4 +75,30 @@ Wl_Profile_Account_Select_SelectModel.prototype.config=function()
  * @param {string} k_business Business to retrieve relationship information.
  * @returns {Wl_Profile_Account_Select_SelectModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Retrieves information about user specified in {@link Wl_Profile_Account_Select_SelectModel.uid}
+ * and his relationship with sub accounts.
+ *
+ * Returns all user's relatives and type of relationship, which are allowed to sign in with.
+ * So, you can use this list to sign in user as hist relative, but this is not the best way to get full family.
+ * Business can set that parent can sign in as his child, but child cannot sign in as his parent. So, this method
+ * will return children for parent, but will not return parents for child.
+ *
+ * @function
+ * @name Wl_Profile_Account_Select_SelectModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
+ */
+
+/**
+ * Signs in user specified in {@link Wl_Profile_Account_Select_SelectModel.uid_in}.
+ *
+ * Returns an error if you try to sign in user not according to the business permissions.
+ *
+ * @function
+ * @name Wl_Profile_Account_Select_SelectModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
  */

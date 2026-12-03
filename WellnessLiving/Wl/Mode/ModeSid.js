@@ -1,7 +1,7 @@
 /**
- * The source of visit.
+ * The source of a visit.
  *
- * Last used ID: 16.
+ * Last used ID: 36.
  */
 function Wl_Mode_ModeSid()
 {
@@ -9,21 +9,115 @@ function Wl_Mode_ModeSid()
 }
 
 /**
- * Visit has been created by ClassPass.
+ * Action made via Api Endpoint. Default for leads created via API, unless overridden.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.API = 28;
+
+/**
+ * Registered through `Azure`.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.AZURE = 21;
+
+/**
+ * Visit has been checked-in by Brivo Door Access.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.BRIVO_DOOR_ACCESS = 31;
+
+/**
+ * Purchase created by a bulk billing batch charge.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.BULK_BILLING = 33;
+
+/**
+ * Visit has been created by `CENTRED`.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.CENTRED = 23;
+
+/**
+ * Visit has been created by `ClassPass`.
  *
  * @type {number}
  */
 Wl_Mode_ModeSid.CLASSPASS_BOOKING = 8;
 
 /**
- * Visit has been crated by Google Booking Service.
+ * Debt paid via collections.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.COLLECTIONS = 22;
+
+/**
+ * Debt paid via collections.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.COLLECTIONS_FUTURE = 26;
+
+/**
+ * Action from Concerto.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.CONCERTO = 27;
+
+/**
+ * Action made via email.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.EMAIL = 18;
+
+/**
+ * The booking is made by the application of Explorer.
+ *
+ * The mode is not sent by the application: it is told by the application itself, see
+ * {@link Wl_Mode_ModeSid.getIdByApplication()}: the application of Explorer is in {@link Wl_Mode_ModeSid.APPLICATION_LIST} with this mode.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.EXPLORER = 36;
+
+/**
+ * Indicating that the source is Facebook.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.FACEBOOK = 20;
+
+/**
+ * Indicating that the source is Google.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.GOOGLE = 19;
+
+/**
+ * Visit has been created by Google Booking Service.
  *
  * @type {number}
  */
 Wl_Mode_ModeSid.GOOGLE_BOOKING = 7;
 
 /**
- * Visit has been crated by <tt>GymPass</tt>.
+ * Action from Go High Level.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.GO_HIGH_LEVEL = 30;
+
+/**
+ * Visit has been created by `GymPass`.
  *
  * @type {number}
  */
@@ -46,11 +140,32 @@ Wl_Mode_ModeSid.IMPORT = 5;
 Wl_Mode_ModeSid.MICROSITE = 12;
 
 /**
+ * Indicating that the source is Microsoft.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.MICROSOFT = 24;
+
+/**
  * Client booked session on My Presence Site.
  *
  * @type {number}
  */
 Wl_Mode_ModeSid.MY_PRESENCE_SITE = 13;
+
+/**
+ * Visit has been created by `Passport Door Access`.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.PASSPORT_DOOR_ACCESS = 32;
+
+/**
+ * Action made via SMS.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.SMS = 17;
 
 /**
  * Staff booked session from spa backend.
@@ -67,6 +182,13 @@ Wl_Mode_ModeSid.SPA_BACKEND = 4;
 Wl_Mode_ModeSid.SPA_FRONTEND = 3;
 
 /**
+ * Staff member checked the client in at the staff check-in kiosk.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.STAFF_KIOSK = 35;
+
+/**
  * Created by system.
  *
  * @type {number}
@@ -79,6 +201,13 @@ Wl_Mode_ModeSid.SYSTEM = 10;
  * @type {number}
  */
 Wl_Mode_ModeSid.UNDEFINED = 6;
+
+/**
+ * Sale made automatically on wait list promotion.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.WAIT_LIST_PROMOTION = 34;
 
 /**
  * Client booked session from Attendance Web App.
@@ -114,3 +243,10 @@ Wl_Mode_ModeSid.WEB_FRONTEND = 1;
  * @type {number}
  */
 Wl_Mode_ModeSid.WIDGET = 11;
+
+/**
+ * Action from Zapier.
+ *
+ * @type {number}
+ */
+Wl_Mode_ModeSid.ZAPIER = 25;

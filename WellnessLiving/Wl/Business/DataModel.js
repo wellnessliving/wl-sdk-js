@@ -1,7 +1,5 @@
 /**
- * Information for a specified business.
- *
- * This model is generated automatically based on API.
+ * Returns detailed information about the specified business, including locale, franchise status, services, tips, social URLs, and logo.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -16,12 +14,12 @@ function Wl_Business_DataModel()
   this._s_key = "k_business";
 
   /**
-   * List of all business services and their availability data.
-   * Array, where keys are sids from {@link Wl_Service_ServiceSid} and values are boolean:
-   * <tt>true</tt> - if service is enabled in the business, <tt>false</tt> otherwise.
+   * A list of all business services and their availability data.
+   * This is presented as an array, where keys are SIDs from {@link Wl_Service_ServiceSid} and values are Boolean.
+   * If `true`, at least one service is enabled in the business. Otherwise, this will be `false`.
    *
    * @get result
-   * @type {{}}
+   * @type {number[]}
    */
   this.a_service_list = undefined;
 
@@ -34,7 +32,7 @@ function Wl_Business_DataModel()
   this.a_tip_predefine = undefined;
 
   /**
-   * Maximum business image height.
+   * The maximum height of the business image (in pixels).
    *
    * @get get
    * @type {number}
@@ -42,7 +40,7 @@ function Wl_Business_DataModel()
   this.i_logo_height = 100;
 
   /**
-   * Maximum business image width.
+   * The maximum width of the business image (in pixels).
    *
    * @get get
    * @type {number}
@@ -50,7 +48,7 @@ function Wl_Business_DataModel()
   this.i_logo_width = 220;
 
   /**
-   * Business category ID of the business.
+   * The business category ID of the business.
    *
    * @get result
    * @see RsBusinessCategorySid
@@ -59,13 +57,33 @@ function Wl_Business_DataModel()
   this.id_category = undefined;
 
   /**
-   * Currency ID of the given business or system currency ID if the business didn't pass.
+   * Business status for managing claim request behavior.
+   *
+   * Constant from {@link Wl_Business_Claim_BusinessClaimStatusSid}.
+   *
+   * @get result
+   * @see Wl_Business_Claim_BusinessClaimStatusSid
+   * @type {number}
+   */
+  this.id_claim_status = undefined;
+
+  /**
+   * The currency ID of the given business (or the system currency ID if the business didn't pass).
    *
    * @get result
    * @see Core_Locale_CurrencySid
    * @type {number}
    */
   this.id_currency = undefined;
+
+  /**
+   * Default language of the business.
+   *
+   * @get result
+   * @see Core_Locale_Language_LocaleLanguageSid
+   * @type {number}
+   */
+  this.id_language = undefined;
 
   /**
    * The Locale ID, used to search geo items.
@@ -77,13 +95,14 @@ function Wl_Business_DataModel()
   this.id_locale = undefined;
 
   /**
-   * Rank type ID of the business.
+   * The rank type ID of the business.
    *
-   * Constant from {@link RsRankTypeSid}.
+   * One of the {@link RsRankTypeSid} constants.
    *
-   * <tt>null</tt> if business does not have a rank type.
+   * This will be `null` if the business doesn't have a rank type.
    *
    * @get result
+   * @see RsRankTypeSid
    * @type {?number}
    */
   this.id_rank_type = null;
@@ -98,21 +117,29 @@ function Wl_Business_DataModel()
    * cluster business will return an empty list.
    *
    * @get result
+   * @see Core_Amazon_Region_AmazonRegionSid
    * @type {number}
    */
   this.id_region = undefined;
 
   /**
-   * Whether surcharges to client payments are enabled in the business.
+   * Determines whether surcharges to client payments are enabled in the business.
    *
    * @get result
    * @type {boolean}
    */
-  this.is_apply_surcharge = false;
+  this.is_apply_surcharge = undefined;
 
   /**
-   * Whether business is multiple location.
-   * Including inactive locations.
+   * `true` if business is a franchisor or franchisee.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_franchise = undefined;
+
+  /**
+   * Determines whether the business has multiple locations (including inactive locations).
    *
    * @get result
    * @type {boolean}
@@ -120,8 +147,9 @@ function Wl_Business_DataModel()
   this.is_location_multiple = undefined;
 
   /**
-   * `true` if clients of business can select a custom timezone in their profile;
-   * `false` if location or business timezone is used.
+   * `true` - clients of the business can select a custom time zone in their profile.
+   *
+   * `false` - the location or business time zone is used.
    *
    * @get result
    * @type {boolean}
@@ -129,7 +157,7 @@ function Wl_Business_DataModel()
   this.is_profile_timezone = undefined;
 
   /**
-   * <tt>true</tt> if clients can enter progress log; <tt>false</tt> otherwise.
+   * If `true`, clients can enter the progress log. Otherwise, this will be `false`.
    *
    * @get result
    * @type {boolean}
@@ -137,7 +165,7 @@ function Wl_Business_DataModel()
   this.is_progress_client = undefined;
 
   /**
-   * <tt>true</tt> if verification of the progress log by a staff member is required; <tt>false</tt> otherwise.
+   * If `true`, verification of the progress log by a staff member is required. Otherwise, this will be `false`.
    *
    * @get result
    * @type {boolean}
@@ -145,15 +173,23 @@ function Wl_Business_DataModel()
   this.is_progress_verify = undefined;
 
   /**
-   * Whether quizzes available in the business.
+   * Determines whether quizzes are available in the business.
    *
    * @get result
    * @type {boolean}
    */
-  this.is_quiz_available = false;
+  this.is_quiz_available = undefined;
 
   /**
-   * <tt>true</tt> if tips are available in the business; <tt>false</tt> otherwise.
+   * Determines if the business operates in testing mode.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_test = undefined;
+
+  /**
+   * If `true`, tips are available in the business. Otherwise, this will be `false`.
    *
    * @get result
    * @type {boolean}
@@ -161,7 +197,7 @@ function Wl_Business_DataModel()
   this.is_tip = undefined;
 
   /**
-   * <tt>true</tt> if the business has the "No tip" option displayed; <tt>false</tt> otherwise.
+   * If `true`, the business has the "No tip" option displayed. Otherwise, this will be `false`.
    *
    * @get result
    * @type {boolean}
@@ -169,7 +205,7 @@ function Wl_Business_DataModel()
   this.is_tip_deny = undefined;
 
   /**
-   * <tt>true</tt> if client must to sign after selecting the tip; <tt>false</tt> otherwise.
+   * If `true`, the client must sign after selecting the tip. Otherwise, this will be `false`.
    *
    * @get result
    * @type {boolean}
@@ -182,11 +218,20 @@ function Wl_Business_DataModel()
    * @get get
    * @type {string}
    */
-  this.k_business = "0";
+  this.k_business = "";
+
+  /**
+   * The franchisor business key. This will be empty if this business is the franchisor or not in a franchise.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.k_business_franchisor = undefined;
 
   /**
    * The business key obtained by the security token {@link Wl_Business_DataModel.text_token}.
-   * Client side can use this way if it does not know business key but knows authorization token.
+   * This can be used on the client side if authorization token should be used instead of the business key
+   * (the business key isn't available).
    *
    * @get result
    * @type {string}
@@ -194,7 +239,15 @@ function Wl_Business_DataModel()
   this.k_business_token = undefined;
 
   /**
-   * The currency key of the given business or system currency if the business didn't pass.
+   * Key of the business type.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.k_business_type = undefined;
+
+  /**
+   * The currency key of the given business, or the system currency if the business didn't pass.
    *
    * @deprecated Use {@link Wl_Business_DataModel.id_currency} instead.
    * @get result
@@ -245,6 +298,22 @@ function Wl_Business_DataModel()
   this.text_token = "";
 
   /**
+   * The URL for the online store.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.url_catalog = undefined;
+
+  /**
+   * The URL for client sign in.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.url_enter = undefined;
+
+  /**
    * The Facebook page.
    *
    * @get result
@@ -261,22 +330,28 @@ function Wl_Business_DataModel()
   this.url_google = undefined;
 
   /**
-   * Instagram page.
-   * {@link Wl\Business\BusinessInfo::$url_instagram}.
+   * URL of the home tour page related to the business type.
    *
    * @get result
    * @type {string}
    */
-  this.url_instagram = "";
+  this.url_home_tour = undefined;
 
   /**
-   * Linkedin profile.
-   * {@link Wl\Business\BusinessInfo::$url_linkedin}.
+   * The Instagram page.
    *
    * @get result
    * @type {string}
    */
-  this.url_linkedin = "";
+  this.url_instagram = undefined;
+
+  /**
+   * The `LinkedIn` profile.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.url_linkedin = undefined;
 
   /**
    * The logo URL.
@@ -287,12 +362,44 @@ function Wl_Business_DataModel()
   this.url_logo = undefined;
 
   /**
-   * Image stub in case the business logo is not loaded.
+   * The image stub (in cases where the business logo isn't loaded).
    *
    * @get result
    * @type {string}
    */
   this.url_logo_empty = undefined;
+
+  /**
+   * The URL to redeem gift card.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.url_redeem = undefined;
+
+  /**
+   * The URL for the client review page.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.url_review = undefined;
+
+  /**
+   * The URL for the client web app (schedule).
+   *
+   * @get result
+   * @type {string}
+   */
+  this.url_schedule = undefined;
+
+  /**
+   * The URL for client sign up.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.url_signup = undefined;
 
   /**
    * The Twitter page.
@@ -303,7 +410,7 @@ function Wl_Business_DataModel()
   this.url_twitter = undefined;
 
   /**
-   * Business website.
+   * The business website.
    *
    * @get result
    * @type {string}
@@ -311,13 +418,12 @@ function Wl_Business_DataModel()
   this.url_website = undefined;
 
   /**
-   * YouTube website.
-   * {@link Wl\Business\BusinessInfo::$url_youtube}.
+   * The YouTube website.
    *
    * @get result
    * @type {string}
    */
-  this.url_youtube = "";
+  this.url_youtube = undefined;
 
   this.changeInit();
 }
@@ -329,7 +435,7 @@ WlSdk_ModelAbstract.extend(Wl_Business_DataModel);
  */
 Wl_Business_DataModel.prototype.config=function()
 {
-  return {"a_field": {"a_service_list": {"get": {"result": true}},"a_tip_predefine": {"get": {"result": true}},"i_logo_height": {"get": {"get": true}},"i_logo_width": {"get": {"get": true}},"id_category": {"get": {"result": true}},"id_currency": {"get": {"result": true}},"id_locale": {"get": {"result": true}},"id_rank_type": {"get": {"result": true}},"id_region": {"get": {"result": true}},"is_apply_surcharge": {"get": {"result": true}},"is_location_multiple": {"get": {"result": true}},"is_profile_timezone": {"get": {"result": true}},"is_progress_client": {"get": {"result": true}},"is_progress_verify": {"get": {"result": true}},"is_quiz_available": {"get": {"result": true}},"is_tip": {"get": {"result": true}},"is_tip_deny": {"get": {"result": true}},"is_tip_sign": {"get": {"result": true}},"k_business": {"get": {"get": true}},"k_business_token": {"get": {"result": true}},"k_currency": {"get": {"result": true}},"s_reply_mail": {"get": {"result": true}},"s_reply_name": {"get": {"result": true}},"text_office_address": {"get": {"result": true}},"text_title": {"get": {"result": true}},"text_token": {"get": {"get": true}},"url_facebook": {"get": {"result": true}},"url_google": {"get": {"result": true}},"url_instagram": {"get": {"result": true}},"url_linkedin": {"get": {"result": true}},"url_logo": {"get": {"result": true}},"url_logo_empty": {"get": {"result": true}},"url_twitter": {"get": {"result": true}},"url_website": {"get": {"result": true}},"url_youtube": {"get": {"result": true}}}};
+  return {"a_field":{"a_service_list":{"get":{"result":true}},"a_tip_predefine":{"get":{"result":true}},"i_logo_height":{"get":{"get":true}},"i_logo_width":{"get":{"get":true}},"id_category":{"get":{"result":true}},"id_claim_status":{"get":{"result":true}},"id_currency":{"get":{"result":true}},"id_language":{"get":{"result":true}},"id_locale":{"get":{"result":true}},"id_rank_type":{"get":{"result":true}},"id_region":{"get":{"result":true}},"is_apply_surcharge":{"get":{"result":true}},"is_franchise":{"get":{"result":true}},"is_location_multiple":{"get":{"result":true}},"is_profile_timezone":{"get":{"result":true}},"is_progress_client":{"get":{"result":true}},"is_progress_verify":{"get":{"result":true}},"is_quiz_available":{"get":{"result":true}},"is_test":{"get":{"result":true}},"is_tip":{"get":{"result":true}},"is_tip_deny":{"get":{"result":true}},"is_tip_sign":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_business_franchisor":{"get":{"result":true}},"k_business_token":{"get":{"result":true}},"k_business_type":{"get":{"result":true}},"k_currency":{"get":{"result":true}},"s_reply_mail":{"get":{"result":true}},"s_reply_name":{"get":{"result":true}},"text_office_address":{"get":{"result":true}},"text_title":{"get":{"result":true}},"text_token":{"get":{"get":true}},"url_catalog":{"get":{"result":true}},"url_enter":{"get":{"result":true}},"url_facebook":{"get":{"result":true}},"url_google":{"get":{"result":true}},"url_home_tour":{"get":{"result":true}},"url_instagram":{"get":{"result":true}},"url_linkedin":{"get":{"result":true}},"url_logo":{"get":{"result":true}},"url_logo_empty":{"get":{"result":true}},"url_redeem":{"get":{"result":true}},"url_review":{"get":{"result":true}},"url_schedule":{"get":{"result":true}},"url_signup":{"get":{"result":true}},"url_twitter":{"get":{"result":true}},"url_website":{"get":{"result":true}},"url_youtube":{"get":{"result":true}}}};
 };
 
 /**
@@ -338,4 +444,18 @@ Wl_Business_DataModel.prototype.config=function()
  * @param {string} k_business The business key.
  * @returns {Wl_Business_DataModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Returns detailed information about the specified business, including locale, franchise status, services, tips, social URLs, and logo.
+ *
+ * Used to bootstrap client-facing pages and widgets that need to know the full business profile: which
+ * services are enabled, tip and progress log settings, franchise relationship, social media links, and
+ * deep links to the schedule, catalog, and sign-up pages. Accepts either a business key or a location
+ * request token for widget contexts where the key is not available.
+ *
+ * @function
+ * @name Wl_Business_DataModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

@@ -1,5 +1,5 @@
 /**
- * An endpoint that displays appointment information.
+ * Gets information about appointment.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -15,12 +15,18 @@ function Wl_Appointment_Info_InfoModel()
 
   /**
    * @typedef {{}} Wl_Appointment_Info_InfoModel_a_next
-   * @property {string} dt_date_local The start date and time of the next appointment in the location's time zone in MySQL format.
-   * @property {string} k_appointment The key of the next appointment.
+   * @property {boolean} can_view `true` if employees (staff) can view this appointment, `false` otherwise.
+   * @property {string} dt_date_local Start date and time of the next appointment in local time in MySQL format.
+   * @property {boolean} has_note `true` if visit has a note, `false` otherwise.
+   * @property {number} i_duration Duration of the next appointment in minutes.
+   * @property {string} k_appointment Next appointment key.
+   * @property {string} k_visit Visit key of next appointment.
+   * @property {string} text_appointment_title Title of next appointment.
+   * @property {string} text_staff_name Full staff name or empty if no staff assigned.
    */
 
   /**
-   * Data for the next appointment data (or an empty array if there no future appointments):
+   * Next appointment data, or empty array if there are no appointments in the future:
    *
    * @get result
    * @type {Wl_Appointment_Info_InfoModel_a_next}
@@ -29,12 +35,18 @@ function Wl_Appointment_Info_InfoModel()
 
   /**
    * @typedef {{}} Wl_Appointment_Info_InfoModel_a_previous
-   * @property {string} dt_date_local The start date and time of the previous appointment in local time in MySQL format.
-   * @property {string} k_appointment The key of the previous appointment.
+   * @property {boolean} can_view `true` if employees (staff) can view this appointment, `false` otherwise.
+   * @property {string} dt_date_local Start date and time of the previous appointment in local time in MySQL format.
+   * @property {boolean} has_note `true` if visit has a note, `false` otherwise.
+   * @property {number} i_duration Duration of the previous appointment in minutes.
+   * @property {string} k_appointment Previous appointment key.
+   * @property {string} k_visit Visit key of previous appointment.
+   * @property {string} text_appointment_title Title of previous appointment.
+   * @property {string} text_staff_name Full staff name or empty if no staff assigned.
    */
 
   /**
-   * Data for the previous appointment data (or an empty array if there no future appointments):
+   * Previous appointment data, or empty array if there are no appointments in the past:
    *
    * @get result
    * @type {Wl_Appointment_Info_InfoModel_a_previous}
@@ -43,34 +55,62 @@ function Wl_Appointment_Info_InfoModel()
 
   /**
    * @typedef {{}} Wl_Appointment_Info_InfoModel_a_question
-   * @property {int} i_size The size of rows for answer.
-   * @property {bool} is_multiple `true` if <var>i_size</var> greater than 1, `false` otherwise. This can be empty if an answer is loaded.
-   * @property {string} s_answer The answer for <var>s_question</var>.
-   * @property {string} s_key The answer key.
-   * @property {string} s_question The question.
+   * @property {number} i_size Size of rows for answer.
+   * @property {boolean} is_multiple `true` if `i_size` greater than 1, `false` otherwise. Can be empty if answer is loaded.
+   * @property {string} s_answer Answer for `s_question`.
+   * @property {string} s_key Answer key.
+   * @property {string} s_question Question.
    */
 
   /**
-   * A list of questions and answers.
+   * List of questions and answers:
    *
    * @get result
    * @type {Wl_Appointment_Info_InfoModel_a_question[]}
    */
-  this.a_question = [];
-
+  this.a_question = undefined;
 
   /**
-   * @typedef {{}} Wl_Appointment_Info_InfoModel_a_resource
-   * @property {int} i_color_border Border color for schedule. In 24-bit representation of a hexadecimal color..
-   * @property {int} i_color_background Background color for schedule. In 24-bit representation of a hexadecimal color..
-   * @property {string} k_resource Resource key.
-   * @property {string} k_resource_type TResource type key.
-   * @property {string} s_resource Name of the resource.
-   * @property {string} s_resource_type Name of the resource type.
+   * @typedef {{}} Wl_Appointment_Info_InfoModel_a_repeat
+   * @property {number[]} a_week Days of week to repeat appointment. Constants from {@link ADateWeekSid}.
+   * @property {string} dl_edit_from Start date for range edit in location timezone.   This is a current appointment date.
+   * @property {string} dl_edit_to End date for range edit in location timezone.   This is a date of last created appointment in repeatable group.
+   * @property {string} dl_end Date when the repeat cycle stops, in location timezone. Empty if the repeat cycle does not stop at a certain date.
+   * @property {number} i_occurrence Number of occurrences after that the repeat cycle stops. `0` if the repeat cycle does not stop after a certain number of occurrences.
+   * @property {number} i_period Frequency of the repeats. For example, `2` for every second week.
+   * @property {number} id_end Type of repeat cycle end. One of {@link RsRepeatEndSid} constants.
+   * @property {number} id_period Measurement unit of `i_period`. One of {@link ADurationSid} constants.
+   * @property {boolean} is_month `true` if the appointment repeats monthly at the same date. `false` if the appointment repeats monthly at the same week day or does not repeat monthly.
+   * @property {string} s_time Current appointment local start time in MySQL time format (`HH:MM:SS`).  <p><b>WARNING!</b></p>  <p>If the session you are starting the reschedule with was previously changed, its time may NOT match  the time of the remaining sessions.</p>
    */
 
   /**
-   * A list of assets used by this appointment.
+   * Repeat settings for appointment reschedule.
+   *
+   * Empty array for non-recurring appointment.
+   *
+   * Has next keys:
+   *
+   * @get result
+   * @type {Wl_Appointment_Info_InfoModel_a_repeat}
+   */
+  this.a_repeat = undefined;
+
+  /**
+   * @typedef {{}} Wl_Appointment_Info_InfoModel_a_resource
+   * @property {number} i_color_background Background color of the asset as an integer (RGB).
+   * @property {number} i_color_border Border color of the asset as an integer (RGB).
+   * @property {number} i_index Index of the booked asset slot.
+   * @property {boolean} is_remove `true` if the asset was removed from the booking, `false` otherwise.
+   * @property {string} k_resource Asset key.
+   * @property {string} k_resource_type Asset category key.
+   * @property {string} s_resource Asset name.
+   * @property {string} s_resource_type Asset category name.
+   * @property {string} text_resource_alias Display alias for the asset slot, if configured.
+   */
+
+  /**
+   * List of assets used by this appointment. Each element contains:
    *
    * @get result
    * @type {Wl_Appointment_Info_InfoModel_a_resource[]}
@@ -78,16 +118,21 @@ function Wl_Appointment_Info_InfoModel()
   this.a_resource = undefined;
 
   /**
-   * @typedef {{}} Wl_Appointment_Info_InfoModel_a_shop_product_option
-   * @property {[]} a_login_product List of purchased products. Empty if no products purchased.
-   * @property {?string} k_login_product Deprecated and always have `null` value.
-   * @property {string} k_shop_product The primary key of the add-on.
-   * @property {string} k_shop_product_option The primary key of the shop product option. T-shirts can have an option like size or color.
-   * @property {string} m_amount The add-on price.
+   * @typedef {{}} Wl_Appointment_Info_InfoModel_a_shop_product_option_a_login_product
+   * @property {string} k_login_product Purchased product key.
    */
 
   /**
-   * A list of appointment add-ons.
+   * @typedef {{}} Wl_Appointment_Info_InfoModel_a_shop_product_option
+   * @property {Wl_Appointment_Info_InfoModel_a_shop_product_option_a_login_product} a_login_product List of purchased product keys. Empty if no products were purchased. Each element:
+   * @property {string} k_login_product Deprecated, always `null`.
+   * @property {string} k_shop_product Primary key of add-on.
+   * @property {string} k_shop_product_option Add-on option.
+   * @property {string} m_amount Price that it adds to an appointment.
+   */
+
+  /**
+   * List of appointment add-ons. Every element has next keys:
    *
    * @get result
    * @type {Wl_Appointment_Info_InfoModel_a_shop_product_option[]}
@@ -95,7 +140,7 @@ function Wl_Appointment_Info_InfoModel()
   this.a_shop_product_option = undefined;
 
   /**
-   * The date/time of the appointment in the location's time zone.
+   * Date/time of appointment in location timezone.
    *
    * @get result
    * @type {string}
@@ -103,7 +148,27 @@ function Wl_Appointment_Info_InfoModel()
   this.dt_date_local = undefined;
 
   /**
-   * The appointment duration (in minutes).
+   * Background color of the appointment on the schedule (RGB).
+   *
+   * Uses the service color, or the asset color for a booking with no service.
+   *
+   * @get result
+   * @type {number}
+   */
+  this.i_color_background = undefined;
+
+  /**
+   * Border color of the appointment on the schedule (RGB).
+   *
+   * Uses the service color, or the asset color for a booking with no service.
+   *
+   * @get result
+   * @type {number}
+   */
+  this.i_color_border = undefined;
+
+  /**
+   * Appointment duration (in minutes).
    *
    * @get result
    * @type {?number}
@@ -111,7 +176,7 @@ function Wl_Appointment_Info_InfoModel()
   this.i_duration = null;
 
   /**
-   * The index of the booked asset.
+   * Index of booked asset.
    *
    * @get result
    * @type {?number}
@@ -119,31 +184,72 @@ function Wl_Appointment_Info_InfoModel()
   this.i_index = null;
 
   /**
-   * The status of the appointment payment. One of the {@link RsAppointmentPaySid} constants.
+   * Status of appointment payment. One of {@link RsAppointmentPaySid} constants.
    *
    * @get result
+   * @see RsAppointmentPaySid
    * @type {number}
    */
   this.id_appointment_pay = undefined;
 
   /**
-   * The class identifier to get information for.
+   * Virtual provider ID.
+   *
+   * `null` for non-virtual services.
+   *
+   * @get result
+   * @see Wl_Virtual_VirtualProviderSid
+   * @type {?number}
+   */
+  this.id_virtual_provider = null;
+
+  /**
+   * Whether the booking was made as a Phone Call.
+   *
+   * This is the type of the service at the time of booking. It stays `true` after the service is switched to another type,
+   * so it can differ from `id_virtual_provider`. `false` otherwise (in-person, virtual, class visits).
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_phone_call = undefined;
+
+  /**
+   * Whether the service is virtual.
+   *
+   * `null` for non-virtual services.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_virtual = undefined;
+
+  /**
+   * Appointment key to get information for.
    *
    * @get get
    * @type {string}
    */
-  this.k_appointment = "0";
+  this.k_appointment = "";
 
   /**
-   * The Purchase Option used to purchase the appointment.
+   * Location key.
    *
    * @get result
    * @type {string}
    */
-  this.k_login_promotion = undefined;
+  this.k_location = undefined;
 
   /**
-   * The asset key.
+   * Purchased promotion which provides this appointment.
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.k_login_promotion = null;
+
+  /**
+   * Asset key.
    *
    * @get result
    * @type {?string}
@@ -151,7 +257,7 @@ function Wl_Appointment_Info_InfoModel()
   this.k_resource = null;
 
   /**
-   * The asset category key.
+   * Asset category key.
    *
    * @get result
    * @type {?string}
@@ -159,7 +265,7 @@ function Wl_Appointment_Info_InfoModel()
   this.k_resource_type = null;
 
   /**
-   * The service key.
+   * Service key.
    *
    * @get result
    * @type {?string}
@@ -167,7 +273,7 @@ function Wl_Appointment_Info_InfoModel()
   this.k_service = null;
 
   /**
-   * The service category key.
+   * Service category key.
    *
    * @get result
    * @type {?string}
@@ -175,15 +281,38 @@ function Wl_Appointment_Info_InfoModel()
   this.k_service_category = null;
 
   /**
-   * The staff member conducting the appointment.
+   * Purchased drop-in which provides this appointment.
    *
    * @get result
-   * @type {string}
+   * @type {?string}
    */
-  this.k_staff = undefined;
+  this.k_session_pass = null;
 
   /**
-   * The title of the appointment.
+   * Staff member who conducts this appointment.
+   *
+   * Deprecated: returned only for a limited list of third-party apps to keep backward compatibility.
+   * Use `uid_staff` instead.
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.k_staff = null;
+
+  /**
+   * Phone number the staff calls for this Phone Call booking.
+   *
+   * The number in the international E.164 format, for example `+15550101001`.
+   * `null` if the booking is not a Phone Call or has no number.
+   * The number is returned wherever the appointment is returned, like the meeting link of a virtual appointment.
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.text_phone = null;
+
+  /**
+   * Title of the appointment.
    *
    * @get result
    * @type {string}
@@ -191,12 +320,20 @@ function Wl_Appointment_Info_InfoModel()
   this.text_title = undefined;
 
   /**
-   * The user for whom the appointment was booked.
+   * User for whom this appointment was booked.
    *
    * @get result
    * @type {string}
    */
   this.uid_appointment = undefined;
+
+  /**
+   * Staff member who conducts this appointment.
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.uid_staff = null;
 
   this.changeInit();
 }
@@ -208,13 +345,26 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Info_InfoModel);
  */
 Wl_Appointment_Info_InfoModel.prototype.config=function()
 {
-  return {"a_field": {"a_next": {"get": {"result": true}},"a_previous": {"get": {"result": true}},"a_question": {"get": {"result": true}},"a_resource": {"get": {"result": true}},"a_shop_product_option": {"get": {"result": true}},"dt_date_local": {"get": {"result": true}},"i_duration": {"get": {"result": true}},"i_index": {"get": {"result": true}},"id_appointment_pay": {"get": {"result": true}},"k_appointment": {"get": {"get": true}},"k_login_promotion": {"get": {"result": true}},"k_resource": {"get": {"result": true}},"k_resource_type": {"get": {"result": true}},"k_service": {"get": {"result": true}},"k_service_category": {"get": {"result": true}},"k_staff": {"get": {"result": true}},"text_title": {"get": {"result": true}},"uid_appointment": {"get": {"result": true}}}};
+  return {"a_field":{"a_next":{"get":{"result":true}},"a_previous":{"get":{"result":true}},"a_question":{"get":{"result":true}},"a_repeat":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_shop_product_option":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"i_color_background":{"get":{"result":true}},"i_color_border":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_index":{"get":{"result":true}},"id_appointment_pay":{"get":{"result":true}},"id_virtual_provider":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_virtual":{"get":{"result":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"result":true}},"k_login_promotion":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_resource_type":{"get":{"result":true}},"k_service":{"get":{"result":true}},"k_service_category":{"get":{"result":true}},"k_session_pass":{"get":{"result":true}},"k_staff":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_title":{"get":{"result":true}},"uid_appointment":{"get":{"result":true}},"uid_staff":{"get":{"result":true}}}};
 };
 
 /**
  * @function
  * @name Wl_Appointment_Info_InfoModel.instanceGet
- * @param {string} k_appointment The class identifier to get information for.
+ * @param {string} k_appointment Appointment key to get information for.
  * @returns {Wl_Appointment_Info_InfoModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Gets information about appointment.
+ *
+ * Returns detailed information about the specified appointment, including service details, staff member,
+ * date and time in the location's timezone, booking status, client information, and any associated
+ * assets or add-ons. Access is validated against the current user's permissions.
+ *
+ * @function
+ * @name Wl_Appointment_Info_InfoModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

@@ -1,7 +1,5 @@
 /**
- * Retrieves information about all currencies in the system.
- *
- * This model is generated automatically based on API.
+ * Retrieves information about currencies.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -12,33 +10,13 @@ function Wl_Currency_CurrencyModel()
 
   /**
    * @typedef {{}} Wl_Currency_CurrencyModel_a_currency
-   * @property {boolean} is_before <tt>true</tt> - locate sign before amount; <tt>false</tt> - locate sign after amount.
+   * @property {boolean} is_before `true` - locate sign before amount; `false` - locate sign after amount.
    * @property {string} s_sign Sign of currency.
    * @property {string} sid_currency International code of the currency.
    */
 
   /**
    * Keys - currency keys. Values - information about currency:
-   * <dl>
-   *   <dt>
-   *     bool <var>is_before</var>
-   *   </dt>
-   *   <dd>
-   *     <tt>true</tt> - locate sign before amount; <tt>false</tt> - locate sign after amount.
-   *   </dd>
-   *   <dt>
-   *     string <var>s_sign</var>
-   *   </dt>
-   *   <dd>
-   *     Sign of currency.
-   *   </dd>
-   *   <dt>
-   *     string <var>sid_currency</var>
-   *   </dt>
-   *   <dd>
-   *     International code of the currency.
-   *   </dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Currency_CurrencyModel_a_currency[]}
@@ -55,5 +33,18 @@ WlSdk_ModelAbstract.extend(Wl_Currency_CurrencyModel);
  */
 Wl_Currency_CurrencyModel.prototype.config=function()
 {
-  return {"a_field": {"a_currency": {"get": {"result": true}}}};
+  return {"a_field":{"a_currency":{"get":{"result":true}}}};
 };
+
+/**
+ * Retrieves information about currencies.
+ *
+ * Queries all active (non-removed) currencies from the database and returns them as an associative array
+ * keyed by currency key, with each entry containing the currency sign, its display position, and the
+ * international currency code.
+ *
+ * @function
+ * @name Wl_Currency_CurrencyModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
+ */

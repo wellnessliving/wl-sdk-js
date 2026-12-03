@@ -1,26 +1,35 @@
 /**
  * Program types.
  *
- * See {@link Wl_WlProgramSid} for a list of promotions.
+ * See {@link RsProgramSid} for a list of promotions.
+ *
+ * Last used ID: 8.
  */
 function Wl_WlProgramTypeSid()
 {
-    // Empty constructor.
+  // Empty constructor.
 }
 
 /**
  * Duration Pass.
  *
- * Differs from {@link Wl_WlProgramTypeSid.LIMIT} in that this type of promotion is limited by time.
+ * Differs from {@link RsProgramTypeSid.LIMIT} in that this type of promotion is limited by time.
  *
  * @type {number}
  */
 Wl_WlProgramTypeSid.DURATION = 7;
 
 /**
+ * Guest passes.
+ *
+ * @type {number}
+ */
+Wl_WlProgramTypeSid.GUEST = 8;
+
+/**
  * Class pass.
  *
- * Differs from {@link Wl_WlProgramTypeSid.PASS} in that this type of promotion allows access to only a limited number
+ * Differs from {@link RsProgramTypeSid.PASS} in that this type of promotion allows access to only a limited number
  * of classes.
  *
  * @type {number}
@@ -37,7 +46,7 @@ Wl_WlProgramTypeSid.LIMIT = 1;
 Wl_WlProgramTypeSid.MEMBERSHIP = 3;
 
 /**
- * Type for programs that are not presented in {@link Wl_WlProgramSid}.
+ * Type for programs that are not presented in {@link RsProgramSid}.
  *
  * @type {number}
  */
@@ -55,7 +64,7 @@ Wl_WlProgramTypeSid.PACKAGE = 4;
  *
  * Allows access to unlimited number of classes.
  *
- * Differs from {@link Wl_WlProgramTypeSid.MEMBERSHIP} in that this type of promotion can only be paid once.
+ * Differs from {@link RsProgramTypeSid.MEMBERSHIP} in that this type of promotion can only be paid once.
  *
  * @type {number}
  */
@@ -65,7 +74,7 @@ Wl_WlProgramTypeSid.PASS = 2;
  * Special WellnessLiving promote passes that allow to visit specific classes to get acquainted with the business.
  *
  * Such passes cannot be bought, they can be only components of the special system packages,
- * packages with <var>k_business</var> = <tt>null</tt>.
+ * packages with `k_business` = `null`.
  *
  * @type {number}
  */

@@ -1,7 +1,5 @@
 /**
- * Cancels existing Payment Intent.
- *
- * This model is generated automatically based on API.
+ * Cancels a `Stripe` Payment Intent.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -13,12 +11,11 @@ function Wl_Pay_Processor_StripeCom_StripeComPaymentIntentCancelModel()
   /**
    * ID of the actor.
    *
-   * One of {@link RsPayActorSid} constants.
-   *
    * @post post
-   * @type {number}
+   * @see RsPayActorSid
+   * @type {?number}
    */
-  this.id_pay_actor = undefined;
+  this.id_pay_actor = null;
 
   /**
    * Key of the business.
@@ -26,7 +23,7 @@ function Wl_Pay_Processor_StripeCom_StripeComPaymentIntentCancelModel()
    * @post post
    * @type {string}
    */
-  this.k_business = undefined;
+  this.k_business = "";
 
   /**
    * Key of the business merchant, that processes payment.
@@ -34,7 +31,7 @@ function Wl_Pay_Processor_StripeCom_StripeComPaymentIntentCancelModel()
    * @post post
    * @type {string}
    */
-  this.k_business_merchant = undefined;
+  this.k_business_merchant = "";
 
   /**
    * Pay transaction key, which was used to create payment intent.
@@ -42,7 +39,7 @@ function Wl_Pay_Processor_StripeCom_StripeComPaymentIntentCancelModel()
    * @post post
    * @type {string}
    */
-  this.k_pay_transaction = undefined;
+  this.k_pay_transaction = "";
 
   /**
    * Payment intent ID.
@@ -50,7 +47,7 @@ function Wl_Pay_Processor_StripeCom_StripeComPaymentIntentCancelModel()
    * @post post
    * @type {string}
    */
-  this.s_payment_intent = undefined;
+  this.s_payment_intent = "";
 
   /**
    * Payment owner user key.
@@ -58,7 +55,7 @@ function Wl_Pay_Processor_StripeCom_StripeComPaymentIntentCancelModel()
    * @post post
    * @type {string}
    */
-  this.uid_purchase = undefined;
+  this.uid_purchase = "";
 
   this.changeInit();
 }
@@ -70,5 +67,17 @@ WlSdk_ModelAbstract.extend(Wl_Pay_Processor_StripeCom_StripeComPaymentIntentCanc
  */
 Wl_Pay_Processor_StripeCom_StripeComPaymentIntentCancelModel.prototype.config=function()
 {
-  return {"a_field": {"id_pay_actor": {"post": {"post": true}},"k_business": {"post": {"post": true}},"k_business_merchant": {"post": {"post": true}},"k_pay_transaction": {"post": {"post": true}},"s_payment_intent": {"post": {"post": true}},"uid_purchase": {"post": {"post": true}}}};
+  return {"a_field":{"id_pay_actor":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_business_merchant":{"post":{"post":true}},"k_pay_transaction":{"post":{"post":true}},"s_payment_intent":{"post":{"post":true}},"uid_purchase":{"post":{"post":true}}}};
 };
+
+/**
+ * Cancels a `Stripe` Payment Intent.
+ *
+ * Verifies that the Payment Intent belongs to the current payer authentication session, then
+ * refunds the associated payment transaction to release the reserved amount.
+ *
+ * @function
+ * @name Wl_Pay_Processor_StripeCom_StripeComPaymentIntentCancelModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
+ */

@@ -1,35 +1,41 @@
 /**
- * Api to store captcha user token.
- *
- * Site keys for initialize Google reCAPTCHA v2:
- * * Demo/Staging - `6Ldqwe0gAAAAANve1TEPFb_Yxgb9wsoIfrNL6-2Z`
- * * Production - `6LeOGp4hAAAAACDoQeLUxnu2TAXXZWhdSm118auy`
+ * Saves the user CAPTCHA token for the current session.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
+ * @deprecated Use {@link Core_Google_Captcha_GoogleCaptchaModel} instead of this.
  */
 function Core_Google_GoogleCaptchaModel()
 {
   WlSdk_ModelAbstract.apply(this);
 
   /**
-   * Action name.
-   *
-   * Used for determinate place where captcha needed,
-   * in documentation for APIs which used captcha says which action it use.
+   * Captcha version ID.
    *
    * @put post
-   * @type {string}
+   * @see Core_Google_Captcha_CaptchaVersionSid
+   * @type {number}
    */
-  this.text_action = undefined;
+  this.id_version = 1;
 
   /**
-   * Captcha user token.
+   * The action name.
+   *
+   * Used to determine the place where the CAPTCHA is needed in documentation for endpoints that used
+   * the CAPTCHA.
    *
    * @put post
    * @type {string}
    */
-  this.text_token = undefined;
+  this.text_action = "";
+
+  /**
+   * The user token CAPTCHA.
+   *
+   * @put post
+   * @type {string}
+   */
+  this.text_token = "";
 
   this.changeInit();
 }
@@ -41,5 +47,25 @@ WlSdk_ModelAbstract.extend(Core_Google_GoogleCaptchaModel);
  */
 Core_Google_GoogleCaptchaModel.prototype.config=function()
 {
-  return {"a_field": {"text_action": {"put": {"post": true}},"text_token": {"put": {"post": true}}}};
+  return {"a_field":{"id_version":{"put":{"post":true}},"text_action":{"put":{"post":true}},"text_token":{"put":{"post":true}}}};
 };
+
+/**
+ * Saves the user CAPTCHA token for the current session.
+ *
+ * Accepts the CAPTCHA version, the action name, and the user token obtained from the Google reCAPTCHA widget,
+ * and stores them in the session so that subsequent API requests requiring CAPTCHA verification can use them.
+ *
+ * Site keys for initialize Google reCAPTCHA:
+ * * Version 2 (invisible):
+ * * Demo/Staging - `6Ldqwe0gAAAAANve1TEPFb_Yxgb9wsoIfrNL6-2Z`
+ * * Production - `6LfMH2MtAAAAABzJMxRl6JQ6NQ2W-__HYD9uajPs`
+ * * Version 3:
+ * * Demo/Staging - `6Lc7bukqAAAAAHzXhG6WytHsGbz6rYYyklg_0kMb`
+ * * Production - `6LeyHWMtAAAAAHvGsUJgYmNlnVIoj82Z4rg4yHmv`
+ *
+ * @function
+ * @name Core_Google_GoogleCaptchaModel.put
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.put()
+ */

@@ -1,7 +1,5 @@
 /**
- * Allows to pay an appointment or appointment purchase option for the client.
- *
- * This model is generated automatically based on API.
+ * Completes the appointment booking for one or more providers, optionally creating a new client.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -11,12 +9,15 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
   WlSdk_ModelAbstract.apply(this);
 
   /**
-   * A list of answers for the questions.
+   * A list of answers for the questions from {@link Wl_Appointment_Book_Question_QuestionModel.a_question}.
+   *
+   * 1st dimension - provider index.
+   * 2nd dimension - keys refer to hashes of the questions. Values refer to answers for the questions.
    *
    * @post post
-   * @type {{}}
+   * @type {string[][]}
    */
-  this.a_answer = [];
+  this.a_answer = undefined;
 
   /**
    * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_appointment
@@ -24,276 +25,98 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
    */
 
   /**
-   * Booked appointments. Every element has key:
-   * <dl>
-   *   <dt>
-   *     string <var>k_appointment</var>
-   *   </dt>
-   *   <dd>
-   *     The appointment key.
-   *   </dd>
-   * </dl>
+   * The booked appointments. Every element has the key:
    *
    * @post result
    * @type {Wl_Appointment_Book_Finish_FinishMultipleModel_a_appointment[]}
    */
-  this.a_appointment = [];
+  this.a_appointment = undefined;
 
   /**
-   * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_repeat_a_resource
-   * @property {*} i_index Asset index on layout. Specify only if asset category has a layout.
-   * @property {string} k_resource Asset.
+   * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_provider_a_conflict
+   * @property {string} dt_date_local New appointment date/time in MySQL in locale timezone.
+   * @property {number} i_duration New asset booking duration.
+   * @property {number} i_index New asset index.
+   * @property {number} id_conflict Solution type. One of {@link RsAppointmentEditConflictSid} constants.
+   * @property {string} k_resource New asset.
+   * @property {?string} k_staff New staff member.  `null` in a case of asset booking.
+   * @property {?string} uid_staff New staff member.  `null` in a case of asset booking.
    */
+
   /**
-   * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_repeat
-   * @property {*} a_week Days of week when appointment must repeat. Constants of {@link ADateWeekSid} class.
-   * Empty if appointment must not repeat weekly.
-   * @property {*} dl_end Date when appointment repeat must stop. Empty if repeat must not stop at a certain date.
-   * @property {*} i_occurrence Number of occurrences after that appointment repeat must stop.
-   * Empty if repeat must not stop after a certain number of occurrences.
-   * @property {number} i_period Frequency of appointment repeating.
-   * @property {number} id_period Measurement unit of <tt>i_period</tt>. One of {@link ADurationSid} constants.
-   * @property {*} is_month <tt>true</tt> if appointment must repeat monthly at the same date.
-   * <tt>false</tt> if appointment must repeat monthly at the same week day.
-   * <tt>null</tt> if appointment must not repeat monthly.
+   * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_provider_a_product
+   * @property {number} i_count The add-on buy count.
+   * @property {number} i_count_use The add-on use count. If not set, then use count is equals to buy count.
+   * @property {string} k_shop_product_option The add-on key.
    */
+
+  /**
+   * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_provider_a_repeat
+   * @property {number[]} a_week The days of the week when the appointment repeats. One of the constants of the {@link ADateWeekSid} class. This will be empty if the appointment doesn't repeat weekly.
+   * @property {string} dl_end The date when the appointment's repeat cycle stops. This will be empty if the repeat cycle doesn't stop at a certain date.
+   * @property {number} i_occurrence The number of occurrences after which the appointment's repeat cycle stops. This will be empty if the repeat cycle doesn't stop after a certain number of occurrences.
+   * @property {number} i_period The frequency at which the appointment repeats.
+   * @property {number} id_period The measurement unit of `i_period`. One of the {@link ADurationSid} constants.
+   * @property {boolean} is_month `true` if the appointment repeats monthly on the same date. `false` if the appointment repeats monthly on the same day of the week. `null` if the appointment doesn't repeat monthly.
+   */
+
+  /**
+   * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_provider_a_resource
+   * @property {number} i_index The asset index on the layout. This is only specified if the asset category has a layout.
+   * @property {string} k_resource The asset.
+   */
+
+  /**
+   * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_provider
+   * @property {Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_provider_a_conflict} a_conflict Information about booking conflicts. Keys are bookings dates/times in MySQL format in UTC. Values are arrays with next keys:
+   * @property {Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_provider_a_product} a_product Add-ons to the appointment. Specified for appointment bookings only. The old format used array keys.  While the new format has each element as an array:
+   * @property {Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_provider_a_repeat} a_repeat Information for the recurring booking:
+   * @property {Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_provider_a_resource} a_resource The list of assets for the appointment booking. Keys refer to asset categories. Values are arrays with the next keys:
+   * @property {number[]} a_week New days of the week for a weekly `FORWARD` reschedule, constants of {@link ADateWeekSid}. Omitted or empty to keep the current weekdays. Ignored for other scopes.
+   * @property {string} dl_edit_from The start of the date range of a recurring reschedule, in MySQL format in the location's time zone. Specify this only when `id_edit_range` is {@link Wl_Appointment_Edit_EditRangeSid}: only the visits of the recurring series on or after this date are rescheduled.
+   * @property {string} dl_edit_to The end of the date range of a recurring reschedule, in MySQL format in the location's time zone. Specify this only when `id_edit_range` is {@link Wl_Appointment_Edit_EditRangeSid}: only the visits of the recurring series on or before this date are rescheduled.
+   * @property {string} dt_date The date/time for the booking in MySQL format in the location's time zone.
+   * @property {number} i_duration The duration for the asset booking in minutes. Specify this for separate asset bookings only.
+   * @property {number} i_index The asset index on the layout. Specify this for separate asset bookings only and for cases when the asset category only has the layout.
+   * @property {number} i_provider_parent Set it if the entry is an appointment add-on of another appointment. It is the index of the entry of the appointment in this list, counted from `0`. The appointment must be before the add-on in the list and must not be an add-on itself. The add-ons of an appointment follow it in the list, in the order of the add-ons of the appointment, and have the same client and the same staff member, and the start time of every add-on is the end of the entry before it. The add-ons do not work for a recurring booking, an asset, the back-to-back booking and the wait list. Specify this for appointment add-ons only.
+   * @property {number} id_edit_range The scope of a recurring reschedule. One of the {@link Wl_Appointment_Edit_EditRangeSid} constants: `ONCE` (default) reschedules this visit only; `FORWARD` reschedules this visit and all the following visits of the recurring series (new weekly days are supplied in `a_week`); `RANGE` reschedules only the visits inside the `dl_edit_from` / `dl_edit_to` range. Applied in backend mode only, while rescheduling (the top-level `k_appointment` is set). A wider-than-`ONCE` scope requires exactly one provider. Its `dt_date` keeps the opened session's original local date; only the time changes. The repeat frequency and end remain unchanged.
+   * @property {number} id_gender_staff The gender of the staff member conducting the appointment. One of the {@link AGenderSid} constants. Specify this for appointment bookings only.
+   * @property {number} id_purchase_item Type of the purchase item. One of the {@link RsPurchaseItemSid} constants.
+   * @property {boolean} is_pay_now `true` if the staff member books and then pays for the booking in the store right after it (Quick Buy). Then a staff member without the privilege to book clients unpaid for a recurring booking gets the sessions of a series of less than 25 sessions that stay unpaid as requests, which are removed after an hour unless they are paid. `false` for a plain booking: then a staff member without the privilege to book clients unpaid for a recurring booking is refused a recurring series that would leave any session that is not free unpaid: with the `recurring-promotion-nx` error for a series of less than 25 sessions, and with the `recurring-visit-count` error for a series of 25 sessions or more, even when the Purchase Option would cover it in full, unless every session is free. For a series of 25 sessions or more only the first session, which is booked at once, can become such a request.  What happens when the field is not sent depends on the mode. In the Elevate staff app ({@link Wl_Mode_ModeSid}) it is the same as `true`. In the back office web mode ({@link Wl_Mode_ModeSid}) the privilege is not checked at all, and both `true` and `false` work as in the Elevate staff app only when the field is sent. In the other modes the field does not change the booking.
+   * @property {boolean} is_unpaid_force If `true`, the appointment is booked as unpaid. Otherwise, this will be `false` to select an available Purchase Option.
+   * @property {boolean} is_wait_list_unpaid If `true`, appointment waits unpaid.
+   * @property {string} json_conflict The same information about booking conflicts as `a_conflict`, encoded as one JSON object: keys are booking dates/times in MySQL format in UTC, values are the objects with the keys described in `a_conflict`. When it is not empty, it replaces `a_conflict` of this provider. An empty string, an empty JSON object and an empty JSON array leave `a_conflict` in effect. A value that is not a JSON object or array is refused with the `json-invalid` error. The errors in the entries are reported for `a_conflict`, as for the entries of `a_conflict` itself. Use it for a long recurring series: every entry of `a_conflict` costs several POST variables, and the number of the POST variables of one request is limited.
+   * @property {string} k_login_prize The user's prize.
+   * @property {string} k_login_promotion The user's Purchase Option. Specify this if you want to use a specific Purchase Option to pay for the booking. For a recurring booking, the Purchase Option must cover the first session; it pays the sessions it covers, and the other sessions are booked unpaid.
+   * @property {string} k_resource The asset booking. Specify this for separate asset bookings only.
+   * @property {string} k_service The appointment booking. Specify this for appointment bookings only.
+   * @property {string} k_session_pass The user's pass (for example, a membership or a package). Specify this if you want to set the pass to use to pay for the booking.
+   * @property {string} k_staff The staff member conducting the appointment. Specify this for appointment bookings only. deprecated Use `uid_staff`. Available for legacy allow-list only.
+   * @property {string} k_staff_date The staff member conducting the appointment. The difference between this and `k_staff` is that this value must be set only in cases when you want to add customer to an appointment that already exists. Specify this for appointment bookings only.
+   * @property {string} k_timezone The time zone key. This will be 'null' if the time zone used matches the time zone of the location.
+   * @property {string} text_phone The number to call the client at, for a Phone Call appointment. Any format is accepted. Ignored if the service is not a Phone Call. Required if the user who books is not staff and neither this user nor the client has a valid cell phone in the profile. Staff members may leave it empty. Empty string if not provided.
+   * @property {string} uid User key.  Specify only in a case of booking for a lof of different users.
+   * @property {string} uid_staff The staff member conducting the appointment. Specify this for appointment bookings only.
+   * @property {string} uid_staff_date The staff member conducting the appointment. The difference between this and `uid_staff` is that this value must be set only in cases when you want to add customer to an appointment that already exists. Specify this for appointment bookings only.
+   * @property {string} url_virtual The meeting link for a non-integrated virtual service. Specify this for appointment bookings only when the service uses a non-integrated virtual provider. When provided, saved as both join and host link for the appointment.
+   */
+
   /**
    * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data
-   * @property {*} a_product Add-ons to appointment. Specify for appointment booking only.
-   * Old format: array keys - primary keys in {@link \RsShopProductOptionSql} table.
-   * New format: each element is an array:
-   *   <dt>int <tt>i_count</tt></dt><dd>Add-on count</dd>
-   *   <dt>string <tt>k_shop_product_option</tt></dt><dd>Key of add-on, primary key in {@link \RsShopProductOptionSql} table.</dd>
-   * @property {Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_repeat[]} a_repeat Recurring booking information:
-   * <dl>
-   *   <dt>
-   *     int[] [<tt>a_week</tt>]
-   *   </dt>
-   *   <dd>
-   *     Days of week when appointment must repeat. Constants of {@link ADateWeekSid} class.
-   *     Empty if appointment must not repeat weekly.
-   *   </dd>
-   *   <dt>
-   *     string [<tt>dl_end</tt>]
-   *   </dt>
-   *   <dd>
-   *     Date when appointment repeat must stop. Empty if repeat must not stop at a certain date.
-   *   </dd>
-   *   <dt>
-   *     int [<tt>i_occurrence</tt>]
-   *   </dt>
-   *   <dd>
-   *     Number of occurrences after that appointment repeat must stop.
-   *     Empty if repeat must not stop after a certain number of occurrences.
-   *   </dd>
-   *   <dt>
-   *     int <tt>i_period</tt>
-   *   </dt>
-   *   <dd>
-   *     Frequency of appointment repeating.
-   *   </dd>
-   *   <dt>
-   *     int <tt>id_period</tt>
-   *   </dt>
-   *   <dd>
-   *     Measurement unit of <tt>i_period</tt>. One of {@link ADurationSid} constants.
-   *   </dd>
-   *   <dt>
-   *     bool [<tt>is_month</tt>]
-   *   </dt>
-   *   <dd>
-   *     <tt>true</tt> if appointment must repeat monthly at the same date.
-   *     <tt>false</tt> if appointment must repeat monthly at the same week day.
-   *     <tt>null</tt> if appointment must not repeat monthly.
-   *   </dd>
-   * </dl>
-   * Empty if appointment must not be booked recurring.
-   * @property {Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_repeat_a_resource[]} a_resource List of assets for appointment booking.
-   * Keys - asset categories; primary keys in {@link \RsResourceTypeSql} table. Values - arrays with next keys:
-   * <dl>
-   *   <dt>int [<tt>i_index</tt>]</dt>
-   *   <dd>Asset index on layout. Specify only if asset category has a layout.</dd>
-   *   <dt>string <tt>k_resource</tt></dt>
-   *   <dd>Asset.</dd>
-   * </dl>
-   * Specify only for appointment booking.
-   * @property {string} dt_date Date/time for booking in MySQL format. It location timezone.
-   * @property {*} i_duration Duration for asset booking in minutes. Specify for separate asset booking only.
-   * @property {*} i_index Asset index on layout.
-   * Specify for separate asset booking only and for a case when asset category has layout only.
-   * @property {number} id_class_tab Kind of booking service. One of {@link Wl_Classes_Tab_TabSid} constants.
-   * @property {*} id_gender_staff Gender of staff member to conduct appointment. One of {@link Wl_Gender_GenderSid} constants.
-   * Specify for appointment booking only.
-   * @property {*} k_login_promotion User's pass (membership, package).
-   * Specify if you want to set which user's pass (membership, package) book must be payed by.
-   * @property {*} k_resource Asset booking. Specify for separate asset booking only.
-   * @property {*} k_service Appointment booking. Specify for appointment booking only.
-   * @property {*} k_staff Staff member to conduct an appointment.
-   * Specify for appointment booking only.
-   * @property {*} k_staff_date Staff member to conduct an appointment.
-   * The difference from the <tt>k_staff</tt> is that this value must be set only in a case
-   * when you want to add customer to an exists appointment.
-   * Specify for appointment booking only.
-   * @property {*} m_tip_appointment Amount of selected tips.
-   * @property {*} k_timezone Key of timezone. 'null' if the time has come in the time zone of the location.
+   * @property {Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_provider} a_provider A list of providers and their booking details. Every element has next keys:
+   * @property {number} id_class_tab The booking service type. One of the {@link Wl_Classes_Tab_TabSid} constants.
    */
 
   /**
-   * All data from the provider model <tt>Wl_Appointment_Book_ProviderModel</tt>:
-   * <dl>
-   *   <dt>
-   *     array [<var>a_product</var>]
-   *   </dt>
-   *   <dd>
-   *     Add-ons to appointment. Specify for appointment booking only.
-   *     Old format: array keys - primary keys in {@link \RsShopProductOptionSql} table.
-   *     New format: each element is an array:
-   *       <dt>int <var>i_count</var></dt><dd>Add-on count</dd>
-   *       <dt>string <var>k_shop_product_option</var></dt><dd>Key of add-on, primary key in {@link \RsShopProductOptionSql} table.</dd>
-   *   </dd>
-   *   <dt>
-   *     array [<var>a_repeat</var>]
-   *   </dt>
-   *   <dd>
-   *     Recurring booking information:
-   *     <dl>
-   *       <dt>
-   *         int[] [<var>a_week</var>]
-   *       </dt>
-   *       <dd>
-   *         Days of week when appointment must repeat. Constants of {@link ADateWeekSid} class.
-   *         Empty if appointment must not repeat weekly.
-   *       </dd>
-   *       <dt>
-   *         string [<var>dl_end</var>]
-   *       </dt>
-   *       <dd>
-   *         Date when appointment repeat must stop. Empty if repeat must not stop at a certain date.
-   *       </dd>
-   *       <dt>
-   *         int [<var>i_occurrence</var>]
-   *       </dt>
-   *       <dd>
-   *         Number of occurrences after that appointment repeat must stop.
-   *         Empty if repeat must not stop after a certain number of occurrences.
-   *       </dd>
-   *       <dt>
-   *         int <var>i_period</var>
-   *       </dt>
-   *       <dd>
-   *         Frequency of appointment repeating.
-   *       </dd>
-   *       <dt>
-   *         int <var>id_period</var>
-   *       </dt>
-   *       <dd>
-   *         Measurement unit of <tt>i_period</tt>. One of {@link ADurationSid} constants.
-   *       </dd>
-   *       <dt>
-   *         bool [<var>is_month</var>]
-   *       </dt>
-   *       <dd>
-   *         <tt>true</tt> if appointment must repeat monthly at the same date.
-   *         <tt>false</tt> if appointment must repeat monthly at the same week day.
-   *         <tt>null</tt> if appointment must not repeat monthly.
-   *       </dd>
-   *     </dl>
-   *     Empty if appointment must not be booked recurring.
-   *   </dd>
-   *   <dt>
-   *     array [<var>a_resource</var>]
-   *   </dt>
-   *   <dd>
-   *     List of assets for appointment booking.
-   *     Keys - asset categories; primary keys in {@link \RsResourceTypeSql} table. Values - arrays with next keys:
-   *     <dl>
-   *       <dt>int [<var>i_index</var>]</dt>
-   *       <dd>Asset index on layout. Specify only if asset category has a layout.</dd>
-   *       <dt>string <var>k_resource</var></dt>
-   *       <dd>Asset.</dd>
-   *     </dl>
-   *     Specify only for appointment booking.
-   *   </dd>
-   *   <dt>
-   *     string <var>dt_date</var>
-   *   </dt>
-   *   <dd>
-   *     Date/time for booking in MySQL format. It location timezone.
-   *   </dd>
-   *   <dt>
-   *     int [<var>i_duration</var>]
-   *   </dt>
-   *   <dd>
-   *     Duration for asset booking in minutes. Specify for separate asset booking only.
-   *   </dd>
-   *   <dt>
-   *     int [<var>i_index</var>]
-   *   </dt>
-   *   <dd>
-   *     Asset index on layout.
-   *     Specify for separate asset booking only and for a case when asset category has layout only.
-   *   </dd>
-   *   <dt>
-   *     int <var>id_class_tab</var>
-   *   </dt>
-   *   <dd>
-   *     Kind of booking service. One of {@link Wl_Classes_Tab_TabSid} constants.
-   *   </dd>
-   *   <dt>
-   *     int [<var>id_gender_staff</var>]
-   *   </dt>
-   *   <dd>
-   *     Gender of staff member to conduct appointment. One of {@link Wl_Gender_GenderSid} constants.
-   *     Specify for appointment booking only.
-   *   </dd>
-   *   <dt>
-   *     string [<var>k_login_promotion</var>]
-   *   </dt>
-   *   <dd>
-   *     User's pass (membership, package).
-   *     Specify if you want to set which user's pass (membership, package) book must be payed by.
-   *   </dd>
-   *   <dt>
-   *     string [<var>k_resource</var>]
-   *   </dt>
-   *   <dd>
-   *     Asset booking. Specify for separate asset booking only.
-   *   </dd>
-   *   <dt>
-   *     string [<var>k_service</var>]
-   *   </dt>
-   *   <dd>
-   *     Appointment booking. Specify for appointment booking only.
-   *   </dd>
-   *   <dt>
-   *     string [<var>k_staff</var>]
-   *   </dt>
-   *   <dd>
-   *     Staff member to conduct an appointment.
-   *     Specify for appointment booking only.
-   *   </dd>
-   *   <dt>
-   *     string [<var>k_staff_date</var>]
-   *   </dt>
-   *   <dd>
-   *     Staff member to conduct an appointment.
-   *     The difference from the <var>k_staff</var> is that this value must be set only in a case
-   *     when you want to add customer to an exists appointment.
-   *     Specify for appointment booking only.
-   *   </dd>
-   *   <dt>string [<var>m_tip_appointment</var>]</dt>
-   *   <dd>Amount of selected tips.</dd>
-   *   <dt>sting <var>k_timezone</var></dt>
-   *   <dd>Key of timezone. 'null' if the time has come in the time zone of the location.</dd>
-   * </dl>
+   * All data required to book an appointment.
    *
    * @post post
    * @type {Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data}
    */
-  this.a_book_data = [];
+  this.a_book_data = undefined;
 
   /**
-   * IDs of activity of books are made.
+   * The activity IDs of bookings that have been made.
    *
    * @post result
    * @type {string[]}
@@ -301,127 +124,174 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
   this.a_login_activity_visit = undefined;
 
   /**
-   * A sum paid.
-   *
-   * @post post
-   * @type {{}}
+   * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_notification
+   * @property {boolean} is_attach `true` to attach calendar file, `false` to not attach calendar file.
+   * @property {boolean} is_campaign Whether mail should track as a part of campaign. `true` if yes, `false` if no.
+   * @property {boolean} is_mail `true` to send mail; `false` to not send.
+   * @property {boolean} is_push `true` to send push notification; `false` to not send.
+   * @property {boolean} is_sms `true` to send SMS; `false` to not send.
+   * @property {string} text_business_name Business name.
+   * @property {string} text_business_reply Reply email address.
+   * @property {string} text_campaign Campaign name.
+   * @property {string} text_content_mail Email content.
+   * @property {string} text_push Push notification content.
+   * @property {string} text_sms SMS content.
+   * @property {string} text_subject Email subject.
    */
-  this.a_paid = [];
 
   /**
-   * Payment type for the appointment, one of {@link Wl_Appointment_PaySid} constants.
+   * Information for sending an appointment notification.
    *
+   * @post post
+   * @type {Wl_Appointment_Book_Finish_FinishMultipleModel_a_notification}
+   */
+  this.a_notification = undefined;
+
+  /**
+   * The sum paid without tax for each provider.
+   *
+   * * Keys refer to provider indexes.
+   * * Values are the paid amounts without tax.
+   *
+   * Only used for the following types of purchases:
+   * * {@link RsPurchaseItemSid}
+   * * {@link RsPurchaseItemSid}
+   * * {@link RsPurchaseItemSid}
+   * * {@link RsPurchaseItemSid}
+   *
+   * This is a multi-provider equivalent of {@link Wl_Appointment_Book_Finish_FinishModel.m_pay}.
+   *
+   * @deprecated Paid amount is calculated and verified automatically from booking data.
+ The field is left for compatibility with old code and to control the new algorithm.
+   * @post post
+   * @type {number[]}
+   */
+  this.a_paid = undefined;
+
+  /**
+   * The payment type ID for each provider.
+   *
+   * * Keys refer to provider indexes.
+   * * Values are one of the {@link RsAppointmentPaySid} constants.
+   *
+   * This is a multi-provider equivalent of {@link Wl_Appointment_Book_Finish_FinishModel.id_pay}.
+   *
+   * @deprecated Payment type is calculated and verified automatically from booking data.
+ The field is left for compatibility with old code and to control the new algorithm.
    * @post get
-   * @type {{}}
+   * @type {number[]}
    */
-  this.a_pay = [];
+  this.a_pay = undefined;
 
   /**
-   * A list of payment sources to pay with.
+   * Payment is not processed by this API.
    *
-   * Structure of this array corresponds structure of {@link RsPayForm::$a_pay_source}.
+   * Use the following APIs for payment:
+   * * {@link Wl_Appointment_Book_Payment_PaymentModel}
+   * * {@link Wl_Appointment_Book_Payment_PaymentPostModel}
+   * * {@link Wl_Appointment_Book_Payment_PaymentMultipleModel}
+   *
+   * @deprecated Not used. See documentation.
+   * @post post
+   * @type {*[]}
+   */
+  this.a_pay_form = undefined;
+
+  /**
+   * Payment is not processed by this API.
+   *
+   * Use the following APIs for payment:
+   * * {@link Wl_Appointment_Book_Payment_PaymentModel}
+   * * {@link Wl_Appointment_Book_Payment_PaymentPostModel}
+   * * {@link Wl_Appointment_Book_Payment_PaymentMultipleModel}
+   *
+   * @deprecated Not used. See documentation.
+   * @post post
+   * @type {*[]}
+   */
+  this.a_payment_data = undefined;
+
+  /**
+   * The keys of purchased items.
+   *
+   * The first level of the array is the list of providers from the batch.
+   * The second level of the array is the list of purchased items for this booking.
+   *
+   * If a purchased item was transferred, the transferred purchase item key is returned instead of the original one.
    *
    * @post post
-   * @type {{}[]}
+   * @type {string[][]}
    */
-  this.a_pay_form = [];
+  this.a_purchase_item = undefined;
 
   /**
-   * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_payment_data
-   * @property {number} id_purchase_item Type of the purchase item. One of the {@link Wl_Purchase_Item_ItemSid} constants.
-   * @property {string} k_id Promotion key or appointment key. Depends on <tt>id_purchase_item</tt> of this array.
-   * @property {string} k_login_promotion Login promotion key.
-   * @property {string} text_discount_code Discount code.
-   */
-
-  /**
-   * Data required for payment. Has next structure:<dl>
-   *   <dt>int <var>id_purchase_item</var></dt>
-   *   <dd>Type of the purchase item. One of the {@link Wl_Purchase_Item_ItemSid} constants.</dd>
-   *   <dt>string <var>k_id</var></dt>
-   *   <dd>Promotion key or appointment key. Depends on <var>id_purchase_item</var> of this array.</dd>
-   *   <dt>string <var>k_login_promotion</var></dt>
-   *   <dd>Login promotion key.</dd>
-   *   <dt>string <var>text_discount_code</var></dt>
-   *   <dd>Discount code.</dd>
-   * </dl>
-   *
-   * @post post
-   * @type {Wl_Appointment_Book_Finish_FinishMultipleModel_a_payment_data}
-   */
-  this.a_payment_data = [];
-
-  /**
-   * Purchase items keys.
-   * Empty if no purchases are made for appointment booking.
+   * The list of quiz response keys.
+   * Key is quiz key.
+   * Value is quiz response key.
    *
    * @post post
    * @type {string[]}
    */
-  this.a_purchase_item = [];
-
-  /**
-   * List of quiz response keys.
-   * Key is quiz key.
-   * Value is response key.
-   *
-   * @post post
-   * @type {{}[]}
-   */
-  this.a_quiz_response = [];
+  this.a_quiz_response = undefined;
 
   /**
    * List of user keys to book appointments.
    * There may be empty values in this list, which means that this is a walk-in.
    *
-   * @get get
    * @post get
    * @type {string[]}
    */
-  this.a_uid = [];
+  this.a_uid = undefined;
 
   /**
    * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_user
-   * @property {string[]} a_note List of notes to add to user.
-   * @property {string} text_mail Mail.
-   * @property {string} text_name_first First name.
-   * @property {string} text_name_last Last name.
-   * @property {string} text_phone Mobile phone.
+   * @property {string|string[]} a_note The note or list of notes to add to the new user's profile.
+   * @property {string} text_mail The new user's email address.
+   * @property {string} text_name_first The new user's first name.
+   * @property {string} text_name_last The new user's last name.
+   * @property {string} text_phone The new user's mobile phone number.
    */
 
   /**
-   * Data to create new user.
-   * Specify if <var>$uid</var> is empty.
-   * Must contain keys:
-   * <dl><dt>string[] <var>a_note</var></dt><dd>List of notes to add to user.</dd>
-   * <dt>string <var>text_mail</var></dt><dd>Mail.</dd>
-   * <dt>string <var>text_name_first</var></dt><dd>First name.</dd>
-   * <dt>string <var>text_name_last</var></dt><dd>Last name.</dd>
-   * <dt>string <var>text_phone</var></dt><dd>Mobile phone.</dd></dl>
+   * Data to create new users.
+   * Specify this if `$uid` is empty.
+   * The data must contain the next keys:
    *
    * @post get
    * @type {Wl_Appointment_Book_Finish_FinishMultipleModel_a_user}
    */
-  this.a_user = [];
+  this.a_user = undefined;
 
   /**
-   * IDs of visits.
+   * The visit IDs.
    *
    * @post result
    * @type {string[]}
    */
-  this.a_visit = [];
+  this.a_visit = undefined;
 
   /**
-   * Mode type, one of {@link Wl_Mode_ModeSid} constants.
+   * Keys of booked visits.
+   *
+   * Structured into a two-dimensional array.
+   * 1st dimension - providers; 2nd dimension - visit keys inside a provider.
+   *
+   * @post result
+   * @type {string[][]}
+   */
+  this.a_visit_provider = undefined;
+
+  /**
+   * The mode type. One of the {@link Wl_Mode_ModeSid} constants.
    *
    * @post post
-   * @type {number}
+   * @see Wl_Mode_ModeSid
+   * @type {?number}
    */
-  this.id_mode = 0;
+  this.id_mode = null;
 
   /**
-   * Whether multiple appointments booked in back-to-back mode.
+   * Determines whether multiple appointments have been booked in back-to-back mode.
    *
    * @post post
    * @type {boolean}
@@ -429,7 +299,10 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
   this.is_back_to_back = false;
 
   /**
-   * `true` whether to try to make a test booking and rollback should be applied, `false` - otherwise.
+   * This will be `true` when trying to make a test booking and rollback should be applied.
+   * Otherwise, this will be `false`.
+   *
+   * If the flag is set to `true`, credit card requirement will be ignored during this check.
    *
    * @post post
    * @type {boolean}
@@ -437,39 +310,37 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
   this.is_try = false;
 
   /**
-   * `true` if client is walk-in, otherwise `false`.
+   * If `true`, the client is a walk-in. Otherwise, this will be `false`.
    *
-   * @get get
    * @post get
    * @type {boolean}
    */
   this.is_walk_in = false;
 
   /**
-   * Appointment key.
-   * Specify to reschedule certain appointment.
+   * The appointment key.
+   * Specify this to reschedule a certain appointment.
    *
    * @post get
    * @type {string}
    */
-  this.k_appointment = "0";
+  this.k_appointment = "";
 
   /**
-   * Business key.
+   * The business key.
    *
    * @post get
    * @type {string}
    */
-  this.k_business = "0";
+  this.k_business = "";
 
   /**
    * Location to show available appointment booking schedule.
    *
-   * @get get,result
    * @post get
    * @type {string}
    */
-  this.k_location = "0";
+  this.k_location = "";
 
   /**
    * Unique identifier of the wizard.
@@ -480,13 +351,18 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
   this.s_id = "";
 
   /**
-   * User to get information for.
+   * The user key.
    *
-   * @get get
+   * This field is used if the client books for himself or for the relative.
+   *
+   * This field is incorrect to use for guest booking since in this case the client will be checked as a relative.
+   *
+   * In case of a group booking or a guest booking, the key of the client who is making the booking is set here.
+   *
    * @post get
    * @type {string}
    */
-  this.uid = "0";
+  this.uid = "";
 
   this.changeInit();
 }
@@ -498,5 +374,19 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Finish_FinishMultipleModel);
  */
 Wl_Appointment_Book_Finish_FinishMultipleModel.prototype.config=function()
 {
-  return {"a_field": {"a_answer": {"post": {"post": true}},"a_appointment": {"post": {"result": true}},"a_book_data": {"post": {"post": true}},"a_login_activity_visit": {"post": {"result": true}},"a_paid": {"post": {"post": true}},"a_pay": {"post": {"get": true}},"a_pay_form": {"post": {"post": true}},"a_payment_data": {"post": {"post": true}},"a_purchase_item": {"post": {"post": true}},"a_quiz_response": {"post": {"post": true}},"a_uid": {"get": {"get": true},"post": {"get": true}},"a_user": {"post": {"get": true}},"a_visit": {"post": {"result": true}},"id_mode": {"post": {"post": true}},"is_back_to_back": {"post": {"post": true}},"is_try": {"post": {"post": true}},"is_walk_in": {"get": {"get": true},"post": {"get": true}},"k_appointment": {"post": {"get": true}},"k_business": {"post": {"get": true}},"k_location": {"get": {"get": true,"result": true},"post": {"get": true}},"s_id": {"post": {"post": true}},"uid": {"get": {"get": true},"post": {"get": true}}}};
+  return {"a_field":{"a_answer":{"post":{"post":true}},"a_appointment":{"post":{"result":true}},"a_book_data":{"post":{"post":true}},"a_login_activity_visit":{"post":{"result":true}},"a_notification":{"post":{"post":true}},"a_paid":{"post":{"post":true}},"a_pay":{"post":{"get":true}},"a_pay_form":{"post":{"post":true}},"a_payment_data":{"post":{"post":true}},"a_purchase_item":{"post":{"post":true}},"a_quiz_response":{"post":{"post":true}},"a_uid":{"post":{"get":true}},"a_user":{"post":{"get":true}},"a_visit":{"post":{"result":true}},"a_visit_provider":{"post":{"result":true}},"id_mode":{"post":{"post":true}},"is_back_to_back":{"post":{"post":true}},"is_try":{"post":{"post":true}},"is_walk_in":{"post":{"get":true}},"k_appointment":{"post":{"get":true}},"k_business":{"post":{"get":true}},"k_location":{"post":{"get":true}},"s_id":{"post":{"post":true}},"uid":{"post":{"get":true}}}};
 };
+
+/**
+ * Completes the appointment booking for one or more providers, optionally creating a new client.
+ *
+ * Accepts booking details for one or more providers in {@link Wl_Appointment_Book_Finish_FinishMultipleModel.a_book_data},
+ * processes payment using the selected Purchase Option, creates appointment records, and sends
+ * booking confirmation notifications. A new client account can be created by supplying user
+ * details in {@link Wl_Appointment_Book_Finish_FinishMultipleModel.a_user} when no UID is provided.
+ *
+ * @function
+ * @name Wl_Appointment_Book_Finish_FinishMultipleModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
+ */

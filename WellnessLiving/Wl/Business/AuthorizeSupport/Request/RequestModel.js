@@ -1,5 +1,5 @@
 /**
- * An endpoint that allows a franchisor to enter a franchisee business location.
+ * Cancels request of access to location.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -9,8 +9,7 @@ function Wl_Business_AuthorizeSupport_Request_RequestModel()
   WlSdk_ModelAbstract.apply(this);
 
   /**
-   * If `true`, the user requesting access must obtain approval from the franchisee. Otherwise, this will be `false` if
-   * there's no approval required (authorization is already done).
+   * `true` - support must wait permission from franchisee. `false` - no need to wait; authorisation is already done.
    *
    * @get result
    * @type {boolean}
@@ -18,22 +17,22 @@ function Wl_Business_AuthorizeSupport_Request_RequestModel()
   this.is_pending = undefined;
 
   /**
-   * The location primary key.
+   * Location key.
    *
    * @delete get
    * @get get
    * @type {string}
    */
-  this.k_location = "0";
+  this.k_location = "";
 
   /**
-   * The user's primary key.
+   * User key.
    *
    * @delete get
    * @get get
    * @type {string}
    */
-  this.uid = "0";
+  this.uid = "";
 
   this.changeInit();
 }
@@ -45,5 +44,35 @@ WlSdk_ModelAbstract.extend(Wl_Business_AuthorizeSupport_Request_RequestModel);
  */
 Wl_Business_AuthorizeSupport_Request_RequestModel.prototype.config=function()
 {
-  return {"a_field": {"is_pending": {"get": {"result": true}},"k_location": {"delete": {"get": true},"get": {"get": true}},"uid": {"delete": {"get": true},"get": {"get": true}}}};
+  return {"a_field":{"is_pending":{"get":{"result":true}},"k_location":{"delete":{"get":true},"get":{"get":true}},"uid":{"delete":{"get":true},"get":{"get":true}}}};
 };
+
+/**
+ * Cancels request of access to location.
+ *
+ * Withdraws a support agent's pending request for temporary access to a business location.
+ * Notifies the staff member who would have responded to the request in real time and closes
+ * out the underlying access request.
+ *
+ * @function
+ * @name Wl_Business_AuthorizeSupport_Request_RequestModel.delete
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.delete()
+ */
+
+/**
+ * Requests authorization of support employee to business location.
+ * Makes authorization if it is possible without special permission.
+ *
+ * If the support employee already has access to the franchisor business, or the franchisor
+ * business has open access enabled, authorization is granted immediately and the existing
+ * access window is extended by one day. Otherwise, a request is created and every staff
+ * member with the Manage Business permission on the franchisor business is notified in real
+ * time; the caller receives `is_pending` as `true` until a staff member approves or rejects
+ * the request.
+ *
+ * @function
+ * @name Wl_Business_AuthorizeSupport_Request_RequestModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
+ */

@@ -1,7 +1,5 @@
 /**
- * Point to change an asset occupied by specified visit.
- *
- * This model is generated automatically based on API.
+ * Changes an asset occupied by specified visit.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -16,23 +14,23 @@ function Wl_Resource_Change_ChangeModel()
    * @put post
    * @type {number}
    */
-  this.i_index = undefined;
+  this.i_index = 0;
 
   /**
-   * Primary key in table {@link \RsResourceSql} of asset to be set.
+   * Key of asset to be set.
    *
    * @put post
    * @type {string}
    */
-  this.k_resource = undefined;
+  this.k_resource = "";
 
   /**
-   * Primary key in table {@link \RsVisitSql} of visit.
+   * Key of visit.
    *
    * @put post
    * @type {string}
    */
-  this.k_visit = undefined;
+  this.k_visit = "";
 
   this.changeInit();
 }
@@ -44,5 +42,19 @@ WlSdk_ModelAbstract.extend(Wl_Resource_Change_ChangeModel);
  */
 Wl_Resource_Change_ChangeModel.prototype.config=function()
 {
-  return {"a_field": {"i_index": {"put": {"post": true}},"k_resource": {"put": {"post": true}},"k_visit": {"put": {"post": true}}}};
+  return {"a_field":{"i_index":{"put":{"post":true}},"k_resource":{"put":{"post":true}},"k_visit":{"put":{"post":true}}}};
 };
+
+/**
+ * Changes an asset occupied by specified visit.
+ *
+ * Validates that the specified resource and visit belong to the same business and that the
+ * resource is available for the visit's session, then checks that the current user has
+ * attendance privileges for the class location. When the visit belongs to a block event, the
+ * new asset is applied to all sessions of that event for the same visitor.
+ *
+ * @function
+ * @name Wl_Resource_Change_ChangeModel.put
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.put()
+ */

@@ -1,5 +1,5 @@
 /**
- * Adds a relative during the booking process.
+ * Checks if user can book specified session.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -7,6 +7,20 @@
 function Wl_Book_Process_Relation_RelationModel()
 {
   WlSdk_ModelAbstract.apply(this);
+
+  /**
+   * @inheritDoc
+   */
+  this._s_key = "dtu_date,k_business,k_class_period,uid_from";
+
+  /**
+   * List of check that must be skipped.
+   * Each element must be a member of {@link Wl_Book_Process_ProcessCheckSid}.
+   *
+   * @get get
+   * @type {number[]}
+   */
+  this.a_check_ignore = undefined;
 
   /**
    * The date/time of the session to check for booking availability.
@@ -44,13 +58,24 @@ function Wl_Book_Process_Relation_RelationModel()
   this.i_year = null;
 
   /**
-   * The relation type.
-   * One of the {@link Wl_Family_Relation_RelationSid} constants.
+   * The mode type.
+   * One of the {@link Wl_Mode_ModeSid} constants.
    *
    * @post post
-   * @type {number}
+   * @see Wl_Mode_ModeSid
+   * @type {?number}
    */
-  this.id_relation = 0;
+  this.id_mode = null;
+
+  /**
+   * The relation type.
+   * One of the {@link RsFamilyRelationSid} constants.
+   *
+   * @post post
+   * @see RsFamilyRelationSid
+   * @type {?number}
+   */
+  this.id_relation = null;
 
   /**
    * Checking whether the client has a credit card (if configured in the business) will be skipped if this flag is set to `false`.
@@ -64,7 +89,7 @@ function Wl_Book_Process_Relation_RelationModel()
   this.is_credit_card_check = true;
 
   /**
-   * `true` - the new relative uses the email from <var>uid_from</var>.
+   * `true` - the new relative uses the email from `uid_from`.
    *
    * `false` - the new relative has their own email.
    *
@@ -74,9 +99,9 @@ function Wl_Book_Process_Relation_RelationModel()
   this.is_mail_inherit = false;
 
   /**
-   * `true` - the new relative pays for themself.
+   * `true` - the new relative pays for themselves.
    *
-   * `false` - <var>uid_from</var> pays for the new relative.
+   * `false` - `uid_from` pays for the new relative.
    *
    * @post post
    * @type {boolean}
@@ -84,13 +109,13 @@ function Wl_Book_Process_Relation_RelationModel()
   this.is_pay_self = false;
 
   /**
-   * The business where <var>uid_from</var> creates the new relative.
+   * The business where `uid_from` creates the new relative.
    *
    * @get get
    * @post get
    * @type {string}
    */
-  this.k_business = "0";
+  this.k_business = "";
 
   /**
    * The key of the session to check for booking availability.
@@ -98,7 +123,7 @@ function Wl_Book_Process_Relation_RelationModel()
    * @get get
    * @type {string}
    */
-  this.k_class_period = "0";
+  this.k_class_period = "";
 
   /**
    * The new relative's email.
@@ -147,7 +172,7 @@ function Wl_Book_Process_Relation_RelationModel()
    * @post get
    * @type {string}
    */
-  this.uid_from = "0";
+  this.uid_from = "";
 
   this.changeInit();
 }
@@ -159,5 +184,42 @@ WlSdk_ModelAbstract.extend(Wl_Book_Process_Relation_RelationModel);
  */
 Wl_Book_Process_Relation_RelationModel.prototype.config=function()
 {
-  return {"a_field": {"dtu_date": {"get": {"get": true}},"i_day": {"post": {"post": true}},"i_month": {"post": {"post": true}},"i_year": {"post": {"post": true}},"id_relation": {"post": {"post": true}},"is_credit_card_check": {"get": {"get": true}},"is_mail_inherit": {"post": {"post": true}},"is_pay_self": {"post": {"post": true}},"k_business": {"get": {"get": true},"post": {"get": true}},"k_class_period": {"get": {"get": true}},"text_mail": {"post": {"post": true}},"text_name_first": {"post": {"post": true}},"text_name_last": {"post": {"post": true}},"uid_create": {"post": {"result": true}},"uid_existed": {"post": {"post": true}},"uid_from": {"get": {"get": true},"post": {"get": true}}}};
+  return {"a_field":{"a_check_ignore":{"get":{"get":true}},"dtu_date":{"get":{"get":true}},"i_day":{"post":{"post":true}},"i_month":{"post":{"post":true}},"i_year":{"post":{"post":true}},"id_mode":{"post":{"post":true}},"id_relation":{"post":{"post":true}},"is_credit_card_check":{"get":{"get":true}},"is_mail_inherit":{"post":{"post":true}},"is_pay_self":{"post":{"post":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_class_period":{"get":{"get":true}},"text_mail":{"post":{"post":true}},"text_name_first":{"post":{"post":true}},"text_name_last":{"post":{"post":true}},"uid_create":{"post":{"result":true}},"uid_existed":{"post":{"post":true}},"uid_from":{"get":{"get":true},"post":{"get":true}}}};
 };
+
+/**
+ * @function
+ * @name Wl_Book_Process_Relation_RelationModel.instanceGet
+ * @param {string} dtu_date The date/time of the session to check for booking availability.
+ * @param {string} k_business The business where `uid_from` creates the new relative.
+ * @param {string} k_class_period The key of the session to check for booking availability.
+ * @param {string} uid_from The user who's adding the new relative.
+ * @returns {Wl_Book_Process_Relation_RelationModel}
+ * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Checks if user can book specified session.
+ *
+ * Validates the date, business, class period, and user, verifies the session is not already booked, then
+ * runs the full booking eligibility check (credit card, waiver, age, overlap, outstanding balance) and throws
+ * a descriptive user-facing error if any requirement is not met.
+ *
+ * @function
+ * @name Wl_Book_Process_Relation_RelationModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
+ */
+
+/**
+ * Added new relative.
+ *
+ * Creates a new family member profile for the specified business and links it as a relative of `uid_from`,
+ * applying birthday validation, email-inheritance rules, and payment responsibility settings. Returns the UID
+ * of the newly created user in `uid_create`.
+ *
+ * @function
+ * @name Wl_Book_Process_Relation_RelationModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
+ */

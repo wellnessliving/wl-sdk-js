@@ -1,7 +1,5 @@
 /**
- * Data about the user's family.
- *
- * This model is generated automatically based on API.
+ * Deletes family relation between 2 users.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -17,47 +15,29 @@ function Wl_Family_Relation_RelationModel()
 
   /**
    * @typedef {{}} Wl_Family_Relation_RelationModel_a_new
-   * @property {number} id_family_relation Type of family relation. One of {@link Wl_Family_Relation_RelationSid} constants.
+   * @property {?number} id_family_relation The relationship type. One of the {@link RsFamilyRelationSid} constants.
    * @property {string} uid The related user's key.
    */
 
   /**
-   * The new relative to be added to user specified with {@link Wl_Family_Relation_RelationModel.uid}:
-   * <dl>
-   *   <dt>int <var>id_family_relation</var></dt>
-   *   <dd>Type of family relation. One of {@link Wl_Family_Relation_RelationSid} constants.</dd>
-   *   <dt>string <var>uid</var></dt>
-   *   <dd>The related user's key.</dd>
-   * </dl>
+   * The new relationship to be added to user, specified with {@link Wl_Family_Relation_RelationModel.uid}:
    *
    * @post post
    * @type {Wl_Family_Relation_RelationModel_a_new}
    */
-  this.a_new = [];
+  this.a_new = undefined;
 
   /**
    * @typedef {{}} Wl_Family_Relation_RelationModel_a_relation
-   * @property {number} id_family_relation Type of family relation. One of {@link Wl_Family_Relation_RelationSid} constants.
-   * @property {number} id_family_relation_reverse The type of reciprocated relationship. One of {@link Wl_Family_Relation_RelationSid} constants.
+   * @property {?number} id_family_relation The relationship type. One of the {@link RsFamilyRelationSid} constants.
+   * @property {?number} id_family_relation_reverse The type of reciprocated relationship. One of the {@link RsFamilyRelationSid} constants.
    * @property {string} text_name The name of the relation.
    * @property {string} text_name_first The first name of the relation.
    * @property {string} uid The key of the related user.
    */
 
   /**
-   * Information about the user's family relations. Every element has the following fields:
-   * <dl>
-   *   <dt>int <var>id_family_relation</var></dt>
-   *   <dd>Type of family relation. One of {@link Wl_Family_Relation_RelationSid} constants.</dd>
-   *   <dt>int <var>id_family_relation_reverse</var></dt>
-   *   <dd>The type of reciprocated relationship. One of {@link Wl_Family_Relation_RelationSid} constants.</dd>
-   *   <dt>string <var>text_name</var></dt>
-   *   <dd>The name of the relation.</dd>
-   *   <dt>string <var>text_name_first</var></dt>
-   *   <dd>The first name of the relation.</dd>
-   *   <dt>string <var>uid</var></dt>
-   *   <dd>The key of the related user.</dd>
-   * </dl>
+   * Information about the user's relationships. Every element has the following fields:
    *
    * @delete result
    * @get result
@@ -67,6 +47,29 @@ function Wl_Family_Relation_RelationModel()
   this.a_relation = undefined;
 
   /**
+   * ID of the user behavior flow.
+   * One of {@link Wl_User_Tracking_FlowSid} constants.
+   *
+   * @delete get
+   * @get get
+   * @post get
+   * @see Wl_User_Tracking_FlowSid
+   * @type {number}
+   */
+  this.id_flow = 0;
+
+  /**
+   * ID of source mode.
+   * One of {@link Wl_Mode_ModeSid} constants.
+   *
+   * @delete post
+   * @post post
+   * @see Wl_Mode_ModeSid
+   * @type {?number}
+   */
+  this.id_mode = null;
+
+  /**
    * The business key.
    *
    * @delete get
@@ -74,17 +77,17 @@ function Wl_Family_Relation_RelationModel()
    * @post get
    * @type {string}
    */
-  this.k_business = undefined;
+  this.k_business = "";
 
   /**
-   * The key of the user whose relatives we will work with.
+   * The key of the user whose relationships are being assessed.
    *
    * @delete get
    * @get get
    * @post get
    * @type {string}
    */
-  this.uid = "0";
+  this.uid = "";
 
   /**
    * The key of the related user who {@link Wl_Family_Relation_RelationModel.uid} must be removed.
@@ -92,7 +95,7 @@ function Wl_Family_Relation_RelationModel()
    * @delete get
    * @type {string}
    */
-  this.uid_delete = "0";
+  this.uid_delete = "";
 
   this.changeInit();
 }
@@ -104,14 +107,51 @@ WlSdk_ModelAbstract.extend(Wl_Family_Relation_RelationModel);
  */
 Wl_Family_Relation_RelationModel.prototype.config=function()
 {
-  return {"a_field": {"a_new": {"post": {"post": true}},"a_relation": {"delete": {"result": true},"get": {"result": true},"post": {"result": true}},"k_business": {"delete": {"get": true},"get": {"get": true},"post": {"get": true}},"uid": {"delete": {"get": true},"get": {"get": true},"post": {"get": true}},"uid_delete": {"delete": {"get": true}}}};
+  return {"a_field":{"a_new":{"post":{"post":true}},"a_relation":{"delete":{"result":true},"get":{"result":true},"post":{"result":true}},"id_flow":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"id_mode":{"delete":{"post":true},"post":{"post":true}},"k_business":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"uid":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"uid_delete":{"delete":{"get":true}}}};
 };
 
 /**
  * @function
  * @name Wl_Family_Relation_RelationModel.instanceGet
- * @param {string} uid The key of the user whose relatives we will work with.
+ * @param {string} uid The key of the user whose relationships are being assessed.
  * @param {string} k_business The business key.
  * @returns {Wl_Family_Relation_RelationModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Deletes family relation between 2 users.
+ *
+ * Removes the relationship between the user identified by `uid` and the user identified by `uid_delete`
+ * within the given business, then returns the updated list of relationships for `uid`.
+ *
+ * @function
+ * @name Wl_Family_Relation_RelationModel.delete
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.delete()
+ */
+
+/**
+ * Gets relative list.
+ *
+ * Returns the list of all family relationships for the specified user within the given business, including
+ * relationship type, reverse relationship type, name, and photo information for each related user.
+ *
+ * @function
+ * @name Wl_Family_Relation_RelationModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
+ */
+
+/**
+ * Adds to user {@link Wl_Family_Relation_RelationModel.uid}
+ * relative {@link Wl_Family_Relation_RelationModel.a_new}.
+ *
+ * Creates a bidirectional family relationship between the user identified by `uid` and the user specified in
+ * `a_new`, then returns the updated list of relationships for `uid`.
+ *
+ * @function
+ * @name Wl_Family_Relation_RelationModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
  */

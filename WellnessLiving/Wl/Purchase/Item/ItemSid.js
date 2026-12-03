@@ -1,5 +1,7 @@
 /**
- * Class to work with gender string identifiers.
+ * A list of purchase types.
+ *
+ * Last used ID: 25.
  */
 function Wl_Purchase_Item_ItemSid()
 {
@@ -27,7 +29,12 @@ Wl_Purchase_Item_ItemSid.ACCOUNT_BUSINESS = 11;
  *
  * This purchase can only be created in POS.
  *
- * @see Wl_Purchase_Item_ItemSid.SERVICE
+ * Key of appointment.
+ *
+ *
+ *
+ * A purchased item that is created during the online booking process {@link RsPurchaseItemSid.SERVICE}.
+ *
  * @type {number}
  */
 Wl_Purchase_Item_ItemSid.APPOINTMENT = 8;
@@ -45,8 +52,10 @@ Wl_Purchase_Item_ItemSid.APPOINTMENT_DEPOSIT = 18;
 /**
  * Tips for the appointment.
  *
- * @see RsPurchaseItemAppointment Purchase item manager class.
- * @see RsPurchaseItemSid::SERVICE A purchased item that is created during the online booking process.
+ *
+ *
+ * A purchased item that is created during the online booking process {@link RsPurchaseItemSid.SERVICE}.
+ *
  * @type {number}
  */
 Wl_Purchase_Item_ItemSid.APPOINTMENT_TIP = 22;
@@ -67,11 +76,25 @@ Wl_Purchase_Item_ItemSid.BUSINESS_EXPENSE = 16;
 Wl_Purchase_Item_ItemSid.BUSINESS_SKIP = 17;
 
 /**
+ * Business subscription payment.
+ *
+ * @type {number}
+ */
+Wl_Purchase_Item_ItemSid.BUSINESS_SUBSCRIPTION = 23;
+
+/**
  * Single classes.
  *
  * @type {number}
  */
 Wl_Purchase_Item_ItemSid.CLASS_PERIOD = 2;
+
+/**
+ * Collectors payments
+ *
+ * @type {number}
+ */
+Wl_Purchase_Item_ItemSid.COLLECTOR_DEBT = 24;
 
 /**
  * Arbitrary money withdrawal with comment.
@@ -88,7 +111,7 @@ Wl_Purchase_Item_ItemSid.COMMENT = 13;
 Wl_Purchase_Item_ItemSid.COUPON = 10;
 
 /**
- * Events and enrollments. Client can not book only one class, he needs to to book the whole enrollment.
+ * Events and enrollments. Client can not book only one class, he needs to book the whole enrollment.
  *
  * @type {number}
  */
@@ -123,8 +146,6 @@ Wl_Purchase_Item_ItemSid.INSTALLMENT = 14;
 /**
  * Recurrent payments.
  *
- * <tt>k_id</tt> is ID of a purchased promotion (<tt>k_login_promotion</tt>).
- *
  * @type {number}
  */
 Wl_Purchase_Item_ItemSid.MEMBERSHIP = 3;
@@ -142,6 +163,13 @@ Wl_Purchase_Item_ItemSid.PRODUCT = 9;
  * @type {number}
  */
 Wl_Purchase_Item_ItemSid.PROMOTION = 1;
+
+/**
+ * Early cancellation fee for a memberships.
+ *
+ * @type {number}
+ */
+Wl_Purchase_Item_ItemSid.PROMOTION_CANCEL_FEE = 25;
 
 /**
  * A purchase to renew a promotion.
@@ -169,7 +197,43 @@ Wl_Purchase_Item_ItemSid.RESOURCE_DEPOSIT = 20;
  *
  * This purchase item is created during the online booking process.
  *
- * @see Wl_Purchase_Item_ItemSid.APPOINTMENT
+ *
+ *
+ * Purchase that is created when a staff adds payment for an appointment at POS {@link RsPurchaseItemSid.APPOINTMENT}.
+ *
  * @type {number}
  */
 Wl_Purchase_Item_ItemSid.SERVICE = 6;
+
+/**
+ * Ticket purchase item.
+ *
+ * @type {number}
+ */
+Wl_Purchase_Item_ItemSid.TICKET = 29;
+
+/**
+ * Tuition purchase item.
+ * Used when client purchases tuition for an event list.
+ *
+ * @type {number}
+ */
+Wl_Purchase_Item_ItemSid.TUITION = 26;
+
+/**
+ * Tuition fee purchase item.
+ * Used when client purchases tuition for an event list.
+ *
+ * @type {number}
+ */
+Wl_Purchase_Item_ItemSid.TUITION_FEE = 27;
+
+/**
+ * Tuition prorate purchase item.
+ *
+ * Represents the amount due right now for a tuition purchase (the part not deferred to the
+ * installment plan).
+ *
+ * @type {number}
+ */
+Wl_Purchase_Item_ItemSid.TUITION_PRORATE = 28;

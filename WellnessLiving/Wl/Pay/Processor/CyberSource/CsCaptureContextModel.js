@@ -1,7 +1,5 @@
 /**
- * Generate a capture context data and key ID to encrypt the card number in the follow-on Tokenize Card request.
- *
- * This model is generated automatically based on API.
+ * Generates a capture context for `CyberSource` Flex Microform.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -25,6 +23,16 @@ function Wl_Pay_Processor_CyberSource_CsCaptureContextModel()
    * @type {string}
    */
   this.k_business_merchant = "";
+
+  /**
+   * Microform Integration JavaScript library integrity property value.
+   *
+   * `null` until generated.
+   *
+   * @post result
+   * @type {?string}
+   */
+  this.s_client_library_integrity = null;
 
   /**
    * Contents of the key.
@@ -66,5 +74,17 @@ WlSdk_ModelAbstract.extend(Wl_Pay_Processor_CyberSource_CsCaptureContextModel);
  */
 Wl_Pay_Processor_CyberSource_CsCaptureContextModel.prototype.config=function()
 {
-  return {"a_field": {"k_business": {"post": {"post": true}},"k_business_merchant": {"post": {"post": true}},"s_key": {"post": {"result": true}},"s_key_id": {"post": {"result": true}},"url_client_library": {"post": {"result": true}}}};
+  return {"a_field":{"k_business":{"post":{"post":true}},"k_business_merchant":{"post":{"post":true}},"s_client_library_integrity":{"post":{"result":true}},"s_key":{"post":{"result":true}},"s_key_id":{"post":{"result":true}},"url_client_library":{"post":{"result":true}}}};
 };
+
+/**
+ * Generates a capture context for `CyberSource` Flex Microform.
+ *
+ * Returns a capture context and key ID that the client uses to encrypt the card number before
+ * sending it in the follow-on Tokenize Card request.
+ *
+ * @function
+ * @name Wl_Pay_Processor_CyberSource_CsCaptureContextModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
+ */

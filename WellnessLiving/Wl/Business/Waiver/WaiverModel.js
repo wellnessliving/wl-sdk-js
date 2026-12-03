@@ -1,7 +1,5 @@
 /**
- * Information about business waiver.
- *
- * This model is generated automatically based on API.
+ * Returns the business waiver text rendered as HTML with user-specific variables substituted.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -59,6 +57,16 @@ function Wl_Business_Waiver_WaiverModel()
    */
   this.uid = "";
 
+  /**
+   * URL to the waiver page.
+   *
+   * This page is only available to logged-in clients.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.url_waiver = undefined;
+
   this.changeInit();
 }
 
@@ -69,7 +77,7 @@ WlSdk_ModelAbstract.extend(Wl_Business_Waiver_WaiverModel);
  */
 Wl_Business_Waiver_WaiverModel.prototype.config=function()
 {
-  return {"a_field": {"has_waiver": {"get": {"result": true}},"html_waiver": {"get": {"result": true}},"k_business": {"get": {"get": true}},"text_fullname": {"get": {"get": true}},"uid": {"get": {"get": true}}}};
+  return {"a_field":{"has_waiver":{"get":{"result":true}},"html_waiver":{"get":{"result":true}},"k_business":{"get":{"get":true}},"text_fullname":{"get":{"get":true}},"uid":{"get":{"get":true}},"url_waiver":{"get":{"result":true}}}};
 };
 
 /**
@@ -80,4 +88,17 @@ Wl_Business_Waiver_WaiverModel.prototype.config=function()
  * @param {string} text_fullname Full username. Used as a variable in a contract. It may be set if user does not exist.
  * @returns {Wl_Business_Waiver_WaiverModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Returns the business waiver text rendered as HTML with user-specific variables substituted.
+ *
+ * Used to display the waiver agreement to a client before they complete a purchase or check in.
+ * Renders the waiver template with the client's name filled in. If the business has no waiver
+ * configured, `has_waiver` is `false` and the waiver modal should not be shown.
+ *
+ * @function
+ * @name Wl_Business_Waiver_WaiverModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

@@ -1,7 +1,5 @@
 /**
- * Information of application.
- *
- * This model is generated automatically based on API.
+ * Gets information of application.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -30,6 +28,14 @@ function Core_Spa_Application_SpaApplicationModel()
    * @type {boolean}
    */
   this.is_facebook = undefined;
+
+  /**
+   * `true` - enable for this application sign in with Facebook for Android; `false` - disable.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_facebook_android = undefined;
 
   /**
    * `true` - enable for this application sign in with Google; `false` - disable.
@@ -113,7 +119,7 @@ WlSdk_ModelAbstract.extend(Core_Spa_Application_SpaApplicationModel);
  */
 Core_Spa_Application_SpaApplicationModel.prototype.config=function()
 {
-  return {"a_field": {"is_apple": {"get": {"result": true}},"is_facebook": {"get": {"result": true}},"is_google": {"get": {"result": true}},"is_microsoft": {"get": {"result": true}},"is_register_deny": {"get": {"result": true}},"is_social": {"get": {"result": true}},"is_tjx": {"get": {"result": true}},"s_application": {"get": {"get": true}},"text_tjx_button_name": {"get": {"result": true}},"url_facebook": {"get": {"result": true}},"url_tjx": {"get": {"result": true}}}};
+  return {"a_field":{"is_apple":{"get":{"result":true}},"is_facebook":{"get":{"result":true}},"is_facebook_android":{"get":{"result":true}},"is_google":{"get":{"result":true}},"is_microsoft":{"get":{"result":true}},"is_register_deny":{"get":{"result":true}},"is_social":{"get":{"result":true}},"is_tjx":{"get":{"result":true}},"s_application":{"get":{"get":true}},"text_tjx_button_name":{"get":{"result":true}},"url_facebook":{"get":{"result":true}},"url_tjx":{"get":{"result":true}}}};
 };
 
 /**
@@ -122,4 +128,17 @@ Core_Spa_Application_SpaApplicationModel.prototype.config=function()
  * @param {string} s_application Unique ID of application.
  * @returns {Core_Spa_Application_SpaApplicationModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Gets information of application.
+ *
+ * Returns which sign-in methods (Apple, Facebook, Google, Microsoft, TJX) are enabled for the
+ * application, along with the social sign-in and registration restrictions and the
+ * corresponding authorization links.
+ *
+ * @function
+ * @name Core_Spa_Application_SpaApplicationModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

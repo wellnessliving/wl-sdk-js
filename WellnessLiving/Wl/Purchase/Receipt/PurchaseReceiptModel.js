@@ -1,7 +1,5 @@
 /**
- * An endpoint that returns receipt data of certain purchase.
- *
- * This model is generated automatically based on API.
+ * Gets purchase information.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -19,26 +17,6 @@ function Wl_Purchase_Receipt_PurchaseReceiptModel()
 
   /**
    * Information about the account balance for a user's account after payment for the purchase. Every element has the following keys:
-   * <dl>
-   *   <dt>
-   *     string <var>m_amount</var>
-   *   </dt>
-   *   <dd>
-   *     The account balance on the user's account.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_currency</var>
-   *   </dt>
-   *   <dd>
-   *     The currency of the amount.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_method</var>
-   *   </dt>
-   *   <dd>
-   *     The payment method title.
-   *   </dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Purchase_Receipt_PurchaseReceiptModel_a_account_rest}
@@ -52,35 +30,10 @@ function Wl_Purchase_Receipt_PurchaseReceiptModel()
    * @property {boolean} is_empty This will be `true` if the image is empty. Otherwise, this will be `false`.
    * @property {string} text_url The URL of the image.
    */
+
   /**
    * @typedef {{}} Wl_Purchase_Receipt_PurchaseReceiptModel_a_business
    * @property {Wl_Purchase_Receipt_PurchaseReceiptModel_a_business_a_logo} a_logo The business logo.
-   * <dl>
-   *   <dt>
-   *     int <tt>i_height</tt>
-   *   </dt>
-   *   <dd>
-   *     The image height.
-   *   </dd>
-   *   <dt>
-   *     int <tt>i_width</tt>
-   *   </dt>
-   *   <dd>
-   *     The image width.
-   *   </dd>
-   *   <dt>
-   *     bool <tt>is_empty</tt>
-   *   </dt>
-   *   <dd>
-   *     This will be `true` if the image is empty. Otherwise, this will be `false`.
-   *   </dd>
-   *   <dt>
-   *     string <tt>text_url</tt>
-   *   </dt>
-   *   <dd>
-   *     The URL of the image.
-   *   </dd>
-   * </dl>
    * @property {string} text_address The business's address.
    * @property {string} text_mail The business's email address.
    * @property {string} text_phone The business's phone number.
@@ -89,64 +42,6 @@ function Wl_Purchase_Receipt_PurchaseReceiptModel()
 
   /**
    * Information about the business.
-   * <dl>
-   *   <dt>
-   *     array <var>a_logo</var>
-   *   </dt>
-   *   <dd>
-   *     The business logo.
-   *     <dl>
-   *       <dt>
-   *         int <var>i_height</var>
-   *       </dt>
-   *       <dd>
-   *         The image height.
-   *       </dd>
-   *       <dt>
-   *         int <var>i_width</var>
-   *       </dt>
-   *       <dd>
-   *         The image width.
-   *       </dd>
-   *       <dt>
-   *         bool <var>is_empty</var>
-   *       </dt>
-   *       <dd>
-   *         This will be `true` if the image is empty. Otherwise, this will be `false`.
-   *       </dd>
-   *       <dt>
-   *         string <var>text_url</var>
-   *       </dt>
-   *       <dd>
-   *         The URL of the image.
-   *       </dd>
-   *     </dl>
-   *   </dd>
-   *   <dt>
-   *     string <var>text_address</var>
-   *   </dt>
-   *   <dd>
-   *     The business's address.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_mail</var>
-   *   </dt>
-   *   <dd>
-   *     The business's email address.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_phone</var>
-   *   </dt>
-   *   <dd>
-   *     The business's phone number.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_title</var>
-   *   </dt>
-   *   <dd>
-   *     The business name.
-   *   </dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Purchase_Receipt_PurchaseReceiptModel_a_business}
@@ -162,26 +57,6 @@ function Wl_Purchase_Receipt_PurchaseReceiptModel()
 
   /**
    * Payment transaction information. Every element has the following keys:
-   * <dl>
-   *   <dt>
-   *     string <var>text_card_number</var>
-   *   </dt>
-   *   <dd>
-   *     The card or account number.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_card_system</var>
-   *   </dt>
-   *   <dd>
-   *     The card system name from {@link ACardSystemSid}.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_title</var>
-   *   </dt>
-   *   <dd>
-   *     The payment account title. This will be 'Account number' for ACH, 'Card' for all other cases.
-   *   </dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Purchase_Receipt_PurchaseReceiptModel_a_card}
@@ -198,32 +73,6 @@ function Wl_Purchase_Receipt_PurchaseReceiptModel()
 
   /**
    * Information about the customer.
-   * <dl>
-   *   <dt>
-   *     string <var>text_address</var>
-   *   </dt>
-   *   <dd>
-   *     The customer's address.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_mail</var>
-   *   </dt>
-   *   <dd>
-   *     The customer's email address.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_name</var>
-   *   </dt>
-   *   <dd>
-   *     The customer's name.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_phone</var>
-   *   </dt>
-   *   <dd>
-   *     The customer's phone number.
-   *   </dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Purchase_Receipt_PurchaseReceiptModel_a_customer}
@@ -239,31 +88,27 @@ function Wl_Purchase_Receipt_PurchaseReceiptModel()
 
   /**
    * A list of payment methods for the current purchase. Every element has the following keys:
-   * <dl>
-   *   <dt>
-   *     string <var>m_amount</var>
-   *   </dt>
-   *   <dd>
-   *     The amount of the payment.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_currency</var>
-   *   </dt>
-   *   <dd>
-   *     The currency of the amount.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_pay_method</var>
-   *   </dt>
-   *   <dd>
-   *     The payment method title.
-   *   </dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Purchase_Receipt_PurchaseReceiptModel_a_pay_method}
    */
   this.a_pay_method = undefined;
+
+  /**
+   * @typedef {{}} Wl_Purchase_Receipt_PurchaseReceiptModel_a_payor
+   * @property {string} text_address The payor's address.
+   * @property {string} text_mail The payor's email address.
+   * @property {string} text_name The payor's name.
+   * @property {string} text_phone The payor's phone number.
+   */
+
+  /**
+   * Information about the payor (money owner) of the purchase. Empty when the money owner is the client.
+   *
+   * @get result
+   * @type {Wl_Purchase_Receipt_PurchaseReceiptModel_a_payor}
+   */
+  this.a_payor = undefined;
 
   /**
    * @typedef {{}} Wl_Purchase_Receipt_PurchaseReceiptModel_a_price
@@ -279,56 +124,6 @@ function Wl_Purchase_Receipt_PurchaseReceiptModel()
 
   /**
    * Complete information about price information for the purchase.
-   * <dl>
-   *   <dt>
-   *     string <var>m_discount</var>
-   *   </dt>
-   *   <dd>
-   *     The discount amount.
-   *   </dd>
-   *   <dt>
-   *     string <var>m_discount_code</var>
-   *   </dt>
-   *   <dd>
-   *     The discount amount for a discount code.
-   *   </dd>
-   *   <dt>
-   *     string <var>m_sum</var>
-   *   </dt>
-   *   <dd>
-   *     The subtotal amount (the sum of the prices).
-   *   </dd>
-   *   <dt>
-   *     string <var>m_tax</var>
-   *   </dt>
-   *   <dd>
-   *     The amount of taxes.
-   *   </dd>
-   *   <dt>
-   *     string <var>m_tip</var>
-   *   </dt>
-   *   <dd>
-   *     The amount of tips.
-   *   </dd>
-   *   <dt>
-   *     string <var>m_total</var>
-   *   </dt>
-   *   <dd>
-   *     The total amount.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_currency</var>
-   *   </dt>
-   *   <dd>
-   *     The currency of the purchase.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_discount_code</var>
-   *   </dt>
-   *   <dd>
-   *     The discount code applied to the purchase.
-   *   </dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Purchase_Receipt_PurchaseReceiptModel_a_price}
@@ -336,148 +131,75 @@ function Wl_Purchase_Receipt_PurchaseReceiptModel()
   this.a_price = undefined;
 
   /**
+   * @typedef {{}} Wl_Purchase_Receipt_PurchaseReceiptModel_a_purchase_detail_a_ticket_event
+   * @property {string} k_class The key of the instance of the event.
+   * @property {string} text_event_title The title of the event.
+   * @property {string} url_download The URL to download the PDF file with all the tickets of the event. The file works without a login.
+   * @property {string} url_phone The image of a QR code, as a `data:` URI of a PNG file. A phone that scans the code adds all the tickets of the event to its own wallet: Apple Wallet on an `iPhone`, Google Wallet on any other device. It is empty while one of the wallets is not set up, because a phone of the wallet that is off would get an error.
+   * @property {string} url_print The URL of the page to print all the tickets of the event. The page works without a login.
+   * @property {string} url_wallet_apple The link that adds all the tickets of the event to Apple Wallet at once. It is empty if Apple Wallet is not set up.
+   * @property {string} url_wallet_google The link that adds all the tickets of the event to Google Wallet at once. It is empty if Google Wallet is not set up.
+   */
+
+  /**
+   * @typedef {{}} Wl_Purchase_Receipt_PurchaseReceiptModel_a_purchase_detail
+   * @property {Wl_Purchase_Receipt_PurchaseReceiptModel_a_purchase_detail_a_ticket_event} a_ticket_event The tickets of the purchase grouped by the event: one element for every instance of an event that has a valid ticket in the purchase, in the order of its first ticket. A ticket that is voided or refunded is not in the links of the wallets and not in the PDF file, the page for print shows it as void, and an event whose tickets are all void is not given. Empty if the purchase has no valid tickets. Every element has the following keys:
+   */
+
+  /**
+   * The details of the purchase that belong to the whole purchase and not to one purchase item. The links work
+   * without a login and do not expire, but the receipt is given to a guest only while
+   * {@link Wl_Purchase_Receipt_PurchaseReceiptModel.text_token} is valid, so a client keeps the links it got. Has the following keys:
+   *
+   * @get result
+   * @type {Wl_Purchase_Receipt_PurchaseReceiptModel_a_purchase_detail}
+   */
+  this.a_purchase_detail = undefined;
+
+  /**
    * @typedef {{}} Wl_Purchase_Receipt_PurchaseReceiptModel_a_purchase_item_a_logo
    * @property {number} i_height The image height.
    * @property {number} i_width The image width.
    * @property {boolean} is_empty Determines whether the image is empty.
-   * @property {string} text_url The URL of the image.
+   * @property {string} text_url he URL of the image.
    */
+
+  /**
+   * @typedef {{}} Wl_Purchase_Receipt_PurchaseReceiptModel_a_purchase_item_a_ticket_info
+   * @property {string} k_class The key of the instance of the event the ticket is for. It is the same as `k_class` of `a_ticket_event` in {@link Wl_Purchase_Receipt_PurchaseReceiptModel.a_purchase_detail}, so the ticket matches the links of its event. The instances of one event have the same ticket types, so this key tells the tickets of two instances apart.
+   * @property {string} text_event_title The title of the event the ticket is for.
+   * @property {string} text_number The number of the ticket.
+   * @property {string} text_ticket_title The title of the ticket type.
+   * @property {string} url_download The URL to download the PDF file with this ticket. The file works without a login. It does not expire with {@link Wl_Purchase_Receipt_PurchaseReceiptModel.text_token}.
+   * @property {string} url_print The URL of the page to print the ticket. The page works without a login.
+   */
+
   /**
    * @typedef {{}} Wl_Purchase_Receipt_PurchaseReceiptModel_a_purchase_item
    * @property {Wl_Purchase_Receipt_PurchaseReceiptModel_a_purchase_item_a_logo} a_logo The purchase item logo.
-   * <dl>
-   *   <dt>
-   *     int <tt>i_height</tt>
-   *   </dt>
-   *   <dd>
-   *     The image height.
-   *   </dd>
-   *   <dt>
-   *     int <tt>i_width</tt>
-   *   </dt>
-   *   <dd>
-   *     The image width.
-   *   </dd>
-   *   <dt>
-   *     bool <tt>is_empty</tt>
-   *   </dt>
-   *   <dd>
-   *     Determines whether the image is empty.
-   *   </dd>
-   *   <dt>
-   *     string <tt>text_url</tt>
-   *   </dt>
-   *   <dd>
-   *     The URL of the image.
-   *   </dd>
-   * </dl>
+   * @property {Wl_Purchase_Receipt_PurchaseReceiptModel_a_purchase_item_a_ticket_info} a_ticket_info The ticket of the purchase item. Only available if the purchase item is a ticket: one purchase item is one ticket. Empty if the purchase item has no ticket. Has the following keys:
+   * @property {string[]} a_visit List of visit keys. Only available if the purchase item is a class period, enrollment, enrollment deposit, enrollment discount, or a ticket (a visit for every session of the event that the ticket is for). Each element is a string visit key.
+   * @property {{}} a_visit_secret The temporary secrets of the visits of `a_visit`, by the key of the visit. Only available if the purchase item is a ticket. A client passes the secret of a visit as {@link Wl_Visit_VisitStatusModel.s_status_secret}, and gets the status of that visit without a login: the buyer of a ticket may be a guest who has only the token of the receipt. The secret expires in one hour after the receipt is read.
    * @property {number} i_count The number of items in the purchase.
+   * @property {number} id_program Program ID. One of {@link RsProgramSid} constants. Only applies to promotions. `null` if the purchase item is not a promotion.
+   * @property {number} id_purchase_item Purchase item ID. One of {@link RsPurchaseItemSid} constants.
+   * @property {?number} id_sale Sale ID. One of {@link RsSaleSid} constants.
+   * @property {string} k_id The identifier of the item.
    * @property {string} k_purchase_item The key of the purchase item.
+   * @property {string} k_shop_product Product key. Set only if `id_purchase_item`is {@link RsPurchaseItemSid}.
    * @property {string} m_price The price of the single item.
    * @property {string} m_price_total The price of all items.
    * @property {string} text_category The type of the item (for example, a pass or membership).
    * @property {string} text_currency The currency of the price.
+   * @property {string} text_description The description of the purchase item.
    * @property {string} text_info Additional information about the purchase item.
    * @property {string} text_title The name of the purchase item.
-   * @property {string} text_description The description of the purchase item.
+   * @property {string} url_print The URL to print. Only available if the purchase item is a coupon (gift card) or a ticket. For a ticket it is the page to print all the tickets of the purchase item, one ticket on a page. It is empty if the purchase item has no tickets.
+   * @property {string} url_ticket_view The URL of the page with the tickets of the order. The page works without a login. Only available if the purchase item is a ticket. Empty if the purchase item has no tickets.
    */
 
   /**
    * A list of purchase items. Every element has the following keys:
-   * <dl>
-   *   <dt>
-   *     array <var>a_logo</var>
-   *   </dt>
-   *   <dd>
-   *     The purchase item logo.
-   *     <dl>
-   *       <dt>
-   *         int <var>i_height</var>
-   *       </dt>
-   *       <dd>
-   *         The image height.
-   *       </dd>
-   *       <dt>
-   *         int <var>i_width</var>
-   *       </dt>
-   *       <dd>
-   *         The image width.
-   *       </dd>
-   *       <dt>
-   *         bool <var>is_empty</var>
-   *       </dt>
-   *       <dd>
-   *         Determines whether the image is empty.
-   *       </dd>
-   *       <dt>
-   *         string <var>text_url</var>
-   *       </dt>
-   *       <dd>
-   *         The URL of the image.
-   *       </dd>
-   *     </dl>
-   *   </dd>
-   *   <dt>
-   *     int <var>i_count</var>
-   *   </dt>
-   *   <dd>
-   *     The number of items in the purchase.
-   *   </dd>
-   *   <dt>
-   *     string <var>k_purchase_item</var>
-   *   </dt>
-   *   <dd>
-   *     The key of the purchase item.
-   *   </dd>
-   *   <dt>
-   *     string <var>m_price</var>
-   *   </dt>
-   *   <dd>
-   *     The price of the single item.
-   *   </dd>
-   *   <dt>
-   *     string <var>m_price_total</var>
-   *   </dt>
-   *   <dd>
-   *     The price of all items.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_category</var>
-   *   </dt>
-   *   <dd>
-   *     The type of the item (for example, a pass or membership).
-   *   </dd>
-   *   <dt>
-   *     string <var>text_currency</var>
-   *   </dt>
-   *   <dd>
-   *     The currency of the price.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_info</var>
-   *   </dt>
-   *   <dd>
-   *     Additional information about the purchase item.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_title</var>
-   *   </dt>
-   *   <dd>
-   *     The name of the purchase item.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_description</var>
-   *   </dt>
-   *   <dd>
-   *     The description of the purchase item.
-   *   </dd>
-   *   <dt>
-   *     string <var>url_print</var>
-   *   </dt>
-   *   <dd>
-   *     The URL to print. Only available if the purchase item is a coupon (gift card).
-   *   </dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Purchase_Receipt_PurchaseReceiptModel_a_purchase_item[]}
@@ -509,11 +231,13 @@ function Wl_Purchase_Receipt_PurchaseReceiptModel()
   this.html_receipt = undefined;
 
   /**
-   * Whether {@link Wl_Purchase_Receipt_PurchaseReceiptModel.url_print} and
-   * {@link Wl_Purchase_Receipt_PurchaseReceiptModel.url_print_receipt} require authentication.
+   * Whether {@link Wl_Purchase_Receipt_PurchaseReceiptModel.url_print} and {@link Wl_Purchase_Receipt_PurchaseReceiptModel.url_print_receipt} require authentication.
    *
    * If `true`, the URL contains a token that allows temporary access to the page without logging in. If 'false', the
    * page requires authentication.
+   *
+   * It makes no difference when the access to the purchase is granted by {@link Wl_Purchase_Receipt_PurchaseReceiptModel.text_token}:
+   * the URLs then always contain that token.
    *
    * @get get
    * @type {boolean}
@@ -524,9 +248,9 @@ function Wl_Purchase_Receipt_PurchaseReceiptModel()
    * The key of the purchase.
    *
    * @get get
-   * @type {string}
+   * @type {?string}
    */
-  this.k_purchase = undefined;
+  this.k_purchase = null;
 
   /**
    * The normalized purchase ID.
@@ -543,6 +267,33 @@ function Wl_Purchase_Receipt_PurchaseReceiptModel()
    * @type {string}
    */
   this.text_receipt = undefined;
+
+  /**
+   * The temporary token that gives access to the receipt without a login.
+   *
+   * Optional. Pass it when the user has no access to the purchase, for example a guest: the token is returned by
+   * {@link Wl_Catalog_Payment_PaymentModel.text_receipt_token} after the payment and is valid for one hour. An empty string
+   * means no token. If the user has access to the purchase, the token is not checked. If the token is not valid for
+   * the purchase and the user has no access, the API returns the `access` error.
+   *
+   * When the access is granted by the token, {@link Wl_Purchase_Receipt_PurchaseReceiptModel.url_print} and
+   * {@link Wl_Purchase_Receipt_PurchaseReceiptModel.url_print_receipt} contain the same token, so they stop working when the token
+   * expires.
+   *
+   * @get get
+   * @type {string}
+   */
+  this.text_token = "";
+
+  /**
+   * The key of the payor (money owner) of the purchase. Primary key in  table.
+   *
+   * Empty when the money owner is the client (the normal case).
+   *
+   * @get result
+   * @type {string}
+   */
+  this.uid_payor = undefined;
 
   /**
    * The URL for printing on a normal printer.
@@ -570,5 +321,18 @@ WlSdk_ModelAbstract.extend(Wl_Purchase_Receipt_PurchaseReceiptModel);
  */
 Wl_Purchase_Receipt_PurchaseReceiptModel.prototype.config=function()
 {
-  return {"a_field": {"a_account_rest": {"get": {"result": true}},"a_business": {"get": {"result": true}},"a_card": {"get": {"result": true}},"a_customer": {"get": {"result": true}},"a_pay_method": {"get": {"result": true}},"a_price": {"get": {"result": true}},"a_purchase_item": {"get": {"result": true}},"dtl_purchase": {"get": {"result": true}},"has_signature": {"get": {"result": true}},"html_receipt": {"get": {"result": true}},"is_url_public": {"get": {"get": true}},"k_purchase": {"get": {"get": true}},"text_purchase_id": {"get": {"result": true}},"text_receipt": {"get": {"result": true}},"url_print": {"get": {"result": true}},"url_print_receipt": {"get": {"result": true}}}};
+  return {"a_field":{"a_account_rest":{"get":{"result":true}},"a_business":{"get":{"result":true}},"a_card":{"get":{"result":true}},"a_customer":{"get":{"result":true}},"a_pay_method":{"get":{"result":true}},"a_payor":{"get":{"result":true}},"a_price":{"get":{"result":true}},"a_purchase_detail":{"get":{"result":true}},"a_purchase_item":{"get":{"result":true}},"dtl_purchase":{"get":{"result":true}},"has_signature":{"get":{"result":true}},"html_receipt":{"get":{"result":true}},"is_url_public":{"get":{"get":true}},"k_purchase":{"get":{"get":true}},"text_purchase_id":{"get":{"result":true}},"text_receipt":{"get":{"result":true}},"text_token":{"get":{"get":true}},"uid_payor":{"get":{"result":true}},"url_print":{"get":{"result":true}},"url_print_receipt":{"get":{"result":true}}}};
 };
+
+/**
+ * Gets purchase information.
+ *
+ * Returns full receipt data for the specified purchase, including business details, customer information,
+ * itemized purchase items, payment methods, pricing summary, and print URLs. The access is granted to a user who
+ * has the rights to the purchase, or to anyone who passes a valid {@link Wl_Purchase_Receipt_PurchaseReceiptModel.text_token}.
+ *
+ * @function
+ * @name Wl_Purchase_Receipt_PurchaseReceiptModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
+ */

@@ -1,10 +1,9 @@
 /**
- * An endpoint that retrieves a list of classes and class information for a Class Tab.
- *
- * This model is generated automatically based on API.
+ * Retrieves a list of classes and class information for the given business and date range.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
+ * @deprecated Use {@link Wl_Schedule_ClassList_ClassList68Model} instead.
  */
 function Wl_Schedule_ClassList_ClassListModel()
 {
@@ -17,39 +16,74 @@ function Wl_Schedule_ClassList_ClassListModel()
 
   /**
    * Keys are dates of the days inside requested date range, when there is at least one class in the business.
-   * If, locations are sent as a parameter, then at least one class in the given locations.
+   * If locations are sent as a parameter, then at least one class must exist in the given locations.
    *
-   * Values are empty arrays for now. This is done to make possible to add some information about certain dates, if we need this.
+   * Each key is a date string in `YYYY-MM-DD` format (local date in the business time zone).
+   * Each value is an empty array reserved for future use.
    *
    * @get result
-   * @var {{}[]}
+   * @type {{}}
    */
-  this.a_calendar = [];
+  this.a_calendar = undefined;
+
+  /**
+   * The list of classes keys to filter.
+   * Return sessions with matching class IDs.
+   *
+   * If it's empty, all classes/events will be returned.
+   *
+   * @get get
+   * @type {string[]}
+   */
+  this.a_class = undefined;
+
+  /**
+   * Class filter by day of the week.
+   * Array of number representing the days of the week.
+   * Return sessions matching the given weekdays.
+   * (7 = Sunday, 1 = Monday, ..., 6 = Saturday)
+   *
+   * Empty array means no filtering.
+   *
+   * @get get
+   * @type {number[]}
+   */
+  this.a_day = undefined;
 
   /**
    * The list of location keys to filter results.
    * If it's empty, schedule for all locations will be returned.
-   * All given locations should be from the same business, which is sent in {@link ClassListModel::$k_business}.
+   * All given locations should be from the same business, which is sent in {@link Wl_Schedule_ClassList_ClassListModel.k_business}.
    *
    * @get get
-   * @var {string[]}
+   * @type {string[]}
    */
-  this.a_location = [];
+  this.a_location = undefined;
 
   /**
    * @typedef {{}} Wl_Schedule_ClassList_ClassListModel_a_session
    * @property {string[]} a_class_tab Keys of class tab.
-   * @property {string[]} a_staff The list of staff keys for the staff member conducting the session.
+   * @property {string[]} a_image The class image. Empty array if there is no image.
+   * @property {string[]} a_search_tag Tags associated with an individual class.
+   * @property {string[]} a_staff The list of staff keys for the staff member conducting the session. For legacy third-party apps listed in `APPS_USE_OLD_K_STAFF`, contains  `k_staff` for backward compatibility. Empty for all other applications. Use `a_staff_uid` instead.
+   * @property {string[]} a_staff_uid The list of staff user keys for the staff member conducting the session.
    * @property {string[]} a_virtual_location The list of virtual locations keys. Each value is a location key.
    * @property {string} dt_date The date/time of the session start in UTC.
    * @property {string} dt_time The time of the session start in the local time zone.
    * @property {string} dtl_date The date/time of session start in the location's time zone.
-   * @property {boolean} hide_application Specifies whether the class will be hidden in the White Label Achieve Client App. If `true`, it means that the
-   *  class won't be displayed. Otherwise, this will be `false` to indicate that the class will be displayed.
+   * @property {boolean} hide_application Specifies whether the class will be hidden in the White Label Achieve Client App. If `true`, it means that the  class won't be displayed. Otherwise, this will be `false` to indicate that the class will be displayed.
+   * @property {string} html_description The class description.
+   * @property {number} i_book Count of visits on this class.
+   * @property {?number} i_capacity The capacity of the service. 'null' indicates that the capacity is not set.
    * @property {number} i_day The day of the week when session is occurred. Constant from {@link ADateWeekSid}.
    * @property {number} i_duration The duration of the session in minutes.
+   * @property {number} i_wait Number of clients in wait list.
+   * @property {boolean} is_book_for_guest Allow clients to book on behalf of a guest.  `true` if clients can book on behalf of a guest.  `false` otherwise.
    * @property {boolean} is_cancel If `true`, this class period was canceled. Otherwise, this will be `false`.
+   * @property {boolean} is_cancellation_enabled `true` if clients can cancel this session. Otherwise, this will be `false`.
+   * @property {boolean} is_event If `true`, this is an event. Otherwise, this will be `false`.
    * @property {boolean} is_virtual If `true`, this class is virtual. Otherwise, this will be `false`.
+   * @property {boolean} is_wait_list_enabled This will be `true` if user is only on the wait-list. Otherwise, this will be `false`.
    * @property {string} k_class The class key.
    * @property {string} k_class_period The class period key.
    * @property {string} k_location The key of the session's location.
@@ -61,110 +95,32 @@ function Wl_Schedule_ClassList_ClassListModel()
    * A list of classes sessions starting with the date {@link Wl_Schedule_ClassList_ClassListModel.dt_date}
    * and in the 62 days ahead (or up to {@link Wl_Schedule_ClassList_ClassListModel.dt_end}).
    * Every element has the following keys:
-   * <dl>
-   *   <dt>
-   *     string[] <var>a_class_tab</var>
-   *   </dt>
-   *   <dd>
-   *     Keys of class tab.
-   *   </dd>
-   *   <dt>
-   *     string[] <var>a_staff</var>
-   *   </dt>
-   *   <dd>
-   *     The list of staff keys for the staff member conducting the session.
-   *   </dd>
-   *   <dt>
-   *     string[] <var>a_virtual_location</var>
-   *   </dt>
-   *   <dd>
-   *     The list of virtual locations keys. Each value is a location key.
-   *   </dd>
-   *   <dt>
-   *     string <var>dt_date</var>
-   *   </dt>
-   *   <dd>
-   *     The date/time of the session start in UTC.
-   *   </dd>
-   *   <dt>
-   *     string <var>dt_time</var>
-   *   </dt>
-   *   <dd>
-   *     The time of the session start in the local time zone.
-   *   </dd>
-   *   <dt>
-   *     string <var>dtl_date</var>
-   *   </dt>
-   *   <dd>
-   *     The date/time of session start in the location's time zone.
-   *   </dd>
-   *   <dt>
-   *     bool <var>hide_application</var>
-   *   </dt>
-   *   <dd>
-   *      Specifies whether the class will be hidden in the White Label Achieve Client App. If `true`, it means that the
-   *      class won't be displayed. Otherwise, this will be `false` to indicate that the class will be displayed.
-   *   </dd>
-   *   <dt>
-   *     int <var>i_day</var>
-   *   </dt>
-   *   <dd>
-   *     The day of the week when session is occurred. Constant from {@link ADateWeekSid}.
-   *   </dd>
-   *   <dt>
-   *     int <var>i_duration</var>
-   *   </dt>
-   *   <dd>
-   *     The duration of the session in minutes.
-   *   </dd>
-   *   <dt>
-   *     bool <var>is_cancel</var>
-   *   </dt>
-   *   <dd>
-   *     If `true`, this class period was canceled. Otherwise, this will be `false`.
-   *   </dd>
-   *   <dt>
-   *     bool <var>is_virtual</var>
-   *   </dt>
-   *   <dd>
-   *     If `true`, this class is virtual. Otherwise, this will be `false`.
-   *   </dd>
-   *   <dt>
-   *     string <var>k_class</var>
-   *   </dt>
-   *   <dd>
-   *     The class key.
-   *   </dd>
-   *   <dt>
-   *     string <var>k_class_period</var>
-   *   </dt>
-   *   <dd>
-   *     The class period key.
-   *   </dd>
-   *   <dt>
-   *     string <var>k_location</var>
-   *   </dt>
-   *   <dd>
-   *     The key of the session's location.
-   *   </dd>
-   *   <dt>
-   *     string <var>s_title</var>
-   *   </dt>
-   *   <dd>
-   *     The title of the session.
-   *   </dd>
-   *   <dt>
-   *     string <var>url_book</var>
-   *   </dt>
-   *   <dd>
-   *     The direct link to start booking on the WellnessLiving website.
-   *   </dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Schedule_ClassList_ClassListModel_a_session[]}
    */
   this.a_session = undefined;
+
+  /**
+   * @typedef {{}} Wl_Schedule_ClassList_ClassListModel_a_time
+   * @property {number} tl_end Time when the session ends. Example: value `'14:00'`.
+   * @property {number} tl_start Time when the session starts. Example: value `'06:00'`.
+   */
+
+  /**
+   * Class filter by time of day.
+   * List of arrays with start and end time in "HH:MM" format (24h).
+   * Include sessions that start between the specified time range.
+   *
+   * Each value is array with time parameters:
+   *
+   *
+   * Empty array means no filtering.
+   *
+   * @get get
+   * @type {Wl_Schedule_ClassList_ClassListModel_a_time[]}
+   */
+  this.a_time = undefined;
 
   /**
    * The list start date in UTC and in MySQL format.
@@ -176,8 +132,6 @@ function Wl_Schedule_ClassList_ClassListModel()
 
   /**
    * The list end date in UTC and in MySQL format.
-   * If left empty, the default duration is {@link Wl_Schedule_ClassList_ClassListModel.DEFAULT_PERIOD} days after
-   * {@link Wl_Schedule_ClassList_ClassListModel.dt_date}.
    *
    * @get get
    * @type {string}
@@ -187,10 +141,9 @@ function Wl_Schedule_ClassList_ClassListModel()
   /**
    * `true` means to not generate {@link Wl_Schedule_ClassList_ClassListModel.a_session} result.
    * Can be used, if you do not need full information about existing classes and result in {@link Wl_Schedule_ClassList_ClassListModel.a_calendar} is enough.
-   * any classes in the business.
    *
    * @get get
-   * @var {boolean}
+   * @type {boolean}
    */
   this.is_response_short = false;
 
@@ -212,6 +165,19 @@ function Wl_Schedule_ClassList_ClassListModel()
   this.is_timezone_different = undefined;
 
   /**
+   * Class filter by type.
+   * The class is virtual.
+   *
+   * `true`: Only virtual classes.
+   * `false`: Only in-person.
+   * `null` or not set: No filtering.
+   *
+   * @get get
+   * @type {?boolean}
+   */
+  this.is_virtual = null;
+
+  /**
    * If `true`, there exists at least one virtual service by a specified
    * {@link Wl_Schedule_ClassList_ClassListModel.k_business} and {@link Wl_Schedule_ClassList_ClassListModel.k_class_tab},
    * Otherwise, this will be `false`.
@@ -227,7 +193,7 @@ function Wl_Schedule_ClassList_ClassListModel()
    * @get get
    * @type {string}
    */
-  this.k_business = "0";
+  this.k_business = "";
 
   /**
    * The category tab key.
@@ -238,16 +204,36 @@ function Wl_Schedule_ClassList_ClassListModel()
    * @get get
    * @type {string}
    */
-  this.k_class_tab = "0";
+  this.k_class_tab = "";
+
+  /**
+   * Key of timezone.
+   *
+   * If not set then use default client timezone.
+   *
+   * @get get
+   * @type {?string}
+   */
+  this.k_timezone = null;
 
   /**
    * The list of staff members to filter.
-   * A comma seperated list of staff keys.
+   * A comma separated list of staff keys.
+   *
+   * @deprecated Use {@link Wl_Schedule_ClassList_ClassListModel.s_staff_uid} instead.
+   * @get get
+   * @type {string}
+   */
+  this.s_staff = "";
+
+  /**
+   * The list of staff user keys to filter.
+   * A comma separated list of staff user keys.
    *
    * @get get
-   * @var string
+   * @type {string}
    */
-  this.s_staff = '';
+  this.s_staff_uid = "";
 
   /**
    * If `true`, canceled sessions will be returned. If `false`, canceled sessions won't be returned.
@@ -256,6 +242,14 @@ function Wl_Schedule_ClassList_ClassListModel()
    * @type {boolean}
    */
   this.show_cancel = false;
+
+  /**
+   * If `true`, classes will be included in the response. `false` - otherwise.
+   *
+   * @get get
+   * @type {boolean}
+   */
+  this.show_class = true;
 
   /**
    * If `true`, events are also returned. If `false`, only classes are returned.
@@ -271,7 +265,7 @@ function Wl_Schedule_ClassList_ClassListModel()
    * @get get
    * @type {string}
    */
-  this.uid = undefined;
+  this.uid = "";
 
   this.changeInit();
 }
@@ -283,7 +277,7 @@ WlSdk_ModelAbstract.extend(Wl_Schedule_ClassList_ClassListModel);
  */
 Wl_Schedule_ClassList_ClassListModel.prototype.config=function()
 {
-  return {"a_field": {"a_calendar": {"get": {"result": true}},"a_location": {"get": {"result": true}},"a_session": {"get": {"result": true}},"dt_date": {"get": {"get": true}},"dt_end": {"get": {"get": true}},"is_response_short": {"get": {"get": true}},"is_tab_all": {"get": {"get": true}},"is_timezone_different": {"get": {"result": true}},"is_virtual_service": {"get": {"result": true}},"k_business": {"get": {"get": true}},"k_class_tab": {"get": {"get": true}},"s_staff": {"get": {"get": true}},"show_cancel": {"get": {"get": true}},"show_event": {"get": {"get": true}},"uid": {"get": {"get": true}}}};
+  return {"a_field":{"a_calendar":{"get":{"result":true}},"a_class":{"get":{"get":true}},"a_day":{"get":{"get":true}},"a_location":{"get":{"get":true}},"a_session":{"get":{"result":true}},"a_time":{"get":{"get":true}},"dt_date":{"get":{"get":true}},"dt_end":{"get":{"get":true}},"is_response_short":{"get":{"get":true}},"is_tab_all":{"get":{"get":true}},"is_timezone_different":{"get":{"result":true}},"is_virtual":{"get":{"get":true}},"is_virtual_service":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_class_tab":{"get":{"get":true}},"k_timezone":{"get":{"get":true}},"s_staff":{"get":{"get":true}},"s_staff_uid":{"get":{"get":true}},"show_cancel":{"get":{"get":true}},"show_class":{"get":{"get":true}},"show_event":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**
@@ -297,4 +291,18 @@ Wl_Schedule_ClassList_ClassListModel.prototype.config=function()
  * @param {boolean} show_event If `true`, events are also returned. If `false`, only classes are returned.
  * @returns {Wl_Schedule_ClassList_ClassListModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Retrieves a list of classes and class information for the given business and date range.
+ *
+ * Returns upcoming class sessions for a business, with optional filtering by location,
+ * day of week, time of day, staff member, and virtual or in-person mode. The result includes
+ * per-session details such as staff, capacity, booking counts, and virtual locations, as well as
+ * a calendar map indicating which dates have at least one scheduled session.
+ *
+ * @function
+ * @name Wl_Schedule_ClassList_ClassListModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

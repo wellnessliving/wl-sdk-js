@@ -1,10 +1,5 @@
 /**
- * Returns content of a report as a table.
- *
- * If report is not yet generated, it gets generated.
- * If the report is being generated now, partial content may be returned.
- *
- * This model is generated automatically based on API.
+ * Returns contents of a report as a table.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -14,19 +9,44 @@ function Wl_Report_Generator_QueryModel()
   WlSdk_ModelAbstract.apply(this);
 
   /**
+   * @typedef {{}} Wl_Report_Generator_QueryModel_a_dynamic
+   * @property {{}[]} a_cell Fields of the complex cell.
+   * @property {*[][]} a_customization_element Elements of a customization from that are required by this filter field. Keys are names of required form elements; values are classes of this elements.
+   * @property {*[]} a_type A list of scalar types of values that this field can get.
+   * @property {boolean} is_dynamic Whether this field is dynamic or static.
+   * @property {?boolean} is_export Whether this field is used for export.
+   * @property {boolean} is_hide_by_default Whether this field should be hidden by default. It can later be shown by using the customization form.
+   * @property {boolean} is_hide_if_empty Whether this field should be hidden if the entire column is empty.
+   * @property {boolean} is_null Whether this field is nullable.
+   * @property {?boolean} is_order Whether the ordering by this field is available.
+   * @property {boolean} is_show Whether this field should be shown during report render.
+   * @property {boolean} is_store Whether this field is stored in the report storage.
+   * @property {?string} s_cast Argument for the MySQL function `cast()`.
+   * @property {?{}} s_class Name of a cell class.
+   * @property {string} s_class_css CSS class that is used for formatting of this field. This class will be added to the column header.
+   * @property {?string} s_format Name of formatting method that is used for formatting of this field during export.
+   * @property {string} s_name Name of a public property in which value of this field is stored.
+   * @property {string} s_sort A string by which report columns are sorted.
+   * @property {string} s_type Type of this field, as specified in its PHP doc.
+   * @property {?string} text_title Data to derive title of a column which values are represented by this report field.
+   * @property {?string} text_title_export Title of this field that is used during export.
+   * @property {?string} text_title_info Text of the cell info tooltip.
+   */
+
+  /**
    * A list of dynamic fields in this report.
    *
-   * Copy of result of {@link Wl\Report\Generator\ReportGeneratorReportAbstract::generatorDynamic()}.
+   * Copy of result of {@link Thoth_ReportCore_Generator_ReportGeneratorReportAbstract}.
    *
    * @post result
-   * @type {{}[]}
+   * @type {Wl_Report_Generator_QueryModel_a_dynamic[]}
    */
   this.a_dynamic = undefined;
 
   /**
    * A list of fields in this report.
    *
-   * This array is effectively a title row for table that is returned in {@link Wl_Report_Generator_QueryModel.a_row}.
+   * This array is effectively a title row for table that is returned in {@link Thoth_ReportCore_Generator_QueryModel.a_row}.
    *
    * @post result
    * @type {string[]}
@@ -38,7 +58,7 @@ function Wl_Report_Generator_QueryModel()
    *
    * This is an indexed array in which one row is an indexed array also.
    *
-   * Indexes of the columns correspond columns in {@link Wl_Report_Generator_QueryModel.a_field}.
+   * Indexes of the columns correspond columns in {@link Thoth_ReportCore_Generator_QueryModel.a_field}.
    *
    * @post result
    * @type {string[][]}
@@ -51,7 +71,7 @@ function Wl_Report_Generator_QueryModel()
    * This array is only filled in when report is being updated now, or due to some other reasons contains mixed version
    * data (some data from the latest generation, and other from one of previous generations).
    *
-   * Value is index in {@link Wl_Report_Generator_QueryModel.a_row}.
+   * Value is index in {@link Thoth_ReportCore_Generator_QueryModel.a_row}.
    *
    * If a row is not listed here, it is of the latest version.
    *
@@ -71,19 +91,18 @@ function Wl_Report_Generator_QueryModel()
   /**
    * CID of the report to show.
    *
-   * One of {@link Wl\Report\Generator\ReportGeneratorReportAbstract} subclasses.
+   * One of {@link Thoth_ReportCore_Generator_ReportGeneratorReportAbstract} subclasses.
    *
    * @post post
+   * @see Thoth_ReportCore_Generator_ReportGeneratorReportAbstract
    * @type {number}
    */
-  this.cid_report = undefined;
+  this.cid_report = 0;
 
   /**
    * Date and time when this report has completed generation.
    *
    * `null` if generation of this report is not completed.
-   *
-   * See {@link Wl\Report\Generator\ReportStorageListSql}.<tt>dtu_complete</tt> for additional details.
    *
    * @post result
    * @type {string}
@@ -95,8 +114,6 @@ function Wl_Report_Generator_QueryModel()
    *
    * Effectively, this is the time when a user clicked to view this report.
    *
-   * See {@link Wl\Report\Generator\ReportStorageListSql}.<tt>dtu_queue</tt> for additional details.
-   *
    * @post result
    * @type {string}
    */
@@ -106,8 +123,6 @@ function Wl_Report_Generator_QueryModel()
    * Date and time when generation of this report has started.
    *
    * `null` if generation of this report is not started.
-   *
-   * See {@link Wl\Report\Generator\ReportStorageListSql}.<tt>dtu_start</tt> for additional details.
    *
    * @post result
    * @type {string}
@@ -119,8 +134,6 @@ function Wl_Report_Generator_QueryModel()
    *
    * This number is changed every time content of the report gets updated.
    * If this number is not changed, the content is not updated.
-   *
-   * Copy of {@link Wl\Report\Generator\ReportStorageListSql}.<tt>i_cas_change</tt>.
    *
    * @post result
    * @type {number}
@@ -136,7 +149,7 @@ function Wl_Report_Generator_QueryModel()
    * @post post
    * @type {number}
    */
-  this.i_limit = "0";
+  this.i_limit = 0;
 
   /**
    * Offset.
@@ -150,14 +163,15 @@ function Wl_Report_Generator_QueryModel()
    * @post post
    * @type {number}
    */
-  this.i_offset = "0";
+  this.i_offset = 0;
 
   /**
    * Status of the report.
    *
-   * One of {@link Wl_Report_Generator_ReportGeneratorStatusSid} constants.
+   * One of {@link Thoth_ReportCore_Generator_ReportGeneratorStatusSid} constants.
    *
    * @post result
+   * @see Thoth_ReportCore_Generator_ReportGeneratorStatusSid
    * @type {number}
    */
   this.id_report_status = undefined;
@@ -193,19 +207,17 @@ function Wl_Report_Generator_QueryModel()
    * @post post
    * @type {boolean}
    */
-  this.is_refresh = "0";
+  this.is_refresh = false;
 
   /**
    * Filters that should be applied to the report.
    *
    * In this array, key is name of a filter field.
-   * A filter field is a property of a {@link Wl\Report\Generator\ReportFilterAbstract} subclass.
-   * Name of the property of that subclass corresponds key in this array.
    *
    * @post post
-   * @type {{}}
+   * @type {string}
    */
-  this.json_filter = undefined;
+  this.json_filter = "[]";
 
   /**
    * Key of the business which report should be shown.
@@ -215,12 +227,12 @@ function Wl_Report_Generator_QueryModel()
    * @post post
    * @type {string}
    */
-  this.k_business = undefined;
+  this.k_business = "";
 
   /**
    * Key of this report.
    *
-   * This key may be used to subscribe to report changes with {@link Wl\Report\Generator\UpdateChannel}.
+   * This key may be used to subscribe to report changes with {@link Core_WebSocket_ChannelBroadcast}.
    *
    * @post result
    * @type {string}
@@ -240,20 +252,18 @@ function Wl_Report_Generator_QueryModel()
    * To sort by a report field, just specify name of that field.
    *
    * To sort by a cell field, specify name of a report field and name of the cell field.
-   * Separate with a dot. For example: <tt>o_account.m_amount</tt>.
+   * Separate with a dot. For example: `o_account.m_amount`.
    *
-   * You may specify a field which contains objects of {@link Wl\Report\Generator\ReportGeneratorCellAbstract} without
-   * specification of a name of a cell field.
-   * In this case sorting specified by {@link Wl\Report\Generator\ReportGeneratorCellAbstract::SORT} will be applied.
    *
-   * Example value: <tt>s_first,+s_last,-o_account.m_amount,o_address</tt>.
+   *
+   * Example value: `s_first,+s_last,-o_account.m_amount,o_address`.
    *
    * Means the following:
    *
-   * * sort by <tt>s_first</tt> in ascending order (which is the default).
-   * * sort by <tt>s_last</tt> in ascending order (which is specified explicitly).
-   * * sort by <tt>m_amount</tt> field of <tt>o_account</tt> cell in descending order.
-   * * sort by default field (i.e. the one marked with &#64;`sort` tag) of <tt>o_address</tt> cell in ascending order.
+   * * sort by `s_first` in ascending order (which is the default).
+   * * sort by `s_last` in ascending order (which is specified explicitly).
+   * * sort by `m_amount` field of `o_account` cell in descending order.
+   * * sort by default field (i.e. the one marked with &#64;`sort` tag) of `o_address` cell in ascending order.
    *
    * Note that you may not sort by fields that are marked with &#64;`store-no` tag.
    *
@@ -265,14 +275,14 @@ function Wl_Report_Generator_QueryModel()
   /**
    * An SQL query that should be executed on report table.
    *
-   * See <tt>namespace.Wl/Report/Generator/doc/report-query-sql.md</tt> for details.
+   * See `namespace.Wl/Report/Generator/doc/report-query-sql.md` for details.
    *
    * Empty string to select all columns of the report table.
    *
    * @post post
    * @type {string}
    */
-  this.s_sql = undefined;
+  this.s_sql = "";
 
   /**
    * Text of an error message that occurred during generation of the report.
@@ -282,7 +292,7 @@ function Wl_Report_Generator_QueryModel()
    * @post result
    * @type {string}
    */
-  this.text_error = "";
+  this.text_error = undefined;
 
   /**
    * Actor user.
@@ -292,7 +302,7 @@ function Wl_Report_Generator_QueryModel()
    * @post post
    * @type {string}
    */
-  this.uid_actor = undefined;
+  this.uid_actor = "";
 
   this.changeInit();
 }
@@ -304,5 +314,17 @@ WlSdk_ModelAbstract.extend(Wl_Report_Generator_QueryModel);
  */
 Wl_Report_Generator_QueryModel.prototype.config=function()
 {
-  return {"a_field": {"a_dynamic": {"post": {"result": true}},"a_field": {"post": {"result": true}},"a_row": {"post": {"result": true}},"a_stale": {"post": {"result": true}},"a_warning": {"post": {"result": true}},"cid_report": {"post": {"post": true}},"dtu_complete": {"post": {"result": true}},"dtu_queue": {"post": {"result": true}},"dtu_start": {"post": {"result": true}},"i_cas_change": {"post": {"result": true}},"i_limit": {"post": {"post": true}},"i_offset": {"post": {"post": true}},"id_report_status": {"post": {"result": true}},"is_actual": {"post": {"post": true}},"is_backend": {"post": {"post": true}},"is_refresh": {"post": {"post": true}},"json_filter": {"post": {"post": true}},"k_business": {"post": {"post": true}},"s_report": {"post": {"result": true}},"s_sort": {"post": {"post": true}},"s_sql": {"post": {"post": true}},"text_error": {"post": {"result": true}},"uid_actor": {"post": {"post": true}}}};
+  return {"a_field":{"a_dynamic":{"post":{"result":true}},"a_field":{"post":{"result":true}},"a_row":{"post":{"result":true}},"a_stale":{"post":{"result":true}},"a_warning":{"post":{"result":true}},"cid_report":{"post":{"post":true}},"dtu_complete":{"post":{"result":true}},"dtu_queue":{"post":{"result":true}},"dtu_start":{"post":{"result":true}},"i_cas_change":{"post":{"result":true}},"i_limit":{"post":{"post":true}},"i_offset":{"post":{"post":true}},"id_report_status":{"post":{"result":true}},"is_actual":{"post":{"post":true}},"is_backend":{"post":{"post":true}},"is_refresh":{"post":{"post":true}},"json_filter":{"post":{"post":true}},"k_business":{"post":{"post":true}},"s_report":{"post":{"result":true}},"s_sort":{"post":{"post":true}},"s_sql":{"post":{"post":true}},"text_error":{"post":{"result":true}},"uid_actor":{"post":{"post":true}}}};
 };
+
+/**
+ * Returns contents of a report as a table.
+ *
+ * If the report is not yet generated, it gets generated.
+ * If the report is being generated now, partial content may be returned.
+ *
+ * @function
+ * @name Wl_Report_Generator_QueryModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
+ */

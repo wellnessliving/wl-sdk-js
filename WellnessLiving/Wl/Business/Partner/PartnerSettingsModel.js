@@ -1,10 +1,5 @@
 /**
- * An endpoint that works with partner settings of the business.
- * The name of the business owner, review(s) about WellnessLiving, and more.
- * This information is entered by a staff member when a client enrolls into Partner Program and uses a custom landing page, which
- * is available by special business URL.
- *
- * This model is generated automatically based on API.
+ * Returns partner settings for the business identified by the given partner code.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -18,9 +13,9 @@ function Wl_Business_Partner_PartnerSettingsModel()
    *
    * @get result
    * @see RsHomeTourSid
-   * @type {number}
+   * @type {?number}
    */
-  this.id_business_tour = 0;
+  this.id_business_tour = null;
 
   /**
    * The business key.
@@ -28,7 +23,7 @@ function Wl_Business_Partner_PartnerSettingsModel()
    * @get result
    * @type {string}
    */
-  this.k_business = "";
+  this.k_business = undefined;
 
   /**
    * The unique code that a business can provide other businesses to tell them about system.
@@ -95,5 +90,18 @@ WlSdk_ModelAbstract.extend(Wl_Business_Partner_PartnerSettingsModel);
  */
 Wl_Business_Partner_PartnerSettingsModel.prototype.config=function()
 {
-  return {"a_field": {"id_business_tour": {"get": {"result": true}},"k_business": {"get": {"result": true}},"text_code": {"get": {"get": true}},"text_name_first": {"get": {"result": true}},"text_name_last": {"get": {"result": true}},"text_position": {"get": {"result": true}},"text_review": {"get": {"result": true}},"url_photo": {"get": {"result": true}}}};
+  return {"a_field":{"id_business_tour":{"get":{"result":true}},"k_business":{"get":{"result":true}},"text_code":{"get":{"get":true}},"text_name_first":{"get":{"result":true}},"text_name_last":{"get":{"result":true}},"text_position":{"get":{"result":true}},"text_review":{"get":{"result":true}},"url_photo":{"get":{"result":true}}}};
 };
+
+/**
+ * Returns partner settings for the business identified by the given partner code.
+ *
+ * Used when rendering the Partner Program landing page. Resolves the partner code to a business and
+ * returns the business key and the home tour type so the landing page can show the appropriate demo
+ * tour. A daily failed-request limit per IP prevents brute-force enumeration of partner codes.
+ *
+ * @function
+ * @name Wl_Business_Partner_PartnerSettingsModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
+ */

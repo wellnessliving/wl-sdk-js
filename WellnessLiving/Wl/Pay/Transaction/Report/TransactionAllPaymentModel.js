@@ -1,7 +1,5 @@
 /**
- * An endpoint that can retrieve information from the All Transactions Report.
- *
- * This model is generated automatically based on API.
+ * Returns All Transactions Report data for the specified date range.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -13,24 +11,57 @@ function Wl_Pay_Transaction_Report_TransactionAllPaymentModel()
   /**
    * A list of fields in the report.
    *
-   * This array is effectively a title row for the table returned in {@link Wl_Pay_Transaction_Report_TransactionAllPaymentModel.a_row}.
+   * This array is effectively a title row for the table returned in {@link Thoth_WlPay_Transaction_Report_TransactionAllPaymentModel.a_row}.
    *
    * @get result
    * @type {string[]}
    */
-  this.a_field = [];
+  this.a_field = undefined;
+
+  /**
+   * @typedef {{}} Wl_Pay_Transaction_Report_TransactionAllPaymentModel_a_row_a_pay_transaction
+   * @property {?number} id_pay_method Payment method ID. One of {@link RsPayMethodSid} constants.
+   * @property {string} k_pay_transaction Pay transaction key.
+   * @property {string} m_amount Amount paid.
+   * @property {string} m_surcharge Surcharge amount from store settings.
+   * @property {string} s_batch_number Batch number for this transaction.
+   */
+
+  /**
+   * @typedef {{}} Wl_Pay_Transaction_Report_TransactionAllPaymentModel_a_row
+   * @property {Wl_Pay_Transaction_Report_TransactionAllPaymentModel_a_row_a_pay_transaction} a_pay_transaction List of pay transactions associated with this row. Each element:
+   * @property {string} dtu_purchase_start Start date and time of the purchase in UTC.
+   * @property {string} k_purchase Purchase key.
+   * @property {string} m_net_sale Net sales amount.
+   * @property {string} m_total_tax Total tax amount.
+   * @property {string} o_client.text_first First name of the client.
+   * @property {string} o_client.text_last Last name of the client.
+   * @property {string} o_client.text_name Full name of the client.
+   * @property {string} o_location.k_location Location key.
+   * @property {string} s_batch_number Batch number of the first transaction in the row.
+   * @property {string} text_location_address Street address of the location.
+   * @property {string} text_location_city Name of the location's city.
+   * @property {string} text_location_country Name of the location's country.
+   * @property {string} text_location_postal Postal code of the location.
+   * @property {string} text_location_region Name of the location's region.
+   * @property {string} text_payment_method Name of the payment method used.
+   * @property {string} text_payment_method_base Name of the base payment method. If a custom method was used, this is the method it is based on.
+   * @property {string} text_tax_title Comma-separated list of tax names applied to the purchase.
+   * @property {string} text_tax_value Comma-separated list of tax values. Percentage-based taxes have `%` appended; fixed-amount taxes have `$` appended.
+   */
 
   /**
    * The report data.
    *
-   * This is an indexed array in which one row is also an indexed array.
+   * This is an indexed array where each element is also an indexed array representing one report row.
+   * Column positions in each row correspond to the field names in {@link Thoth_WlPay_Transaction_Report_TransactionAllPaymentModel.a_field}.
    *
-   * Indexes of the columns correspond to the columns in {@link Wl_Pay_Transaction_Report_TransactionAllPaymentModel.a_field}.
+   * Known columns (use {@link Thoth_WlPay_Transaction_Report_TransactionAllPaymentModel.a_field} to resolve their positional indexes):
    *
    * @get result
-   * @type {{}}
+   * @type {Wl_Pay_Transaction_Report_TransactionAllPaymentModel_a_row[]}
    */
-  this.a_row = [];
+  this.a_row = undefined;
 
   /**
    * The warning list of the report.
@@ -38,7 +69,7 @@ function Wl_Pay_Transaction_Report_TransactionAllPaymentModel()
    * @get result
    * @type {string[]}
    */
-  this.a_warning = [];
+  this.a_warning = undefined;
 
   /**
    * The end date in local time to retrieve transactions for.
@@ -82,7 +113,7 @@ function Wl_Pay_Transaction_Report_TransactionAllPaymentModel()
 
   /**
    * The page of the report, starting from 0.
-   * Each page will contain a maximum of {@link Wl_Pay_Transaction_Report_TransactionAllPaymentModel.LIMIT} rows.
+   * Each page will contain a maximum of `LIMIT` rows.
    *
    * @get get
    * @type {number}
@@ -92,12 +123,11 @@ function Wl_Pay_Transaction_Report_TransactionAllPaymentModel()
   /**
    * The report status.
    *
-   * One of {@link Wl_Report_Generator_ReportGeneratorStatusSid} constants.
-   *
    * @get result
+   * @see Thoth_ReportCore_Generator_ReportGeneratorStatusSid
    * @type {number}
    */
-  this.id_report_status = 0;
+  this.id_report_status = undefined;
 
   /**
    * Determines whether to show more rows in the report.
@@ -108,7 +138,7 @@ function Wl_Pay_Transaction_Report_TransactionAllPaymentModel()
    * @get result
    * @type {boolean}
    */
-  this.is_more = false;
+  this.is_more = undefined;
 
   /**
    * Determines whether the report should be refreshed.
@@ -134,7 +164,7 @@ function Wl_Pay_Transaction_Report_TransactionAllPaymentModel()
    * @get result
    * @type {boolean}
    */
-  this.is_report_complete = false;
+  this.is_report_complete = undefined;
 
   /**
    * The key of the business for which report should be generated.
@@ -154,5 +184,19 @@ WlSdk_ModelAbstract.extend(Wl_Pay_Transaction_Report_TransactionAllPaymentModel)
  */
 Wl_Pay_Transaction_Report_TransactionAllPaymentModel.prototype.config=function()
 {
-  return {"a_field": {"a_field": {"get": {"result": true}},"a_row": {"get": {"result": true}},"a_warning": {"get": {"result": true}},"dl_date_end": {"get": {"get": true}},"dl_date_start": {"get": {"get": true}},"dtu_complete": {"get": {"result": true}},"dtu_queue": {"get": {"result": true}},"dtu_start": {"get": {"result": true}},"i_page": {"get": {"get": true}},"id_report_status": {"get": {"result": true}},"is_more": {"get": {"result": true}},"is_refresh": {"get": {"get": true}},"is_report_complete": {"get": {"result": true}},"k_business": {"get": {"get": true}}}};
+  return {"a_field":{"a_field":{"get":{"result":true}},"a_row":{"get":{"result":true}},"a_warning":{"get":{"result":true}},"dl_date_end":{"get":{"get":true}},"dl_date_start":{"get":{"get":true}},"dtu_complete":{"get":{"result":true}},"dtu_queue":{"get":{"result":true}},"dtu_start":{"get":{"result":true}},"i_page":{"get":{"get":true}},"id_report_status":{"get":{"result":true}},"is_more":{"get":{"result":true}},"is_refresh":{"get":{"get":true}},"is_report_complete":{"get":{"result":true}},"k_business":{"get":{"get":true}}}};
 };
+
+/**
+ * Returns All Transactions Report data for the specified date range.
+ *
+ * Provides access to the All Transactions Report used for revenue reconciliation and export. The report
+ * is generated asynchronously and cached; check `$id_report_status` to determine whether generation is
+ * still in progress. Set `$is_refresh` to request regeneration and use `$i_page` to paginate through
+ * up to `LIMIT` rows per request.
+ *
+ * @function
+ * @name Wl_Pay_Transaction_Report_TransactionAllPaymentModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
+ */

@@ -1,7 +1,6 @@
 /**
- * Allows to get and update timezone in user's profile.
- *
- * This model is generated automatically based on API.
+ * Gets a list of timezones with currently selected user's timezone and the business policy adjustment whether
+ *  clients are allowed to adjust timezone.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -12,72 +11,38 @@ function Wl_Profile_Timezone_ProfileTimezoneModel()
 
   /**
    * @typedef {{}} Wl_Profile_Timezone_ProfileTimezoneModel_a_timezone
-   * @property {string} k_geo_timezone Timezone key.
-   * @property {number} i_shift Shift time zone.
-   * @property {string} s_file File name.
    * @property {number} i_order Order.
-   * @property {string} text_abbr Timezone abbreviation.
-   * @property {string} s_title Timezone title.
+   * @property {number} i_shift Shift time zone.
+   * @property {string} k_geo_timezone Timezone key.
    * @property {string} k_timezone Timezone key.
+   * @property {string} s_file File name.
+   * @property {string} s_title Timezone title.
+   * @property {string} text_abbr Timezone abbreviation.
    */
 
   /**
-   * List of timezones. Keys - timezone keys; primary keys in {@link \AGeoTimezoneSql} table.
+   * List of timezones. Keys - timezone keys; 
    * Values - sub array with next keys:
-   * <dl>
-   *   <dt>
-   *     string <var>k_geo_timezone</var>
-   *   </dt>
-   *   <dd>
-   *     Timezone key.
-   *   </dd>
-   *   <dt>
-   *     int <var>i_shift</var>
-   *   </dt>
-   *   <dd>
-   *     Shift time zone.
-   *   </dd>
-   *   <dt>
-   *     string <var>s_file</var>
-   *   </dt>
-   *   <dd>
-   *     File name.
-   *   </dd>
-   *   <dt>
-   *     int <var>i_order</var>
-   *   </dt>
-   *   <dd>
-   *     Order.
-   *   </dd>
-   *   <dt>
-   *     string <var>text_abbr</var>
-   *   </dt>
-   *   <dd>
-   *     Timezone abbreviation.
-   *   </dd>
-   *   <dt>
-   *     string <var>s_title</var>
-   *   </dt>
-   *   <dd>
-   *     Timezone title.
-   *   </dd>
-   *   <dt>
-   *     string <var>k_timezone</var>
-   *   </dt>
-   *   <dd>
-   *     Timezone key.
-   *   </dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Profile_Timezone_ProfileTimezoneModel_a_timezone[]}
    */
-  this.a_timezone = [];
+  this.a_timezone = undefined;
+
+  /**
+   * If a timezone deprecation validation is needed.
+   *
+   * `true` if required, `false` - otherwise.
+   *
+   * @put post
+   * @type {boolean}
+   */
+  this.is_deprecate_restrict = false;
 
   /**
    * Whether clients are allowed to adjust timezone.
    *
-   * <tt>true</tt> if allowed, <tt>false</tt> - otherwise.
+   * `true` if allowed, `false` - otherwise.
    *
    * @get result
    * @type {boolean}
@@ -91,7 +56,7 @@ function Wl_Profile_Timezone_ProfileTimezoneModel()
    * @put get
    * @type {string}
    */
-  this.k_business = "0";
+  this.k_business = "";
 
   /**
    * Key of the timezone, which user selected to see site in.
@@ -99,7 +64,7 @@ function Wl_Profile_Timezone_ProfileTimezoneModel()
    * @put post
    * @type {string}
    */
-  this.k_timezone = "0";
+  this.k_timezone = "";
 
   /**
    * Key of the timezone which is currently selected.
@@ -107,7 +72,7 @@ function Wl_Profile_Timezone_ProfileTimezoneModel()
    * @get result
    * @type {string}
    */
-  this.k_timezone_select = "0";
+  this.k_timezone_select = undefined;
 
   this.changeInit();
 }
@@ -119,5 +84,30 @@ WlSdk_ModelAbstract.extend(Wl_Profile_Timezone_ProfileTimezoneModel);
  */
 Wl_Profile_Timezone_ProfileTimezoneModel.prototype.config=function()
 {
-  return {"a_field": {"a_timezone": {"get": {"result": true}},"is_profile_timezone": {"get": {"result": true}},"k_business": {"get": {"get": true},"put": {"get": true}},"k_timezone": {"put": {"post": true}},"k_timezone_select": {"get": {"result": true}}}};
+  return {"a_field":{"a_timezone":{"get":{"result":true}},"is_deprecate_restrict":{"put":{"post":true}},"is_profile_timezone":{"get":{"result":true}},"k_business":{"get":{"get":true},"put":{"get":true}},"k_timezone":{"put":{"post":true}},"k_timezone_select":{"get":{"result":true}}}};
 };
+
+/**
+ * Gets a list of timezones with currently selected user's timezone and the business policy adjustment whether
+ *  clients are allowed to adjust timezone.
+ *
+ * Includes the timezone abbreviation, UTC shift, and display order for each entry, and falls back to
+ * the business-configured guest timezone when no member is signed in.
+ *
+ * @function
+ * @name Wl_Profile_Timezone_ProfileTimezoneModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
+ */
+
+/**
+ * Updates selected timezone for the site visitor in the given business.
+ *
+ * Validates the requested timezone against the business timezone deprecation policy, then saves it
+ * either to the member's profile field or, for a guest, to the guest-scoped timezone selection.
+ *
+ * @function
+ * @name Wl_Profile_Timezone_ProfileTimezoneModel.put
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.put()
+ */

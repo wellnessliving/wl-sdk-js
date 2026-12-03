@@ -1,8 +1,5 @@
 /**
- * This call retrieves and validates the authentication results from issuer and allows the merchant to proceed with
- * processing the payment
- *
- * This model is generated automatically based on API.
+ * Validates the `CyberSource` Payer Authentication result.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -12,12 +9,12 @@ function Wl_Pay_Processor_CyberSource_CsPaValidateModel()
   WlSdk_ModelAbstract.apply(this);
 
   /**
-   * Key of payment transaction that was previously created with {@link Wl_Pay_Processor_CyberSource_CsPaSetupModel}.
+   * Key of payment transaction that was previously created with {@link Thoth_PayProcessor_CyberSource_CsPaSetupModel}.
    *
    * @post post
    * @type {string}
    */
-  this.k_pay_transaction = undefined;
+  this.k_pay_transaction = "";
 
   /**
    * Payer authentication transaction ID.
@@ -25,7 +22,7 @@ function Wl_Pay_Processor_CyberSource_CsPaValidateModel()
    * @post post
    * @type {string}
    */
-  this.s_transaction = undefined;
+  this.s_transaction = "";
 
   this.changeInit();
 }
@@ -37,5 +34,18 @@ WlSdk_ModelAbstract.extend(Wl_Pay_Processor_CyberSource_CsPaValidateModel);
  */
 Wl_Pay_Processor_CyberSource_CsPaValidateModel.prototype.config=function()
 {
-  return {"a_field": {"k_pay_transaction": {"post": {"post": true}},"s_transaction": {"post": {"post": true}}}};
+  return {"a_field":{"k_pay_transaction":{"post":{"post":true}},"s_transaction":{"post":{"post":true}}}};
 };
+
+/**
+ * Validates the `CyberSource` Payer Authentication result.
+ *
+ * Retrieves the authentication result for the transaction validated by {@link Thoth_PayProcessor_CyberSource_CsPaEnrollmentModel}
+ * and confirms whether the payer authentication succeeded, allowing the merchant to proceed with
+ * processing the payment.
+ *
+ * @function
+ * @name Wl_Pay_Processor_CyberSource_CsPaValidateModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
+ */

@@ -1,7 +1,5 @@
 /**
- * List of staff pay rates for the business.
- *
- * This model is generated automatically based on API.
+ * Loads the list of staff pay rates for the business.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -18,39 +16,19 @@ function Wl_Staff_PayRate_ListModel()
   /**
    * @typedef {{}} Wl_Staff_PayRate_ListModel_a_pay_rate
    * @property {number} id_staff_pay Pay rate type, one of {@link RsStaffPaySid} constants.
-   * @property {boolean} is_commission_default Whether commission pay rate used as default for staff with <tt>k_staff</tt>.
-   * @property {boolean} is_default Whether pay rate used as default for staff with <tt>k_staff</tt>.
-   * @property {boolean} is_hour_default Whether hourly pay rate used as default for staff with <tt>k_staff</tt>.
-   * @property {string} k_location Location key. This is a location where pay rate can be used for a staff staff load. If empty then pay rate can be used in any location. Used only for pay
-   * rates with <tt>id_staff_pay</tt>={@link RsStaffPaySid.HOUR} and <tt>is_report</tt>=1.
-   * @property {string} k_staff Staff key, primary key in {@link \RsStaffSql}.
-   * @property {string} k_staff_pay Pay rate identifier, primary key in {@link \RsStaffPaySql}.
+   * @property {boolean} is_commission_default Whether commission pay rate used as default for staff with `k_staff`.
+   * @property {boolean} is_default Whether pay rate used as default for staff with `k_staff`.
+   * @property {boolean} is_hour_default Whether hourly pay rate used as default for staff with `k_staff`.
+   * @property {string} k_location Location key.
+   * @property {string} k_staff Staff key.  <b>Deprecated</b> Returned only for applications from legacy allow-list. Use `uid_staff`.
+   * @property {string} k_staff_pay Pay rate key.
+   * @property {string} text_staff Name of staff member.
    * @property {string} text_title Pay rate title.
+   * @property {string} uid_staff Staff user key.
    */
 
   /**
    * Pay rate list:
-   * <dl>
-   *   <dt>int <var>id_staff_pay</var></dt>
-   *   <dd>Pay rate type, one of {@link RsStaffPaySid} constants.</dd>
-   *   <dt>bool <var>is_commission_default</var></dt>
-   *   <dd>Whether commission pay rate used as default for staff with <var>k_staff</var>.</dd>
-   *   <dt>bool <var>is_default</var></dt>
-   *   <dd>Whether pay rate used as default for staff with <var>k_staff</var>.</dd>
-   *   <dt>bool <var>is_hour_default</var></dt>
-   *   <dd>Whether hourly pay rate used as default for staff with <var>k_staff</var>.</dd>
-   *   <dt>string <var>k_location</var></dt>
-   *   <dd>
-   *     Location key. This is a location where pay rate can be used for a staff staff load. If empty then pay rate can be used in any location. Used only for pay
-   *     rates with <var>id_staff_pay</var>={@link RsStaffPaySid.HOUR} and <var>is_report</var>=1.
-   *   </dd>
-   *   <dt>string <var>k_staff</var></dt>
-   *   <dd>Staff key, primary key in {@link \RsStaffSql}.</dd>
-   *   <dt>string <var>k_staff_pay</var></dt>
-   *   <dd>Pay rate identifier, primary key in {@link \RsStaffPaySql}.</dd>
-   *   <dt>string <var>text_title</var></dt>
-   *   <dd>Pay rate title.</dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Staff_PayRate_ListModel_a_pay_rate[]}
@@ -61,6 +39,7 @@ function Wl_Staff_PayRate_ListModel()
    * Pay rate type. One of {@link RsStaffPaySid} constants.
    *
    * @get get
+   * @see RsStaffPaySid
    * @type {number}
    */
   this.id_staff_pay = 0;
@@ -71,10 +50,12 @@ function Wl_Staff_PayRate_ListModel()
    * @get get
    * @type {string}
    */
-  this.k_business = "0";
+  this.k_business = "";
 
   /**
-   * ID of business.
+   * Location key to get list of pay rates for special location.
+   *
+   * Empty value if list of pay rates for all locations should be returned.
    *
    * @get get
    * @type {string}
@@ -84,10 +65,19 @@ function Wl_Staff_PayRate_ListModel()
   /**
    * Staff key.
    *
+   * @deprecated It's necessary to use `uid_staff`.
    * @get get
    * @type {string}
    */
   this.k_staff = "";
+
+  /**
+   * Staff user ID.
+   *
+   * @get get
+   * @type {string}
+   */
+  this.uid_staff = "";
 
   this.changeInit();
 }
@@ -99,7 +89,7 @@ WlSdk_ModelAbstract.extend(Wl_Staff_PayRate_ListModel);
  */
 Wl_Staff_PayRate_ListModel.prototype.config=function()
 {
-  return {"a_field": {"a_pay_rate": {"get": {"result": true}},"id_staff_pay": {"get": {"get": true}},"k_business": {"get": {"get": true}},"k_location": {"get": {"get": true}},"k_staff": {"get": {"get": true}}}};
+  return {"a_field":{"a_pay_rate":{"get":{"result":true}},"id_staff_pay":{"get":{"get":true}},"k_business":{"get":{"get":true}},"k_location":{"get":{"get":true}},"k_staff":{"get":{"get":true}},"uid_staff":{"get":{"get":true}}}};
 };
 
 /**
@@ -108,4 +98,18 @@ Wl_Staff_PayRate_ListModel.prototype.config=function()
  * @param {string} k_business ID of business.
  * @returns {Wl_Staff_PayRate_ListModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Loads the list of staff pay rates for the business.
+ *
+ * When both `uid_staff` and `id_staff_pay` are given, returns the pay rates of that type
+ * available to the specified staff member at the given location. Otherwise, returns the
+ * full business pay-rate list. Applications outside the legacy allow-list do not receive
+ * the `k_staff` field in the result.
+ *
+ * @function
+ * @name Wl_Staff_PayRate_ListModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

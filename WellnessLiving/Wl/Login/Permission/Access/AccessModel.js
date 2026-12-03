@@ -1,7 +1,5 @@
 /**
- * Class for check if user can make class reservation.
- *
- * This model is generated automatically based on API.
+ * Checks whether the current user is allowed to reserve the specified class, service, or appointment.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -12,8 +10,8 @@ function Wl_Login_Permission_Access_AccessModel()
 
   /**
    * @typedef {{}} Wl_Login_Permission_Access_AccessModel_a_access
-   * @property {string} k_location Location key, where class or service occurs.
    * @property {string} k_class Class key.
+   * @property {string} k_location Location key, where class or service occurs.
    * @property {string} k_login_promotion Login promotion key if need to check access for specific promotion.
    * @property {string} k_resource Resource key.
    * @property {string} k_service Service key.
@@ -21,20 +19,7 @@ function Wl_Login_Permission_Access_AccessModel()
    */
 
   /**
-   * Schedule access information. Has structure: <dl>
-   *   <dt>string <var>k_location</var></dt>
-   *   <dd>Location key, where class or service occurs.</dd>
-   *   <dt>string <var>k_class</var></dt>
-   *   <dd>Class key.</dd>
-   *   <dt>string <var>k_login_promotion</var></dt>
-   *   <dd>Login promotion key if need to check access for specific promotion.</dd>
-   *   <dt>string <var>k_resource</var></dt>
-   *   <dd>Resource key.</dd>
-   *   <dt>string <var>k_service</var></dt>
-   *   <dd>Service key.</dd>
-   *   <dt>string <var>s_deny</var></dt>
-   *   <dd>Login permission error code.</dd>
-   * </dl>
+   * Schedule access information. Has structure:
    *
    * @get result
    * @type {Wl_Login_Permission_Access_AccessModel_a_access}
@@ -43,36 +28,15 @@ function Wl_Login_Permission_Access_AccessModel()
 
   /**
    * @typedef {{}} Wl_Login_Permission_Access_AccessModel_a_schedule
-   * @property {string} k_location Location key, where class or service occurs.
    * @property {string} k_class Class key.
+   * @property {string} k_location Location key, where class or service occurs.
    * @property {string} k_login_promotion Login promotion key if need to check access for specific promotion.
    * @property {string} k_resource Resource key.
    * @property {string} k_service Service key.
    */
 
   /**
-   * Schedule item information. Has structure: <dl>
-   *   <dt>string <var>k_location</var></dt>
-   *   <dd>
-   *     Location key, where class or service occurs.
-   *   </dd>
-   *   <dt>string <var>k_class</var></dt>
-   *   <dd>
-   *     Class key.
-   *   </dd>
-   *   <dt>string <var>k_login_promotion</var></dt>
-   *   <dd>
-   *     Login promotion key if need to check access for specific promotion.
-   *   </dd>
-   *   <dt>string <var>k_resource</var></dt>
-   *   <dd>
-   *     Resource key.
-   *   </dd>
-   *   <dt>string <var>k_service</var></dt>
-   *   <dd>
-   *     Service key.
-   *   </dd>
-   * </dl>
+   * Schedule item information. Has structure:
    *
    * @get get
    * @type {Wl_Login_Permission_Access_AccessModel_a_schedule}
@@ -87,14 +51,7 @@ function Wl_Login_Permission_Access_AccessModel()
    */
 
   /**
-   * Time when class or service occurs: <dl>
-   *   <dt>int <var>i_hour</var></dt>
-   *   <dd>Number of hours.</dd>
-   *   <dt>int <var>i_minute</var></dt>
-   *   <dd>Number of minutes.</dd>
-   *   <dt>bool <var>is_am</var></dt>
-   *   <dd>Whether time in AM or PM.</dd>
-   * </dl>
+   * Time when class or service occurs:
    *
    * @get get
    * @type {Wl_Login_Permission_Access_AccessModel_a_time}
@@ -107,7 +64,7 @@ function Wl_Login_Permission_Access_AccessModel()
    * @get get
    * @type {string}
    */
-  this.dt_date = undefined;
+  this.dt_date = "";
 
   /**
    * Whether user is traveller in current business.
@@ -123,7 +80,7 @@ function Wl_Login_Permission_Access_AccessModel()
    * @get get
    * @type {string}
    */
-  this.k_business = undefined;
+  this.k_business = "";
 
   /**
    * User key.
@@ -131,7 +88,7 @@ function Wl_Login_Permission_Access_AccessModel()
    * @get get
    * @type {string}
    */
-  this.uid = undefined;
+  this.uid = "";
 
   this.changeInit();
 }
@@ -143,5 +100,18 @@ WlSdk_ModelAbstract.extend(Wl_Login_Permission_Access_AccessModel);
  */
 Wl_Login_Permission_Access_AccessModel.prototype.config=function()
 {
-  return {"a_field": {"a_access": {"get": {"result": true}},"a_schedule": {"get": {"get": true}},"a_time": {"get": {"get": true}},"dt_date": {"get": {"get": true}},"is_traveller": {"get": {"result": true}},"k_business": {"get": {"get": true}},"uid": {"get": {"get": true}}}};
+  return {"a_field":{"a_access":{"get":{"result":true}},"a_schedule":{"get":{"get":true}},"a_time":{"get":{"get":true}},"dt_date":{"get":{"get":true}},"is_traveller":{"get":{"result":true}},"k_business":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
+
+/**
+ * Checks whether the current user is allowed to reserve the specified class, service, or appointment.
+ *
+ * Validates the schedule, date, and time input, then checks login permission for the requested
+ * reservation at the given date and time using the schedule's location timezone. Also determines
+ * whether the current user is a franchise traveller for the business.
+ *
+ * @function
+ * @name Wl_Login_Permission_Access_AccessModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
+ */

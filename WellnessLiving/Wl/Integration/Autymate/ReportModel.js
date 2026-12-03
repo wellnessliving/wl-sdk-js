@@ -1,10 +1,5 @@
 /**
- * An endpoint that retrieves all daily transactions for a business using the All Transactions report from the
- * {@link Wl_Report_Generator_QueryModel} endpoint. This endpoint is a streamlined interface and adds
- * additional columns to the report for Autymate.
- * Autymate will have one user to access all businesses, this user will require the wl.integration.autymate.report privilege.
- *
- * This model is generated automatically based on API.
+ * Gets the daily transaction data.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -21,10 +16,11 @@ function Wl_Integration_Autymate_ReportModel()
    * @get result
    * @type {string[]}
    */
-  this.a_field = [];
+  this.a_field = undefined;
 
   /**
-   * List of payment methods to filter out in the report. Each element is one of the {@line RsPayMethodSid} constants.
+   * List of payment methods to filter out in the report.
+   * Each element is one of the {@link RsPayMethodSid} constants.
    *
    * @get get
    * @type {number[]}
@@ -41,7 +37,7 @@ function Wl_Integration_Autymate_ReportModel()
    * @get result
    * @type {string[][]}
    */
-  this.a_row = [];
+  this.a_row = undefined;
 
   /**
    * The warning list of the report, if applicable.
@@ -49,7 +45,7 @@ function Wl_Integration_Autymate_ReportModel()
    * @get result
    * @type {string[]}
    */
-  this.a_warning = [];
+  this.a_warning = undefined;
 
   /**
    * The date in local time to retrieve transactions for.
@@ -64,8 +60,6 @@ function Wl_Integration_Autymate_ReportModel()
    *
    * `null` if generation of this report isn't completed.
    *
-   * See {@link \Wl\Report\Generator\ReportStorageListSql}.<tt>dtu_complete</tt> for additional details.
-   *
    * @get result
    * @type {?string}
    */
@@ -75,8 +69,6 @@ function Wl_Integration_Autymate_ReportModel()
    * The date and time when this report was put in the generation queue.
    *
    * Effectively, this is the time when a user clicked to view this report or the report for this day was first called.
-   *
-   * See {@link \Wl\Report\Generator\ReportStorageListSql}.<tt>dtu_queue</tt> for additional details.
    *
    * @get result
    * @type {?string}
@@ -88,8 +80,6 @@ function Wl_Integration_Autymate_ReportModel()
    *
    * `null` if generation of this report hasn't started.
    *
-   * See {@link \Wl\Report\Generator\ReportStorageListSql}.<tt>dtu_start</tt> for additional details.
-   *
    * @get result
    * @type {?string}
    */
@@ -97,7 +87,7 @@ function Wl_Integration_Autymate_ReportModel()
 
   /**
    * The page of the report, starting from 0.
-   * Each page will contain a maximum of {@link Wl_Integration_Autymate_ReportModel.LIMIT} rows.
+   * Each page will contain a maximum of `LIMIT` rows.
    *
    * @get get
    * @type {number}
@@ -107,20 +97,21 @@ function Wl_Integration_Autymate_ReportModel()
   /**
    * The status of the report.
    *
-   * One of the {@link Wl_Report_Generator_ReportGeneratorStatusSid} constants.
+   * One of the {@link Thoth_ReportCore_Generator_ReportGeneratorStatusSid} constants.
    *
    * @get result
+   * @see Thoth_ReportCore_Generator_ReportGeneratorStatusSid
    * @type {number}
    */
-  this.id_report_status = 0;
+  this.id_report_status = undefined;
 
   /**
-   * If <tt>true</tt> then there are more report rows to get. Otherwise, <tt>false</tt> if all rows have been sent.
+   * If `true` then there are more report rows to get. Otherwise, `false` if all rows have been sent.
    *
    * @get result
    * @type {boolean}
    */
-  this.is_more = false;
+  this.is_more = undefined;
 
   /**
    * Determines whether this report should be refreshed.
@@ -148,7 +139,7 @@ function Wl_Integration_Autymate_ReportModel()
    * @get result
    * @type {boolean}
    */
-  this.is_report_complete = false;
+  this.is_report_complete = undefined;
 
   /**
    * The key of the business for which the report must be generated.
@@ -176,5 +167,18 @@ WlSdk_ModelAbstract.extend(Wl_Integration_Autymate_ReportModel);
  */
 Wl_Integration_Autymate_ReportModel.prototype.config=function()
 {
-  return {"a_field": {"a_field": {"get": {"result": true}},"a_pay_method_remove": {"get": {"get": true}},"a_row": {"get": {"result": true}},"a_warning": {"get": {"result": true}},"dl_date": {"get": {"get": true}},"dtu_complete": {"get": {"result": true}},"dtu_queue": {"get": {"result": true}},"dtu_start": {"get": {"result": true}},"i_page": {"get": {"get": true}},"id_report_status": {"get": {"result": true}},"is_more": {"get": {"result": true}},"is_refresh": {"get": {"get": true}},"is_report_complete": {"get": {"result": true}},"k_business": {"get": {"get": true}},"s_guid": {"get": {"get": true}}}};
+  return {"a_field":{"a_field":{"get":{"result":true}},"a_pay_method_remove":{"get":{"get":true}},"a_row":{"get":{"result":true}},"a_warning":{"get":{"result":true}},"dl_date":{"get":{"get":true}},"dtu_complete":{"get":{"result":true}},"dtu_queue":{"get":{"result":true}},"dtu_start":{"get":{"result":true}},"i_page":{"get":{"get":true}},"id_report_status":{"get":{"result":true}},"is_more":{"get":{"result":true}},"is_refresh":{"get":{"get":true}},"is_report_complete":{"get":{"result":true}},"k_business":{"get":{"get":true}},"s_guid":{"get":{"get":true}}}};
 };
+
+/**
+ * Gets the daily transaction data.
+ *
+ * Authenticates the request using the business GUID, runs the All Transactions report for the specified date,
+ * and returns paginated rows augmented with Autymate-specific columns such as tax details, location address,
+ * batch number, and payment method information.
+ *
+ * @function
+ * @name Wl_Integration_Autymate_ReportModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
+ */

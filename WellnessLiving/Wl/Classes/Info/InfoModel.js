@@ -1,7 +1,5 @@
 /**
- * Class information.
- *
- * This model is generated automatically based on API.
+ * Gets information about class.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -13,7 +11,7 @@ function Wl_Classes_Info_InfoModel()
   /**
    * @inheritDoc
    */
-  this._s_key = "k_class";
+  this._s_key = "k_business,k_class";
 
   /**
    * @typedef {{}} Wl_Classes_Info_InfoModel_a_logo
@@ -23,20 +21,6 @@ function Wl_Classes_Info_InfoModel()
 
   /**
    * Service logo information:
-   * <dl>
-   *   <dt>
-   *     bool <var>is_empty</var>
-   *   </dt>
-   *   <dd>
-   *     Whether service image is empty.
-   *   </dd>
-   *   <dt>
-   *     string <var>s_url</var>
-   *   </dt>
-   *   <dd>
-   *     Url link to image.
-   *   </dd>
-   * </dl>
    *
    * @get result
    * @type {Wl_Classes_Info_InfoModel_a_logo}
@@ -44,7 +28,7 @@ function Wl_Classes_Info_InfoModel()
   this.a_logo = undefined;
 
   /**
-   * <tt>true</tt> means event, <tt>false</tt> means class.
+   * `true` means event, `false` means class.
    *
    * @get result
    * @type {boolean}
@@ -52,12 +36,30 @@ function Wl_Classes_Info_InfoModel()
   this.is_event = undefined;
 
   /**
+   * Key of the business in which the class resides.
+   *
+   * @get get
+   * @type {string}
+   */
+  this.k_business = "";
+
+  /**
    * Class identifier to get information for.
    *
    * @get get
    * @type {string}
    */
-  this.k_class = "0";
+  this.k_class = "";
+
+  /**
+   * Key of the group of events, which are different instances of the same event.
+   *
+   * Is always `0` for classes.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.k_enrollment_block = undefined;
 
   /**
    * Title of the class.
@@ -77,13 +79,26 @@ WlSdk_ModelAbstract.extend(Wl_Classes_Info_InfoModel);
  */
 Wl_Classes_Info_InfoModel.prototype.config=function()
 {
-  return {"a_field": {"a_logo": {"get": {"result": true}},"is_event": {"get": {"result": true}},"k_class": {"get": {"get": true}},"text_title": {"get": {"result": true}}}};
+  return {"a_field":{"a_logo":{"get":{"result":true}},"is_event":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_class":{"get":{"get":true}},"k_enrollment_block":{"get":{"result":true}},"text_title":{"get":{"result":true}}}};
 };
 
 /**
  * @function
  * @name Wl_Classes_Info_InfoModel.instanceGet
+ * @param {string} k_business Key of the business in which the class resides.
  * @param {string} k_class Class identifier to get information for.
  * @returns {Wl_Classes_Info_InfoModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Gets information about class.
+ *
+ * Returns the class title, service logo, and whether the class is actually an event, based on the
+ * given business and class keys.
+ *
+ * @function
+ * @name Wl_Classes_Info_InfoModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

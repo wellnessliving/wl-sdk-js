@@ -1,7 +1,5 @@
 /**
- * Information about appointment services which must be represented on schedule.
- *
- * This model is generated automatically based on API.
+ * Gets a list of appointment services which must be represented on schedule.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -16,34 +14,29 @@ function Wl_Schedule_ScheduleList_StaffApp_Service_ScheduleListServiceModel()
   this._s_key = "k_business,uid";
 
   /**
-   * List of appointment services. Keys - service IDs; primary key in {@link \RsServiceSql} table. Values - service title.
+   * List of appointment services.
+   * Keys - service keys. Values - service title.
    *
    * @get result
-   * @type {{}[]}
+   * @type {{}}
    */
   this.a_service = undefined;
 
   /**
    * Business key.
    *
-   * @delete get
    * @get get
-   * @post get
-   * @put get
    * @type {string}
    */
-  this.k_business = undefined;
+  this.k_business = "";
 
   /**
    * User key.
    *
-   * @delete get
    * @get get
-   * @post get
-   * @put get
    * @type {string}
    */
-  this.uid = undefined;
+  this.uid = "";
 
   this.changeInit();
 }
@@ -55,7 +48,7 @@ WlSdk_ModelAbstract.extend(Wl_Schedule_ScheduleList_StaffApp_Service_ScheduleLis
  */
 Wl_Schedule_ScheduleList_StaffApp_Service_ScheduleListServiceModel.prototype.config=function()
 {
-  return {"a_field": {"a_service": {"get": {"result": true}},"k_business": {"delete": {"get": true},"get": {"get": true},"post": {"get": true},"put": {"get": true}},"uid": {"delete": {"get": true},"get": {"get": true},"post": {"get": true},"put": {"get": true}}}};
+  return {"a_field":{"a_service":{"get":{"result":true}},"k_business":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**
@@ -65,4 +58,16 @@ Wl_Schedule_ScheduleList_StaffApp_Service_ScheduleListServiceModel.prototype.con
  * @param {string} uid User key.
  * @returns {Wl_Schedule_ScheduleList_StaffApp_Service_ScheduleListServiceModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Gets a list of appointment services which must be represented on schedule.
+ *
+ * Returns the appointment services configured to appear on the business schedule, keyed by service
+ * key with the service title as the value.
+ *
+ * @function
+ * @name Wl_Schedule_ScheduleList_StaffApp_Service_ScheduleListServiceModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

@@ -1,7 +1,5 @@
 /**
- * Information about locations which must be represented on schedule to current user.
- *
- * This model is generated automatically based on API.
+ * Gets a list of locations which must be represented on schedule to current user.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -26,24 +24,18 @@ function Wl_Schedule_ScheduleList_StaffApp_Location_ScheduleListLocationModel()
   /**
    * Business key.
    *
-   * @delete get
    * @get get
-   * @post get
-   * @put get
    * @type {string}
    */
-  this.k_business = undefined;
+  this.k_business = "";
 
   /**
    * User key.
    *
-   * @delete get
    * @get get
-   * @post get
-   * @put get
    * @type {string}
    */
-  this.uid = undefined;
+  this.uid = "";
 
   this.changeInit();
 }
@@ -55,7 +47,7 @@ WlSdk_ModelAbstract.extend(Wl_Schedule_ScheduleList_StaffApp_Location_ScheduleLi
  */
 Wl_Schedule_ScheduleList_StaffApp_Location_ScheduleListLocationModel.prototype.config=function()
 {
-  return {"a_field": {"a_location": {"get": {"result": true}},"k_business": {"delete": {"get": true},"get": {"get": true},"post": {"get": true},"put": {"get": true}},"uid": {"delete": {"get": true},"get": {"get": true},"post": {"get": true},"put": {"get": true}}}};
+  return {"a_field":{"a_location":{"get":{"result":true}},"k_business":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**
@@ -65,4 +57,16 @@ Wl_Schedule_ScheduleList_StaffApp_Location_ScheduleListLocationModel.prototype.c
  * @param {string} uid User key.
  * @returns {Wl_Schedule_ScheduleList_StaffApp_Location_ScheduleListLocationModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Gets a list of locations which must be represented on schedule to current user.
+ *
+ * Returns the location keys the current staff member is allowed to see on the business schedule,
+ * based on the schedule configuration for the business.
+ *
+ * @function
+ * @name Wl_Schedule_ScheduleList_StaffApp_Location_ScheduleListLocationModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

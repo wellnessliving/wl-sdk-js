@@ -1,10 +1,5 @@
 /**
- * An endpoint that can create or edit a staff member in a business.
- *
- * You can also use this endpoint to get information about a staff member's activity in another business when using
- * the {@link Wl_Business_BusinessModel} endpoint.
- *
- * This model is generated automatically based on API.
+ * Update or create staff.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -16,17 +11,47 @@ function Wl_Staff_StaffElementModel()
   /**
    * @inheritDoc
    */
-  this._s_key = "k_business,k_staff";
+  this._s_key = "k_business,uid_staff";
 
   /**
-   * Lis of locations where the staff member works. Each element is primary key from {@link \RsLocationSql} table.
+   * The list of locations where the staff member works.
    *
    * `null` means to not change the current value of the field.
    *
    * @post post
-   * @type {?{}}
+   * @type {?string[]}
    */
   this.a_location = null;
+
+  /**
+   * @typedef {{}} Wl_Staff_StaffElementModel_a_service_remove_a_staff_period
+   * @property {?string} dl_end The last date of the period, for example `2026-12-31`. `null` if the period has no end date.
+   * @property {?string} dl_start The first date of the period, for example `2026-01-01`. `null` if the period has no start date.
+   * @property {string} dt_end_time The end time of the period on its day, for example `18:00:00`.
+   * @property {string} dt_start_time The start time of the period on its day, for example `09:00:00`.
+   * @property {number} i_day The day of the week of the period: `1` is Monday, `7` is Sunday.
+   * @property {?string} k_location The key of the location of the period. `null` if the period has no location.
+   * @property {string} k_staff_period The key of the period of the working hours.
+   */
+
+  /**
+   * @typedef {{}} Wl_Staff_StaffElementModel_a_service_remove
+   * @property {Wl_Staff_StaffElementModel_a_service_remove_a_staff_period} a_staff_period The periods of the working hours of the staff member from which the appointment type was removed. Empty if no period of the working hours named the appointment type. Every element is one period, as it is stored:
+   * @property {string} k_service The key of the appointment type.
+   * @property {?string} k_staff_pay The key of the pay rate that the staff member had for the appointment type. `null` if the staff member had no pay rate for it.
+   */
+
+  /**
+   * The appointment types that this call removed from the staff member in the business, because
+   * {@link Wl_Staff_StaffElementModel.is_appointment} was `false`.
+   *
+   * Empty if {@link Wl_Staff_StaffElementModel.is_appointment} was not `false`, or if the staff member had no appointment
+   * types in the business. Every element is one removed appointment type:
+   *
+   * @post result
+   * @type {Wl_Staff_StaffElementModel_a_service_remove[]}
+   */
+  this.a_service_remove = undefined;
 
   /**
    * Employment end date.
@@ -49,24 +74,54 @@ function Wl_Staff_StaffElementModel()
   this.dl_start = null;
 
   /**
-   * Gender of staff member. One of {@link Wl_Gender_GenderSid} constants.
+   * Gender of staff member. One of {@link AGenderSid} constants.
    *
    * `null` means to not change the current value of the field or set gender by default for new staff.
    *
    * @post post
+   * @see AGenderSid
    * @type {?number}
    */
   this.id_gender = null;
 
   /**
-   * ID of the default system role from {@link RsPrivilegeRoleSid}.
+   * ID of the default system role. One of {@link RsPrivilegeRoleSid}.
    *
    * `null` means to not change the current value of the field.
    *
    * @post post
+   * @see RsPrivilegeRoleSid
    * @type {?number}
    */
   this.id_role = null;
+
+  /**
+   * Whether the staff member conducts appointments.
+   *
+   * `false` also removes the appointment types of the staff member in the business: their pay rates for these
+   * appointment types, and these appointment types in the working hours of the staff member. The removed
+   * appointment types are returned in {@link Wl_Staff_StaffElementModel.a_service_remove}.
+   *
+   * If `null`, the current value of the field shouldn't be changed. A new staff member does not conduct
+   * appointments then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_appointment = null;
+
+  /**
+   * Whether the staff member conducts classes.
+   *
+   * `false` is refused while the staff member has upcoming classes in the business.
+   *
+   * If `null`, the current value of the field shouldn't be changed. A new staff member does not conduct classes
+   * then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_class = null;
 
   /**
    * Whether the staff is currently employed.
@@ -79,6 +134,19 @@ function Wl_Staff_StaffElementModel()
   this.is_employ = null;
 
   /**
+   * Whether the staff member conducts events.
+   *
+   * `false` is refused while the staff member has upcoming events in the business.
+   *
+   * If `null`, the current value of the field shouldn't be changed. A new staff member does not conduct events
+   * then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_event = null;
+
+  /**
    * Determines whether the staff member be shown on the directory site of the business.
    *
    * If `null`, the current value of the field shouldn't be changed.
@@ -87,6 +155,15 @@ function Wl_Staff_StaffElementModel()
    * @type {?boolean}
    */
   this.is_microsite = null;
+
+  /**
+   * Whether password set is disabled. `true` - if the email is associated to a client profile which has a password set,
+   *   `false` - otherwise.
+   *
+   * @post post
+   * @type {boolean}
+   */
+  this.is_password_set_disable = false;
 
   /**
    * Whether the staff member can to sign in.
@@ -136,9 +213,12 @@ function Wl_Staff_StaffElementModel()
   this.k_location = null;
 
   /**
-   * The key of the staff member who is being created or edited.
+   * The key of the staff member resolved and used internally by this API.
    *
-   * This will be `null` in cases where a new staff member is created.
+   * This property is populated from {@link Wl_Staff_StaffElementModel.uid_staff} in `post()` and
+   * returned in API result for compatibility.
+   *
+   * Passing `k_staff` in request payload is not supported and causes an error.
    *
    * @post get,result
    * @type {?string}
@@ -168,7 +248,7 @@ function Wl_Staff_StaffElementModel()
   /**
    * Custom city title.
    *
-   * `null` means to not change the current value of the field or <var>k_city</var> is specified.
+   * `null` means to not change the current value of the field or `k_city` is specified.
    *
    * @post post
    * @type {?string}
@@ -209,9 +289,14 @@ function Wl_Staff_StaffElementModel()
 
   /**
    * The password.
-   * This field is required when creating a new staff member.
    *
-   * If `null`, the current value of the field shouldn't be changed.
+   * A sent password must be equal to {@link Wl_Staff_StaffElementModel.text_password_confirm} and follow the password rules
+   * (the length and the required characters).
+   *
+   * `null` if neither this field nor {@link Wl_Staff_StaffElementModel.text_password_confirm} is sent. When a staff member
+   * is created with a new email, the staff member is created without a password: a staff member who can sign in
+   * ({@link Wl_Staff_StaffElementModel.is_uid}) sets the password later through the password reset. Otherwise the current
+   * password isn't changed.
    *
    * @post post
    * @type {?string}
@@ -220,9 +305,13 @@ function Wl_Staff_StaffElementModel()
 
   /**
    * Confirmation of the password.
-   * This field is required when creating a new staff member.
    *
-   * If `null`, the current value of the field shouldn't be changed.
+   * Must be equal to {@link Wl_Staff_StaffElementModel.text_password}.
+   *
+   * `null` if neither this field nor {@link Wl_Staff_StaffElementModel.text_password} is sent. When a staff member is
+   * created with a new email, the staff member is created without a password: a staff member who can sign in
+   * ({@link Wl_Staff_StaffElementModel.is_uid}) sets the password later through the password reset. Otherwise the current
+   * password isn't changed.
    *
    * @post post
    * @type {?string}
@@ -269,6 +358,22 @@ function Wl_Staff_StaffElementModel()
    */
   this.text_postal = null;
 
+  /**
+   * User key of a staff member.
+   *
+   *
+   * In the request: the staff member to update. `null` to create a new staff member.
+   * In the result: the user key of the saved staff member. It is returned after every successful save, for a
+   * new staff member too.
+   *
+   * The value of the request is normalized into {@link Wl_Staff_StaffElementModel.k_staff} in
+   * `post()`.
+   *
+   * @post post,result
+   * @type {?string}
+   */
+  this.uid_staff = null;
+
   this.changeInit();
 }
 
@@ -279,14 +384,28 @@ WlSdk_ModelAbstract.extend(Wl_Staff_StaffElementModel);
  */
 Wl_Staff_StaffElementModel.prototype.config=function()
 {
-  return {"a_field": {"a_location": {"post": {"post": true}},"dl_end": {"post": {"post": true}},"dl_start": {"post": {"post": true}},"id_gender": {"post": {"post": true}},"id_role": {"post": {"post": true}},"is_employ": {"post": {"post": true}},"is_microsite": {"post": {"post": true}},"is_uid": {"post": {"post": true}},"k_business": {"post": {"post": true}},"k_business_role": {"post": {"post": true}},"k_city": {"post": {"post": true}},"k_location": {"post": {"post": true}},"k_staff": {"post": {"get": true,"result": true}},"text_address": {"post": {"post": true}},"text_biography": {"post": {"post": true}},"text_city": {"post": {"post": true}},"text_email": {"post": {"post": true}},"text_first_name": {"post": {"post": true}},"text_last_name": {"post": {"post": true}},"text_password": {"post": {"post": true}},"text_password_confirm": {"post": {"post": true}},"text_phone_home": {"post": {"post": true}},"text_phone_mobile": {"post": {"post": true}},"text_position": {"post": {"post": true}},"text_postal": {"post": {"post": true}}}};
+  return {"a_field":{"a_location":{"post":{"post":true}},"a_service_remove":{"post":{"result":true}},"dl_end":{"post":{"post":true}},"dl_start":{"post":{"post":true}},"id_gender":{"post":{"post":true}},"id_role":{"post":{"post":true}},"is_appointment":{"post":{"post":true}},"is_class":{"post":{"post":true}},"is_employ":{"post":{"post":true}},"is_event":{"post":{"post":true}},"is_microsite":{"post":{"post":true}},"is_password_set_disable":{"post":{"post":true}},"is_uid":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_business_role":{"post":{"post":true}},"k_city":{"post":{"post":true}},"k_location":{"post":{"post":true}},"k_staff":{"post":{"get":true,"result":true}},"text_address":{"post":{"post":true}},"text_biography":{"post":{"post":true}},"text_city":{"post":{"post":true}},"text_email":{"post":{"post":true}},"text_first_name":{"post":{"post":true}},"text_last_name":{"post":{"post":true}},"text_password":{"post":{"post":true}},"text_password_confirm":{"post":{"post":true}},"text_phone_home":{"post":{"post":true}},"text_phone_mobile":{"post":{"post":true}},"text_position":{"post":{"post":true}},"text_postal":{"post":{"post":true}},"uid_staff":{"post":{"post":true,"result":true}}}};
 };
 
 /**
  * @function
  * @name Wl_Staff_StaffElementModel.instanceGet
  * @param {string} k_business The key of the business in which the staff member is being created or edited. This field is required.
- * @param {?string} k_staff The key of the staff member who is being created or edited. This will be `null` in cases where a new staff member is created.
+ * @param {?string} uid_staff User key of a staff member. In the request: the staff member to update. `null` to create a new staff member. In the result: the user key of the saved staff member. It is returned after every successful save, for a new staff member too. The value of the request is normalized into {@link Wl_Staff_StaffElementModel.k_staff} in `post()`.
  * @returns {Wl_Staff_StaffElementModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Update or create staff.
+ *
+ * Creates a new staff member or updates an existing one in the business. When creating,
+ * a new user account is provisioned if no matching email exists. When updating, the target
+ * staff member must already belong to the business. Role, location, contact details,
+ * employment dates, and custom profile fields can all be set in a single call.
+ *
+ * @function
+ * @name Wl_Staff_StaffElementModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
  */

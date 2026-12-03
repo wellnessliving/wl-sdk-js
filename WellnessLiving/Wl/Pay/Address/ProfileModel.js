@@ -1,7 +1,5 @@
 /**
- * An endpoint that retrieves a client’s physical address from their profile.
- *
- * This model is generated automatically based on API.
+ * Returns default payment address data that is retrieved from user profile.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -121,7 +119,7 @@ WlSdk_ModelAbstract.extend(Wl_Pay_Address_ProfileModel);
  */
 Wl_Pay_Address_ProfileModel.prototype.config=function()
 {
-  return {"a_field": {"k_business": {"get": {"get": true}},"k_geo_country": {"get": {"result": true}},"k_geo_region": {"get": {"result": true}},"s_city": {"get": {"result": true}},"s_name": {"get": {"result": true}},"s_phone": {"get": {"result": true}},"s_postal": {"get": {"result": true}},"s_street1": {"get": {"result": true}},"s_street2": {"get": {"result": true}},"uid": {"get": {"get": true}}}};
+  return {"a_field":{"k_business":{"get":{"get":true}},"k_geo_country":{"get":{"result":true}},"k_geo_region":{"get":{"result":true}},"s_city":{"get":{"result":true}},"s_name":{"get":{"result":true}},"s_phone":{"get":{"result":true}},"s_postal":{"get":{"result":true}},"s_street1":{"get":{"result":true}},"s_street2":{"get":{"result":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**
@@ -131,4 +129,16 @@ Wl_Pay_Address_ProfileModel.prototype.config=function()
  * @param {string} uid The key of the user whose data should be retrieved.
  * @returns {Wl_Pay_Address_ProfileModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Returns default payment address data that is retrieved from user profile.
+ *
+ * Loads the user's profile for the given business and returns address fields (name, phone, street, city,
+ * postal code, country, region) to pre-populate a payment address form.
+ *
+ * @function
+ * @name Wl_Pay_Address_ProfileModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */

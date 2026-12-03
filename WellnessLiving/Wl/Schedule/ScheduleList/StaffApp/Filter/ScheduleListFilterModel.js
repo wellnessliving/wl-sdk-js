@@ -1,7 +1,5 @@
 /**
- * Information about saved templates of schedule filters.
- *
- * This model is generated automatically based on API.
+ * Gets list of schedule filters available for given user.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -22,169 +20,26 @@ function Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel()
    * @property {string[]} a_location Locations.
    * @property {string[]} a_resource Assets.
    * @property {string[]} a_service Appointment services.
-   * @property {string[]} a_staff Staff members.
-   * @property {number[]} a_type Service types. Constants of {@link RsServiceSid} class (excluding {@link RsServiceSid.VISIT}).
-   * @property {boolean} is_staff_all <tt>true</tt> to show all staff members.
-   * <tt>false</tt> to show only staff members from <tt>a_staff</tt> field.
-   * @property {boolean} is_staff_available <tt>true</tt> to show only available staff members; <tt>false</tt> to show any staff member.
+   * @property {string[]} a_staff Staff members, by their staff keys. Deprecated, use `a_uid_staff` instead.
+   * @property {number[]} a_type Service types. Constants of {@link RsServiceSid} class (excluding {@link RsServiceSid}).
+   * @property {string[]} a_uid_staff Staff members, by their user keys. Only the staff members of the business are listed.
+   * @property {boolean} is_staff_all `true` to show all staff members. `false` to show only staff members from `a_uid_staff` field.
+   * @property {boolean} is_staff_available `true` to show only available staff members; `false` to show any staff member.
    */
+
   /**
    * @typedef {{}} Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel_a_filter
    * @property {Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel_a_filter_a_config} a_config Configurations of filter chapters. If configuration of filter chapter is empty, there are no limits from this chapter.
-   * <dl>
-   *   <dt>
-   *     string[] <tt>a_class</tt>
-   *   </dt>
-   *   <dd>
-   *     Classes.
-   *   </dd>
-   *   <dt>
-   *     string[] <tt>a_event</tt>
-   *   </dt>
-   *   <dd>
-   *     Events.
-   *   </dd>
-   *   <dt>
-   *     string[] <tt>a_location</tt>
-   *   </dt>
-   *   <dd>
-   *     Locations.
-   *   </dd>
-   *   <dt>
-   *     string[] <tt>a_resource</tt>
-   *   </dt>
-   *   <dd>
-   *     Assets.
-   *   </dd>
-   *   <dt>
-   *     string[] <tt>a_service</tt>
-   *   </dt>
-   *   <dd>
-   *     Appointment services.
-   *   </dd>
-   *   <dt>
-   *     string[] <tt>a_staff</tt>
-   *   </dt>
-   *   <dd>
-   *     Staff members.
-   *   </dd>
-   *   <dt>
-   *     int[] <tt>a_type</tt>
-   *   </dt>
-   *   <dd>
-   *     Service types. Constants of {@link RsServiceSid} class (excluding {@link RsServiceSid.VISIT}).
-   *   </dd>
-   *   <dt>
-   *     bool <tt>is_staff_all</tt>
-   *   </dt>
-   *   <dd>
-   *     <tt>true</tt> to show all staff members.
-   *     <tt>false</tt> to show only staff members from <tt>a_staff</tt> field.
-   *   </dd>
-   *   <dt>
-   *     bool <tt>is_staff_available</tt>
-   *   </dt>
-   *   <dd>
-   *     <tt>true</tt> to show only available staff members; <tt>false</tt> to show any staff member.
-   *   </dd>
-   * </dl>
-   * @property {boolean} can_edit <tt>true</tt> - filter may be changed by given user; <tt>false</tt> - otherwise.
-   * @property {boolean} is_default <tt>true</tt> - filter is default for given user; <tt>false</tt> - otherwise.
-   * @property {boolean} is_public <tt>true</tt> - filter is public; <tt>false</tt> - filter is private.
+   * @property {boolean} can_edit `true` - filter may be changed by given user; `false` - otherwise.
+   * @property {boolean} is_default `true` - filter is default for given user; `false` - otherwise.
+   * @property {boolean} is_public `true` - filter is public; `false` - filter is private.
    * @property {string} s_title Filter title.
    */
 
   /**
-   * List of schedule filters. Keys - filters IDs; primary key in {@link \RsScheduleConfigSql} table. Values - sub arrays with next keys:
-   * <dl>
-   *   <dt>
-   *     array <var>a_config</var>
-   *   </dt>
-   *   <dd>
-   *     Configurations of filter chapters. If configuration of filter chapter is empty, there are no limits from this chapter.
-   *     <dl>
-   *       <dt>
-   *         string[] <var>a_class</var>
-   *       </dt>
-   *       <dd>
-   *         Classes.
-   *       </dd>
-   *       <dt>
-   *         string[] <var>a_event</var>
-   *       </dt>
-   *       <dd>
-   *         Events.
-   *       </dd>
-   *       <dt>
-   *         string[] <var>a_location</var>
-   *       </dt>
-   *       <dd>
-   *         Locations.
-   *       </dd>
-   *       <dt>
-   *         string[] <var>a_resource</var>
-   *       </dt>
-   *       <dd>
-   *         Assets.
-   *       </dd>
-   *       <dt>
-   *         string[] <var>a_service</var>
-   *       </dt>
-   *       <dd>
-   *         Appointment services.
-   *       </dd>
-   *       <dt>
-   *         string[] <var>a_staff</var>
-   *       </dt>
-   *       <dd>
-   *         Staff members.
-   *       </dd>
-   *       <dt>
-   *         int[] <var>a_type</var>
-   *       </dt>
-   *       <dd>
-   *         Service types. Constants of {@link RsServiceSid} class (excluding {@link RsServiceSid.VISIT}).
-   *       </dd>
-   *       <dt>
-   *         bool <var>is_staff_all</var>
-   *       </dt>
-   *       <dd>
-   *         <tt>true</tt> to show all staff members.
-   *         <tt>false</tt> to show only staff members from <var>a_staff</var> field.
-   *       </dd>
-   *       <dt>
-   *         bool <var>is_staff_available</var>
-   *       </dt>
-   *       <dd>
-   *         <tt>true</tt> to show only available staff members; <tt>false</tt> to show any staff member.
-   *       </dd>
-   *     </dl>
-   *   </dd>
-   *   <dt>
-   *     bool <var>can_edit</var>
-   *   </dt>
-   *   <dd>
-   *     <tt>true</tt> - filter may be changed by given user; <tt>false</tt> - otherwise.
-   *   </dd>
-   *   <dt>
-   *     bool <var>is_default</var>
-   *   </dt>
-   *   <dd>
-   *     <tt>true</tt> - filter is default for given user; <tt>false</tt> - otherwise.
-   *   </dd>
-   *   <dt>
-   *     bool <var>is_public</var>
-   *   </dt>
-   *   <dd>
-   *     <tt>true</tt> - filter is public; <tt>false</tt> - filter is private.
-   *   </dd>
-   *   <dt>
-   *     string <var>s_title</var>
-   *   </dt>
-   *   <dd>
-   *     Filter title.
-   *   </dd>
-   * </dl>
+   * List of schedule filters.
+   * Keys - filters IDs; 
+   * Values - sub arrays with next keys:
    *
    * @get result
    * @type {Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel_a_filter}
@@ -194,24 +49,18 @@ function Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel()
   /**
    * Business key.
    *
-   * @delete get
    * @get get
-   * @post get
-   * @put get
    * @type {string}
    */
-  this.k_business = undefined;
+  this.k_business = "";
 
   /**
    * User key.
    *
-   * @delete get
    * @get get
-   * @post get
-   * @put get
    * @type {string}
    */
-  this.uid = undefined;
+  this.uid = "";
 
   this.changeInit();
 }
@@ -223,7 +72,7 @@ WlSdk_ModelAbstract.extend(Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleList
  */
 Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel.prototype.config=function()
 {
-  return {"a_field": {"a_filter": {"get": {"result": true}},"k_business": {"delete": {"get": true},"get": {"get": true},"post": {"get": true},"put": {"get": true}},"uid": {"delete": {"get": true},"get": {"get": true},"post": {"get": true},"put": {"get": true}}}};
+  return {"a_field":{"a_filter":{"get":{"result":true}},"k_business":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**
@@ -233,4 +82,21 @@ Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel.prototype.confi
  * @param {string} uid User key.
  * @returns {Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel}
  * @see WlSdk_ModelAbstract.instanceGet()
+ */
+
+/**
+ * Gets list of schedule filters available for given user.
+ *
+ * Returns the user's own filters together with public filters saved for the business, skipping
+ * filters restricted to locations the user cannot access. Filter configurations are stored in
+ * "mirror" format (deselected elements); this method converts them into the actual list of
+ * selected classes, events, locations, assets, services, and staff members expected by the client.
+ *
+ * The selected staff members are returned in `a_uid_staff` by their user keys, and only those who
+ * are staff members of the business. The deprecated `a_staff` repeats them by their staff keys.
+ *
+ * @function
+ * @name Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */
