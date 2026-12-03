@@ -23,14 +23,7 @@ function Wl_Tag_TagListModel()
   /**
    * The tag list.
    *
-   * Each element has the next structure:<dl>
-   * <dt>int <var>i_sort</var> </dt>
-   * <dd>The sort order of the tag.</dd>
-   * <dt>string <var>k_tag</var> </dt>
-   * <dd>The tag key.</dd>
-   * <dt>string <var>text_title</var></dt>
-   * <dd>The tag title.</dd>
-   * </dl>
+   * Each element has the next structure:
    *
    * @get result
    * @post post,result
