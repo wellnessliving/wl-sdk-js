@@ -124,9 +124,9 @@ function Wl_Login_Attendance_AttendanceListModel()
 
   /**
    * @typedef {{}} Wl_Login_Attendance_AttendanceListModel_a_list_active_sid_book_background
-   * @property {string} failed A background task exists but has no scheduled date, indicating a failure.
+   * @property {string} failed A background task has stopped with an error and is not being processed.
    * @property {string} none No background task exists. Either all sessions were booked synchronously, or the background task has completed.
-   * @property {string} pending A background task is queued and waiting to be processed.
+   * @property {string} pending A background task is queued, waiting to be processed, or is being processed now.
    */
 
   /**
@@ -330,9 +330,9 @@ function Wl_Login_Attendance_AttendanceListModel()
 
   /**
    * @typedef {{}} Wl_Login_Attendance_AttendanceListModel_a_list_confirm_sid_book_background
-   * @property {string} failed A background task exists but has no scheduled date, indicating a failure.
+   * @property {string} failed A background task has stopped with an error and is not being processed.
    * @property {string} none No background task exists. Either all sessions were booked synchronously, or the background task has completed.
-   * @property {string} pending A background task is queued and waiting to be processed.
+   * @property {string} pending A background task is queued, waiting to be processed, or is being processed now.
    */
 
   /**
@@ -535,9 +535,9 @@ function Wl_Login_Attendance_AttendanceListModel()
 
   /**
    * @typedef {{}} Wl_Login_Attendance_AttendanceListModel_a_list_wait_sid_book_background
-   * @property {string} failed A background task exists but has no scheduled date, indicating a failure.
+   * @property {string} failed A background task has stopped with an error and is not being processed.
    * @property {string} none No background task exists. Either all sessions were booked synchronously, or the background task has completed.
-   * @property {string} pending A background task is queued and waiting to be processed.
+   * @property {string} pending A background task is queued, waiting to be processed, or is being processed now.
    */
 
   /**

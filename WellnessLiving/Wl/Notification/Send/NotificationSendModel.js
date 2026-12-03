@@ -13,6 +13,8 @@ function Wl_Notification_Send_NotificationSendModel()
    *
    * Use {@link Wl_Notification_Send_NotificationInfoModel} for more information about available fields.
    *
+   * The field `uid` must be empty when {@link Wl_Notification_Send_NotificationSendModel.s_uid} is empty: recipients are set by `s_uid`.
+   *
    * @post post
    * @type {*[]}
    */
@@ -61,6 +63,8 @@ function Wl_Notification_Send_NotificationSendModel()
    * List of UIDs joined with comma, if notification should be sent to certain recipients.
    * Empty string means to send to all clients of the business or location with proper subscription level.
    *
+   * Every UID must be an active client of the business, otherwise API returns an error.
+   *
    * @post post
    * @type {string}
    */
@@ -85,6 +89,15 @@ Wl_Notification_Send_NotificationSendModel.prototype.config=function()
  * Validates the business, optional location, and notification ID, then either dispatches the notification
  * immediately or schedules it at the UTC date and time provided in `$dtu_send` (must be within 7 days).
  * Optionally restricts recipients to specific UIDs via `$s_uid`. Requires the `rs.profile` privilege.
+ *
+ * <p>Besides, API returns an error (`sid_exception`) when:</p>
+ * <ul>
+ * <li>`uid-conflict`: `s_uid` is empty, but `a_data` has `uid`;</li>
+ * <li>`notification-unavailable`: the notification cannot be sent for the business (it is disabled, the business
+ * is a lost customer, or no delivery channel works);</li>
+ * <li>`recipient-empty`: `s_uid` is empty and the business or location has no active clients;</li>
+ * <li>`recipient-invalid`: a UID of `s_uid` is not an active client of the business.</li>
+ * </ul>
  *
  * @function
  * @name Wl_Notification_Send_NotificationSendModel.post

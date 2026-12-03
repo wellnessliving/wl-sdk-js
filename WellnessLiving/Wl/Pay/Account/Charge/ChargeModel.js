@@ -85,6 +85,17 @@ function Wl_Pay_Account_Charge_ChargeModel()
   this.is_staff = false;
 
   /**
+   * Whether the refill waits for a payment by a Stripe bank account (EFT) that the bank has not confirmed yet.
+   *
+   * The client is told that the refill is pending: the bank can take several business days to confirm it.
+   * Always `false` for a card, for the ACH of other processors and for a manual credit or debit.
+   *
+   * @post result
+   * @type {boolean}
+   */
+  this.is_wait_bank = undefined;
+
+  /**
    * The ID of the business the user account belongs to.
    *
    * This shouldn't be passed if a user account has already been created.
@@ -159,7 +170,7 @@ WlSdk_ModelAbstract.extend(Wl_Pay_Account_Charge_ChargeModel);
  */
 Wl_Pay_Account_Charge_ChargeModel.prototype.config=function()
 {
-  return {"a_field":{"a_pay_form":{"post":{"post":true}},"id_mode":{"post":{"post":true}},"id_pay_account_charge":{"post":{"get":true}},"is_staff":{"post":{"get":true}},"k_business":{"post":{"get":true}},"k_pay_account":{"post":{"get":true}},"k_purchase":{"post":{"result":true}},"m_amount":{"post":{"post":true}},"s_comment":{"post":{"post":true}},"uid":{"post":{"get":true}}}};
+  return {"a_field":{"a_pay_form":{"post":{"post":true}},"id_mode":{"post":{"post":true}},"id_pay_account_charge":{"post":{"get":true}},"is_staff":{"post":{"get":true}},"is_wait_bank":{"post":{"result":true}},"k_business":{"post":{"get":true}},"k_pay_account":{"post":{"get":true}},"k_purchase":{"post":{"result":true}},"m_amount":{"post":{"post":true}},"s_comment":{"post":{"post":true}},"uid":{"post":{"get":true}}}};
 };
 
 /**

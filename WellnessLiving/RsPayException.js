@@ -1645,6 +1645,19 @@ RsPayException.PASSIVE = 165;
 RsPayException.PAYER_AUTHENTICATION = 167;
 
 /**
+ * The payment of a pre-authorized debit that waits for the bank was not stopped.
+ *
+ * Staff voided or refunded a pending Stripe EFT payment and Stripe refused both the cancel of the payment and the
+ * refund, so the debit may still go through. The transaction stays in its waiting status. The text of the code for
+ * staff and for a client is a translatable message of this code, entered in the translation admin. The staff text is
+ * approved by Product; the client text is only proposed by Product, and the sign-off of the Technical Writer for both
+ * is pending (SAL-1434).
+ *
+ * @type {number}
+ */
+RsPayException.PAYMENT_NOT_STOPPED = 11;
+
+/**
  * There is other process currently running to update payment. Failed to wait until it ends.
  *
  * @type {number}

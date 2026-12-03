@@ -245,6 +245,19 @@ function Wl_Purchase_Receipt_PurchaseReceiptModel()
   this.is_url_public = false;
 
   /**
+   * Whether the payment of the purchase is a bank payment that the bank has not confirmed yet.
+   *
+   * `true` if the purchase is paid by a bank transfer (EFT) that waits for the confirmation of the bank, which can
+   * take up to 5 business days. The money is not collected yet, so the receipt is not a proof of payment: a client
+   * that draws the receipt by itself from the properties of this API shows a note about it. The same note is already
+   * at the top of {@link Wl_Purchase_Receipt_PurchaseReceiptModel.html_receipt}. `false` for every other purchase.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_wait_bank = undefined;
+
+  /**
    * The key of the purchase.
    *
    * @get get
@@ -321,7 +334,7 @@ WlSdk_ModelAbstract.extend(Wl_Purchase_Receipt_PurchaseReceiptModel);
  */
 Wl_Purchase_Receipt_PurchaseReceiptModel.prototype.config=function()
 {
-  return {"a_field":{"a_account_rest":{"get":{"result":true}},"a_business":{"get":{"result":true}},"a_card":{"get":{"result":true}},"a_customer":{"get":{"result":true}},"a_pay_method":{"get":{"result":true}},"a_payor":{"get":{"result":true}},"a_price":{"get":{"result":true}},"a_purchase_detail":{"get":{"result":true}},"a_purchase_item":{"get":{"result":true}},"dtl_purchase":{"get":{"result":true}},"has_signature":{"get":{"result":true}},"html_receipt":{"get":{"result":true}},"is_url_public":{"get":{"get":true}},"k_purchase":{"get":{"get":true}},"text_purchase_id":{"get":{"result":true}},"text_receipt":{"get":{"result":true}},"text_token":{"get":{"get":true}},"uid_payor":{"get":{"result":true}},"url_print":{"get":{"result":true}},"url_print_receipt":{"get":{"result":true}}}};
+  return {"a_field":{"a_account_rest":{"get":{"result":true}},"a_business":{"get":{"result":true}},"a_card":{"get":{"result":true}},"a_customer":{"get":{"result":true}},"a_pay_method":{"get":{"result":true}},"a_payor":{"get":{"result":true}},"a_price":{"get":{"result":true}},"a_purchase_detail":{"get":{"result":true}},"a_purchase_item":{"get":{"result":true}},"dtl_purchase":{"get":{"result":true}},"has_signature":{"get":{"result":true}},"html_receipt":{"get":{"result":true}},"is_url_public":{"get":{"get":true}},"is_wait_bank":{"get":{"result":true}},"k_purchase":{"get":{"get":true}},"text_purchase_id":{"get":{"result":true}},"text_receipt":{"get":{"result":true}},"text_token":{"get":{"get":true}},"uid_payor":{"get":{"result":true}},"url_print":{"get":{"result":true}},"url_print_receipt":{"get":{"result":true}}}};
 };
 
 /**
