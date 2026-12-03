@@ -1,0 +1,51 @@
+/**
+ * Class to work with image repeat types. See more:
+ * http://www.w3.org/TR/css3-background/#the-background-repeat.
+ */
+function AImageRepeatSid()
+{
+  // Empty constructor.
+}
+
+/**
+ * The image is repeated in this direction as often as needed to cover the background painting area.
+ *
+ * @type {number}
+ */
+AImageRepeatSid.REPEAT = 1;
+
+/**
+ * The image is placed once and not repeated in this direction.
+ *
+ * @type {number}
+ */
+AImageRepeatSid.REPEAT_NO = 2;
+
+/**
+ * Computes to `repeat no-repeat`.
+ *
+ * @type {number}
+ */
+AImageRepeatSid.REPEAT_X = 3;
+
+/**
+ * Computes to `no-repeat repeat`.
+ *
+ * @type {number}
+ */
+AImageRepeatSid.REPEAT_Y = 4;
+
+/**
+ * The image is repeated as often as will fit within the background positioning area.
+ *
+ * @type {number}
+ */
+AImageRepeatSid.ROUND = 5;
+
+/**
+ * The image is repeated as often as will fit within the background positioning area without being clipped
+ * and then the images are spaced out to fill the area.
+ *
+ * @type {number}
+ */
+AImageRepeatSid.SPACE = 6;

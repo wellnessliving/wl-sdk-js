@@ -37,10 +37,12 @@ function Wl_Ticket_TicketListModel()
   /**
    * @typedef {{}} Wl_Ticket_TicketListModel_a_order
    * @property {Wl_Ticket_TicketListModel_a_order_a_type} a_type Ticket types of the order, not counting cancelled tickets. Every item has the next structure:
+   * @property {?string} dtl_contract Time of the decision on the contract, in the local time of the location like `dtl_purchase`, MySQL format. For an agreed contract, the time when the buyer agreed. For a skipped contract, the time when the order was bought: the contract is skipped at the sale, and the time of the skip is not kept. `null` if the contract is not required.
    * @property {string} dtl_purchase Time when the order was bought, in the local time of the location, MySQL format.
    * @property {boolean} has_terms_agree `true` if the buyer agreed to the terms and conditions of the event. `false` if the terms were skipped, or if the event has no terms.
    * @property {number} i_attend Number of tickets of the order that are checked in.
    * @property {number} i_ticket Number of tickets in the order, cancelled ones included.
+   * @property {number} id_contract_status Status of the contract of the order: the terms and conditions of the event that the order was sold with. One of {@link Wl_Ticket_TicketContractStatusEnum} cases: `1` the buyer agreed, `2` the staff member who made the sale skipped the contract, `3` the event had no terms when the order was sold, so the contract is not required. A contract skipped at the sale and agreed later is agreed. A refund does not change the status.
    * @property {boolean} is_email `true` if the buyer has an email address on file. `false` for a guest.
    * @property {boolean} is_guest `true` if the order was bought by a guest, who has no profile. In this case `text_name` is the name the guest gave with the order.
    * @property {string} k_purchase Number of the order: key of the purchase the tickets were bought with. Key of the purchase.
@@ -50,8 +52,10 @@ function Wl_Ticket_TicketListModel()
    * @property {string} m_surcharge Surcharge taken for the purchase of the order. `0` if there is none. Decimal string.
    * @property {string} m_tax Taxes of the tickets of the order, with the currency {@link Wl_Ticket_TicketListModel.k_currency}. Decimal string.
    * @property {string} m_total Total paid for the tickets of the order after discounts and with taxes, net of refunds, with the currency {@link Wl_Ticket_TicketListModel.k_currency}. Decimal string.
+   * @property {?string} text_contract_skip_staff Full name of the staff member who skipped the contract, see `uid_contract_skip`. The name is read from the account of the staff member when the list is loaded, so it follows a later change of the name. `null` if the contract is not skipped, or if the account of the staff member is deleted.
    * @property {string} text_name Full name of the buyer. For a guest, the name given at the time of the order. Empty if a guest gave none.
    * @property {?string} uid Key of the buyer, for the link to the profile. `null` for a guest.
+   * @property {?string} uid_contract_skip Key of the staff member who skipped the contract: the user who was signed in at the sale. `null` if the contract is not skipped, or if the account of the staff member is deleted.
    * @property {string} url_pdf Link to the PDF file with the tickets of the order for the event of the list, not for its other instances. The browser opens the file, it does not save it. .
    * @property {string} url_viewer Link to the page with the tickets of the order for the event of the list, not for its other instances, to view and print them. .
    */
@@ -125,6 +129,27 @@ function Wl_Ticket_TicketListModel()
   this.a_ticket_option = undefined;
 
   /**
+   * Whether the current user may refund a purchase in the business, by the same check as the refund panel. A staff
+   * member needs access to the business and the privilege to refund transactions. A WL admin needs the
+   * `wl.pay.refund` privilege.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.can_refund = undefined;
+
+  /**
+   * Whether the current user may sell in the store of the business for staff, where tickets of the session are
+   * sold. A staff member needs the privilege to sell in the store. A WL admin always may.
+   *
+   * Unlike {@link Wl_Ticket_TicketListModel.is_sell}, it does not depend on free seats or on the time of the session.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.can_sell = undefined;
+
+  /**
    * End of the session, in the local time of the location, MySQL format.
    *
    * @get result
@@ -183,8 +208,9 @@ function Wl_Ticket_TicketListModel()
   this.is_past = undefined;
 
   /**
-   * Whether the current staff member can see the sales report. Money fields are always returned, the client hides
-   * them when this is `false`.
+   * Whether the current user can see the sales report, by the same check as the page of the sales report: a WL admin
+   * always can, a staff member needs the privilege to view the sales report. Money fields are always returned, the
+   * client hides them when this is `false`.
    *
    * @get result
    * @type {boolean}
@@ -266,7 +292,7 @@ WlSdk_ModelAbstract.extend(Wl_Ticket_TicketListModel);
  */
 Wl_Ticket_TicketListModel.prototype.config=function()
 {
-  return {"a_field":{"a_location":{"get":{"result":true}},"a_order":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"a_ticket":{"get":{"result":true}},"a_ticket_option":{"get":{"result":true}},"dtl_end":{"get":{"result":true}},"dtl_start":{"get":{"result":true}},"dtu_start":{"get":{"get":true}},"i_attend":{"get":{"result":true}},"i_capacity":{"get":{"result":true}},"i_sold":{"get":{"result":true}},"is_past":{"get":{"result":true}},"is_sales_report":{"get":{"result":true}},"is_sell":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_class_period":{"get":{"get":true}},"k_currency":{"get":{"result":true}},"m_total":{"get":{"result":true}},"text_title":{"get":{"result":true}},"url_booking":{"get":{"result":true}},"url_checkout":{"get":{"result":true}}}};
+  return {"a_field":{"a_location":{"get":{"result":true}},"a_order":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"a_ticket":{"get":{"result":true}},"a_ticket_option":{"get":{"result":true}},"can_refund":{"get":{"result":true}},"can_sell":{"get":{"result":true}},"dtl_end":{"get":{"result":true}},"dtl_start":{"get":{"result":true}},"dtu_start":{"get":{"get":true}},"i_attend":{"get":{"result":true}},"i_capacity":{"get":{"result":true}},"i_sold":{"get":{"result":true}},"is_past":{"get":{"result":true}},"is_sales_report":{"get":{"result":true}},"is_sell":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_class_period":{"get":{"get":true}},"k_currency":{"get":{"result":true}},"m_total":{"get":{"result":true}},"text_title":{"get":{"result":true}},"url_booking":{"get":{"result":true}},"url_checkout":{"get":{"result":true}}}};
 };
 
 /**

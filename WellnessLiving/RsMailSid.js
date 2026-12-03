@@ -9,7 +9,7 @@
  *
  * Pay attention that all `\MailPrioritySid` must start with backslash.
  *
- * Last used ID: 235.
+ * Last used ID: 236.
  */
 function RsMailSid()
 {
@@ -1257,6 +1257,19 @@ RsMailSid.PAY_ACCOUNT_INVOICE = 85;
  * @type {number}
  */
 RsMailSid.PAY_AUTOMATIC_SUCCESS = 116;
+
+/**
+ * A bank payment of a client to the studio failed.
+ *
+ * Sent to the staff of the studio when a waiting bank payment of Stripe (the Canadian pre-authorized debit or the
+ * US bank debit) fails after the purchase, so that the studio knows that the client owes the amount again.
+ *
+ * The class of the email is `Thoth\WlPay\Bank\Fail\Studio\Mail` of SAL, see {@link RsMailSid.SAL_CLASS}. It is a
+ * text and not a `@see` link for the reason told at {@link RsMailSid.PAY_DISPUTE_FUNDS_FAIL}.
+ *
+ * @type {number}
+ */
+RsMailSid.PAY_BANK_FAIL_STUDIO = 236;
 
 /**
  * Funds of a Stripe dispute must be moved by hand.

@@ -132,6 +132,7 @@ function Wl_Promotion_Editor_List_ListModel()
    * @property {number} i_client The number of the clients who use the Purchase Option. A client counts once however many purchases they have, the purchases that are finished or cancelled do not count, and the purchases of the copies of the Purchase Option made for one client count under the Purchase Option itself.
    * @property {?number} i_quantity_limit With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. How many times one client can buy the Purchase Option. `null` if there is no limit.
    * @property {number} id_program The program of the Purchase Option. One of the {@link RsProgramSid} constants.
+   * @property {number} id_program_category The service category of the program of the Purchase Option. One of the {@link RsProgramCategorySid} constants.
    * @property {number} id_program_type The type of the Purchase Option. One of the {@link RsProgramTypeSid} constants.
    * @property {boolean} is_active Whether the Purchase Option is active now: it is switched on and has not expired.
    * @property {boolean} is_introductory Whether the Purchase Option is an introductory offer.

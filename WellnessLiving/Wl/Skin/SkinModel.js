@@ -18,6 +18,8 @@ function Wl_Skin_SkinModel()
    * Key is full name of the skin field, it is separated string containing field name and element name.
    *
    * Value is new field value.
+   * The keys that a skin accepts, with their stored values, are listed by `a_field` of
+   * `get()`.
    *
    * The deprecated option `a_staff` of the field `filter-show` of the skin of a schedule widget, by staff keys, is
    * still taken: it is saved as the option `a_uid_staff`, by user keys.
@@ -101,7 +103,8 @@ Wl_Skin_SkinModel.prototype.config=function()
  * Saves the specified skin fields.
  *
  * Applies the given field values to the skin data and logs the change when any field value has
- * actually changed.
+ * actually changed. The other values of the skin and its name, custom LESS, location, redirect and thank-you
+ * text keep their stored values.
  *
  * The skin of a schedule widget keeps the list of its staff members in the option `a_uid_staff` of the field
  * `filter-show`, by their user keys. The deprecated option `a_staff`, by their staff keys, is still taken: it is

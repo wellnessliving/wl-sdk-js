@@ -38,6 +38,8 @@ function Wl_Member_Progress_Field_Edit_FieldModel()
    *
    * One of the {@link Wl_Member_Progress_Field_MeasurementSid} constants.
    *
+   * When the field is saved, a unit that is not sent or is empty keeps the saved unit.
+   *
    * @get result
    * @post post
    * @see Wl_Member_Progress_Field_MeasurementSid
@@ -50,6 +52,8 @@ function Wl_Member_Progress_Field_Edit_FieldModel()
    *
    * One of the {@link Wl_Member_Progress_Field_TypeSid} constants.
    *
+   * When the field is saved, a type that is not sent or is empty keeps the saved type.
+   *
    * @get result
    * @post post
    * @see Wl_Member_Progress_Field_TypeSid
@@ -60,6 +64,8 @@ function Wl_Member_Progress_Field_Edit_FieldModel()
   /**
    * Whether field is active and should be displayed on page.
    *
+   * When the field is saved, a value that is not sent keeps the saved value.
+   *
    * @get result
    * @post post
    * @type {boolean}
@@ -68,6 +74,8 @@ function Wl_Member_Progress_Field_Edit_FieldModel()
 
   /**
    * Whether this field is public. If this field is set to `false`, this field is not visible to clients.
+   *
+   * When the field is saved, a value that is not sent keeps the saved value.
    *
    * @get result
    * @post post
@@ -78,6 +86,8 @@ function Wl_Member_Progress_Field_Edit_FieldModel()
   /**
    * Whether field value is required for clients.
    *
+   * When the field is saved, a value that is not sent keeps the saved value.
+   *
    * @get result
    * @post post
    * @type {boolean}
@@ -86,6 +96,8 @@ function Wl_Member_Progress_Field_Edit_FieldModel()
 
   /**
    * Whether field value is required for staffs.
+   *
+   * When the field is saved, a value that is not sent keeps the saved value.
    *
    * @get result
    * @post post
@@ -115,7 +127,10 @@ function Wl_Member_Progress_Field_Edit_FieldModel()
    * Field title.
    * Only titles of the custom progress fields can be changed.
    *
-   * `null` If default title should be used.
+   * When the field is saved and the title is sent for a custom field, it is required and must not be empty. A title
+   * sent for a standard measurement is ignored.
+   *
+   * `null` if the title is not sent: the saved title is kept.
    *
    * @get result
    * @post post,result
@@ -153,6 +168,9 @@ Wl_Member_Progress_Field_Edit_FieldModel.prototype.config=function()
  *
  * Updates the configuration of the specified progress field, validating measurement unit, type, and title
  * constraints before persisting the changes. Logs the change when the field data is modified.
+ *
+ * This is a partial update: only the values that are sent change. A value that is not sent keeps the saved one,
+ * so a flag is switched off only by sending `false`.
  *
  * @function
  * @name Wl_Member_Progress_Field_Edit_FieldModel.post

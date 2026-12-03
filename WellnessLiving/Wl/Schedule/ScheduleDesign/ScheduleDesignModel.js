@@ -51,9 +51,9 @@ function Wl_Schedule_ScheduleDesign_ScheduleDesignModel()
    * @get result
    * @post post
    * @see Wl_Schedule_Design_WeekDaySid
-   * @type {number}
+   * @type {?number}
    */
-  this.id_start_week = 0;
+  this.id_start_week = null;
 
   /**
    * Determines whether to show the first profile alert on the schedule.
