@@ -9,7 +9,14 @@ function Wl_Log_Service_LogServiceElementModel()
   WlSdk_ModelAbstract.apply(this);
 
   /**
+   * @typedef {{}} Wl_Log_Service_LogServiceElementModel_a_field_a_label
+   * @property {{}} a_title_translation Translations of the word, as `a_title_translation` of the request describes them.
+   * @property {string} text_label The word in English, 1 to 255 characters.
+   */
+
+  /**
    * @typedef {{}} Wl_Log_Service_LogServiceElementModel_a_field
+   * @property {Wl_Log_Service_LogServiceElementModel_a_field_a_label} a_label The words that the values of the field are shown by. The key is the key of a word: lowercase Latin letters, digits and underscores, begins with a letter, 64 characters at most. The value is:  The words are stored for the field and merged by the key: a word is added or overwritten, and never removed. The keys that a type takes: `on` and `off` for {@link Wl_Log_Service_LogServiceTypeEnum} ("On" and "Off" without them), `empty` for {@link Wl_Log_Service_LogServiceTypeEnum} (the text of an empty list, nothing without it), and any key for {@link Wl_Log_Service_LogServiceTypeEnum}, one for each option; the other types take none.
    * @property {{}} a_title_translation Translations of the title of the field, as `a_title_translation` of the request describes them.
    * @property {number} id_type Type of the value of the field. One of {@link Wl_Log_Service_LogServiceTypeEnum} cases.
    * @property {string} s_field Name of the field: lowercase Latin letters, digits and underscores, begins with a letter, 64 characters at most.
@@ -68,6 +75,28 @@ function Wl_Log_Service_LogServiceElementModel()
   this.cid_log = 0;
 
   /**
+   * The source of the change, one of {@link Wl_Mode_ModeSid} cases: the Source column of Edit Log shows it.
+   *
+   * `0` (the default): {@link Wl_Mode_ModeSid} for a change of a user, {@link Wl_Mode_ModeSid} for a change without an
+   * actor.
+   *
+   * @post post
+   * @see Wl_Mode_ModeSid
+   * @type {?number}
+   */
+  this.id_mode = null;
+
+  /**
+   * The IP address, IPv4 or IPv6, of the person who made the change: the IP column of Edit Log shows it.
+   *
+   * Empty (the default): the address of the server that sends the request.
+   *
+   * @post post
+   * @type {string}
+   */
+  this.ip_actor = "";
+
+  /**
    * Key of the business whose entity has changed.
    *
    * @post post
@@ -101,7 +130,7 @@ WlSdk_ModelAbstract.extend(Wl_Log_Service_LogServiceElementModel);
  */
 Wl_Log_Service_LogServiceElementModel.prototype.config=function()
 {
-  return {"a_field":{"a_field":{"post":{"post":true}},"a_title_translation":{"post":{"post":true}},"a_value_new":{"post":{"post":true}},"a_value_old":{"post":{"post":true}},"cid_log":{"post":{"post":true}},"k_business":{"post":{"post":true}},"text_title":{"post":{"post":true}},"uid_actor":{"post":{"post":true}}}};
+  return {"a_field":{"a_field":{"post":{"post":true}},"a_title_translation":{"post":{"post":true}},"a_value_new":{"post":{"post":true}},"a_value_old":{"post":{"post":true}},"cid_log":{"post":{"post":true}},"id_mode":{"post":{"post":true}},"ip_actor":{"post":{"post":true}},"k_business":{"post":{"post":true}},"text_title":{"post":{"post":true}},"uid_actor":{"post":{"post":true}}}};
 };
 
 /**

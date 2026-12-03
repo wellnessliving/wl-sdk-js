@@ -16,6 +16,18 @@ function Wl_Log_Service_LogServiceAbstract()
 }
 
 /**
+ * Log of the skins of the React widgets (Schedule, Appointments, Store, Lead Capture, Events, Assets, Forms).
+ *
+ * The skins of the React widgets are kept by the widget service, outside the monolith, and the widget service writes
+ * the entries of this log itself through {@link Wl_Log_Service_LogServiceElementModel}: the monolith keeps only the
+ * CID. The entries are searched by the checkbox of {@link \Wl\Skin\Widget\Log\SkinWidgetLog} in the Activity filter of Edit Log, so that
+ * the changes of the legacy and of the React widget skins are one option there.
+ *
+ * @type {number}
+ */
+Wl_Log_Service_LogServiceAbstract.SkinWidgetServiceLog = 2582;
+
+/**
  * Log of the changes of the tuition plans, which the Tuitions microservice writes to Edit Log.
  *
  * The class holds nothing but its CID: the title, the fields and the values of an entry come from the microservice
