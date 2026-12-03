@@ -388,6 +388,9 @@ function Wl_Profile_Edit_EditByTokenModel()
   /**
    * The password to be set for a new user.
    *
+   * Required when {@link Wl_Profile_Edit_EditModel.id_register_source} is {@link Wl_Profile_RegisterSourceSid}, nobody is signed in and
+   * a new main contact is registered: without it the request is refused with the code `password-empty`.
+   *
    * @post post
    * @type {string}
    */
