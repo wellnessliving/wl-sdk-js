@@ -17,7 +17,9 @@ function Wl_Business_Waiver_WaiverSettingModel()
    * Number of the current signed waivers of the business: the waivers that the clients signed for the saved text.
    * A new text makes them old, and then the clients sign the waiver again.
    *
-   * `0` if no client signed the saved text.
+   * `0` if no client signed the saved text. `0` also for a franchisee whose franchisor makes the clients sign one
+   * waiver across all the locations: the signatures belong to the franchisor, and the franchisee can not change the
+   * text, so no change of its own makes a client sign again.
    *
    * @get result
    * @post result
@@ -153,7 +155,7 @@ Wl_Business_Waiver_WaiverSettingModel.prototype.config=function()
  *
  * Returns the rules of signing the waiver, its text in the current language, the instructions shown with it, and
  * the number of the clients who signed the saved text. A franchisee whose franchisor makes the clients sign one
- * waiver across all the locations gets the waiver of the franchisor.
+ * waiver across all the locations gets the waiver of the franchisor, without the number of the signed waivers.
  *
  * @function
  * @name Wl_Business_Waiver_WaiverSettingModel.get

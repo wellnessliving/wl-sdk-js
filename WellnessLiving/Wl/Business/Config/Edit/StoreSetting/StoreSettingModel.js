@@ -44,6 +44,36 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   this.a_pay_method = null;
 
   /**
+   * @typedef {{}} Wl_Business_Config_Edit_StoreSetting_StoreSettingModel_a_tax
+   * @property {string[]} a_location The keys of the locations where the tax applies. Empty, or not sent, when the tax applies to all the locations. In a POST request a location must be an active location of the business, or one that the tax already has.
+   * @property {number} f_value The value of the tax. Its meaning depends on `id_tax`: a percent of the price for a percent tax.
+   * @property {?number} id_tax The type of the tax. One of {@link RsTaxSid} constants.
+   * @property {boolean} is_location_all `true` if the tax applies to all the locations of the business, the locations added later included; then `a_location` is empty. `false`, or not sent, if the tax applies to the locations of `a_location`.
+   * @property {string} k_tax The key of the tax. Not sent, or empty, in a POST request for a new tax.
+   * @property {string} text_title The name of the tax.
+   */
+
+  /**
+   * The sales taxes of the business, each with the locations where it applies.
+   *
+   * In a POST request: the new list, which replaces the saved one. A tax with a key is changed, a tax without a key
+   * is created, and a saved tax that is not in the list is removed. The name of a tax is required and unique in the
+   * list; a new or a changed name is 50 characters at most, while a saved longer name is accepted unchanged. The
+   * value is from `0.001` to `1000`. The tax applies either to all the locations of the business or to a list of
+   * its active locations. `null` if it is not sent: the taxes are kept. An empty list can not be sent by a form, so
+   * all the taxes are removed by {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tax_clear}.
+   *
+   * In the result: the saved taxes.
+   *
+   * Each element:
+   *
+   * @get result
+   * @post post,result
+   * @type {?Wl_Business_Config_Edit_StoreSetting_StoreSettingModel_a_tax[]}
+   */
+  this.a_tax = null;
+
+  /**
    * The preset tip percentages that are offered at checkout, for example `15.00`.
    *
    * In a POST request: the new list, which replaces the saved one while preset tips are on
@@ -116,6 +146,18 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * @type {?boolean}
    */
   this.is_apply_surcharge_ach = null;
+
+  /**
+   * `true` to remove all the sales taxes of the business.
+   *
+   * The same as an empty list of {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tax}, which a form can not send. Must not be sent
+   * together with a list of the taxes that is not empty. `false` or `null` if it is not sent: the taxes are saved by
+   * {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tax}.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_tax_clear = null;
 
   /**
    * Whether the business accepts tips at checkout.
@@ -226,7 +268,7 @@ WlSdk_ModelAbstract.extend(Wl_Business_Config_Edit_StoreSetting_StoreSettingMode
  */
 Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function()
 {
-  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}}}};
+  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tax":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_clear":{"post":{"post":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}}}};
 };
 
 /**
@@ -241,8 +283,8 @@ Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function
  * Returns the payment settings of the store of a business.
  *
  * Returns the accepted standard payment methods, the accepted card types, the settings of the tips with the preset
- * tip percentages, and the surcharges of credit card and ACH payments. A business that has not chosen its payment
- * methods gets the default ones.
+ * tip percentages, the surcharges of credit card and ACH payments, and the sales taxes with their locations. A
+ * business that has not chosen its payment methods gets the default ones.
  *
  * @function
  * @name Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.get
