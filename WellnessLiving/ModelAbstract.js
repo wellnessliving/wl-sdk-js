@@ -141,6 +141,15 @@ function WlSdk_ModelAbstract()
 WlSdk_ModelAbstract.VERSION='202404090954';
 
 /**
+ * Keys that <tt>WlSdk_Config_Mixin.configUtm()</tt> is allowed to add to POST and PUT requests.
+ *
+ * Keep in sync with the documentation of <tt>WlSdk_Config_MixinAbstract.configUtm()</tt> and with <tt>doc/HowToSetup.md</tt>.
+ *
+ * @type {string[]}
+ */
+WlSdk_ModelAbstract.UTM_KEY = ['s_fbclid','s_gclid','s_utm_campaign','s_utm_content','s_utm_medium','s_utm_source','s_utm_term'];
+
+/**
  * Credentials to sign requests.
  *
  * <tt>null</tt> if not loaded.
@@ -946,6 +955,29 @@ WlSdk_ModelAbstract.prototype.request = function(a_config)
   var s_csrf = WlSdk_Config_Mixin.configCsrf();
   if(s_csrf&&this.SIGNATURE)
     a_data['csrf'] = s_csrf;
+
+  // UTM values are sent only with requests that write data. GET is not used to keep URLs short,
+  // DELETE is not used because its body is not read.
+  if((s_method==='post'||s_method==='put')&&typeof WlSdk_Config_Mixin.configUtm==='function')
+  {
+    // Only keys from WlSdk_ModelAbstract.UTM_KEY are taken, whatever configUtm() returns, and a key that
+    // the request already has (csrf, a field of the model) is never overwritten.
+    var a_utm = WlSdk_Config_Mixin.configUtm();
+    if(a_utm)
+    {
+      for(var i_utm = 0; i_utm<WlSdk_ModelAbstract.UTM_KEY.length; i_utm++)
+      {
+        var s_utm = WlSdk_ModelAbstract.UTM_KEY[i_utm];
+        if(!a_utm.hasOwnProperty(s_utm)||a_data.hasOwnProperty(s_utm))
+          continue;
+
+        if(a_utm[s_utm]===''||a_utm[s_utm]===null||a_utm[s_utm]===undefined)
+          continue;
+
+        a_data[s_utm] = a_utm[s_utm];
+      }
+    }
+  }
 
   var a_url;
   if(a_config.s_method!=='GET')
