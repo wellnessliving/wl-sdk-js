@@ -22,10 +22,11 @@ function Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel()
    * @property {string[]} a_location Locations.
    * @property {string[]} a_resource Assets.
    * @property {string[]} a_service Appointment services.
-   * @property {string[]} a_staff Staff members.
+   * @property {string[]} a_staff Staff members, by their staff keys. Deprecated, use <tt>a_uid_staff</tt> instead.
    * @property {number[]} a_type Service types. Constants of {@link RsServiceSid} class (excluding {@link RsServiceSid.VISIT}).
+   * @property {string[]} a_uid_staff Staff members, by their user keys. Only the staff members of the business are listed.
    * @property {boolean} is_staff_all <tt>true</tt> to show all staff members.
-   * <tt>false</tt> to show only staff members from <tt>a_staff</tt> field.
+   * <tt>false</tt> to show only staff members from <tt>a_uid_staff</tt> field.
    * @property {boolean} is_staff_available <tt>true</tt> to show only available staff members; <tt>false</tt> to show any staff member.
    */
   /**
@@ -66,7 +67,7 @@ function Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel()
    *     string[] <tt>a_staff</tt>
    *   </dt>
    *   <dd>
-   *     Staff members.
+   *     Staff members, by their staff keys. Deprecated, use <tt>a_uid_staff</tt> instead.
    *   </dd>
    *   <dt>
    *     int[] <tt>a_type</tt>
@@ -75,11 +76,17 @@ function Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel()
    *     Service types. Constants of {@link RsServiceSid} class (excluding {@link RsServiceSid.VISIT}).
    *   </dd>
    *   <dt>
+   *     string[] <tt>a_uid_staff</tt>
+   *   </dt>
+   *   <dd>
+   *     Staff members, by their user keys. Only the staff members of the business are listed.
+   *   </dd>
+   *   <dt>
    *     bool <tt>is_staff_all</tt>
    *   </dt>
    *   <dd>
    *     <tt>true</tt> to show all staff members.
-   *     <tt>false</tt> to show only staff members from <tt>a_staff</tt> field.
+   *     <tt>false</tt> to show only staff members from <tt>a_uid_staff</tt> field.
    *   </dd>
    *   <dt>
    *     bool <tt>is_staff_available</tt>
@@ -137,7 +144,7 @@ function Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel()
    *         string[] <var>a_staff</var>
    *       </dt>
    *       <dd>
-   *         Staff members.
+   *         Staff members, by their staff keys. Deprecated, use <var>a_uid_staff</var> instead.
    *       </dd>
    *       <dt>
    *         int[] <var>a_type</var>
@@ -146,11 +153,17 @@ function Wl_Schedule_ScheduleList_StaffApp_Filter_ScheduleListFilterModel()
    *         Service types. Constants of {@link RsServiceSid} class (excluding {@link RsServiceSid.VISIT}).
    *       </dd>
    *       <dt>
+   *         string[] <var>a_uid_staff</var>
+   *       </dt>
+   *       <dd>
+   *         Staff members, by their user keys. Only the staff members of the business are listed.
+   *       </dd>
+   *       <dt>
    *         bool <var>is_staff_all</var>
    *       </dt>
    *       <dd>
    *         <tt>true</tt> to show all staff members.
-   *         <tt>false</tt> to show only staff members from <var>a_staff</var> field.
+   *         <tt>false</tt> to show only staff members from <var>a_uid_staff</var> field.
    *       </dd>
    *       <dt>
    *         bool <var>is_staff_available</var>
