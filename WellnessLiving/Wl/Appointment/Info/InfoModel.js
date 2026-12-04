@@ -97,6 +97,25 @@ function Wl_Appointment_Info_InfoModel()
   this.a_repeat = undefined;
 
   /**
+   * @typedef {{}} Wl_Appointment_Info_InfoModel_a_request_answer
+   * @property {number} id_request_status How the request was answered: accepted or denied. One of {@link RsAppointmentRequestSid} constants, `APPROVE` or `DENY`.
+   * @property {?string} text_name Full name of the user who answered, `null` if the answer came without a user.
+   * @property {?string} uid_answer Key of the user who answered, a staff member of the appointment as a rule, `null` if the answer came without a user.
+   */
+
+  /**
+   * How the request of the appointment was answered and who answered it, or `null` if the appointment was not
+   * requested or its request is not answered yet: 
+   *
+   * The first answer counts for every staff member of an appointment of several staff members, so this tells a
+   * staff member who answers later that the request was answered already, by whom and how.
+   *
+   * @get result
+   * @type {?Wl_Appointment_Info_InfoModel_a_request_answer}
+   */
+  this.a_request_answer = null;
+
+  /**
    * @typedef {{}} Wl_Appointment_Info_InfoModel_a_resource
    * @property {number} i_color_background Background color of the asset as an integer (RGB).
    * @property {number} i_color_border Border color of the asset as an integer (RGB).
@@ -138,6 +157,15 @@ function Wl_Appointment_Info_InfoModel()
    * @type {Wl_Appointment_Info_InfoModel_a_shop_product_option[]}
    */
   this.a_shop_product_option = undefined;
+
+  /**
+   * Staff members who conduct this appointment: the main staff member first (the one of `uid_staff`), then the
+   * others in their order. Empty if no staff member conducts it (an asset is booked).
+   *
+   * @get result
+   * @type {string[]}
+   */
+  this.a_uid_staff_list = undefined;
 
   /**
    * Date/time of appointment in location timezone.
@@ -345,7 +373,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Info_InfoModel);
  */
 Wl_Appointment_Info_InfoModel.prototype.config=function()
 {
-  return {"a_field":{"a_next":{"get":{"result":true}},"a_previous":{"get":{"result":true}},"a_question":{"get":{"result":true}},"a_repeat":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_shop_product_option":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"i_color_background":{"get":{"result":true}},"i_color_border":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_index":{"get":{"result":true}},"id_appointment_pay":{"get":{"result":true}},"id_virtual_provider":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_virtual":{"get":{"result":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"result":true}},"k_login_promotion":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_resource_type":{"get":{"result":true}},"k_service":{"get":{"result":true}},"k_service_category":{"get":{"result":true}},"k_session_pass":{"get":{"result":true}},"k_staff":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_title":{"get":{"result":true}},"uid_appointment":{"get":{"result":true}},"uid_staff":{"get":{"result":true}}}};
+  return {"a_field":{"a_next":{"get":{"result":true}},"a_previous":{"get":{"result":true}},"a_question":{"get":{"result":true}},"a_repeat":{"get":{"result":true}},"a_request_answer":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_shop_product_option":{"get":{"result":true}},"a_uid_staff_list":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"i_color_background":{"get":{"result":true}},"i_color_border":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_index":{"get":{"result":true}},"id_appointment_pay":{"get":{"result":true}},"id_virtual_provider":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_virtual":{"get":{"result":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"result":true}},"k_login_promotion":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_resource_type":{"get":{"result":true}},"k_service":{"get":{"result":true}},"k_service_category":{"get":{"result":true}},"k_session_pass":{"get":{"result":true}},"k_staff":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_title":{"get":{"result":true}},"uid_appointment":{"get":{"result":true}},"uid_staff":{"get":{"result":true}}}};
 };
 
 /**

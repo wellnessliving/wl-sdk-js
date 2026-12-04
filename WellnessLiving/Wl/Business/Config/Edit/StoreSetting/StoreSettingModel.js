@@ -160,6 +160,45 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   this.is_tax_clear = null;
 
   /**
+   * Whether the sales taxes apply to products by default.
+   *
+   * In a POST request: the new value. `null` if it is not sent: the value is kept.
+   *
+   * In the result: the saved value, `true` if the business has never saved it.
+   *
+   * @get result
+   * @post post,result
+   * @type {?boolean}
+   */
+  this.is_tax_product = null;
+
+  /**
+   * Whether the sales taxes apply to purchase options by default.
+   *
+   * In a POST request: the new value. `null` if it is not sent: the value is kept.
+   *
+   * In the result: the saved value, `false` if the business has never saved it.
+   *
+   * @get result
+   * @post post,result
+   * @type {?boolean}
+   */
+  this.is_tax_promotion = null;
+
+  /**
+   * Whether the sales taxes apply to services by default.
+   *
+   * In a POST request: the new value. `null` if it is not sent: the value is kept.
+   *
+   * In the result: the saved value, `false` if the business has never saved it.
+   *
+   * @get result
+   * @post post,result
+   * @type {?boolean}
+   */
+  this.is_tax_visit = null;
+
+  /**
    * Whether the business accepts tips at checkout.
    *
    * In a POST request: the new value. While tips are off, {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tip_no},
@@ -258,6 +297,17 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    */
   this.m_surcharge_ach = null;
 
+  /**
+   * The name of the currency of the business, for example `Canadian dollars`.
+   *
+   * Read only: the currency follows the country of the business, set in its general information.
+   *
+   * @get result
+   * @post result
+   * @type {string}
+   */
+  this.text_currency = undefined;
+
   this.changeInit();
 }
 
@@ -268,7 +318,7 @@ WlSdk_ModelAbstract.extend(Wl_Business_Config_Edit_StoreSetting_StoreSettingMode
  */
 Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function()
 {
-  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tax":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_clear":{"post":{"post":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}}}};
+  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tax":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_clear":{"post":{"post":true}},"is_tax_product":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_visit":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"text_currency":{"get":{"result":true},"post":{"result":true}}}};
 };
 
 /**
@@ -283,8 +333,9 @@ Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function
  * Returns the payment settings of the store of a business.
  *
  * Returns the accepted standard payment methods, the accepted card types, the settings of the tips with the preset
- * tip percentages, the surcharges of credit card and ACH payments, and the sales taxes with their locations. A
- * business that has not chosen its payment methods gets the default ones.
+ * tip percentages, the surcharges of credit card and ACH payments, the sales taxes with their locations, the kinds
+ * of items the taxes apply to, and the name of the currency. A business that has not chosen its payment methods
+ * gets the default ones.
  *
  * @function
  * @name Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.get

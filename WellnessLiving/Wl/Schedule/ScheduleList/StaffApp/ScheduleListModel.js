@@ -77,7 +77,7 @@ function Wl_Schedule_ScheduleList_StaffApp_ScheduleListModel()
    * @property {string[]} a_resource_removed List of removed assets involved in the session.
    * @property {string[]} a_staff A list of staff members who will conduct the session.
    * @property {Wl_Schedule_ScheduleList_StaffApp_ScheduleListModel_a_schedule_a_staff_info} a_staff_info Information about staff members who conduct this session. For applications in the `APPS_USE_OLD_K_STAFF` allow-list, keys are staff keys.
-   * @property {string[]} a_uid_staff A list of staff members who will conduct the session.
+   * @property {string[]} a_uid_staff A list of staff members who will conduct the session. For an appointment of several staff members, every one of them: the main staff member first, then the others in their order.
    * @property {string[]} a_user For appointments, this is a list of the names of users who are scheduled to attend the session.
    * @property {string[]} a_virtual_location List of virtual locations.
    * @property {string} dt_confirm Confirmation date for appointment in MySQL format. Will be zero date + time in case appointment is not yet confirmed by client.

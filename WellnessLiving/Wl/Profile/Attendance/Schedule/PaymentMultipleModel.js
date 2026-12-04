@@ -65,6 +65,7 @@ function Wl_Profile_Attendance_Schedule_PaymentMultipleModel()
    * @property {Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_client_a_service_a_addon} a_addon List of add-ons:
    * @property {Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_client_a_service_a_promotion_applicable} a_promotion_applicable Promotions that can be used to pay for appointment:
    * @property {Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_client_a_service_a_promotion_owned} a_promotion_owned Promotions owned by the client, which can be used to pay for appointment:
+   * @property {string[]} a_uid_staff_list The staff members of the appointment, the main one first, for the tip rows of a shared appointment (WL-27036): one tip row for each. One element for an appointment of one staff member and while the feature {@link Wl_FeatureFlag_BusinessFeatureFlagAbstract} is off for the business, empty for an asset.
    * @property {boolean} has_unpaid_addon `true` if appointment has unpaid add-ons, otherwise `false`.
    * @property {boolean} is_pay_need `true` if the appointment is not free and not paid, otherwise `false`.
    * @property {boolean} is_required `true` if the payment is required, otherwise `false`.
@@ -114,8 +115,15 @@ function Wl_Profile_Attendance_Schedule_PaymentMultipleModel()
   this.a_staff_list = undefined;
 
   /**
+   * @typedef {{}} Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_visit_pay_a_tip_share
+   * @property {string} m_amount Amount of the share.
+   * @property {string} uid_staff User key of the staff member of the share: a staff member of the appointment or an active staff member of the business.
+   */
+
+  /**
    * @typedef {{}} Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_visit_pay
    * @property {string[]} a_shop_product_option Selected for payment products options keys.
+   * @property {Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_visit_pay_a_tip_share} a_tip_share Shares of the tip of a shared appointment, one for each staff member of `a_uid_staff_list` of the service (Unpaid services, WL-27036). The tip is one item, and each staff member gets the share. No staff member gets two shares, and the shares sum to `m_tip`. Absent for a tip of one staff member, given by `uid_staff`. Each element:
    * @property {string} k_visit The visit key.
    * @property {string} text_key Selected pay option to apply. The key has structure {@link Wl_Visit_Pay_PayChangeModel.text_key}, plus an  extra `k_promotion:0` (Drop-in) and `k_appointment_deposit:[k_appointment]` (deposit-only).
    * @property {string} uid The user key.

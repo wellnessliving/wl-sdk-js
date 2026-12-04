@@ -180,7 +180,8 @@ Wl_Appointment_Edit_AddonUpdateModel.prototype.config=function()
  * Replaces the add-ons for the appointment with the provided list, optionally updating the appointment duration.
  *
  * Removes all existing add-ons from the appointment and attaches the provided set in their place.
- * When add-ons with a duration are included, the appointment end time is recalculated accordingly.
+ * When add-ons with a duration are included, the appointment end time is recalculated accordingly, and every staff
+ * member of the appointment is busy for the new time.
  * The operation runs inside a database transaction to ensure consistency.
  *
  * @function

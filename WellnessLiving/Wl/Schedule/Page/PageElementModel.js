@@ -109,6 +109,9 @@ function Wl_Schedule_Page_PageElementModel()
 
   /**
    * A list of staff members involved in the visit.
+   *
+   * For an appointment of several staff members, the main staff member comes first, then the others in their order.
+   *
    * Each element is an array with the following elements:
    *
    * @get result

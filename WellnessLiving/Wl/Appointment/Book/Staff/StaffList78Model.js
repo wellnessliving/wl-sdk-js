@@ -89,6 +89,22 @@ function Wl_Appointment_Book_Staff_StaffList78Model()
   this.i_duration_custom = null;
 
   /**
+   * The number of the staff members who conduct one appointment of the service together.
+   *
+   * `1` for an appointment of one staff member, and while the business cannot book several staff members on one
+   * appointment yet. For 2 or more, the client picks a staff member for every place of the appointment, or leaves a
+   * place to any free staff member: the list {@link Wl_Appointment_Book_Staff_StaffList78Model.a_staff} gives the availability of every staff
+   * member alone at {@link Wl_Appointment_Book_Staff_StaffList78Model.dt_date}, the same for every place, and the picker of a place leaves out
+   * the staff members already picked for the other places. The picked staff members are sent to the next steps in
+   * the order of the places, as `a_uid_staff_list` of
+   * {@link Wl_Appointment_Book_Schedule_DayTime79Model.a_uid_staff_list} and of the finish.
+   *
+   * @get result
+   * @type {number}
+   */
+  this.i_staff_appointment = 1;
+
+  /**
    * User role by whom this api called.
    * For different roles different results might be generated.
    *
@@ -142,6 +158,10 @@ function Wl_Appointment_Book_Staff_StaffList78Model()
 
   /**
    * Key of appointment which must be ignored when searches available staff.
+   *
+   * The appointment that is rescheduled. A staff member who sees the own appointments only gets the list of the
+   * staff member alone, except for an appointment of several staff members where the staff member is one of them
+   * (WL-27036): then every staff member can be picked for every row of the Reschedule drawer.
    *
    * @get get
    * @type {string}
@@ -206,7 +226,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Staff_StaffList78Model);
  */
 Wl_Appointment_Book_Staff_StaffList78Model.prototype.config=function()
 {
-  return {"a_field":{"a_staff":{"get":{"result":true}},"can_book_unavailable_staff":{"get":{"result":true}},"dt_date":{"get":{"get":true}},"has_gender":{"get":{"result":true}},"has_staff":{"get":{"result":true}},"i_client":{"get":{"get":true}},"i_duration_custom":{"get":{"get":true}},"id_role":{"get":{"get":true}},"is_dt_next":{"get":{"get":true}},"is_gender_different":{"get":{"result":true}},"is_unavailable":{"get":{"get":true}},"json_service_addon":{"get":{"get":true}},"k_appointment_ignore":{"get":{"get":true}},"k_location":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_timezone":{"get":{"get":true}},"s_product":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
+  return {"a_field":{"a_staff":{"get":{"result":true}},"can_book_unavailable_staff":{"get":{"result":true}},"dt_date":{"get":{"get":true}},"has_gender":{"get":{"result":true}},"has_staff":{"get":{"result":true}},"i_client":{"get":{"get":true}},"i_duration_custom":{"get":{"get":true}},"i_staff_appointment":{"get":{"result":true}},"id_role":{"get":{"get":true}},"is_dt_next":{"get":{"get":true}},"is_gender_different":{"get":{"result":true}},"is_unavailable":{"get":{"get":true}},"json_service_addon":{"get":{"get":true}},"k_appointment_ignore":{"get":{"get":true}},"k_location":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_timezone":{"get":{"get":true}},"s_product":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**
@@ -217,7 +237,7 @@ Wl_Appointment_Book_Staff_StaffList78Model.prototype.config=function()
  * @param {string} dt_date The date/time of the appointment selected by user, in the location's time zone.
  * @param {boolean} is_unavailable `true` - returns service categories that have no staff members available to conduct them. `false` - returns only service categories that have staff members available to conduct them.
  * @param {number} id_role User role by whom this api called. For different roles different results might be generated.
- * @param {string} k_appointment_ignore Key of appointment which must be ignored when searches available staff.
+ * @param {string} k_appointment_ignore Key of appointment which must be ignored when searches available staff. The appointment that is rescheduled. A staff member who sees the own appointments only gets the list of the staff member alone, except for an appointment of several staff members where the staff member is one of them (WL-27036): then every staff member can be picked for every row of the Reschedule drawer.
  * @param {?string} k_timezone User's timezone. `null` until initialized or to use location timezone.
  * @param {?string} uid The user key for whom the service is booking. `null` when not set.
  * @param {number} i_client Count of clients on the appointment. Default value is 1.

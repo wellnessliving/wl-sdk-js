@@ -21,11 +21,20 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
 
   /**
    * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_appointment
+   * @property {string[]} a_uid_staff_list The staff members who conduct the appointment, in their order, the main one first. Every element is the user key of a staff member.  One element for an appointment of one staff member, the same as its `uid_staff`. Empty for an asset booking.
+   * @property {string} dt_date The date and time of the visit of the appointment, in MySQL format in UTC.
    * @property {string} k_appointment The appointment key.
+   * @property {?string} k_appointment_repeat The recurring series of the appointment.  `null` if the appointment is not booked recurringly.
+   * @property {string} k_location The location of the appointment.
+   * @property {?string} k_service The appointment type, or `null` for an asset booking.
+   * @property {string} k_visit The visit of the client.
+   * @property {string} uid The client of the visit.
    */
 
   /**
-   * The booked appointments. Every element has the key:
+   * The booked appointments. Every element has the keys:
+   *
+   * An element may hold other keys, which depend on the way of the booking and are not a part of the contract.
    *
    * @post result
    * @type {Wl_Appointment_Book_Finish_FinishMultipleModel_a_appointment[]}
@@ -72,6 +81,7 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
    * @property {Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_provider_a_product} a_product Add-ons to the appointment. Specified for appointment bookings only. The old format used array keys.  While the new format has each element as an array:
    * @property {Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_provider_a_repeat} a_repeat Information for the recurring booking:
    * @property {Wl_Appointment_Book_Finish_FinishMultipleModel_a_book_data_a_provider_a_resource} a_resource The list of assets for the appointment booking. Keys refer to asset categories. Values are arrays with the next keys:
+   * @property {string[]} a_uid_staff_list The staff members who conduct the appointment together, in their order, the main one first.
    * @property {number[]} a_week New days of the week for a weekly `FORWARD` reschedule, constants of {@link ADateWeekSid}. Omitted or empty to keep the current weekdays. Ignored for other scopes.
    * @property {string} dl_edit_from The start of the date range of a recurring reschedule, in MySQL format in the location's time zone. Specify this only when `id_edit_range` is {@link Wl_Appointment_Edit_EditRangeSid}: only the visits of the recurring series on or after this date are rescheduled.
    * @property {string} dl_edit_to The end of the date range of a recurring reschedule, in MySQL format in the location's time zone. Specify this only when `id_edit_range` is {@link Wl_Appointment_Edit_EditRangeSid}: only the visits of the recurring series on or before this date are rescheduled.
