@@ -109,8 +109,8 @@ Wl_Lead_LeadPageModel.prototype.config=function()
  *
  * Returns the settings applied to a new lead (the welcome email and the promotion given to the lead) and the
  * profile fields of the form of a new lead, with their order and whether they are active and required. The values
- * are returned whatever the plan of the business is. The business is taken from
- * {@link Wl_Lead_LeadPageModel.k_business_get}.
+ * are returned only for a business on the Advanced plan or higher, the same as the POST saves them. The business
+ * is taken from {@link Wl_Lead_LeadPageModel.k_business_get}.
  *
  * @function
  * @name Wl_Lead_LeadPageModel.get

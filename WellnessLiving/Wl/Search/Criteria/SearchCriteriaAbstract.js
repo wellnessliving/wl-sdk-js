@@ -26,6 +26,51 @@ Wl_Search_Criteria_SearchCriteriaAbstract.ACHSavedCriteria = 1215;
 Wl_Search_Criteria_SearchCriteriaAbstract.AccountBalanceCriteria = 84;
 
 /**
+ * Client's "Achieve eligibility age" search criteria, for selecting an Achieve health-offer audience (WL-95593, the
+ * bulk path).
+ *
+ * It filters by the effective (youngest) age across the client's global Achieve date of birth and every business
+ * profile ({@link \Wl\Login\Search\SearchIndexWord\LoginAchieve\LoginAchieveBirthSearchWord}), so it matches the real-time age rule's cross-business backstop
+ * (variant 2). The only operation is "at least": a client is kept when their effective age is at least the given
+ * minimum, which is the eligibility question. A client with no usable Achieve date of birth has no indexed birth
+ * date and so is never kept, as the age rule treats them as age-unknown.
+ *
+ * @type {number}
+ */
+Wl_Search_Criteria_SearchCriteriaAbstract.AchieveAgeCriteria = 2594;
+
+/**
+ * Client's "granted promotional-push consent" search criteria, for selecting an Achieve health-offer audience
+ * for a promotional send (WL-95593, the bulk path).
+ *
+ * @type {number}
+ */
+Wl_Search_Criteria_SearchCriteriaAbstract.AchievePromoConsentCriteria = 2593;
+
+/**
+ * Client's "Achieve eligibility state" search criteria, for selecting an Achieve health-offer audience (WL-95593, the
+ * bulk path).
+ *
+ * It applies the state rule's strict form (variant 2): a client is kept only when they are recorded in at least one
+ * of the operating states, in no US state outside them, and at no address outside the United States. The operating
+ * states are the value, two-letter codes separated by commas (for example `KS,TX`), because the Power Search data
+ * types are single-valued and there is no list type. The set of US states to exclude the non-operating ones from is
+ * read from the geo tree (the regions under the United States, {@link \Core\Db\DbGeo}). The words are
+ * {@link \Wl\Login\Search\SearchIndexWord\LoginAchieve\LoginAchieveStateSearchWord} and {@link \Wl\Login\Search\SearchIndexWord\LoginAchieve\LoginAchieveOutsideUsSearchWord}.
+ *
+ * @type {number}
+ */
+Wl_Search_Criteria_SearchCriteriaAbstract.AchieveStateCriteria = 2595;
+
+/**
+ * Client's "accepted the Achieve terms of use" search criteria, for selecting an Achieve health-offer audience
+ * (WL-95593, the bulk path).
+ *
+ * @type {number}
+ */
+Wl_Search_Criteria_SearchCriteriaAbstract.AchieveTermsCriteria = 2592;
+
+/**
  * Client`s "Achieve User" search criteria.
  *
  * @type {number}
