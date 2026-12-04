@@ -55,8 +55,8 @@ Wl_Search_Criteria_SearchCriteriaAbstract.AchievePromoConsentCriteria = 2593;
  * of the operating states, in no US state outside them, and at no address outside the United States. The operating
  * states are the value, two-letter codes separated by commas (for example `KS,TX`), because the Power Search data
  * types are single-valued and there is no list type. The set of US states to exclude the non-operating ones from is
- * read from the geo tree (the regions under the United States, {@link \Core\Db\DbGeo}). The words are
- * {@link \Wl\Login\Search\SearchIndexWord\LoginAchieve\LoginAchieveStateSearchWord} and {@link \Wl\Login\Search\SearchIndexWord\LoginAchieve\LoginAchieveOutsideUsSearchWord}.
+ * read from the geo tree (the regions under the United States).  The
+ * words are {@link \Wl\Login\Search\SearchIndexWord\LoginAchieve\LoginAchieveStateSearchWord} and {@link \Wl\Login\Search\SearchIndexWord\LoginAchieve\LoginAchieveOutsideUsSearchWord}.
  *
  * @type {number}
  */
