@@ -26,8 +26,9 @@ Wl_Log_Service_LogServiceTypeEnum.AMOUNT = 3;
 Wl_Log_Service_LogServiceTypeEnum.BOOL = 4;
 
 /**
- * A value that only says that it changed, for example a hash of an image or of a style sheet. The value is any text,
- * and the log shows the word "Changed" instead of it.
+ * A value that only says that it changed, for example a hash of an image or of a style sheet. The value is any text:
+ * the page of Edit Log shows the word "Changed" instead of it, and the text export shows the value as it is, so a
+ * hash is sent, never the content itself.
  *
  * @type {number}
  */
@@ -64,9 +65,9 @@ Wl_Log_Service_LogServiceTypeEnum.DATETIME = 6;
 Wl_Log_Service_LogServiceTypeEnum.NUMBER = 2;
 
 /**
- * One of the options of a choice. The value is the key of the option, lowercase Latin letters, digits and
- * underscores that begin with a letter, for example `all_day`; the log shows the word of the key from `a_label` of
- * the field.
+ * One of the options of a choice. The value is the identifier of the option, lowercase Latin letters, digits and
+ * underscores that begin with a letter, for example `all_day`; the log shows the word of the identifier from
+ * `a_label` of the field.
  *
  * @type {number}
  */

@@ -58,6 +58,8 @@ function Wl_Classes_ClassView_ElementModel()
   /**
    * @typedef {{}} Wl_Classes_ClassView_ElementModel_a_class_list
    * @property {?Wl_Classes_ClassView_ElementModel_a_class_list_a_config} a_config Class-specific business policies overriding the business defaults. Has the same structure as {@link Wl_Business_Config_BusinessConfigModel.a_business_policy}. `null` when the class uses the default business policy without overrides.
+   * @property {{}} a_login_type_restriction Keys are client type keys.  Values are the titles of the client types. The active client types that can book the class online when `id_bookable` is {@link Wl_Service_BookableSid}. Empty otherwise. Returned only to staff members with backend access to the business, absent for other users.
+   * @property {{}} a_member_group_restriction Keys are client group keys.  Values are the titles of the client groups. The client groups that can book the class online when `id_bookable` is {@link Wl_Service_BookableSid}. Empty otherwise. Returned only to staff members with backend access to the business, absent for other users.
    * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_schedule} a_schedule A list of class schedules. Each element has the next structure:
    * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_search_tag} a_search_tag Tags for quick search.
    * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_visits_required} a_visits_required Information about visits that should be reviewed prior to visiting this class/event.
@@ -70,6 +72,7 @@ function Wl_Classes_ClassView_ElementModel()
    * @property {number} i_age_to The maximum age restriction. Deprecated and is left only for back compatibility.
    * @property {number} i_age_to_month The maximum age restriction (months).
    * @property {number} i_age_to_year The maximum age restriction (years).
+   * @property {number} id_bookable How the class can be booked online by clients. One of {@link Wl_Service_BookableSid} constants. Returned only to staff members with backend access to the business, absent for other users.
    * @property {boolean} is_age_public Determines whether age restriction exist and should be taken into account prior to booking this class/event.
    * @property {boolean} is_bookable Determines whether clients can book the class or event online.
    * @property {boolean} is_event Determines whether the item is an event or class instance. If `true`, the item is an event instance. Otherwise, this will be `false`.

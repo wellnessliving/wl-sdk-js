@@ -68,10 +68,12 @@ function Wl_Promotion_PromotionModel()
    * @property {number} i_payment_period The number of `id_duration` periods between payments for memberships.
    * @property {number} id_duration The type of period for the 'Period' duration type. For example, if the duration of the Purchase Option is 12 months, this field will display the ID of the month. For all possible options, see {@link ADurationSid}.
    * @property {number} id_duration_type The duration type. Possible duration types can be 'Without End', 'Expires on a certain date', 'Period'. For more information, see {@link RsDurationTypeSid}.
+   * @property {number} id_hold The scheme of processing of on-hold periods of the purchases of this Purchase Option. One of {@link Wl_Promotion_Pay_PromotionPayHoldSid} constants for a membership, `0` for the other types that can be put on hold. Present only for a user with access to the backend of the business and only for a Purchase Option that can be put on hold; for a type other than a membership, only when its hold settings were saved.
    * @property {number} id_program The Purchase Option type. For more information, see {@link RsProgramSid}.
    * @property {number} id_restriction Purchase restriction for this product, one of {@link Wl_Promotion_PurchaseRestrictionSid} constants.
    * @property {boolean} is_active Whether this promotion is active.
    * @property {boolean} is_business_wide Whether this promotion is available for all locations of the business.
+   * @property {boolean} is_hold `true` if new holds can be added to the purchases of this Purchase Option, `false` otherwise. Present only for a user with access to the backend of the business and only for a Purchase Option that can be put on hold: a membership, a pass, a limited pass or a duration pass.
    * @property {boolean} is_introductory If `true`, this promotion is for introductory clients. Otherwise, this will be `false`.
    * @property {boolean} is_online If `true`, this promotion is available for online purchase. Otherwise, this will be `false`.
    * @property {boolean} is_payroll Whether clients who purchase this item excluded from payroll calculations.

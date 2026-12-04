@@ -101,6 +101,8 @@ function Wl_Login_Attendance_AttendanceInfoModel()
    * @property {string} html_firstname Staff member's first name.
    * @property {string} html_lastname Staff member's last name.
    * @property {string} k_staff deprecated Legacy staff key. Returned only for applications from allow-list.
+   * @property {?string} k_staff_pay Key of the pay rate that pays the staff member for the session: the pay rate of the staff member in the session, otherwise the default pay rate of the staff member in the business.
+   * @property {string} text_staff_pay Title of the pay rate `k_staff_pay`. An empty string if `k_staff_pay` is `null`. Returned only together with `k_staff_pay`.
    * @property {string} uid_staff Staff user key.
    */
 

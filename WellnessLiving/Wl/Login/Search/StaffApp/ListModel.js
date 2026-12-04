@@ -15,6 +15,7 @@ function Wl_Login_Search_StaffApp_ListModel()
 
   /**
    * @typedef {{}} Wl_Login_Search_StaffApp_ListModel_a_list
+   * @property {boolean} is_active `true` if the client is an active client of the business, `false` if the client is deactivated there or is not a member of the business.
    * @property {string} text_mail Client's email.
    * @property {string} text_name_first Client's first name.
    * @property {string} text_name_last Client's last name.
@@ -65,6 +66,16 @@ function Wl_Login_Search_StaffApp_ListModel()
   this.is_franchisee_search_wide = false;
 
   /**
+   * `true` - deactivated clients of the business are found together with the active ones.
+   *
+   * `false` - only active clients of the business are found.
+   *
+   * @get get
+   * @type {boolean}
+   */
+  this.is_inactive = false;
+
+  /**
    * The business key number used internally by WellnessLiving.
    *
    * @get get
@@ -73,7 +84,7 @@ function Wl_Login_Search_StaffApp_ListModel()
   this.k_business = "";
 
   /**
-   * The search string. Clients can be matched by name or email.
+   * The search string. Clients can be matched by name, email or phone.
    *
    * At a business with Dynamic ID the live dynamic barcode of a client is still matched first, see
    * {@link Wl_Login_Search_StaffApp_ListModel.is_auto_check_in_ignore}.
@@ -93,13 +104,13 @@ WlSdk_ModelAbstract.extend(Wl_Login_Search_StaffApp_ListModel);
  */
 Wl_Login_Search_StaffApp_ListModel.prototype.config=function()
 {
-  return {"a_field":{"a_list":{"get":{"result":true}},"can_add":{"get":{"result":true}},"is_auto_check_in_ignore":{"get":{"get":true}},"is_franchisee_search_wide":{"get":{"get":true}},"k_business":{"get":{"get":true}},"text_search":{"get":{"get":true}}}};
+  return {"a_field":{"a_list":{"get":{"result":true}},"can_add":{"get":{"result":true}},"is_auto_check_in_ignore":{"get":{"get":true}},"is_franchisee_search_wide":{"get":{"get":true}},"is_inactive":{"get":{"get":true}},"k_business":{"get":{"get":true}},"text_search":{"get":{"get":true}}}};
 };
 
 /**
  * @function
  * @name Wl_Login_Search_StaffApp_ListModel.instanceGet
- * @param {string} text_search The search string. Clients can be matched by name or email. At a business with Dynamic ID the live dynamic barcode of a client is still matched first, see {@link Wl_Login_Search_StaffApp_ListModel.is_auto_check_in_ignore}.
+ * @param {string} text_search The search string. Clients can be matched by name, email or phone. At a business with Dynamic ID the live dynamic barcode of a client is still matched first, see {@link Wl_Login_Search_StaffApp_ListModel.is_auto_check_in_ignore}.
  * @param {string} k_business The business key number used internally by WellnessLiving.
  * @param {boolean} is_franchisee_search_wide `true` - search among whole franchise; `false` - search in specified business only.
  * @returns {Wl_Login_Search_StaffApp_ListModel}
@@ -109,9 +120,13 @@ Wl_Login_Search_StaffApp_ListModel.prototype.config=function()
 /**
  * Performs access checks and returns a list of users, depending on the search query.
  *
- * When a search string is provided, returns clients whose name or email matches the query within the specified
- * business. When the search string is empty, returns recently viewed clients. Each result includes the client's
- * name, email, phone, member ID, and user key.
+ * When a search string is provided, returns clients whose name, email or phone matches the query within the
+ * specified business. Only active clients are found, unless {@link Wl_Login_Search_StaffApp_ListModel.is_inactive} is `true`: then
+ * deactivated clients are found too. When the search string is empty, returns recently viewed clients. Each
+ * result includes the client's name, email, phone, member ID, user key, and whether the client is active.
+ *
+ * The search settings of the request are not saved in the session, so they do not change the client search of
+ * the back office.
  *
  * At a business with Dynamic ID the live dynamic barcode of a client is still matched first. While QUICK Auto
  * Check-In of the current staff member is on, nothing else is matched, unless
