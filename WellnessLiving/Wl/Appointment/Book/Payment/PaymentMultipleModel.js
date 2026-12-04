@@ -93,6 +93,49 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
   this.a_book_data_post = undefined;
 
   /**
+   * The list of amounts that the client pays at the appointments from the batch, with taxes.
+   *
+   * An amount is due at the appointment for an appointment whose add-ons are booked unpaid: the drop-in of a service
+   * that requires a card authorization only, booked online with add-ons while the business books such add-ons
+   * unpaid. The client pays the service and its add-ons at the visit, so they are not in
+   * {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_total}. No discount is applied to this amount. An appointment without add-ons
+   * and the balance of a deposit are not included. The service booked as an add-on of another appointment is paid at
+   * booking by the extra cost of the add-on, so only its add-ons are due at the appointment.
+   *
+   * * Keys are provider indexes from {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}.
+   * * Values are the amount due at the appointment, or `0.00` if nothing is due at the appointment.
+   *
+   * @get result
+   * @type {string[]}
+   */
+  this.a_due_visit = undefined;
+
+  /**
+   * The list of amounts of tax that the client pays at the appointments from the batch.
+   *
+   * * Keys are provider indexes from {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}.
+   * * Values are the tax in the amount of {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit}, or `0.00` if nothing is due at
+   *   the appointment.
+   *
+   * @get result
+   * @type {string[]}
+   */
+  this.a_due_visit_tax = undefined;
+
+  /**
+   * The list of flags whether the price of the service is unknown in the amounts due at the appointments.
+   *
+   * * Keys are provider indexes from {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}.
+   * * Values are `true` if the price of the service is hidden or varies, so
+   *   {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit} has only the add-ons, and the client pays the service at the visit
+   *   as well. Otherwise, `false`.
+   *
+   * @get result
+   * @type {boolean[]}
+   */
+  this.a_due_visit_unknown = undefined;
+
+  /**
    * The list of redeemed prizes.
    *
    * @post result
@@ -262,10 +305,11 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
   this.a_quiz_response = undefined;
 
   /**
-   * The list of amounts to pay for appointments from the batch, with taxes and without surcharges.
+   * The list of amounts to pay at booking for appointments from the batch, with taxes and without surcharges.
    *
    * * Keys are provider indexes from {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}.
    * * Values are the total amount for the corresponding provider, or `0.00` if the provider has nothing to pay.
+   *   The amount due at the appointment is in {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit}.
    *
    * @get result
    * @type {string[]}
@@ -291,6 +335,16 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    * @type {?number}
    */
   this.id_mode = null;
+
+  /**
+   * `true` if the price of the service is unknown for any appointment from the batch, so
+   * {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.m_due_visit} has only the add-ons of that appointment, and the client pays its
+   * service at the visit as well. Otherwise, `false`.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_due_visit_unknown = undefined;
 
   /**
    * If `true`, the client is a walk-in. Otherwise, this will be `false`.
@@ -335,6 +389,65 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
   this.m_discount = "0.00";
 
   /**
+   * The amount that the client pays at the appointments from the batch, with taxes.
+   *
+   * It is the sum of {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit}. No discount is applied to this amount.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.m_due_visit = "0.00";
+
+  /**
+   * The amount of tax that the client pays at the appointments from the batch.
+   *
+   * It is the sum of {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit_tax}.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.m_due_visit_tax = "0.00";
+
+  /**
+   * The discount of the whole order: the discount of the amount paid at booking.
+   *
+   * No discount is applied to the amount due at the appointment.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.m_order_discount = "0.00";
+
+  /**
+   * The subtotal of the whole order by the prices of the items, before discounts.
+   *
+   * It is the subtotal of the amount paid at booking plus the subtotal of
+   * {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.m_due_visit}. In the locales where the tax is included in the price, it includes
+   * the tax.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.m_order_subtotal = "0.00";
+
+  /**
+   * The tax of the whole order: {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.m_tax} plus {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.m_due_visit_tax}.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.m_order_tax = "0.00";
+
+  /**
+   * The total of the whole order, with taxes and without surcharges: {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.m_total} paid at
+   * booking plus {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.m_due_visit} paid at the appointments.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.m_order_total = "0.00";
+
+  /**
    * Surcharge amount calculated for credit cards (Virtual Terminal and Card Swiper).
    *
    * @get result
@@ -351,7 +464,7 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
   this.m_surcharge_ach = "0.00";
 
   /**
-   * The amount of tax to pay.
+   * The amount of tax to pay at booking.
    *
    * @get result
    * @type {string}
@@ -359,7 +472,9 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
   this.m_tax = "0.00";
 
   /**
-   * The price of the service, with taxes and without surcharges.
+   * The amount to pay at booking, with taxes and without surcharges.
+   *
+   * The amount due at the appointments is in {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.m_due_visit}.
    *
    * @get result
    * @type {string}
@@ -409,7 +524,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Payment_PaymentMultipleModel);
  */
 Wl_Appointment_Book_Payment_PaymentMultipleModel.prototype.config=function()
 {
-  return {"a_field":{"a_book_data":{"get":{"get":true}},"a_book_data_post":{"post":{"post":true}},"a_login_prize":{"post":{"result":true}},"a_pay":{"post":{"result":true}},"a_pay_form":{"post":{"post":true}},"a_promotion_data":{"get":{"result":true}},"a_purchase":{"get":{"result":true}},"a_purchase_item":{"post":{"result":true}},"a_purchase_provider":{"get":{"result":true}},"a_quiz_response":{"post":{"post":true}},"a_total":{"get":{"result":true}},"a_uid":{"get":{"get":true},"post":{"get":true}},"id_mode":{"get":{"get":true},"post":{"get":true}},"is_walk_in":{"get":{"get":true},"post":{"get":true}},"k_location":{"get":{"get":true,"result":true},"post":{"get":true}},"k_login_activity_purchase":{"post":{"result":true}},"m_coupon":{"get":{"result":true}},"m_discount":{"get":{"result":true}},"m_surcharge":{"get":{"result":true}},"m_surcharge_ach":{"get":{"result":true}},"m_tax":{"get":{"result":true}},"m_total":{"get":{"result":true}},"text_coupon_code":{"get":{"get":true},"post":{"get":true}},"text_discount_code":{"get":{"get":true},"post":{"get":true}},"uid":{"get":{"get":true},"post":{"get":true}}}};
+  return {"a_field":{"a_book_data":{"get":{"get":true}},"a_book_data_post":{"post":{"post":true}},"a_due_visit":{"get":{"result":true}},"a_due_visit_tax":{"get":{"result":true}},"a_due_visit_unknown":{"get":{"result":true}},"a_login_prize":{"post":{"result":true}},"a_pay":{"post":{"result":true}},"a_pay_form":{"post":{"post":true}},"a_promotion_data":{"get":{"result":true}},"a_purchase":{"get":{"result":true}},"a_purchase_item":{"post":{"result":true}},"a_purchase_provider":{"get":{"result":true}},"a_quiz_response":{"post":{"post":true}},"a_total":{"get":{"result":true}},"a_uid":{"get":{"get":true},"post":{"get":true}},"id_mode":{"get":{"get":true},"post":{"get":true}},"is_due_visit_unknown":{"get":{"result":true}},"is_walk_in":{"get":{"get":true},"post":{"get":true}},"k_location":{"get":{"get":true,"result":true},"post":{"get":true}},"k_login_activity_purchase":{"post":{"result":true}},"m_coupon":{"get":{"result":true}},"m_discount":{"get":{"result":true}},"m_due_visit":{"get":{"result":true}},"m_due_visit_tax":{"get":{"result":true}},"m_order_discount":{"get":{"result":true}},"m_order_subtotal":{"get":{"result":true}},"m_order_tax":{"get":{"result":true}},"m_order_total":{"get":{"result":true}},"m_surcharge":{"get":{"result":true}},"m_surcharge_ach":{"get":{"result":true}},"m_tax":{"get":{"result":true}},"m_total":{"get":{"result":true}},"text_coupon_code":{"get":{"get":true},"post":{"get":true}},"text_discount_code":{"get":{"get":true},"post":{"get":true}},"uid":{"get":{"get":true},"post":{"get":true}}}};
 };
 
 /**
