@@ -33,3 +33,12 @@ Core_Drive_DriveTypeSid.JPEG = 2;
  * @type {number}
  */
 Core_Drive_DriveTypeSid.PNG = 3;
+
+/**
+ * Svg image.
+ *
+ * A file of this type is stored only when a save asks for it by the parameter `can_svg_image`.
+ *
+ * @type {number}
+ */
+Core_Drive_DriveTypeSid.SVG = 5;

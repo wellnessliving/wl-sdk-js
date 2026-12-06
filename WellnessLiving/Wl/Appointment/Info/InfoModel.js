@@ -108,7 +108,8 @@ function Wl_Appointment_Info_InfoModel()
    * requested or its request is not answered yet: 
    *
    * The first answer counts for every staff member of an appointment of several staff members, so this tells a
-   * staff member who answers later that the request was answered already, by whom and how.
+   * staff member who answers later that the request was answered already, by whom and how. It is given to a staff
+   * member of the business or an administrator only, `null` for a client.
    *
    * @get result
    * @type {?Wl_Appointment_Info_InfoModel_a_request_answer}
@@ -232,6 +233,21 @@ function Wl_Appointment_Info_InfoModel()
   this.id_virtual_provider = null;
 
   /**
+   * Whether a user marked the appointment as cancelled or as a no-show.
+   *
+   * `true` if a user marked it: a staff member, or a user who is not an active staff member of the business (then
+   * `text_cancel_name` is `Admin`). `false` if no user marked it, and the automatic attendance tracking did. The
+   * schedule shows the first case as "Marked as ... by ..." and the second one as "Marked as ... via ...".
+   *
+   * Also `false` if the appointment is not marked as cancelled (early or late) or as a no-show, and if the current
+   * user has no staff access to the appointment (a client who reads their own appointment).
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_cancel_staff = undefined;
+
+  /**
    * Whether the booking was made as a Phone Call.
    *
    * This is the type of the service at the time of booking. It stays `true` after the service is switched to another type,
@@ -328,6 +344,32 @@ function Wl_Appointment_Info_InfoModel()
   this.k_staff = null;
 
   /**
+   * Who marked the appointment as cancelled or as a no-show, translated to the language of the current user.
+   *
+   * The full name of the staff member who marked it. `Admin` if the user who marked it is not an active staff member
+   * of the business. `automatic attendance tracking` if no user marked it (see `is_cancel_staff`).
+   *
+   * An empty string if the appointment is not marked as cancelled (early or late) or as a no-show, and if the
+   * current user has no staff access to the appointment (a client who reads their own appointment).
+   *
+   * @get result
+   * @type {string}
+   */
+  this.text_cancel_name = undefined;
+
+  /**
+   * The reason of the cancel, as it was entered when the appointment was cancelled.
+   *
+   * An empty string if no reason was given, if the appointment is not marked as cancelled (early or late) or as a
+   * no-show, and if the current user has no staff access to the appointment (a client who reads their
+   * own appointment).
+   *
+   * @get result
+   * @type {string}
+   */
+  this.text_cancel_reason = undefined;
+
+  /**
    * Phone number the staff calls for this Phone Call booking.
    *
    * The number in the international E.164 format, for example `+15550101001`.
@@ -363,6 +405,19 @@ function Wl_Appointment_Info_InfoModel()
    */
   this.uid_staff = null;
 
+  /**
+   * The absolute URL of the profile of the staff member named in `text_cancel_name`, for example
+   * `https://example.com/rs/staff-edit.html?k_staff=12345`.
+   *
+   * An empty string if `text_cancel_name` is not the name of an active staff member of the business, if the
+   * appointment is not marked as cancelled (early or late) or as a no-show, and if the current user has no staff
+   * access to the appointment (a client who reads their own appointment).
+   *
+   * @get result
+   * @type {string}
+   */
+  this.url_cancel_staff = undefined;
+
   this.changeInit();
 }
 
@@ -373,7 +428,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Info_InfoModel);
  */
 Wl_Appointment_Info_InfoModel.prototype.config=function()
 {
-  return {"a_field":{"a_next":{"get":{"result":true}},"a_previous":{"get":{"result":true}},"a_question":{"get":{"result":true}},"a_repeat":{"get":{"result":true}},"a_request_answer":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_shop_product_option":{"get":{"result":true}},"a_uid_staff_list":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"i_color_background":{"get":{"result":true}},"i_color_border":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_index":{"get":{"result":true}},"id_appointment_pay":{"get":{"result":true}},"id_virtual_provider":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_virtual":{"get":{"result":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"result":true}},"k_login_promotion":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_resource_type":{"get":{"result":true}},"k_service":{"get":{"result":true}},"k_service_category":{"get":{"result":true}},"k_session_pass":{"get":{"result":true}},"k_staff":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_title":{"get":{"result":true}},"uid_appointment":{"get":{"result":true}},"uid_staff":{"get":{"result":true}}}};
+  return {"a_field":{"a_next":{"get":{"result":true}},"a_previous":{"get":{"result":true}},"a_question":{"get":{"result":true}},"a_repeat":{"get":{"result":true}},"a_request_answer":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_shop_product_option":{"get":{"result":true}},"a_uid_staff_list":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"i_color_background":{"get":{"result":true}},"i_color_border":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_index":{"get":{"result":true}},"id_appointment_pay":{"get":{"result":true}},"id_virtual_provider":{"get":{"result":true}},"is_cancel_staff":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_virtual":{"get":{"result":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"result":true}},"k_login_promotion":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_resource_type":{"get":{"result":true}},"k_service":{"get":{"result":true}},"k_service_category":{"get":{"result":true}},"k_session_pass":{"get":{"result":true}},"k_staff":{"get":{"result":true}},"text_cancel_name":{"get":{"result":true}},"text_cancel_reason":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_title":{"get":{"result":true}},"uid_appointment":{"get":{"result":true}},"uid_staff":{"get":{"result":true}},"url_cancel_staff":{"get":{"result":true}}}};
 };
 
 /**
