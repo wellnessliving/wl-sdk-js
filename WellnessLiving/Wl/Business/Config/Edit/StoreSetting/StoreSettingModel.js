@@ -44,6 +44,26 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   this.a_pay_method = null;
 
   /**
+   * @typedef {{}} Wl_Business_Config_Edit_StoreSetting_StoreSettingModel_a_pay_method_standard
+   * @property {?number} id_pay_method The payment method. One of {@link RsPayMethodSid} constants.
+   * @property {boolean} is_editable `true` if the payment method has settings of its own, such as the payment from the account balance; `false` otherwise.
+   * @property {string} text_title The name of the payment method, in the language of the user.
+   */
+
+  /**
+   * The standard payment methods that the business may accept, in the order of the Store Settings page, whether they
+   * are accepted or not. The custom payment methods of the business are not in this list; the accepted methods are
+   * {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_pay_method}.
+   *
+   * Each element:
+   *
+   * @get result
+   * @post result
+   * @type {Wl_Business_Config_Edit_StoreSetting_StoreSettingModel_a_pay_method_standard[]}
+   */
+  this.a_pay_method_standard = undefined;
+
+  /**
    * @typedef {{}} Wl_Business_Config_Edit_StoreSetting_StoreSettingModel_a_tax
    * @property {string[]} a_location The keys of the locations where the tax applies. Empty, or not sent, when the tax applies to all the locations. In a POST request a location must be an active location of the business, or one that the tax already has.
    * @property {number} f_value The value of the tax. Its meaning depends on `id_tax`: a percent of the price for a percent tax.
@@ -163,6 +183,33 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * @type {?boolean}
    */
   this.is_apply_surcharge_ach = null;
+
+  /**
+   * Whether the commissions of the staff members chosen in the settings of a product or a purchase option apply
+   * automatically when that item is sold.
+   *
+   * In a POST request: the new value. `null` if it is not sent: the value is kept.
+   *
+   * In the result: the saved value, `false` if the business has never saved it.
+   *
+   * @get result
+   * @post post,result
+   * @type {?boolean}
+   */
+  this.is_auto_product_commission = null;
+
+  /**
+   * Whether staff members may apply commissions manually at checkout.
+   *
+   * In a POST request: the new value. `null` if it is not sent: the value is kept.
+   *
+   * In the result: the saved value, `false` if the business has never saved it.
+   *
+   * @get result
+   * @post post,result
+   * @type {?boolean}
+   */
+  this.is_commission = null;
 
   /**
    * Whether staff members choose a discount code from a list of the discount codes of the business at checkout,
@@ -415,6 +462,17 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    */
   this.url_field = undefined;
 
+  /**
+   * The URL of the list of the staff members of the business, where the commission rates of a staff member are set.
+   *
+   * Empty if the current user may not open the list of the staff members.
+   *
+   * @get result
+   * @post result
+   * @type {string}
+   */
+  this.url_staff = undefined;
+
   this.changeInit();
 }
 
@@ -425,7 +483,7 @@ WlSdk_ModelAbstract.extend(Wl_Business_Config_Edit_StoreSetting_StoreSettingMode
  */
 Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function()
 {
-  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tax":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"id_location_default":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_discount_code_mode_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_guest_purchase":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_client_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_regardless":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_clear":{"post":{"post":true}},"is_tax_product":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_visit":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"text_currency":{"get":{"result":true},"post":{"result":true}},"url_discount_code":{"get":{"result":true},"post":{"result":true}},"url_field":{"get":{"result":true},"post":{"result":true}}}};
+  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method_standard":{"get":{"result":true},"post":{"result":true}},"a_tax":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"id_location_default":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_auto_product_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_discount_code_mode_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_guest_purchase":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_client_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_regardless":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_clear":{"post":{"post":true}},"is_tax_product":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_visit":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"text_currency":{"get":{"result":true},"post":{"result":true}},"url_discount_code":{"get":{"result":true},"post":{"result":true}},"url_field":{"get":{"result":true},"post":{"result":true}},"url_staff":{"get":{"result":true},"post":{"result":true}}}};
 };
 
 /**
@@ -439,12 +497,13 @@ Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function
 /**
  * Returns the payment settings of the store of a business.
  *
- * Returns the accepted standard payment methods, the accepted card types, the settings of the tips with the preset
- * tip percentages, the surcharges of credit card and ACH payments, the sales taxes with their locations, the kinds
- * of items the taxes apply to, the selection of a location at checkout with the location selected by default, the
- * list of the discount codes at staff checkout, the purchases as a guest, the name of the currency, and the links of
- * the pages of the discount codes and of the fields of the client profile. A business
- * that has not chosen its payment methods gets the default ones.
+ * Returns the list of the standard payment methods with the accepted ones, the accepted card types, the settings of
+ * the tips with the preset tip percentages, the commissions of the staff members, the surcharges of credit card and
+ * ACH payments, the sales taxes with their locations, the kinds of items the taxes apply to, the selection of a
+ * location at checkout with the location selected by default, the list of the discount codes at staff checkout, the
+ * purchases as a guest, the name of the currency, and the links of the pages of the discount codes, of the fields of
+ * the client profile and of the staff members. A business that has not chosen its payment methods gets the default
+ * ones.
  *
  * @function
  * @name Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.get

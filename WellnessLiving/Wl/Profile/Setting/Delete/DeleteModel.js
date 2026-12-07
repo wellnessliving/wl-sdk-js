@@ -76,6 +76,17 @@ function Wl_Profile_Setting_Delete_DeleteModel()
   this.is_backend = false;
 
   /**
+   * Whether the client can redirect the whole window to the address from {@link Wl_Profile_Setting_Delete_DeleteModel.url_sign_out}.
+   *
+   * A user who has signed in through `FusionAuth` is signed out of it only by the browser. If this is `true`, and the
+   * deleted user has signed in so, the API gives the address of `FusionAuth` that signs the user out.
+   *
+   * @post post
+   * @type {boolean}
+   */
+  this.is_redirect = false;
+
+  /**
    * The application ID.
    *
    * When set, the Apple Sign-in tokens of the user are revoked when the account is deleted from all the businesses.
@@ -85,6 +96,17 @@ function Wl_Profile_Setting_Delete_DeleteModel()
    * @type {string}
    */
   this.text_application = "";
+
+  /**
+   * The address to which the whole window must be redirected to sign the deleted user out of `FusionAuth`.
+   *
+   * Empty string if the user has not signed in through `FusionAuth`, was not deleted completely, or the client cannot
+   * redirect ({@link Wl_Profile_Setting_Delete_DeleteModel.is_redirect}). The user returns to the sign-in page after that.
+   *
+   * @post result
+   * @type {string}
+   */
+  this.url_sign_out = undefined;
 
   this.changeInit();
 }
@@ -96,7 +118,7 @@ WlSdk_ModelAbstract.extend(Wl_Profile_Setting_Delete_DeleteModel);
  */
 Wl_Profile_Setting_Delete_DeleteModel.prototype.config=function()
 {
-  return {"a_field":{"a_business":{"get":{"get":true},"post":{"get":true}},"a_delete_result":{"post":{"result":true}},"a_error_info":{"get":{"result":true},"post":{"result":true}},"a_uid":{"get":{"get":true},"post":{"get":true}},"a_uid_valid":{"get":{"result":true},"post":{"result":true}},"is_backend":{"get":{"get":true},"post":{"get":true}},"text_application":{"get":{"get":true},"post":{"get":true}}}};
+  return {"a_field":{"a_business":{"get":{"get":true},"post":{"get":true}},"a_delete_result":{"post":{"result":true}},"a_error_info":{"get":{"result":true},"post":{"result":true}},"a_uid":{"get":{"get":true},"post":{"get":true}},"a_uid_valid":{"get":{"result":true},"post":{"result":true}},"is_backend":{"get":{"get":true},"post":{"get":true}},"is_redirect":{"post":{"post":true}},"text_application":{"get":{"get":true},"post":{"get":true}},"url_sign_out":{"post":{"result":true}}}};
 };
 
 /**

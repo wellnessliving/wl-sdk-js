@@ -85,6 +85,7 @@ function Wl_Promotion_Index_PromotionIndexModel()
    * @property {number} id_program The type of the Purchase Option. The `id_program` relates to only one `id_program_type` and one `id_program_category`. See more information here: {@link RsProgramSid}.
    * @property {number} id_program_category The category of the program for promotions. The `id_program_category` relates to more than one `id_program`. See more information here: {@link RsProgramCategorySid}.
    * @property {number} id_program_type The ID of the promotion program type. The `id_program_type` relates to more than one `id_program`. See more information here: {@link RsProgramTypeSid}.
+   * @property {boolean} is_booking_only If `true`, clients can buy the pricing option only while booking a service that it pays for. This means it shouldn't be shown in the store or explorer, but it is offered during booking. Otherwise, this will be `false`.
    * @property {boolean} is_direct_buy_only If `true`, the pricing option can be sold only by direct link. This means it shouldn't be shown in the store or explorer. Otherwise, this will be `false`.
    * @property {boolean} is_introductory If `true`, this promotion is for introductory clients. Otherwise, this will be `false`.
    * @property {boolean} is_online If `true` this promotion is available for online purchase. Otherwise, this will be `false`.
