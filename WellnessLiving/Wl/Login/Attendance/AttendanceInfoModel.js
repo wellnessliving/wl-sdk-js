@@ -198,6 +198,30 @@ function Wl_Login_Attendance_AttendanceInfoModel()
   this.id_service = undefined;
 
   /**
+   * Whether the schedule of this class or event session is offered on `ClassPass`.
+   *
+   * `true` if the schedule is offered on `ClassPass`, `false` if it is not. The value is the setting of the schedule
+   * and does not depend on the `ClassPass` integration of the business: whether the integration is active is told by
+   * {@link Wl_Login_Attendance_AttendanceInfoModel.is_class_pass_available}.
+   * `null` for an appointment or an asset booking.
+   *
+   * @get result
+   * @type {?boolean}
+   */
+  this.is_class_pass = null;
+
+  /**
+   * Whether the `ClassPass` integration of the business is active now.
+   *
+   * `true` if the integration is active, `false` if the business has no `ClassPass` integration or it is turned off.
+   * `null` for an appointment or an asset booking.
+   *
+   * @get result
+   * @type {?boolean}
+   */
+  this.is_class_pass_available = null;
+
+  /**
    * Whether the booking was made as a Phone Call.
    *
    * This is the type of the service at the time of booking. It stays `true` after the service is switched to another type,
@@ -348,7 +372,7 @@ WlSdk_ModelAbstract.extend(Wl_Login_Attendance_AttendanceInfoModel);
  */
 Wl_Login_Attendance_AttendanceInfoModel.prototype.config=function()
 {
-  return {"a_field":{"a_appointment_visit_info":{"get":{"result":true}},"a_logo":{"get":{"result":true}},"a_purchase_option_default":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_resource_layout":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"dt_confirm":{"get":{"result":true}},"dt_date_global":{"get":{"result":true}},"dt_date_local":{"get":{"get":true}},"dtl_end":{"get":{"result":true}},"dtu_end":{"get":{"result":true}},"dtu_wait_promote":{"get":{"result":true}},"has_note":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"id_note":{"get":{"result":true}},"id_service":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_start_virtual_service":{"get":{"result":true}},"is_ticket":{"get":{"result":true}},"k_appointment":{"get":{"get":true}},"k_business":{"get":{"get":true}},"k_class":{"get":{"result":true}},"k_class_period":{"get":{"get":true}},"k_location":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_service":{"get":{"result":true}},"text_location":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_time_end":{"get":{"result":true}},"text_time_start":{"get":{"result":true}},"text_title":{"get":{"result":true}},"url_booking":{"get":{"result":true}}}};
+  return {"a_field":{"a_appointment_visit_info":{"get":{"result":true}},"a_logo":{"get":{"result":true}},"a_purchase_option_default":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_resource_layout":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"dt_confirm":{"get":{"result":true}},"dt_date_global":{"get":{"result":true}},"dt_date_local":{"get":{"get":true}},"dtl_end":{"get":{"result":true}},"dtu_end":{"get":{"result":true}},"dtu_wait_promote":{"get":{"result":true}},"has_note":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"id_note":{"get":{"result":true}},"id_service":{"get":{"result":true}},"is_class_pass":{"get":{"result":true}},"is_class_pass_available":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_start_virtual_service":{"get":{"result":true}},"is_ticket":{"get":{"result":true}},"k_appointment":{"get":{"get":true}},"k_business":{"get":{"get":true}},"k_class":{"get":{"result":true}},"k_class_period":{"get":{"get":true}},"k_location":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_service":{"get":{"result":true}},"text_location":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_time_end":{"get":{"result":true}},"text_time_start":{"get":{"result":true}},"text_title":{"get":{"result":true}},"url_booking":{"get":{"result":true}}}};
 };
 
 /**

@@ -16,7 +16,7 @@ function Wl_Schedule_Page_PageListModel()
   /**
    * @typedef {{}} Wl_Schedule_Page_PageListModel_a_visit
    * @property {string} dtu_date Date and time of the visit in UTC.
-   * @property {number} id_visit Visit status ID. One of {@link Wl_Visit_VisitSid} constants.
+   * @property {number} id_visit Visit status ID. One of {@link Wl_Visit_VisitSid} constants. {@link Wl_Visit_VisitSid} is returned only when {@link Wl_Schedule_Page_PageListModel.is_cancel_makeup} is `true`.
    * @property {boolean} is_phone_call `true` if the visit was booked as a Phone Call. This is the type of the service at the time of booking, so it stays `true` after the service is switched to another type. `false` otherwise (in-person, virtual, class visits).
    * @property {string} k_business Key of the business in which this visit was made.
    * @property {string} k_visit Key of a book/visit.
@@ -50,6 +50,18 @@ function Wl_Schedule_Page_PageListModel()
    * @type {?string}
    */
   this.dtu_start = null;
+
+  /**
+   * `true` to add the visits in Early Cancel (Make-up) to the list: to the upcoming visits while the session has not
+   * ended, to the previous visits after it has ended. Their `id_visit` is
+   * {@link Wl_Visit_VisitSid}.
+   *
+   * `false` to leave these visits out. Then `id_visit` is never {@link Wl_Visit_VisitSid}.
+   *
+   * @get get
+   * @type {boolean}
+   */
+  this.is_cancel_makeup = false;
 
   /**
    * If `true`, then all the client previous visits will be retrieved.
@@ -86,7 +98,7 @@ WlSdk_ModelAbstract.extend(Wl_Schedule_Page_PageListModel);
  */
 Wl_Schedule_Page_PageListModel.prototype.config=function()
 {
-  return {"a_field":{"a_visit":{"get":{"result":true}},"dtu_end":{"get":{"get":true}},"dtu_start":{"get":{"get":true}},"is_past":{"get":{"get":true}},"k_business":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
+  return {"a_field":{"a_visit":{"get":{"result":true}},"dtu_end":{"get":{"get":true}},"dtu_start":{"get":{"get":true}},"is_cancel_makeup":{"get":{"get":true}},"is_past":{"get":{"get":true}},"k_business":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**

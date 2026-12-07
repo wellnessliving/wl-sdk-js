@@ -213,6 +213,28 @@ Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.FeeLocationReport = 170
 Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.FilterLimiterClient_FilterLimiterReport = 1261;
 
 /**
+ * "Membership Details by Location" report of a franchisor on the Next-Gen Dashboard.
+ *
+ * Is developed as microservice. This class only provides access validation and URL generation.
+ * The old report with the same title is {@link \Thoth\Report\SalesReport\Franchise\Membership\MembershipDetailReport}: it is not changed and stays in the list of
+ * reports beside this one, and the access to each of them is set by the role separately.
+ *
+ * @type {number}
+ */
+Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.FranchiseDetailReport = 2625;
+
+/**
+ * "Memberships Summary by Location" report of a franchisor on the Next-Gen Dashboard.
+ *
+ * Is developed as microservice. This class only provides access validation and URL generation.
+ * The old report with the same title is {@link \Thoth\Report\SalesReport\Franchise\Membership\MembershipSummaryReport}: it is not changed and stays in the list of
+ * reports beside this one, and the access to each of them is set by the role separately.
+ *
+ * @type {number}
+ */
+Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.FranchiseSummaryReport = 2622;
+
+/**
  * External attendance report of a franchisor.
  * Is developed as microservice. This class only provides access validation and URL generation.
  *

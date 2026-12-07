@@ -37,7 +37,8 @@ Wl_Visit_VisitSid.CANCEL = 6;
  * the reservation stays on the schedule and on the client's Upcoming Schedule, the same way a
  * {@link Wl_Visit_VisitSid.PENALTY} visit does, and the time slot is open for a new booking. No late-cancel fee is
  * charged. A client-facing or an external (API, SDK, integration) output must show this status as
- * {@link Wl_Visit_VisitSid.CANCEL}.
+ * {@link Wl_Visit_VisitSid.CANCEL}. The one exception is {@link Wl_Schedule_Page_PageListModel}, which returns this status
+ * to a caller that asks for it by {@link Wl_Schedule_Page_PageListModel.is_cancel_makeup}.
  *
  * @type {number}
  */
