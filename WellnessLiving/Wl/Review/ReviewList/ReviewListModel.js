@@ -14,15 +14,24 @@ function Wl_Review_ReviewList_ReviewListModel()
   this._s_key = "k_business,k_location,uid,id_order,i_page";
 
   /**
+   * @typedef {{}} Wl_Review_ReviewList_ReviewListModel_a_review_a_review_staff
+   * @property {string} text_staff The name of the staff member. Empty if the staff member no longer exists.
+   * @property {string} uid_staff Key of the user of the staff member.
+   */
+
+  /**
    * @typedef {{}} Wl_Review_ReviewList_ReviewListModel_a_review
+   * @property {Wl_Review_ReviewList_ReviewListModel_a_review_a_review_staff} a_review_staff The staff members of the visit whom the review is about, sorted by name. Empty for a review of a location. A staff member of the business or an administrator gets the full names, anybody else the names as the business shows the staff members to the clients. Each element:
    * @property {boolean} can_reply `true` if can reply to review, `false` otherwise.
    * @property {string} dl_reply Date when staff reply to review. Can be empty string if no one replied.
    * @property {string} dt_add Date when review added.
    * @property {number} f_rate Rate of review.
    * @property {boolean} is_featured `true` if review is featured, `false` otherwise.
    * @property {boolean} is_verify `true` if review is verify, `false` otherwise.
+   * @property {?string} k_class The class or the event of the visit of the review.  `null` if the review is not of a class or an event.
    * @property {string} k_location The location key for where the review was left/assigned.
    * @property {string} k_review Review key.
+   * @property {?string} k_service The appointment service of the visit of the review.  `null` if the review is not of an appointment service.
    * @property {string} s_firstname First name of user who wrote review.
    * @property {string} s_lastname Last name of user who wrote review.
    * @property {string} s_reply Reply for review.
@@ -31,6 +40,7 @@ function Wl_Review_ReviewList_ReviewListModel()
    * @property {string} text_reply_first First name of staff who replied of review. Can be empty string if no one replied.
    * @property {string} text_reply_last Last name of staff who replied of review. Can be empty string if no one replied.
    * @property {string} text_role Staff role who replied of review. Can be empty string if no one replied.
+   * @property {string} text_service The title of the class, the event or the appointment service of the review. Empty if the review has none.
    * @property {string} uid User key who wrote review.
    * @property {string} url_image Link to the image of the user who wrote review.
    * @property {string} url_reply_image Link to the image of the user who replied of review. Can be empty string if no one replied.

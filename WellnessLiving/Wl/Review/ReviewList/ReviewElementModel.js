@@ -14,18 +14,28 @@ function Wl_Review_ReviewList_ReviewElementModel()
   this._s_key = "k_business,k_review,uid";
 
   /**
+   * @typedef {{}} Wl_Review_ReviewList_ReviewElementModel_a_review_a_review_staff
+   * @property {string} text_staff The name of the staff member. Empty if the staff member no longer exists.
+   * @property {string} uid_staff Key of the user of the staff member.
+   */
+
+  /**
    * @typedef {{}} Wl_Review_ReviewList_ReviewElementModel_a_review
+   * @property {Wl_Review_ReviewList_ReviewElementModel_a_review_a_review_staff} a_review_staff The staff members of the visit whom the review is about, sorted by name. Empty for a review of a location. A staff member of the business or an administrator gets the full names, anybody else the names as the business shows the staff members to the clients. Each element:
    * @property {string} dt_add Date when review was added by user.
    * @property {number} f_rate Review rate.
    * @property {?number} id_review_status Status of the Review. One of {@link RsReviewStatusSid} constants.
    * @property {boolean} is_featured If `true`, the review is featured. Otherwise, this will be `false`.
    * @property {boolean} is_verify `true` if review is verified, `false` otherwise.
+   * @property {?string} k_class The class or the event of the visit of the review.  `null` if the review is not of a class or an event.
+   * @property {?string} k_service The appointment service of the visit of the review.  `null` if the review is not of an appointment service.
    * @property {string} text_business_name Business name
    * @property {string} text_firstname Client's first name who added review.
    * @property {string} text_lastname Client's last name who added review.
    * @property {string} text_reply Staff reply. Can be empty.
    * @property {string} text_response Word "response".
    * @property {string} text_review Review text.
+   * @property {string} text_service The title of the class, the event or the appointment service of the review. Empty if the review has none.
    * @property {string} uid User key.
    * @property {string} url_logo User logo.
    */

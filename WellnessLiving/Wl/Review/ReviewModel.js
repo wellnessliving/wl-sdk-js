@@ -9,6 +9,17 @@ function Wl_Review_ReviewModel()
   WlSdk_ModelAbstract.apply(this);
 
   /**
+   * The staff members of the visit whom the review is about, as the client picked them.
+   *
+   * Empty if the client picked nobody: then the review is about every staff member of the visit. Each picked staff
+   * member must be a staff member of the visit. Ignored without `k_visit`, where only an empty list is accepted.
+   *
+   * @post post
+   * @type {string[]}
+   */
+  this.a_uid_staff = undefined;
+
+  /**
    * The rating given to the location (1 to 5 stars).
    *
    * This will be `null` if not set yet.
@@ -153,7 +164,7 @@ WlSdk_ModelAbstract.extend(Wl_Review_ReviewModel);
  */
 Wl_Review_ReviewModel.prototype.config=function()
 {
-  return {"a_field":{"i_rate":{"post":{"post":true}},"i_score":{"post":{"result":true}},"i_score_facebook":{"post":{"result":true}},"i_score_twitter":{"post":{"result":true}},"is_score":{"post":{"result":true}},"is_score_facebook":{"post":{"result":true}},"is_score_twitter":{"post":{"result":true}},"is_share_points":{"post":{"result":true}},"is_share_points_none":{"post":{"result":true}},"k_location":{"post":{"post":true}},"k_login_activity":{"post":{"result":true}},"k_review":{"post":{"result":true}},"k_visit":{"post":{"post":true}},"s_text":{"post":{"post":true}},"uid":{"post":{"result":true}},"url_share":{"post":{"result":true}}}};
+  return {"a_field":{"a_uid_staff":{"post":{"post":true}},"i_rate":{"post":{"post":true}},"i_score":{"post":{"result":true}},"i_score_facebook":{"post":{"result":true}},"i_score_twitter":{"post":{"result":true}},"is_score":{"post":{"result":true}},"is_score_facebook":{"post":{"result":true}},"is_score_twitter":{"post":{"result":true}},"is_share_points":{"post":{"result":true}},"is_share_points_none":{"post":{"result":true}},"k_location":{"post":{"post":true}},"k_login_activity":{"post":{"result":true}},"k_review":{"post":{"result":true}},"k_visit":{"post":{"post":true}},"s_text":{"post":{"post":true}},"uid":{"post":{"result":true}},"url_share":{"post":{"result":true}}}};
 };
 
 /**
