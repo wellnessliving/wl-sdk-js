@@ -11,7 +11,7 @@ function Wl_Appointment_Book_Quiz_QuizModel()
   /**
    * @inheritDoc
    */
-  this._s_key = "k_business,k_service,k_resource,uid,id_purchase_item,k_id,is_all,json_shop_product_option";
+  this._s_key = "k_business,k_service,k_service_bundle,k_resource,uid,id_purchase_item,k_id,is_all,json_shop_product_option";
 
   /**
    * @typedef {{}} Wl_Appointment_Book_Quiz_QuizModel_a_quiz
@@ -86,6 +86,14 @@ function Wl_Appointment_Book_Quiz_QuizModel()
   this.k_service = null;
 
   /**
+   * Key of the service bundle the service is booked in. `null` if the service is booked on its own.
+   *
+   * @get get
+   * @type {?string}
+   */
+  this.k_service_bundle = null;
+
+  /**
    * User key.
    * Empty if guest.
    *
@@ -104,7 +112,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Quiz_QuizModel);
  */
 Wl_Appointment_Book_Quiz_QuizModel.prototype.config=function()
 {
-  return {"a_field":{"a_quiz":{"get":{"result":true}},"id_purchase_item":{"get":{"get":true}},"is_all":{"get":{"get":true}},"json_shop_product_option":{"get":{"get":true}},"k_business":{"get":{"get":true}},"k_id":{"get":{"get":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
+  return {"a_field":{"a_quiz":{"get":{"result":true}},"id_purchase_item":{"get":{"get":true}},"is_all":{"get":{"get":true}},"json_shop_product_option":{"get":{"get":true}},"k_business":{"get":{"get":true}},"k_id":{"get":{"get":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_service_bundle":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**
@@ -112,6 +120,7 @@ Wl_Appointment_Book_Quiz_QuizModel.prototype.config=function()
  * @name Wl_Appointment_Book_Quiz_QuizModel.instanceGet
  * @param {string} k_business Business key.
  * @param {?string} k_service Service key.
+ * @param {?string} k_service_bundle Key of the service bundle the service is booked in. `null` if the service is booked on its own.
  * @param {?string} k_resource Resource key.
  * @param {?string} uid User key. Empty if guest.
  * @param {?number} id_purchase_item Purchase item ID.

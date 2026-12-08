@@ -269,6 +269,7 @@ function Wl_Mail_SendMailModel()
 
   /**
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_Y
+   * @property {boolean} is_line_repeat `true` when the data of one appointment of a bundle is built for the repeated line of another mail, so no line of its own is repeated. An internal key, never taken from a request.
    * @property {string} k_visit Book ID.
    */
 

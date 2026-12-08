@@ -64,6 +64,17 @@ function Wl_Appointment_Book_Question_QuestionModel()
    */
   this.k_service = "";
 
+  /**
+   * The bundle the service is booked from. While the bundle asks its own questions, they are returned in place of the
+   * questions of the service: the client answers them once for the booking.
+   *
+   * Optional. It is used together with {@link Wl_Appointment_Book_Question_QuestionModel.k_service}, which gives the business of the bundle.
+   *
+   * @get get
+   * @type {string}
+   */
+  this.k_service_bundle = "";
+
   this.changeInit();
 }
 
@@ -74,7 +85,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Question_QuestionModel);
  */
 Wl_Appointment_Book_Question_QuestionModel.prototype.config=function()
 {
-  return {"a_field":{"a_answer":{"post":{"post":true}},"a_question":{"get":{"result":true}},"k_appointment":{"get":{"get":true},"post":{"get":true}},"k_service":{"get":{"get":true}}}};
+  return {"a_field":{"a_answer":{"post":{"post":true}},"a_question":{"get":{"result":true}},"k_appointment":{"get":{"get":true},"post":{"get":true}},"k_service":{"get":{"get":true}},"k_service_bundle":{"get":{"get":true}}}};
 };
 
 /**
