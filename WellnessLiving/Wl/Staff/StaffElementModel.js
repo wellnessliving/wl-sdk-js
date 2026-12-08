@@ -96,6 +96,30 @@ function Wl_Staff_StaffElementModel()
   this.id_role = null;
 
   /**
+   * Whether the staff member is active in the business.
+   *
+   * `false` deactivates the staff member in the business, the same way as the profile page of the staff member does:
+   * this is how a staff member is removed from the business. The end date of the employment becomes today, unless
+   * {@link Wl_Staff_StaffElementModel.dl_end} or the saved end date names a date. Unless the staff member is active in another
+   * business, the staff member is also removed from the videos of the business. The deactivation is refused while the
+   * staff member has upcoming events, classes, bookings of the classes or appointments in the business.
+   *
+   * `true` activates an inactive staff member again. The end date of the employment is cleared, whatever
+   * {@link Wl_Staff_StaffElementModel.dl_end} is. The activation is refused when the plan of the business allows no more
+   * staff members.
+   *
+   * A change of the state is refused while the staff members of the business are imported. A refused change saves
+   * nothing of the request. A new staff member is always active, so `false` is refused when a staff member is
+   * created. A value equal to the current state changes nothing.
+   *
+   * `null` means to not change the current value of the field.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_active = null;
+
+  /**
    * Whether the staff member conducts appointments.
    *
    * `false` also removes the appointment types of the staff member in the business: their pay rates for these
@@ -384,7 +408,7 @@ WlSdk_ModelAbstract.extend(Wl_Staff_StaffElementModel);
  */
 Wl_Staff_StaffElementModel.prototype.config=function()
 {
-  return {"a_field":{"a_location":{"post":{"post":true}},"a_service_remove":{"post":{"result":true}},"dl_end":{"post":{"post":true}},"dl_start":{"post":{"post":true}},"id_gender":{"post":{"post":true}},"id_role":{"post":{"post":true}},"is_appointment":{"post":{"post":true}},"is_class":{"post":{"post":true}},"is_employ":{"post":{"post":true}},"is_event":{"post":{"post":true}},"is_microsite":{"post":{"post":true}},"is_password_set_disable":{"post":{"post":true}},"is_uid":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_business_role":{"post":{"post":true}},"k_city":{"post":{"post":true}},"k_location":{"post":{"post":true}},"k_staff":{"post":{"get":true,"result":true}},"text_address":{"post":{"post":true}},"text_biography":{"post":{"post":true}},"text_city":{"post":{"post":true}},"text_email":{"post":{"post":true}},"text_first_name":{"post":{"post":true}},"text_last_name":{"post":{"post":true}},"text_password":{"post":{"post":true}},"text_password_confirm":{"post":{"post":true}},"text_phone_home":{"post":{"post":true}},"text_phone_mobile":{"post":{"post":true}},"text_position":{"post":{"post":true}},"text_postal":{"post":{"post":true}},"uid_staff":{"post":{"post":true,"result":true}}}};
+  return {"a_field":{"a_location":{"post":{"post":true}},"a_service_remove":{"post":{"result":true}},"dl_end":{"post":{"post":true}},"dl_start":{"post":{"post":true}},"id_gender":{"post":{"post":true}},"id_role":{"post":{"post":true}},"is_active":{"post":{"post":true}},"is_appointment":{"post":{"post":true}},"is_class":{"post":{"post":true}},"is_employ":{"post":{"post":true}},"is_event":{"post":{"post":true}},"is_microsite":{"post":{"post":true}},"is_password_set_disable":{"post":{"post":true}},"is_uid":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_business_role":{"post":{"post":true}},"k_city":{"post":{"post":true}},"k_location":{"post":{"post":true}},"k_staff":{"post":{"get":true,"result":true}},"text_address":{"post":{"post":true}},"text_biography":{"post":{"post":true}},"text_city":{"post":{"post":true}},"text_email":{"post":{"post":true}},"text_first_name":{"post":{"post":true}},"text_last_name":{"post":{"post":true}},"text_password":{"post":{"post":true}},"text_password_confirm":{"post":{"post":true}},"text_phone_home":{"post":{"post":true}},"text_phone_mobile":{"post":{"post":true}},"text_position":{"post":{"post":true}},"text_postal":{"post":{"post":true}},"uid_staff":{"post":{"post":true,"result":true}}}};
 };
 
 /**
