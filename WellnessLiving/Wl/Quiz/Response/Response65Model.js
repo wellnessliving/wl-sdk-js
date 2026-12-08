@@ -519,6 +519,7 @@ function Wl_Quiz_Response_Response65Model()
 
   /**
    * @typedef {{}} Wl_Quiz_Response_Response65Model_a_quick_config
+   * @property {*[]} a_visit Visits of a group booking to pay for, the keys of the array.
    * @property {number} id_table Quick purchase type. One of {@link Wl_Catalog_QuickPurchaseTypeSid} constant.
    * @property {boolean} is_quick_buy Whether quick buy mode should be used. It means that specific template will be loaded and specific cart will be used.
    * @property {string} k_appointment Appointment key to pay for.
