@@ -13,7 +13,7 @@ function Wl_Notification_Send_NotificationSendModel()
    *
    * Use {@link Wl_Notification_Send_NotificationInfoModel} for more information about available fields.
    *
-   * The field `uid` must be empty when {@link Wl_Notification_Send_NotificationSendModel.s_uid} is empty: recipients are set by `s_uid`.
+   * The field `uid` must be empty when {@link Wl_Notification_Send_NotificationSendModel.s_uid} is empty: recipients are set by {@link Wl_Notification_Send_NotificationSendModel.s_uid}.
    *
    * @post post
    * @type {*[]}
@@ -92,11 +92,14 @@ Wl_Notification_Send_NotificationSendModel.prototype.config=function()
  *
  * <p>Besides, API returns an error (`sid_exception`) when:</p>
  * <ul>
- * <li>`uid-conflict`: `s_uid` is empty, but `a_data` has `uid`;</li>
+ * <li>`uid-conflict`: {@link Wl_Notification_Send_NotificationSendModel.s_uid} is empty, but {@link Wl_Notification_Send_NotificationSendModel.a_data} has
+ * `uid`;</li>
  * <li>`notification-unavailable`: the notification cannot be sent for the business (it is disabled, the business
  * is a lost customer, or no delivery channel works);</li>
- * <li>`recipient-empty`: `s_uid` is empty and the business or location has no active clients;</li>
- * <li>`recipient-invalid`: a UID of `s_uid` is not an active client of the business.</li>
+ * <li>`recipient-empty`: {@link Wl_Notification_Send_NotificationSendModel.s_uid} is empty and the business or location has no active
+ * clients;</li>
+ * <li>`recipient-invalid`: a UID of {@link Wl_Notification_Send_NotificationSendModel.s_uid} is not a key or is not an active client
+ * of the business.</li>
  * </ul>
  *
  * @function

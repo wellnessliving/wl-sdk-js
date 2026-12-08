@@ -258,6 +258,20 @@ function Wl_Catalog_CatalogList_ListModel()
   this.is_load_more = undefined;
 
   /**
+   * Whether to return the events as the store shows them to a visitor who is not signed in.
+   *
+   * `true` to not check the events against the signed-in user: the card on file, the booking rules, the flag of
+   *   the location and the restrictions are checked as for a visitor. Used only when {@link Wl_Catalog_CatalogList_ListModel.uid} is
+   *   empty; a given {@link Wl_Catalog_CatalogList_ListModel.uid} is still used.
+   * `false` to check the events against {@link Wl_Catalog_CatalogList_ListModel.uid}, or against the signed-in user when
+   *   {@link Wl_Catalog_CatalogList_ListModel.uid} is empty.
+   *
+   * @get get
+   * @type {boolean}
+   */
+  this.is_visitor = false;
+
+  /**
    * The business key.
    *
    * @get get
@@ -291,7 +305,7 @@ WlSdk_ModelAbstract.extend(Wl_Catalog_CatalogList_ListModel);
  */
 Wl_Catalog_CatalogList_ListModel.prototype.config=function()
 {
-  return {"a_field":{"a_direct_link":{"get":{"get":true}},"a_filter":{"get":{"get":true}},"a_item":{"get":{"get":true}},"a_product":{"get":{"result":true}},"a_product_duplicate":{"get":{"result":true}},"a_shop_category":{"get":{"result":true}},"i_last":{"get":{"get":true}},"i_limit":{"get":{"get":true}},"is_catalog_empty":{"get":{"result":true}},"is_credit_card_check":{"get":{"get":true}},"is_load_more":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_location":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
+  return {"a_field":{"a_direct_link":{"get":{"get":true}},"a_filter":{"get":{"get":true}},"a_item":{"get":{"get":true}},"a_product":{"get":{"result":true}},"a_product_duplicate":{"get":{"result":true}},"a_shop_category":{"get":{"result":true}},"i_last":{"get":{"get":true}},"i_limit":{"get":{"get":true}},"is_catalog_empty":{"get":{"result":true}},"is_credit_card_check":{"get":{"get":true}},"is_load_more":{"get":{"result":true}},"is_visitor":{"get":{"get":true}},"k_business":{"get":{"get":true}},"k_location":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**
@@ -310,6 +324,8 @@ Wl_Catalog_CatalogList_ListModel.prototype.config=function()
  * Used to render the full client-facing store catalog for a business. Returns all purchasable items -
  * promotions, products, events, and coupons - merged across the business's categories. The separate
  * de-duplicated list and category list support both the flat and category-tabbed views.
+ *
+ * With `is_visitor` and without `uid`, the events are the ones a visitor who is not signed in gets.
  *
  * In the paged mode, when `i_last` is set or `a_item` is not empty, the items are read from a list cached for
  * 10 minutes, filtered and sorted by `a_filter`, and one page of them is returned with the categories of the

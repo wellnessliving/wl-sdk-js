@@ -68,7 +68,7 @@ function Wl_Achieve_Eligibility_Api_EligibilityModel()
   this.s_policy_version = null;
 
   /**
-   * The client the offer would be shown to.
+   * The client the offer would be shown to. It must be the signed-in user.
    *
    * @get get
    * @type {string}

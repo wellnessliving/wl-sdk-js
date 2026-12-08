@@ -35,7 +35,7 @@ function Wl_Achieve_Eligibility_Api_ExposureModel()
   this.s_offer = "";
 
   /**
-   * The client the action is about.
+   * The client the action is about. It must be the signed-in user.
    *
    * @post post
    * @type {string}
