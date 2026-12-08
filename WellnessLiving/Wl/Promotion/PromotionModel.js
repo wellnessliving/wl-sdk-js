@@ -93,6 +93,7 @@ function Wl_Promotion_PromotionModel()
 
   /**
    * Promotion information.
+   * When an existing promotion is edited (`k_promotion` is set), a key that is not sent keeps the stored value.
    *
    * @get result
    * @post post
@@ -190,7 +191,9 @@ Wl_Promotion_PromotionModel.prototype.config=function()
  * Saves promotion data.
  *
  * Accepts the full promotion configuration including title, description, access rules, duration, tags, and guest
- * pass settings, then validates and persists the changes.
+ * pass settings, then validates and persists the changes. When an existing promotion is edited (`k_promotion` is
+ * set), a key of `a_promotion` that is not sent keeps the stored value, and the type of the promotion is the stored
+ * one.
  *
  * @function
  * @name Wl_Promotion_PromotionModel.post

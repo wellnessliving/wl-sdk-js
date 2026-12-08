@@ -16,6 +16,7 @@ function Wl_Resource_ResourceList_ListModel()
   /**
    * @typedef {{}} Wl_Resource_ResourceList_ListModel_a_resource
    * @property {boolean} hide_application Whether resource will be hidden in the White Label mobile application.  `true` means that resource will not be displayed, `false` otherwise.
+   * @property {number} i_quantity The number of units of the asset. Returned only to the staff of the business in `k_business`, and only for the assets of that business: the assets of franchisees listed with `is_franchise` have no value.
    * @property {boolean} is_active Whether resource is active.
    * @property {boolean} is_book Whether resource is bookable.
    * @property {string} k_city Key of the city for off-site locations.}. `null` if the resource is not an off-site location.

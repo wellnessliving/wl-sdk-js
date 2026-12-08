@@ -108,7 +108,7 @@ function Wl_Resource_Edit_ResourceEditModel()
    * @property {number} id_promotion_mode Which purchase options are offered. One of {@link Wl_Service_Edit_PromotionAvailableModeSid} constants.
    * @property {number} id_service_require What a client must pay to book. One of {@link RsServiceRequireSid} constants.
    * @property {number} id_visit_action Status given to a booking by default. One of {@link RsVisitActionSid} constants.
-   * @property {number} id_wait_list_promotion How the clients of the wait list are promoted. One of {@link Wl_Business_Policy_BusinessPolicyWaitListPromotionEnum} cases.
+   * @property {?number} id_wait_list_promotion How the clients of the wait list are promoted. One of {@link Wl_Business_Policy_BusinessPolicyWaitListPromotionEnum} cases.
    * @property {boolean} is_active `true` if the asset is active, `false` otherwise.
    * @property {boolean} is_age_public `true` if the age restriction is shown to the clients, `false` otherwise.
    * @property {?boolean} is_age_restrict `true` if the age restriction is on, `false` otherwise. `null` for a new asset.

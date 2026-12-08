@@ -23,7 +23,7 @@ function Wl_Appointment_Book_Staff_StaffList78Model()
    * @property {boolean} is_wait_list Whether staff member available only for wait list booking. <p>When {@link Wl_Appointment_Book_Staff_ListModel.is_dt_next} is `true`, the add-ons of {@link Wl_Appointment_Book_Staff_ListModel.s_product} count in the   duration.</p>
    * @property {string} k_staff **DEPRECATED** Legacy staff key.  Returned only for allow-listed apps.
    * @property {string} s_position Position of the staff member in the business.
-   * @property {string} s_staff Name of the staff member.
+   * @property {string} s_staff Name of the staff member, in the form that the business shows to clients (the setting of the business, one   of {@link Wl_Schedule_Design_StaffNameSid} constants). <p>When {@link Wl_Appointment_Book_Staff_ListModel.id_role} is {@link Wl_Login_LoginRoleSid} and the current user has the access to the   back office of the business, the full first and last name of the staff member, for example   `Anne Smith`.</p>
    * @property {string} uid UID of the staff member.
    * @property {string} xml_biography Biography of the staff member.
    */
@@ -107,6 +107,8 @@ function Wl_Appointment_Book_Staff_StaffList78Model()
   /**
    * User role by whom this api called.
    * For different roles different results might be generated.
+   * {@link Wl_Login_LoginRoleSid} also gives the full names of the staff in `s_staff` of {@link Wl_Appointment_Book_Staff_ListModel.a_staff} to
+   * a user who has the access to the back office of the business.
    *
    * @get get
    * @see Wl_Login_LoginRoleSid
@@ -236,7 +238,7 @@ Wl_Appointment_Book_Staff_StaffList78Model.prototype.config=function()
  * @param {string} k_service The key of a service for which to show information.
  * @param {string} dt_date The date/time of the appointment selected by user, in the location's time zone.
  * @param {boolean} is_unavailable `true` - returns service categories that have no staff members available to conduct them. `false` - returns only service categories that have staff members available to conduct them.
- * @param {number} id_role User role by whom this api called. For different roles different results might be generated.
+ * @param {number} id_role User role by whom this api called. For different roles different results might be generated. {@link Wl_Login_LoginRoleSid} also gives the full names of the staff in `s_staff` of {@link Wl_Appointment_Book_Staff_ListModel.a_staff} to a user who has the access to the back office of the business.
  * @param {string} k_appointment_ignore Key of appointment which must be ignored when searches available staff. The appointment that is rescheduled. A staff member who sees the own appointments only gets the list of the staff member alone, except for an appointment of several staff members where the staff member is one of them (WL-27036): then every staff member can be picked for every row of the Reschedule drawer.
  * @param {?string} k_timezone User's timezone. `null` until initialized or to use location timezone.
  * @param {?string} uid The user key for whom the service is booking. `null` when not set.

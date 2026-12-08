@@ -21,7 +21,7 @@ function Wl_Review_ReviewList_ReviewElementModel()
 
   /**
    * @typedef {{}} Wl_Review_ReviewList_ReviewElementModel_a_review
-   * @property {Wl_Review_ReviewList_ReviewElementModel_a_review_a_review_staff} a_review_staff The staff members of the visit whom the review is about, sorted by name. Empty for a review of a location. A staff member of the business or an administrator gets the full names, anybody else the names as the business shows the staff members to the clients. Each element:
+   * @property {Wl_Review_ReviewList_ReviewElementModel_a_review_a_review_staff} a_review_staff The staff members of the visit whom the review is about, sorted by name. Empty for a review of a location. A staff member of the business or an admin of the project gets the full names, anybody else the names as the business shows the staff members to the clients. Each element:
    * @property {string} dt_add Date when review was added by user.
    * @property {number} f_rate Review rate.
    * @property {?number} id_review_status Status of the Review. One of {@link RsReviewStatusSid} constants.

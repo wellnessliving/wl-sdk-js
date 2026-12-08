@@ -22,7 +22,7 @@ function Wl_Appointment_Info_InfoModel()
    * @property {string} k_appointment Next appointment key.
    * @property {string} k_visit Visit key of next appointment.
    * @property {string} text_appointment_title Title of next appointment.
-   * @property {string} text_staff_name Full staff name or empty if no staff assigned.
+   * @property {string} text_staff_name Name of the staff member. For a request from the back office of the business, the full first and last name,   for example `Anne Smith`. Otherwise in the form that the business shows to clients (the setting of the   business, one of {@link Wl_Schedule_Design_StaffNameSid} constants). <p>Empty if no staff assigned.</p>
    */
 
   /**
@@ -42,7 +42,7 @@ function Wl_Appointment_Info_InfoModel()
    * @property {string} k_appointment Previous appointment key.
    * @property {string} k_visit Visit key of previous appointment.
    * @property {string} text_appointment_title Title of previous appointment.
-   * @property {string} text_staff_name Full staff name or empty if no staff assigned.
+   * @property {string} text_staff_name Name of the staff member. For a request from the back office of the business, the full first and last name,   for example `Anne Smith`. Otherwise in the form that the business shows to clients (the setting of the   business, one of {@link Wl_Schedule_Design_StaffNameSid} constants). <p>Empty if no staff assigned.</p>
    */
 
   /**

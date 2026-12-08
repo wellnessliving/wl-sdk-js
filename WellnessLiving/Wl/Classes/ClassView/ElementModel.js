@@ -42,6 +42,14 @@ function Wl_Classes_ClassView_ElementModel()
    */
 
   /**
+   * @typedef {{}} Wl_Classes_ClassView_ElementModel_a_class_list_a_resource_type
+   * @property {boolean} is_client `true` if the client selects the asset when booking the class. `false` if the asset is selected automatically.
+   * @property {boolean} is_share `true` if one asset is used for the whole session. `false` if one asset is used for each client.
+   * @property {string} k_resource_type The asset category key.
+   * @property {string} text_title The title of the asset category.
+   */
+
+  /**
    * @typedef {{}} Wl_Classes_ClassView_ElementModel_a_class_list_a_search_tag
    * @property {string} k_search_tag Search tag key.
    * @property {string} text_title Name of the tag.
@@ -60,6 +68,7 @@ function Wl_Classes_ClassView_ElementModel()
    * @property {?Wl_Classes_ClassView_ElementModel_a_class_list_a_config} a_config Class-specific business policies overriding the business defaults. Has the same structure as {@link Wl_Business_Config_BusinessConfigModel.a_business_policy}. `null` when the class uses the default business policy without overrides.
    * @property {{}} a_login_type_restriction Keys are client type keys.  Values are the titles of the client types. The active client types that can book the class online when `id_bookable` is {@link Wl_Service_BookableSid}. Empty otherwise. Returned only to staff members with backend access to the business, absent for other users.
    * @property {{}} a_member_group_restriction Keys are client group keys.  Values are the titles of the client groups. The client groups that can book the class online when `id_bookable` is {@link Wl_Service_BookableSid}. Empty otherwise. Returned only to staff members with backend access to the business, absent for other users.
+   * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_resource_type} a_resource_type The asset categories that the class needs. An empty array if the class needs none. Returned only to the staff of the business in `k_business`; absent for the other users. Each element has the next structure:
    * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_schedule} a_schedule A list of class schedules. Each element has the next structure:
    * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_search_tag} a_search_tag Tags for quick search.
    * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_visits_required} a_visits_required Information about visits that should be reviewed prior to visiting this class/event.
