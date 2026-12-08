@@ -14,6 +14,21 @@ function Wl_Staff_StaffElementModel()
   this._s_key = "k_business,uid_staff";
 
   /**
+   * The keys of the locations of the business whose classes are in the class attendance report email.
+   *
+   *
+   * Not used when the report covers all locations ({@link Wl_Staff_StaffElementModel.is_attendance_location_all}) or only
+   * the own classes of the staff member ({@link Wl_Staff_StaffElementModel.is_attendance_own}). Otherwise at least one
+   * location is required while the report is sent.
+   *
+   * `null` means to not change the current value of the field. A new staff member has no locations then.
+   *
+   * @post post
+   * @type {?string[]}
+   */
+  this.a_attendance_location = null;
+
+  /**
    * The list of locations where the staff member works.
    *
    * `null` means to not change the current value of the field.
@@ -135,6 +150,104 @@ function Wl_Staff_StaffElementModel()
   this.is_appointment = null;
 
   /**
+   * Whether the class attendance report email covers the classes of all locations of the business.
+   *
+   * `false` limits the report to {@link Wl_Staff_StaffElementModel.a_attendance_location}.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `true` then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_attendance_location_all = null;
+
+  /**
+   * Whether the class attendance report email is sent to the staff member in the business.
+   *
+   * `true` requires the time {@link Wl_Staff_StaffElementModel.tl_attendance}, sent now or stored before. `false` removes
+   * the report of the business; the other fields of the report are not stored then.
+   *
+   * `null` means to not change the current value of the field. A new staff member gets no report then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_attendance_mail = null;
+
+  /**
+   * Whether the class attendance report email is about the classes of the next day. `false` if it is about the
+   * classes of the day when it is sent.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_attendance_next = null;
+
+  /**
+   * Whether the class attendance report email covers only the classes that the staff member conducts.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_attendance_own = null;
+
+  /**
+   * Whether the staff member gets an email when a client books a session.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_book_mail = null;
+
+  /**
+   * Whether the booking email is sent only for the sessions that the staff member conducts.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_book_own = null;
+
+  /**
+   * Whether the staff member gets an email when a client cancels a session.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_cancel_mail = null;
+
+  /**
+   * Whether the cancellation email is sent only for the sessions that the staff member conducts.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_cancel_own = null;
+
+  /**
    * Whether the staff member conducts classes.
    *
    * `false` is refused while the staff member has upcoming classes in the business.
@@ -181,6 +294,19 @@ function Wl_Staff_StaffElementModel()
   this.is_microsite = null;
 
   /**
+   * Whether the staff member has own settings of the notification emails.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_notification_custom = null;
+
+  /**
    * Whether password set is disabled. `true` - if the email is associated to a client profile which has a password set,
    *   `false` - otherwise.
    *
@@ -188,6 +314,32 @@ function Wl_Staff_StaffElementModel()
    * @type {boolean}
    */
   this.is_password_set_disable = false;
+
+  /**
+   * Whether the staff member gets an email when a client leaves a review.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_review_mail = null;
+
+  /**
+   * Whether the staff member gets an email about a sale.
+   *
+   * The setting is the same in all businesses of the staff member. A staff member who works in another business
+   * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+   *
+   * `null` means to not change the current value of the field. A new staff member has `false` then.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_sale_mail = null;
 
   /**
    * Whether the staff member can to sign in.
@@ -383,6 +535,19 @@ function Wl_Staff_StaffElementModel()
   this.text_postal = null;
 
   /**
+   * The time of the day when the class attendance report email is sent, local in the business, in the form
+   * `HH:MM:SS`, for example `18:30:00`.
+   *
+   * A time from `12:00:00` sends the next report on the day of the save, an earlier time on the next day.
+   *
+   * `null` means to not change the current value of the field.
+   *
+   * @post post
+   * @type {?string}
+   */
+  this.tl_attendance = null;
+
+  /**
    * User key of a staff member.
    *
    *
@@ -408,7 +573,7 @@ WlSdk_ModelAbstract.extend(Wl_Staff_StaffElementModel);
  */
 Wl_Staff_StaffElementModel.prototype.config=function()
 {
-  return {"a_field":{"a_location":{"post":{"post":true}},"a_service_remove":{"post":{"result":true}},"dl_end":{"post":{"post":true}},"dl_start":{"post":{"post":true}},"id_gender":{"post":{"post":true}},"id_role":{"post":{"post":true}},"is_active":{"post":{"post":true}},"is_appointment":{"post":{"post":true}},"is_class":{"post":{"post":true}},"is_employ":{"post":{"post":true}},"is_event":{"post":{"post":true}},"is_microsite":{"post":{"post":true}},"is_password_set_disable":{"post":{"post":true}},"is_uid":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_business_role":{"post":{"post":true}},"k_city":{"post":{"post":true}},"k_location":{"post":{"post":true}},"k_staff":{"post":{"get":true,"result":true}},"text_address":{"post":{"post":true}},"text_biography":{"post":{"post":true}},"text_city":{"post":{"post":true}},"text_email":{"post":{"post":true}},"text_first_name":{"post":{"post":true}},"text_last_name":{"post":{"post":true}},"text_password":{"post":{"post":true}},"text_password_confirm":{"post":{"post":true}},"text_phone_home":{"post":{"post":true}},"text_phone_mobile":{"post":{"post":true}},"text_position":{"post":{"post":true}},"text_postal":{"post":{"post":true}},"uid_staff":{"post":{"post":true,"result":true}}}};
+  return {"a_field":{"a_attendance_location":{"post":{"post":true}},"a_location":{"post":{"post":true}},"a_service_remove":{"post":{"result":true}},"dl_end":{"post":{"post":true}},"dl_start":{"post":{"post":true}},"id_gender":{"post":{"post":true}},"id_role":{"post":{"post":true}},"is_active":{"post":{"post":true}},"is_appointment":{"post":{"post":true}},"is_attendance_location_all":{"post":{"post":true}},"is_attendance_mail":{"post":{"post":true}},"is_attendance_next":{"post":{"post":true}},"is_attendance_own":{"post":{"post":true}},"is_book_mail":{"post":{"post":true}},"is_book_own":{"post":{"post":true}},"is_cancel_mail":{"post":{"post":true}},"is_cancel_own":{"post":{"post":true}},"is_class":{"post":{"post":true}},"is_employ":{"post":{"post":true}},"is_event":{"post":{"post":true}},"is_microsite":{"post":{"post":true}},"is_notification_custom":{"post":{"post":true}},"is_password_set_disable":{"post":{"post":true}},"is_review_mail":{"post":{"post":true}},"is_sale_mail":{"post":{"post":true}},"is_uid":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_business_role":{"post":{"post":true}},"k_city":{"post":{"post":true}},"k_location":{"post":{"post":true}},"k_staff":{"post":{"get":true,"result":true}},"text_address":{"post":{"post":true}},"text_biography":{"post":{"post":true}},"text_city":{"post":{"post":true}},"text_email":{"post":{"post":true}},"text_first_name":{"post":{"post":true}},"text_last_name":{"post":{"post":true}},"text_password":{"post":{"post":true}},"text_password_confirm":{"post":{"post":true}},"text_phone_home":{"post":{"post":true}},"text_phone_mobile":{"post":{"post":true}},"text_position":{"post":{"post":true}},"text_postal":{"post":{"post":true}},"tl_attendance":{"post":{"post":true}},"uid_staff":{"post":{"post":true,"result":true}}}};
 };
 
 /**

@@ -1,7 +1,7 @@
 /**
  * Wellnessliving-wide privileges.
  *
- * Last Used ID: 260.
+ * Last Used ID: 262.
  */
 function Wl_Privilege_PrivilegeSid()
 {
@@ -1023,6 +1023,24 @@ Wl_Privilege_PrivilegeSid.NOTIFICATION_QUIZ = 162;
  * @type {number}
  */
 Wl_Privilege_PrivilegeSid.NOTIFICATION_RANK_READY = 260;
+
+/**
+ * Receive recurring appointment ending notification
+ *
+ * Staff with this role will receive notifications that a recurring appointment series is about to end.
+ *
+ * @type {number}
+ */
+Wl_Privilege_PrivilegeSid.NOTIFICATION_RECURRING_ENDING = 262;
+
+/**
+ * Receive recurring appointment not booked notification
+ *
+ * Staff with this role will receive notifications that some visits of a recurring appointment could not be booked.
+ *
+ * @type {number}
+ */
+Wl_Privilege_PrivilegeSid.NOTIFICATION_RECURRING_NOT_BOOKED = 261;
 
 /**
  * Staff with this role will receive customer review notifications.
