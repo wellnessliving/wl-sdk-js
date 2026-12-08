@@ -32,6 +32,16 @@ function Wl_Review_ReviewFeatureModel()
    */
   this.k_review = "";
 
+  /**
+   * Key of the review that was featured before this call and is not featured now.
+   *
+   * Empty string if no review of the business was featured before, or if it is the review of this call.
+   *
+   * @post result
+   * @type {string}
+   */
+  this.k_review_replace = undefined;
+
   this.changeInit();
 }
 
@@ -42,14 +52,16 @@ WlSdk_ModelAbstract.extend(Wl_Review_ReviewFeatureModel);
  */
 Wl_Review_ReviewFeatureModel.prototype.config=function()
 {
-  return {"a_field":{"is_featured":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_review":{"post":{"post":true}}}};
+  return {"a_field":{"is_featured":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_review":{"post":{"post":true}},"k_review_replace":{"post":{"result":true}}}};
 };
 
 /**
  * Updates the featured status of the given review for the business.
  *
- * If featuring the review, unfeatures the currently featured review for the business location and marks the
- * specified review as featured; if unfeaturing, clears the featured flag on the given review.
+ * If featuring the review, unfeatures the currently featured review of the business and marks the specified
+ * review as featured; if unfeaturing, clears the featured flag of the business. Only a published review can be
+ * featured. The current user must have the privilege to manage client reviews and access to the location of the
+ * review.
  *
  * @function
  * @name Wl_Review_ReviewFeatureModel.post
