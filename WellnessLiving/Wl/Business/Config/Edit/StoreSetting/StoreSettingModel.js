@@ -241,6 +241,34 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   this.is_auto_product_commission = null;
 
   /**
+   * Whether clients must add a credit card to their profile to book services online.
+   *
+   * In a POST request: the new value. It is saved as `true` while clients must add a credit card to register
+   * ({@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_register_require_card}), whatever is sent. `null` if it is not sent: the value is
+   * kept, and it is turned on when the rule of the registration is turned on.
+   *
+   * In the result: the saved value, `false` if the business has never saved it.
+   *
+   * @get result
+   * @post post,result
+   * @type {?boolean}
+   */
+  this.is_booking_require_card = null;
+
+  /**
+   * Whether clients may remove their saved payment methods from their profile.
+   *
+   * In a POST request: the new value. `null` if it is not sent: the value is kept.
+   *
+   * In the result: the saved value, `false` if the business has never saved it.
+   *
+   * @get result
+   * @post post,result
+   * @type {?boolean}
+   */
+  this.is_client_remove_method = null;
+
+  /**
    * Whether staff members may apply commissions manually at checkout.
    *
    * In a POST request: the new value. `null` if it is not sent: the value is kept.
@@ -320,6 +348,48 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * @type {?boolean}
    */
   this.is_location_select = null;
+
+  /**
+   * Whether clients must add a credit card to their profile to register.
+   *
+   * In a POST request: the new value. While it is on, clients must add a credit card to book services too
+   * ({@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_booking_require_card}). `null` if it is not sent: the value is kept.
+   *
+   * In the result: the saved value, `false` if the business has never saved it.
+   *
+   * @get result
+   * @post post,result
+   * @type {?boolean}
+   */
+  this.is_register_require_card = null;
+
+  /**
+   * Whether a new credit card or bank account of a client is saved to the profile of the client by default: the
+   * initial state of the choice to save it in the payment form.
+   *
+   * In a POST request: the new value. `null` if it is not sent: the value is kept.
+   *
+   * In the result: the saved value, `true` if the business has never saved it.
+   *
+   * @get result
+   * @post post,result
+   * @type {?boolean}
+   */
+  this.is_save = null;
+
+  /**
+   * Whether clients choose whether their credit card or bank account is saved when they pay online. While it is off,
+   * the payment method is always saved.
+   *
+   * In a POST request: the new value. `null` if it is not sent: the value is kept.
+   *
+   * In the result: the saved value, `false` if the business has never saved it.
+   *
+   * @get result
+   * @post post,result
+   * @type {?boolean}
+   */
+  this.is_save_optional = null;
 
   /**
    * `true` to remove all the sales taxes of the business.
@@ -548,7 +618,7 @@ WlSdk_ModelAbstract.extend(Wl_Business_Config_Edit_StoreSetting_StoreSettingMode
  */
 Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function()
 {
-  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_card_system_available":{"get":{"result":true},"post":{"result":true}},"a_location":{"get":{"result":true},"post":{"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method_standard":{"get":{"result":true},"post":{"result":true}},"a_tax":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"id_location_default":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_auto_product_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_discount_code_mode_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_guest_purchase":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_client_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_regardless":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_clear":{"post":{"post":true}},"is_tax_product":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_visit":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_clear":{"post":{"post":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"text_currency":{"get":{"result":true},"post":{"result":true}},"text_currency_sign":{"get":{"result":true},"post":{"result":true}},"url_discount_code":{"get":{"result":true},"post":{"result":true}},"url_field":{"get":{"result":true},"post":{"result":true}},"url_staff":{"get":{"result":true},"post":{"result":true}}}};
+  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_card_system_available":{"get":{"result":true},"post":{"result":true}},"a_location":{"get":{"result":true},"post":{"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method_standard":{"get":{"result":true},"post":{"result":true}},"a_tax":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"id_location_default":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_auto_product_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_booking_require_card":{"get":{"result":true},"post":{"post":true,"result":true}},"is_client_remove_method":{"get":{"result":true},"post":{"post":true,"result":true}},"is_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_discount_code_mode_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_guest_purchase":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_client_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_regardless":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_register_require_card":{"get":{"result":true},"post":{"post":true,"result":true}},"is_save":{"get":{"result":true},"post":{"post":true,"result":true}},"is_save_optional":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_clear":{"post":{"post":true}},"is_tax_product":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_visit":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_clear":{"post":{"post":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"text_currency":{"get":{"result":true},"post":{"result":true}},"text_currency_sign":{"get":{"result":true},"post":{"result":true}},"url_discount_code":{"get":{"result":true},"post":{"result":true}},"url_field":{"get":{"result":true},"post":{"result":true}},"url_staff":{"get":{"result":true},"post":{"result":true}}}};
 };
 
 /**
@@ -567,7 +637,8 @@ Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function
  * ACH payments, the sales taxes with their locations, the active locations of the business itself, the kinds of
  * items the taxes apply to, the selection of a
  * location at checkout with the location selected by default, the list of the discount codes at staff checkout, the
- * purchases as a guest, the name of the currency, and the links of the pages of the discount codes, of the fields of
+ * purchases as a guest, the saving of the payment methods of the clients, the credit card that clients must add to
+ * register or to book, the name of the currency, and the links of the pages of the discount codes, of the fields of
  * the client profile and of the staff members. A business that has not chosen its payment methods gets the default
  * ones.
  *

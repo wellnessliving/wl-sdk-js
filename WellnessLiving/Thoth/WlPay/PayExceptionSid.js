@@ -1647,9 +1647,8 @@ Thoth_WlPay_PayExceptionSid.PAYER_AUTHENTICATION = 167;
  *
  * Staff voided or refunded a pending Stripe EFT payment and Stripe refused both the cancel of the payment and the
  * refund, so the debit may still go through. The transaction stays in its waiting status. The text of the code for
- * staff and for a client is a translatable message of this code, entered in the translation admin. The staff text is
- * approved by Product; the client text is only proposed by Product, and the sign-off of the Technical Writer for both
- * is pending (SAL-1434).
+ * staff and for a client is a translatable message of this code, entered in the translation admin. Both texts were
+ * approved by Product on 2026-12-08 (SAL-1434).
  *
  * @type {number}
  */
