@@ -71,8 +71,8 @@ function Wl_Member_Progress_Config_ConfigModel()
   /**
    * Day of the week on which a period starts.
    *
-   * It is used only when {@link Wl_Member_Progress_Config_ConfigModel.id_duration} is {@link ADurationSid}. In the result it is `null`
-   * in the other cases, and when it is not set.
+   * It is used only when {@link Wl_Member_Progress_Config_ConfigModel.id_duration} is {@link ADurationSid}, and is required then: a
+   * weekly period without it is refused. In the result it is `null` in the other cases.
    *
    * `null` on `post()` means that the stored value is kept.
    *
@@ -176,9 +176,15 @@ Wl_Member_Progress_Config_ConfigModel.prototype.config=function()
 /**
  * Saves the Progress Log settings of a business.
  *
- * Only the settings that are sent are changed, the others keep their stored values. The settings are checked
- * together after the change, and nothing is saved when any of them is wrong. The result holds all the settings
- * as they are saved.
+ * Only the settings that are sent are changed, the others keep their stored values, with one exception: a
+ * setting that works only together with another one is cleared when that one is switched off or changed. So
+ * {@link Wl_Member_Progress_Config_ConfigModel.i_day_prior} is cleared when {@link Wl_Member_Progress_Config_ConfigModel.is_require} becomes `false`,
+ * {@link Wl_Member_Progress_Config_ConfigModel.is_staff} when {@link Wl_Member_Progress_Config_ConfigModel.is_client} becomes `false`, and the day of the week and
+ * of the month when {@link Wl_Member_Progress_Config_ConfigModel.id_duration} changes. Such a setting is not saved either when it is sent
+ * while the other one is off.
+ *
+ * The settings are checked together after the change, and nothing is saved when any of them is wrong. The result
+ * holds all the settings as they are saved.
  *
  * @function
  * @name Wl_Member_Progress_Config_ConfigModel.post

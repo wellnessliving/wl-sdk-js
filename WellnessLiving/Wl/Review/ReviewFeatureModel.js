@@ -66,7 +66,7 @@ Wl_Review_ReviewFeatureModel.prototype.config=function()
  *
  * A business has one featured review, not a location: a staff member who may manage the reviews of one location
  * alone replaces the featured review of another location as well and gets its key in
- * {@link Wl_Review_ReviewFeatureModel.k_review_replace} (Titov, 2026-12-08).
+ * {@link Wl_Review_ReviewFeatureModel.k_review_replace}.
  *
  * @function
  * @name Wl_Review_ReviewFeatureModel.post
