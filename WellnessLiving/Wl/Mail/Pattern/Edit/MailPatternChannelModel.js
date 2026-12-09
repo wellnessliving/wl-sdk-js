@@ -115,18 +115,14 @@ function Wl_Mail_Pattern_Edit_MailPatternChannelModel()
   this.k_business = "";
 
   /**
-   * Key of the settings of the notification.
+   * Key of the settings of the notification of the business.
    *
-   * On the input: key of the variant of the notification, as {@link Wl_Mail_Pattern_Edit_MailPatternChannelListModel} gives it. Required
-   * for a notification type with variants and not read for other types.
+   * Empty when the business has no settings of its own for the notification, because nothing was saved.
    *
-   * On the output: key of the settings of the notification of the business. Empty when the business has no
-   * settings of its own for the notification, because nothing was saved.
-   *
-   * @post post,result
+   * @post result
    * @type {string}
    */
-  this.k_mail_pattern = "";
+  this.k_mail_pattern = undefined;
 
   this.changeInit();
 }
@@ -138,7 +134,7 @@ WlSdk_ModelAbstract.extend(Wl_Mail_Pattern_Edit_MailPatternChannelModel);
  */
 Wl_Mail_Pattern_Edit_MailPatternChannelModel.prototype.config=function()
 {
-  return {"a_field":{"id_mail":{"post":{"post":true}},"id_mail_form":{"post":{"post":true}},"is_active":{"post":{"post":true}},"is_mail":{"post":{"result":true}},"is_off":{"post":{"result":true}},"is_push":{"post":{"result":true}},"is_sms":{"post":{"result":true}},"is_sms_confirm":{"post":{"post":true}},"is_sms_need_attention":{"post":{"result":true}},"k_business":{"post":{"post":true}},"k_mail_pattern":{"post":{"post":true,"result":true}}}};
+  return {"a_field":{"id_mail":{"post":{"post":true}},"id_mail_form":{"post":{"post":true}},"is_active":{"post":{"post":true}},"is_mail":{"post":{"result":true}},"is_off":{"post":{"result":true}},"is_push":{"post":{"result":true}},"is_sms":{"post":{"result":true}},"is_sms_confirm":{"post":{"post":true}},"is_sms_need_attention":{"post":{"result":true}},"k_business":{"post":{"post":true}},"k_mail_pattern":{"post":{"result":true}}}};
 };
 
 /**

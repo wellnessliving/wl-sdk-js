@@ -28,6 +28,26 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   this.a_card_system = null;
 
   /**
+   * @typedef {{}} Wl_Business_Config_Edit_StoreSetting_StoreSettingModel_a_location
+   * @property {string} k_location The key of the location.
+   * @property {string} text_title The name of the location.
+   */
+
+  /**
+   * The active locations of the business itself, in the order of the business. The locations of its franchisees are
+   * not in this list: a business may apply a tax only to its own locations, and the page offers these.
+   *
+   * Read only.
+   *
+   * Each element:
+   *
+   * @get result
+   * @post result
+   * @type {Wl_Business_Config_Edit_StoreSetting_StoreSettingModel_a_location[]}
+   */
+  this.a_location = undefined;
+
+  /**
    * The standard payment methods that the business accepts. Each is one of {@link RsPayMethodSid} constants. The
    * custom payment methods of the business are not in this list.
    *
@@ -99,7 +119,9 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * In a POST request: the new list, which replaces the saved one while preset tips are on
    * ({@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tip_predefine}). Each percentage is a number above `0` and at most `1000000.00`,
    * with at most 2 decimal places; a percentage repeated in the list is saved once. While preset tips are off, the
-   * list is cleared and the sent one is ignored. `null` if it is not sent: the list is kept.
+   * list is cleared and the sent one is ignored. `null` if it is not sent: the list is kept. An empty list can not be
+   * sent by a form, so the list is cleared by turning the preset percentages off
+   * ({@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tip_predefine} `false`): that is the only way to clear it.
    *
    * In the result: the saved list.
    *
@@ -483,7 +505,7 @@ WlSdk_ModelAbstract.extend(Wl_Business_Config_Edit_StoreSetting_StoreSettingMode
  */
 Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function()
 {
-  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method_standard":{"get":{"result":true},"post":{"result":true}},"a_tax":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"id_location_default":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_auto_product_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_discount_code_mode_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_guest_purchase":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_client_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_regardless":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_clear":{"post":{"post":true}},"is_tax_product":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_visit":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"text_currency":{"get":{"result":true},"post":{"result":true}},"url_discount_code":{"get":{"result":true},"post":{"result":true}},"url_field":{"get":{"result":true},"post":{"result":true}},"url_staff":{"get":{"result":true},"post":{"result":true}}}};
+  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_location":{"get":{"result":true},"post":{"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method_standard":{"get":{"result":true},"post":{"result":true}},"a_tax":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"id_location_default":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_auto_product_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_discount_code_mode_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_guest_purchase":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_client_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_regardless":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_clear":{"post":{"post":true}},"is_tax_product":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_visit":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"text_currency":{"get":{"result":true},"post":{"result":true}},"url_discount_code":{"get":{"result":true},"post":{"result":true}},"url_field":{"get":{"result":true},"post":{"result":true}},"url_staff":{"get":{"result":true},"post":{"result":true}}}};
 };
 
 /**
@@ -499,7 +521,8 @@ Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function
  *
  * Returns the list of the standard payment methods with the accepted ones, the accepted card types, the settings of
  * the tips with the preset tip percentages, the commissions of the staff members, the surcharges of credit card and
- * ACH payments, the sales taxes with their locations, the kinds of items the taxes apply to, the selection of a
+ * ACH payments, the sales taxes with their locations, the active locations of the business itself, the kinds of
+ * items the taxes apply to, the selection of a
  * location at checkout with the location selected by default, the list of the discount codes at staff checkout, the
  * purchases as a guest, the name of the currency, and the links of the pages of the discount codes, of the fields of
  * the client profile and of the staff members. A business that has not chosen its payment methods gets the default

@@ -64,6 +64,7 @@ function Wl_Notification_Send_NotificationSendModel()
    * Empty string means to send to all clients of the business or location with proper subscription level.
    *
    * Every UID must be an active client of the business, otherwise API returns an error.
+   * No more than `RECIPIENT_MAX` UIDs are allowed.
    *
    * @post post
    * @type {string}
@@ -98,8 +99,11 @@ Wl_Notification_Send_NotificationSendModel.prototype.config=function()
  * is a lost customer, or no delivery channel works);</li>
  * <li>`recipient-empty`: {@link Wl_Notification_Send_NotificationSendModel.s_uid} is empty and the business or location has no active
  * clients;</li>
- * <li>`recipient-invalid`: a UID of {@link Wl_Notification_Send_NotificationSendModel.s_uid} is not a key or is not an active client
- * of the business.</li>
+ * <li>`recipient-invalid`: a UID of {@link Wl_Notification_Send_NotificationSendModel.s_uid} is not an active client of the business;
+ * </li>
+ * <li>`recipient-syntax`: a UID of {@link Wl_Notification_Send_NotificationSendModel.s_uid} is not a key;</li>
+ * <li>`recipient-many`: {@link Wl_Notification_Send_NotificationSendModel.s_uid} has more than
+ * `RECIPIENT_MAX` UIDs.</li>
  * </ul>
  *
  * @function

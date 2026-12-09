@@ -565,6 +565,9 @@ Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.Tip_FilterLimiter_Filte
 /**
  * "All Transactions" report / "All Sales" report (item view).
  *
+ * The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
+ * the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
+ *
  * @type {number}
  */
 Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.TransactionAllItemReport = 739;
@@ -587,6 +590,9 @@ Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.TransactionAllPaymentCl
  * "All Transactions" report.
  *
  * This is a placeholder for now.
+ *
+ * The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
+ * the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
  *
  * @type {number}
  */

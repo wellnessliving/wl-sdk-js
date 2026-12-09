@@ -45,7 +45,7 @@ function Wl_Promotion_Editor_List_ListModel()
    * The types of the Purchase Options that the toolbar can create, in the order of the old page: the session pass, the
    * membership, the package and the guest pass.
    *
-   * It does not depend on the filters of the request. The dialog of the creation (WL-97153) chooses the type and then the
+   * It does not depend on the filters of the request. The dialog of the creation  chooses the type and then the
    * service category, so every type has its categories; a type that has none is a link to its editor.
    *
    * @get result
@@ -135,6 +135,7 @@ function Wl_Promotion_Editor_List_ListModel()
    * @property {number} id_program_category The service category of the program of the Purchase Option. One of the {@link RsProgramCategorySid} constants.
    * @property {number} id_program_type The type of the Purchase Option. One of the {@link RsProgramTypeSid} constants.
    * @property {boolean} is_active Whether the Purchase Option is active now: it is switched on and has not expired.
+   * @property {boolean} is_expired Whether the Purchase Option is switched on but has expired. It is not active, and it can not be made active here: its expiration date is changed in the editor.
    * @property {boolean} is_introductory Whether the Purchase Option is an introductory offer.
    * @property {boolean} is_location_all With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. Whether the Purchase Option is sold in every location of the business.
    * @property {boolean} is_online_sell Whether clients can buy the Purchase Option online. `false` if only the staff can sell it.
@@ -167,8 +168,9 @@ function Wl_Promotion_Editor_List_ListModel()
   /**
    * The keys of the store categories to show. `null` to show every store category.
    *
-   * Each item is the key of a store category of the business. The Purchase Options that are in no store category are
-   * added by {@link Wl_Promotion_Editor_List_ListModel.is_shop_category_none}.
+   * Each item is the key of a store category of the business. A key of a category that is not active, or that belongs to
+   * another business, is ignored. The Purchase Options that are in no store category are added by
+   * {@link Wl_Promotion_Editor_List_ListModel.is_shop_category_none}.
    *
    * @get get
    * @type {?string[]}

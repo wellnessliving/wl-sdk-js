@@ -18,15 +18,13 @@ function Wl_Mail_Pattern_Edit_MailPatternChannelListModel()
    * @property {boolean} has_mail Whether the notification type has the email channel.
    * @property {boolean} has_push Whether the notification type has the push channel.
    * @property {boolean} has_sms Whether the notification type has the SMS channel.
-   * @property {number} i_delay Delay of the variant, in the units of `id_duration_delay`. Only for a notification type with variants.
-   * @property {number} id_duration_delay Unit of the delay of the variant. One of {@link ADurationSid} constants. `null` for a variant without a delay. Only for a notification type with variants.
    * @property {number} id_mail The notification type. One of {@link RsMailSid} constants.
    * @property {number} id_mail_group The group of the notification on the page. One of {@link RsMailGroupSid} constants.
    * @property {boolean} is_mail Whether the email channel is shown on. `false` also when the whole notification is off.
    * @property {boolean} is_off Whether the whole notification is off.
    * @property {boolean} is_push Whether the push channel is shown on. `false` also when the whole notification is off, and when the notification type has no push channel.
    * @property {boolean} is_sms Whether the SMS channel is shown on. `false` also when the whole notification is off, when the notification type has no SMS channel, and for a business on trial that has not changed the notification yet.
-   * @property {string} k_mail_pattern Key of the settings of the notification: of the business, or of the system variant that the business sends. Pass it to {@link Wl_Mail_Pattern_Edit_MailPatternChannelModel} for a notification type with variants. Empty when the business has no settings of its own for a notification type without variants.
+   * @property {string} k_mail_pattern Key of the settings of the notification of the business. Empty when the business has no settings of its own for the notification.
    * @property {string} text_mail_group Title of the group of the notification.
    * @property {string} text_title Title of the notification.
    */
@@ -34,8 +32,7 @@ function Wl_Mail_Pattern_Edit_MailPatternChannelListModel()
   /**
    * The notifications of the page.
    *
-   * One item for a notification type without variants. For a notification type with variants, one item for each
-   * variant of the business; one item for the system variant when the business has none.
+   * One item for each notification type of the page.
    *
    * Every element has the following keys:
    *
