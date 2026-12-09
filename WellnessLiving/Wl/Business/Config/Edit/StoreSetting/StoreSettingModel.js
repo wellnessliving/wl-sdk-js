@@ -17,7 +17,9 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * The card types that the business accepts. Each is one of {@link ACardSystemSid} constants.
    *
    * In a POST request: the new list, which replaces the saved one. It may not be empty, and each card type must be
-   * one that a business may accept. `null` if it is not sent: the list is kept.
+   * one that a business may accept: {@link ACardSystemSid}, {@link ACardSystemSid},
+   * {@link ACardSystemSid} or {@link ACardSystemSid}. `null` if it is not sent: the
+   * list is kept.
    *
    * In the result: the saved list.
    *
@@ -117,9 +119,9 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * The preset tip percentages that are offered at checkout, for example `15.00`.
    *
    * In a POST request: the new list, which replaces the saved one while preset tips are on
-   * ({@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tip_predefine}). Each percentage is a number above `0` and at most `1000000.00`,
-   * with at most 2 decimal places; a percentage repeated in the list is saved once. While preset tips are off, the
-   * list is cleared and the sent one is ignored. `null` if it is not sent: the list is kept. An empty list can not be
+   * ({@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tip_predefine}). Each percentage is a number from `0.01` to `100.00`, with at most
+   * 2 decimal places; a percentage repeated in the list is saved once. While preset tips are off, the sent list is
+   * ignored. `null` if it is not sent: the list is kept. An empty list can not be
    * sent by a form, so the list is cleared by turning the preset percentages off
    * ({@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tip_predefine} `false`): that is the only way to clear it.
    *
@@ -384,9 +386,9 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   /**
    * Whether the preset tip percentages ({@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tip_percent}) are offered at checkout.
    *
-   * In a POST request: the new value. When it is `false`, the list of the preset tip percentages is cleared. It is
-   * saved as `false` while tips are off ({@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tip}). `null` if it is not sent: the value is
-   * kept.
+   * In a POST request: the new value. When `false` is sent, the list of the preset tip percentages is cleared. It is
+   * saved as `false` while tips are off ({@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tip}), and the list is then kept. `null` if it
+   * is not sent: the value is kept.
    *
    * In the result: the saved value.
    *
@@ -537,9 +539,9 @@ Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function
 /**
  * Saves the payment settings of the store of a business.
  *
- * Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if any of the
- * sent fields is invalid. A sent list replaces the saved one. The change is written to the log of the store
- * settings. Returns the saved settings, as the GET request does.
+ * Saves only the fields that are sent: a field that is not sent keeps the value of the row that is locked for the
+ * saving. Nothing is saved if any of the sent fields is invalid. A sent list replaces the saved one. The change is
+ * written to the log of the store settings. Returns the saved settings, as the GET request does.
  *
  * @function
  * @name Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.post

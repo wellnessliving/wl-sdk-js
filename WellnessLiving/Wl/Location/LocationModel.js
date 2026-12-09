@@ -9,6 +9,23 @@ function Wl_Location_LocationModel()
   WlSdk_ModelAbstract.apply(this);
 
   /**
+   * The contract of the location, in HTML.
+   *
+   * It is HTML because the page of the location edit takes it from an HTML editor and stores it compressed, and a
+   * GET request returns it in the same form as a POST request takes it.
+   *
+   * In a POST request: an empty string clears the contract. `null` if the field is not sent: an edit keeps the
+   * stored contract, and a new location gets none.
+   *
+   * In a GET result: the stored contract. An empty string if the location has none.
+   *
+   * @get result
+   * @post post
+   * @type {?string}
+   */
+  this.html_contract = null;
+
+  /**
    * The description of the location, in HTML.
    *
    * It is HTML because the description of the location is stored and shown on the page of the location as HTML,
@@ -46,12 +63,10 @@ function Wl_Location_LocationModel()
   /**
    * `true` to show the phone number of the location on its page, `false` to hide it.
    *
-   * In a POST request: only a user with the privilege of `WellnessLiving` staff to edit locations may send it,
-   * whatever its value; for any other user a sent value is refused with the error `access`. `null` if the field is
-   * not sent: an edit keeps the stored value, and a new location does not show the phone number.
+   * In a POST request: `null` if the field is not sent: an edit keeps the stored value, and a new location does not
+   * show the phone number.
    *
-   * In a GET result: the stored value. `null` if the current user does not have that privilege, so that the answer
-   * posted back does not send it.
+   * In a GET result: the stored value.
    *
    * @get result
    * @post post
@@ -193,7 +208,7 @@ function Wl_Location_LocationModel()
   /**
    * The first name of the contact person of the location.
    *
-   * In a POST request: at most 255 characters. An empty string clears it. `null` if the field is not sent: an edit
+   * In a POST request: at most 255 bytes, the error `contact-long` otherwise. An empty string clears it. `null` if the field is not sent: an edit
    * keeps the stored value, and a new location gets none.
    *
    * In a GET result: the stored value. An empty string if the location has none.
@@ -222,7 +237,7 @@ function Wl_Location_LocationModel()
   /**
    * The job title of the contact person of the location.
    *
-   * In a POST request: at most 255 characters. An empty string clears it. `null` if the field is not sent: an edit
+   * In a POST request: at most 255 bytes, the error `contact-long` otherwise. An empty string clears it. `null` if the field is not sent: an edit
    * keeps the stored value, and a new location gets none.
    *
    * In a GET result: the stored value. An empty string if the location has none.
@@ -236,7 +251,7 @@ function Wl_Location_LocationModel()
   /**
    * The last name of the contact person of the location.
    *
-   * In a POST request: at most 255 characters. An empty string clears it. `null` if the field is not sent: an edit
+   * In a POST request: at most 255 bytes, the error `contact-long` otherwise. An empty string clears it. `null` if the field is not sent: an edit
    * keeps the stored value, and a new location gets none.
    *
    * In a GET result: the stored value. An empty string if the location has none.
@@ -391,7 +406,7 @@ WlSdk_ModelAbstract.extend(Wl_Location_LocationModel);
  */
 Wl_Location_LocationModel.prototype.config=function()
 {
-  return {"a_field":{"html_description":{"get":{"result":true},"post":{"post":true}},"is_directory":{"get":{"result":true},"post":{"post":true}},"is_phone":{"get":{"result":true},"post":{"post":true}},"is_social":{"get":{"result":true},"post":{"post":true}},"k_business":{"get":{"result":true},"post":{"post":true}},"k_business_get":{"get":{"get":true}},"k_city":{"get":{"result":true},"post":{"post":true}},"k_location":{"get":{"result":true},"post":{"post":true,"result":true}},"k_location_get":{"get":{"get":true}},"k_timezone":{"get":{"result":true},"post":{"post":true}},"text_address":{"get":{"result":true},"post":{"post":true}},"text_alias":{"get":{"result":true},"post":{"post":true}},"text_email":{"get":{"result":true},"post":{"post":true}},"text_firstname":{"get":{"result":true},"post":{"post":true}},"text_guide":{"get":{"result":true},"post":{"post":true}},"text_job":{"get":{"result":true},"post":{"post":true}},"text_lastname":{"get":{"result":true},"post":{"post":true}},"text_phone":{"get":{"result":true},"post":{"post":true}},"text_postal":{"get":{"result":true},"post":{"post":true}},"text_title":{"get":{"result":true},"post":{"post":true}},"url_facebook":{"get":{"result":true},"post":{"post":true}},"url_instagram":{"get":{"result":true},"post":{"post":true}},"url_linkedin":{"get":{"result":true},"post":{"post":true}},"url_site":{"get":{"result":true},"post":{"post":true}},"url_twitter":{"get":{"result":true},"post":{"post":true}},"url_youtube":{"get":{"result":true},"post":{"post":true}}}};
+  return {"a_field":{"html_contract":{"get":{"result":true},"post":{"post":true}},"html_description":{"get":{"result":true},"post":{"post":true}},"is_directory":{"get":{"result":true},"post":{"post":true}},"is_phone":{"get":{"result":true},"post":{"post":true}},"is_social":{"get":{"result":true},"post":{"post":true}},"k_business":{"get":{"result":true},"post":{"post":true}},"k_business_get":{"get":{"get":true}},"k_city":{"get":{"result":true},"post":{"post":true}},"k_location":{"get":{"result":true},"post":{"post":true,"result":true}},"k_location_get":{"get":{"get":true}},"k_timezone":{"get":{"result":true},"post":{"post":true}},"text_address":{"get":{"result":true},"post":{"post":true}},"text_alias":{"get":{"result":true},"post":{"post":true}},"text_email":{"get":{"result":true},"post":{"post":true}},"text_firstname":{"get":{"result":true},"post":{"post":true}},"text_guide":{"get":{"result":true},"post":{"post":true}},"text_job":{"get":{"result":true},"post":{"post":true}},"text_lastname":{"get":{"result":true},"post":{"post":true}},"text_phone":{"get":{"result":true},"post":{"post":true}},"text_postal":{"get":{"result":true},"post":{"post":true}},"text_title":{"get":{"result":true},"post":{"post":true}},"url_facebook":{"get":{"result":true},"post":{"post":true}},"url_instagram":{"get":{"result":true},"post":{"post":true}},"url_linkedin":{"get":{"result":true},"post":{"post":true}},"url_site":{"get":{"result":true},"post":{"post":true}},"url_twitter":{"get":{"result":true},"post":{"post":true}},"url_youtube":{"get":{"result":true},"post":{"post":true}}}};
 };
 
 /**
@@ -401,9 +416,7 @@ Wl_Location_LocationModel.prototype.config=function()
  * every field that a POST request takes, in the same form, so the answer can be posted back as it is: the keys in
  * {@link Wl_Location_LocationModel.k_business} and {@link Wl_Location_LocationModel.k_location}, the stored values of the location, and an
  * empty string for a text that the location does not have. The links to the social networks are empty strings
- * while the links are off. {@link Wl_Location_LocationModel.is_phone} is `null` for a user without the privilege of
- * `WellnessLiving` staff to edit locations, so that a POST request of the answer does not send it. The current
- * user must have the access to edit the location.
+ * while the links are off. The current user must have the access to edit the location.
  *
  * A user without the privilege to manage the general information of locations must leave the city, the address,
  * the mail address, the phone, the postal code, the title and the second line of the address out of the answer
@@ -427,12 +440,11 @@ Wl_Location_LocationModel.prototype.config=function()
  * Changing or clearing the city, address, mail address, phone, postal code or title of an existing location needs
  * the privilege to manage the general information of locations.
  *
- * An empty string in a field of the page of the location clears it: the description, the first name, the last name
- * and the job title of the contact person, the second line of the address and the name of the page. Changing or
- * clearing the second line of the address of an existing location needs the privilege to manage the general
- * information of locations too. {@link Wl_Location_LocationModel.is_phone} needs the privilege of `WellnessLiving` staff to
- * edit locations, whatever its value. A location listed in Explorer needs the name of its page: the error
- * `alias-empty` otherwise. A sent name of the page wins over a sent title. The links to the social networks are
+ * An empty string in a field of the page of the location clears it: the description, the contract, the first name,
+ * the last name and the job title of the contact person, the second line of the address and the name of the page.
+ * Changing or clearing the second line of the address of an existing location needs the privilege to manage the
+ * general information of locations too. A location listed in Explorer needs the name of its page, also after a new
+ * title makes a new name of the page: the error `alias-empty` otherwise. A sent name of the page wins over a sent title. The links to the social networks are
  * taken only while {@link Wl_Location_LocationModel.is_social} is on: a link that is not empty gives the error `social-off`
  * otherwise. {@link Wl_Location_LocationModel.is_social} sent as `false` clears all the links. A link that is sent replaces
  * the stored one, and the other links are kept.
