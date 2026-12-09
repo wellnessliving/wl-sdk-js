@@ -22,7 +22,7 @@ function Wl_Catalog_CatalogList_ListModel()
 
   /**
    * Arguments from direct purchase link, which can give additional access to products, which are available
-   *   only by such link.
+   * only by such link.
    *
    * @get get
    * @type {Wl_Catalog_CatalogList_ListModel_a_direct_link}
@@ -66,7 +66,7 @@ function Wl_Catalog_CatalogList_ListModel()
 
   /**
    * Filter and sort of the paged mode. Read only when {@link Wl_Catalog_CatalogList_ListModel.i_last} is set or {@link Wl_Catalog_CatalogList_ListModel.a_item}
-   *   is not empty. Every key is optional:
+   * is not empty. Every key is optional:
    *
    * @get get
    * @type {Wl_Catalog_CatalogList_ListModel_a_filter}
@@ -83,9 +83,9 @@ function Wl_Catalog_CatalogList_ListModel()
 
   /**
    * Items to look up by their keys. When not empty, {@link Wl_Catalog_CatalogList_ListModel.a_product} holds the found items in the order
-   *   of this list, without paging, search, category filter and sort. Items that are not found are left out.
+   * of this list, without paging, search, category filter and sort. Items that are not found are left out.
    *
-   *   Each element has the following keys:
+   * Each element has the following keys:
    *
    * @get get
    * @type {Wl_Catalog_CatalogList_ListModel_a_item[]}
@@ -129,7 +129,7 @@ function Wl_Catalog_CatalogList_ListModel()
 
   /**
    * The list of all sale items (de-duplicated). In the paged mode, only the items of the page or the found
-   *   items, see {@link Wl_Catalog_CatalogList_ListModel.i_last} and {@link Wl_Catalog_CatalogList_ListModel.a_item}. Each element has the following keys:
+   * items, see {@link Wl_Catalog_CatalogList_ListModel.i_last} and {@link Wl_Catalog_CatalogList_ListModel.a_item}. Each element has the following keys:
    *
    * @get result
    * @type {Wl_Catalog_CatalogList_ListModel_a_product[]}
@@ -193,11 +193,11 @@ function Wl_Catalog_CatalogList_ListModel()
 
   /**
    * Categories of the sidebar of the paged mode, sorted by their order. Only the categories that have items
-   *   after the filters `a_sale_id`, `a_schema`, `a_settings`, `is_application_hide` and `k_location` of
-   *   {@link Wl_Catalog_CatalogList_ListModel.a_filter}, with the category `0` when there are items without a category. Returned only
-   *   when {@link Wl_Catalog_CatalogList_ListModel.i_last} is `0`, empty otherwise.
+   * after the filters `a_sale_id`, `a_schema`, `a_settings`, `is_application_hide` and `k_location` of
+   * {@link Wl_Catalog_CatalogList_ListModel.a_filter}, with the category `0` when there are items without a category. Returned only
+   * when {@link Wl_Catalog_CatalogList_ListModel.i_last} is `0`, empty otherwise.
    *
-   *   Each element has the following keys:
+   * Each element has the following keys:
    *
    * @get result
    * @type {Wl_Catalog_CatalogList_ListModel_a_shop_category[]}
@@ -208,8 +208,8 @@ function Wl_Catalog_CatalogList_ListModel()
    * Offset of the page: the number of the items shown before it. `0` for the first page.
    *
    * `null` to return all the items at once in {@link Wl_Catalog_CatalogList_ListModel.a_product} and {@link Wl_Catalog_CatalogList_ListModel.a_product_duplicate},
-   *   unless {@link Wl_Catalog_CatalogList_ListModel.a_item} is not empty. When set, {@link Wl_Catalog_CatalogList_ListModel.a_product} holds one page of the
-   *   items, filtered and sorted by {@link Wl_Catalog_CatalogList_ListModel.a_filter}.
+   * unless {@link Wl_Catalog_CatalogList_ListModel.a_item} is not empty. When set, {@link Wl_Catalog_CatalogList_ListModel.a_product} holds one page of the
+   * items, filtered and sorted by {@link Wl_Catalog_CatalogList_ListModel.a_filter}.
    *
    * @get get
    * @type {?number}
@@ -228,8 +228,8 @@ function Wl_Catalog_CatalogList_ListModel()
    * Whether the catalog of the paged mode has no items at all.
    *
    * `true` if no item is left after the filters `a_sale_id`, `a_schema`, `a_settings` and `is_application_hide`
-   *   of {@link Wl_Catalog_CatalogList_ListModel.a_filter}, `false` otherwise. The category, the search and `k_location` of the filter
-   *   do not change it. Always `false` when the paged mode is not used.
+   * of {@link Wl_Catalog_CatalogList_ListModel.a_filter}, `false` otherwise. The category, the search and `k_location` of the filter
+   * do not change it. Always `false` when the paged mode is not used.
    *
    * @get result
    * @type {boolean}
@@ -250,7 +250,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * Whether there are more items after the page of the paged mode.
    *
    * `true` if more items follow the page, `false` if the page is the last one, if the items were looked up by
-   *   {@link Wl_Catalog_CatalogList_ListModel.a_item} or if the paged mode is not used.
+   * {@link Wl_Catalog_CatalogList_ListModel.a_item} or if the paged mode is not used.
    *
    * @get result
    * @type {boolean}
@@ -261,10 +261,10 @@ function Wl_Catalog_CatalogList_ListModel()
    * Whether to return the events as the store shows them to a visitor who is not signed in.
    *
    * `true` to not check the events against the signed-in user: the card on file, the booking rules, the flag of
-   *   the location and the restrictions are checked as for a visitor. Used only when {@link Wl_Catalog_CatalogList_ListModel.uid} is
-   *   empty; a given {@link Wl_Catalog_CatalogList_ListModel.uid} is still used.
+   * the location and the restrictions are checked as for a visitor. Used only when {@link Wl_Catalog_CatalogList_ListModel.uid} is
+   * empty; a given {@link Wl_Catalog_CatalogList_ListModel.uid} is still used.
    * `false` to check the events against {@link Wl_Catalog_CatalogList_ListModel.uid}, or against the signed-in user when
-   *   {@link Wl_Catalog_CatalogList_ListModel.uid} is empty.
+   * {@link Wl_Catalog_CatalogList_ListModel.uid} is empty.
    *
    * @get get
    * @type {boolean}

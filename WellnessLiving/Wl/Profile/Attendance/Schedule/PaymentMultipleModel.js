@@ -17,8 +17,8 @@ function Wl_Profile_Attendance_Schedule_PaymentMultipleModel()
    * List of appointment keys for which to load unpaid data.
    *
    * When specified, appointments are looked up directly by these keys, instead of by all unpaid
-   *  appointments booked for {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.uid} on the day specified in
-   *  {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.dtl_date}.
+   * appointments booked for {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.uid} on the day specified in
+   * {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.dtl_date}.
    *
    * @get get
    * @type {string[]}
@@ -95,13 +95,7 @@ function Wl_Profile_Attendance_Schedule_PaymentMultipleModel()
   this.a_client = undefined;
 
   /**
-   * @typedef {{}} Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_staff_list_A
-   * @property {string} k_staff Staff key.
-   * @property {string} text_name Name of the staff.
-   */
-
-  /**
-   * @typedef {{}} Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_staff_list_B
+   * @typedef {{}} Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_staff_list
    * @property {string} text_name Staff full name.
    * @property {string} uid_staff Staff user key.
    */
@@ -109,8 +103,10 @@ function Wl_Profile_Attendance_Schedule_PaymentMultipleModel()
   /**
    * List of available staff members for tips.
    *
+   * Each element:
+   *
    * @get result
-   * @type {Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_staff_list_A|Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_staff_list_B}
+   * @type {Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_staff_list}
    */
   this.a_staff_list = undefined;
 
@@ -177,9 +173,9 @@ function Wl_Profile_Attendance_Schedule_PaymentMultipleModel()
 
   /**
    * When set to `true` it's mean that need load full information about unpaid visits:
-   *  * List of available/existing POs.
-   *  * List of unpaid addons.
-   *  When set to `false` loaded only general information about visits on passed day.
+   * * List of available/existing POs.
+   * * List of unpaid addons.
+   * When set to `false` loaded only general information about visits on passed day.
    *
    * @get get
    * @type {boolean}
@@ -233,7 +229,7 @@ function Wl_Profile_Attendance_Schedule_PaymentMultipleModel()
    * The user's key.
    *
    * Can be empty when the payment is for one or more walk-in visits, in which case
-   *    {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.a_appointment} must be passed instead.
+   * {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.a_appointment} must be passed instead.
    *
    * @get get
    * @post get

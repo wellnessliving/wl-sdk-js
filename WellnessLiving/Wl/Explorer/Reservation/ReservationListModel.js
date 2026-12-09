@@ -18,7 +18,7 @@ function Wl_Explorer_Reservation_ReservationListModel()
    * @property {boolean} is_past `true` if the session has ended, `false` if it is upcoming.
    * @property {string} k_business Business where the reservation is made.
    * @property {string} k_visit Visit key.
-   * @property {?string} text_business Name of the business.
+   * @property {?string} text_business Name of the business. `null` if the business has no title.
    * @property {?string} text_title Title of the class or of the service. `null` if it is not known.
    */
 
