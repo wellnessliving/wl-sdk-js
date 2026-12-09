@@ -348,7 +348,9 @@ Wl_Discount_Code_Edit_DiscountCodeEditModel.prototype.config=function()
  * are not sent are `0` and the end date that is not sent is empty. When {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.is_login_type}
  * is not sent, the stored {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.a_login_type} and
  * {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.a_member_group} that are not sent are kept, and the limit by the client types and
- * groups is on when either list is not empty; when it is sent, a list that is not sent is empty.
+ * groups is on when either list is not empty; when it is sent, a list that is not sent is empty. When
+ * {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.s_component} is not sent, the stored {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.a_service_bundle}
+ * is kept if it is not sent; when it is sent, the bundles that are not sent are empty.
  *
  * Refused: {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.id_duration_type} {@link RsDurationTypeSid} without
  * {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.i_duration} or {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.id_duration}; an update that changes
