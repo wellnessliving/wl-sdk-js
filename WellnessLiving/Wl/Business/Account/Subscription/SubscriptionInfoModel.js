@@ -23,6 +23,16 @@ function Wl_Business_Account_Subscription_SubscriptionInfoModel()
   this.cid_subscription = 0;
 
   /**
+   * Date since which the currently active plan of the subscription is active.
+   *
+   * A local date of the business in MySQL format (`Y-m-d`). `null` if the subscription is not active.
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.dl_activate = null;
+
+  /**
    * Locale ID of the business which subscription information is requested for.
    *
    * @get result
@@ -69,7 +79,7 @@ WlSdk_ModelAbstract.extend(Wl_Business_Account_Subscription_SubscriptionInfoMode
  */
 Wl_Business_Account_Subscription_SubscriptionInfoModel.prototype.config=function()
 {
-  return {"a_field":{"cid_subscription":{"get":{"get":true}},"id_locale":{"get":{"result":true}},"id_plan":{"get":{"result":true}},"is_active":{"get":{"result":true}},"k_business":{"get":{"get":true}}}};
+  return {"a_field":{"cid_subscription":{"get":{"get":true}},"dl_activate":{"get":{"result":true}},"id_locale":{"get":{"result":true}},"id_plan":{"get":{"result":true}},"is_active":{"get":{"result":true}},"k_business":{"get":{"get":true}}}};
 };
 
 /**
@@ -85,8 +95,8 @@ Wl_Business_Account_Subscription_SubscriptionInfoModel.prototype.config=function
  * Gets information about subscription.
  *
  * Used in the backend settings UI to read the current state of a business subscription (e.g., Achieve or
- * another product). Returns whether the subscription is active, the current plan tier, and the business
- * locale. Requires backend access to the business.
+ * another product). Returns whether the subscription is active, the current plan tier, the date since which
+ * the current plan is active, and the business locale. Requires backend access to the business.
  *
  * @function
  * @name Wl_Business_Account_Subscription_SubscriptionInfoModel.get

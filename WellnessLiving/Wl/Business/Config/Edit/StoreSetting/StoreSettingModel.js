@@ -134,6 +134,27 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   this.a_tax = null;
 
   /**
+   * @typedef {{}} Wl_Business_Config_Edit_StoreSetting_StoreSettingModel_a_timezone
+   * @property {string} k_timezone Key of the time zone, the value of {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.k_timezone_batch_report}.
+   * @property {string} text_title The name of the time zone, for example `(GMT-05:00) Eastern Time - Toronto`.
+   */
+
+  /**
+   * The time zones that the batch report may be set to: the zones of the locale of the business, with the saved zone
+   * of the batch report, as the Store Settings page lists them (`\AGeoTimezoneView`). All the zones where the locale
+   * has none. Empty while the batch report is not available ({@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_batch_available}).
+   *
+   * Each element: 
+   *
+   * Read only.
+   *
+   * @get result
+   * @post result
+   * @type {Wl_Business_Config_Edit_StoreSetting_StoreSettingModel_a_timezone[]}
+   */
+  this.a_timezone = undefined;
+
+  /**
    * The preset tip percentages that are offered at checkout, for example `15.00`.
    *
    * In a POST request: the new list, which replaces the saved one while preset tips are on
@@ -150,6 +171,22 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * @type {?string[]}
    */
   this.a_tip_percent = null;
+
+  /**
+   * The cut-off time of the batch report: the time of the day, in seconds from midnight, after which the sales go into
+   * the report of the next day. It is counted in the timezone {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.k_timezone_batch_report}.
+   *
+   * In a POST request: the new value, sent together with {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.k_timezone_batch_report}, never
+   * alone. `null` if it is not sent: the value is kept.
+   *
+   * In the result: the saved time; while the business has saved no time and no timezone, the one that the payment
+   * processor of the business gives. `0` if there is none.
+   *
+   * @get result
+   * @post post,result
+   * @type {?number}
+   */
+  this.i_time_batch_report = null;
 
   /**
    * The type of the surcharge of credit card payments: a fixed amount or a percent of the payment. One of
@@ -241,6 +278,16 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   this.is_auto_product_commission = null;
 
   /**
+   * Whether the batch report can be set for the business: `false` if the payment processor of any merchant of the
+   * business does not batch its transactions. The settings of the batch report are shown only while it is `true`.
+   *
+   * @get result
+   * @post result
+   * @type {boolean}
+   */
+  this.is_batch_available = undefined;
+
+  /**
    * Whether clients must add a credit card to their profile to book services online.
    *
    * In a POST request: the new value. It is saved as `true` while clients must add a credit card to register
@@ -280,6 +327,19 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * @type {?boolean}
    */
   this.is_commission = null;
+
+  /**
+   * Whether staff members may add a custom note to the receipt of a client at checkout.
+   *
+   * In a POST request: the new value. `null` if it is not sent: the value is kept.
+   *
+   * In the result: the saved value, `false` if the business has never saved it.
+   *
+   * @get result
+   * @post post,result
+   * @type {?boolean}
+   */
+  this.is_custom_receipt_note = null;
 
   /**
    * Whether staff members choose a discount code from a list of the discount codes of the business at checkout,
@@ -350,6 +410,19 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   this.is_location_select = null;
 
   /**
+   * `true` to save the empty list of the standard payment methods, which returns the business to the default payment
+   * methods.
+   *
+   * The same as an empty list of {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_pay_method}, which a form can not send. Must not be sent
+   * together with a list of the payment methods that is not empty. `false` or `null` if it is not sent: the list is
+   * saved by {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_pay_method}.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_pay_method_clear = null;
+
+  /**
    * Whether the products of the business can be set to track their usage: the products that clients buy are kept in
    * their profiles and counted down at every use, such as prepaid add-ons of a service.
    *
@@ -404,6 +477,20 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * @type {?boolean}
    */
   this.is_save_optional = null;
+
+  /**
+   * Whether the batch numbers of the payment processor are used in the All Sales Report and the Batch Reconciliation
+   * Report instead of the batch numbers of WellnessLiving.
+   *
+   * In a POST request: the new value. `null` if it is not sent: the value is kept.
+   *
+   * In the result: the saved value, `false` if the business has never saved it.
+   *
+   * @get result
+   * @post post,result
+   * @type {?boolean}
+   */
+  this.is_sync_batch_number = null;
 
   /**
    * `true` to remove all the sales taxes of the business.
@@ -536,6 +623,21 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   this.k_business = "";
 
   /**
+   * The key of the timezone in which the cut-off time of the batch report is counted.
+   *
+   * In a POST request: the new value, sent together with {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.i_time_batch_report}, never alone.
+   * `null` if it is not sent: the value is kept.
+   *
+   * In the result: the saved timezone; while the business has saved no time and no timezone, the one that the payment
+   * processor of the business or the timezone of the business gives. Empty if there is none.
+   *
+   * @get result
+   * @post post,result
+   * @type {?string}
+   */
+  this.k_timezone_batch_report = null;
+
+  /**
    * The surcharge of credit card payments: the amount for the type {@link RsCommissionTypeSid}, or the
    * percent for the type {@link RsCommissionTypeSid}, for example `2.50`.
    *
@@ -568,6 +670,21 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   this.m_surcharge_ach = null;
 
   /**
+   * The text that is shown at the bottom of every receipt of a client, in the current language.
+   *
+   * In a POST request: the new text, at most 2000 characters. `null` if it is not sent: the text is kept. An empty
+   * text is saved as it is.
+   *
+   * In the result: the saved text; the default one ("Thanks for visiting" and the title of the business) while the
+   * saved text is empty.
+   *
+   * @get result
+   * @post post,result
+   * @type {?string}
+   */
+  this.s_receipt = null;
+
+  /**
    * The name of the currency of the business, for example `Canadian dollars`.
    *
    * Read only: the currency follows the country of the business, set in its general information.
@@ -588,6 +705,16 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * @type {string}
    */
   this.text_currency_sign = undefined;
+
+  /**
+   * The current date and time in the timezone of the batch report, in the format of the locale of the business, with
+   * the abbreviation of the timezone. Empty if the business has no such timezone.
+   *
+   * @get result
+   * @post result
+   * @type {string}
+   */
+  this.text_date_current = undefined;
 
   /**
    * The URL of the page of the discount codes of the business, where the codes listed at staff checkout are managed.
@@ -643,7 +770,7 @@ WlSdk_ModelAbstract.extend(Wl_Business_Config_Edit_StoreSetting_StoreSettingMode
  */
 Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function()
 {
-  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_card_system_available":{"get":{"result":true},"post":{"result":true}},"a_location":{"get":{"result":true},"post":{"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method_standard":{"get":{"result":true},"post":{"result":true}},"a_tax":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"id_location_default":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_auto_product_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_booking_require_card":{"get":{"result":true},"post":{"post":true,"result":true}},"is_client_remove_method":{"get":{"result":true},"post":{"post":true,"result":true}},"is_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_discount_code_mode_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_guest_purchase":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_client_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_regardless":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_product_track":{"get":{"result":true},"post":{"post":true,"result":true}},"is_register_require_card":{"get":{"result":true},"post":{"post":true,"result":true}},"is_save":{"get":{"result":true},"post":{"post":true,"result":true}},"is_save_optional":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_clear":{"post":{"post":true}},"is_tax_product":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_visit":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_clear":{"post":{"post":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"text_currency":{"get":{"result":true},"post":{"result":true}},"text_currency_sign":{"get":{"result":true},"post":{"result":true}},"url_discount_code":{"get":{"result":true},"post":{"result":true}},"url_field":{"get":{"result":true},"post":{"result":true}},"url_product":{"get":{"result":true},"post":{"result":true}},"url_staff":{"get":{"result":true},"post":{"result":true}}}};
+  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_card_system_available":{"get":{"result":true},"post":{"result":true}},"a_location":{"get":{"result":true},"post":{"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method_standard":{"get":{"result":true},"post":{"result":true}},"a_tax":{"get":{"result":true},"post":{"post":true,"result":true}},"a_timezone":{"get":{"result":true},"post":{"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"i_time_batch_report":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"id_location_default":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_auto_product_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_batch_available":{"get":{"result":true},"post":{"result":true}},"is_booking_require_card":{"get":{"result":true},"post":{"post":true,"result":true}},"is_client_remove_method":{"get":{"result":true},"post":{"post":true,"result":true}},"is_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_custom_receipt_note":{"get":{"result":true},"post":{"post":true,"result":true}},"is_discount_code_mode_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_guest_purchase":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_client_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_regardless":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_pay_method_clear":{"post":{"post":true}},"is_product_track":{"get":{"result":true},"post":{"post":true,"result":true}},"is_register_require_card":{"get":{"result":true},"post":{"post":true,"result":true}},"is_save":{"get":{"result":true},"post":{"post":true,"result":true}},"is_save_optional":{"get":{"result":true},"post":{"post":true,"result":true}},"is_sync_batch_number":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_clear":{"post":{"post":true}},"is_tax_product":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_visit":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_clear":{"post":{"post":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_timezone_batch_report":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"s_receipt":{"get":{"result":true},"post":{"post":true,"result":true}},"text_currency":{"get":{"result":true},"post":{"result":true}},"text_currency_sign":{"get":{"result":true},"post":{"result":true}},"text_date_current":{"get":{"result":true},"post":{"result":true}},"url_discount_code":{"get":{"result":true},"post":{"result":true}},"url_field":{"get":{"result":true},"post":{"result":true}},"url_product":{"get":{"result":true},"post":{"result":true}},"url_staff":{"get":{"result":true},"post":{"result":true}}}};
 };
 
 /**

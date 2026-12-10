@@ -205,6 +205,20 @@ function Wl_Profile_PurchaseList_PurchaseListElementModel()
   this.dt_redeem = undefined;
 
   /**
+   * The date and time of the last edit of the edited copy of the purchase option, in UTC in MySQL format, for example
+   * `2026-12-09 20:28:07`.
+   *
+   * `null` if the purchase option is not an edited copy ({@link Wl_Profile_PurchaseList_PurchaseListElementModel.is_edited} is not `true`),
+   * or if the time of the edit is not known. Also `null` if the item is not a purchase option, or if the current user
+   * is not a staff member of {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_business} with the privilege
+   * {@link Wl_Privilege_PrivilegeSid} (see {@link Wl_Profile_PurchaseList_PurchaseListElementModel.is_edited}).
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.dtu_edit = null;
+
+  /**
    * The percentage value of the discount for the client type. This will be empty if a discount wasn't applied.
    *
    * @get result
@@ -465,6 +479,24 @@ function Wl_Profile_PurchaseList_PurchaseListElementModel()
   this.is_convert = undefined;
 
   /**
+   * `true` if the purchase option of the client is an edited copy: its settings were changed for this client alone,
+   * and {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_promotion_base} is the purchase option of the business it was copied from.
+   * `false` if the client holds the purchase option of the business as it is, also after an edited copy was reset to
+   * it.
+   *
+   * `null` if the item is not a purchase option (a pass, a membership, a package or a purchase option inside a
+   * package), if {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_business} is not given or is not the business of the purchase, or
+   * if the current user is not a staff member of that business with the privilege {@link Wl_Privilege_PrivilegeSid}
+   * and access to the profile of the client there. In these cases {@link Wl_Profile_PurchaseList_PurchaseListElementModel.dtu_edit},
+   * {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_promotion}, {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_promotion_base} and
+   * {@link Wl_Profile_PurchaseList_PurchaseListElementModel.uid_edit} are `null` too.
+   *
+   * @get result
+   * @type {?boolean}
+   */
+  this.is_edited = null;
+
+  /**
    * `true` if the purchase item is an event; `false` otherwise.
    *
    * @get result
@@ -632,6 +664,35 @@ function Wl_Profile_PurchaseList_PurchaseListElementModel()
    * @type {string}
    */
   this.k_login_promotion_result = undefined;
+
+  /**
+   * The key of the purchase option that the client holds in this purchase. If the purchase option was edited for
+   * this client alone, this is the key of the edited copy.
+   *
+   *
+   * `null` if the item is not a purchase option, or if the current user is not a staff member of
+   * {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_business} with the privilege {@link Wl_Privilege_PrivilegeSid}
+   * (see {@link Wl_Profile_PurchaseList_PurchaseListElementModel.is_edited}).
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.k_promotion = null;
+
+  /**
+   * The key of the purchase option of the business that the edited copy
+   * {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_promotion} was made from.
+   *
+   *
+   * `null` if the purchase option is not an edited copy ({@link Wl_Profile_PurchaseList_PurchaseListElementModel.is_edited} is not `true`).
+   * Also `null` if the item is not a purchase option, or if the current user is not a staff member of
+   * {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_business} with the privilege {@link Wl_Privilege_PrivilegeSid}
+   * (see {@link Wl_Profile_PurchaseList_PurchaseListElementModel.is_edited}).
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.k_promotion_base = null;
 
   /**
    * The key of the purchased item. This should be specified only for ordinary purchases
@@ -872,6 +933,20 @@ function Wl_Profile_PurchaseList_PurchaseListElementModel()
   this.text_promotion_payer = null;
 
   /**
+   * The key of the user who made the last edit of the edited copy of the purchase option.
+   *
+   *
+   * `null` if the purchase option is not an edited copy ({@link Wl_Profile_PurchaseList_PurchaseListElementModel.is_edited} is not `true`),
+   * or if the user of the edit is not known. Also `null` if the item is not a purchase option, or if the current user
+   * is not a staff member of {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_business} with the privilege
+   * {@link Wl_Privilege_PrivilegeSid} (see {@link Wl_Profile_PurchaseList_PurchaseListElementModel.is_edited}).
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.uid_edit = null;
+
+  /**
    * The key of the user who paid for this purchase.
    * `null` in a case when there was no money transaction.
    *
@@ -907,7 +982,7 @@ WlSdk_ModelAbstract.extend(Wl_Profile_PurchaseList_PurchaseListElementModel);
  */
 Wl_Profile_PurchaseList_PurchaseListElementModel.prototype.config=function()
 {
-  return {"a_field":{"a_component":{"get":{"result":true}},"a_logo":{"get":{"result":true}},"a_restrict":{"get":{"result":true}},"a_tax":{"get":{"result":true}},"can_renew":{"get":{"result":true}},"dl_cancel":{"get":{"result":true}},"dl_end":{"get":{"result":true}},"dl_purchase":{"get":{"result":true}},"dl_renew_next":{"get":{"result":true}},"dl_send":{"get":{"result":true}},"dl_start":{"get":{"result":true}},"dl_start_first":{"get":{"result":true}},"dt_cancel":{"get":{"result":true}},"dt_hold_end":{"get":{"result":true}},"dt_hold_start":{"get":{"result":true}},"dt_purchase":{"get":{"result":true}},"dt_redeem":{"get":{"result":true}},"f_discount_login_type_percent":{"get":{"result":true}},"html_description":{"get":{"result":true}},"i_book":{"get":{"result":true}},"i_book_duration":{"get":{"result":true}},"i_buy":{"get":{"result":true}},"i_client_cancel_notice_days":{"get":{"result":true}},"i_discount_count":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_image_height":{"get":{"get":true}},"i_image_width":{"get":{"get":true}},"i_left":{"get":{"result":true}},"i_limit":{"get":{"result":true}},"i_payment_period":{"get":{"result":true}},"i_remain":{"get":{"result":true}},"i_remain_duration":{"get":{"result":true}},"i_renew":{"get":{"result":true}},"i_use":{"get":{"result":true}},"i_use_duration":{"get":{"result":true}},"id_activation":{"get":{"result":true}},"id_discount_commission_type":{"get":{"result":true}},"id_duration":{"get":{"result":true}},"id_program_type":{"get":{"result":true}},"id_purchase_item":{"get":{"result":true}},"id_sale":{"get":{"result":true}},"is_active":{"get":{"result":true}},"is_asset":{"get":{"result":true}},"is_cancel_pending":{"get":{"result":true}},"is_client_cancel_allow":{"get":{"result":true}},"is_component":{"get":{"result":true}},"is_convert":{"get":{"result":true}},"is_event":{"get":{"result":true}},"is_expire":{"get":{"result":true}},"is_hold":{"get":{"result":true}},"is_limit":{"get":{"result":true}},"is_login_type_member":{"get":{"result":true}},"is_mail":{"get":{"result":true}},"is_past":{"get":{"result":true}},"is_redeem":{"get":{"result":true}},"is_renew":{"get":{"result":true}},"is_transfer":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_code":{"get":{"get":true}},"k_code_result":{"get":{"result":true}},"k_currency":{"get":{"result":true}},"k_enrollment_book":{"get":{"get":true}},"k_id":{"get":{"result":true}},"k_login_product":{"get":{"get":true}},"k_login_promotion":{"get":{"get":true}},"k_login_promotion_result":{"get":{"result":true}},"k_purchase_item":{"get":{"get":true}},"k_purchase_result":{"get":{"result":true}},"k_session_pass":{"get":{"get":true}},"m_cost_item":{"get":{"result":true}},"m_cost_total":{"get":{"result":true}},"m_discount_amount":{"get":{"result":true}},"m_discount_login_type_amount":{"get":{"result":true}},"m_discount_manual":{"get":{"result":true}},"m_period_price":{"get":{"result":true}},"m_price":{"get":{"result":true}},"m_refund":{"get":{"result":true}},"m_terminate_fee":{"get":{"result":true}},"s_code":{"get":{"result":true}},"s_gift_code":{"get":{"result":true}},"s_gift_recipient":{"get":{"result":true}},"s_limit_actor":{"get":{"result":true}},"s_mail":{"get":{"result":true}},"s_message":{"get":{"result":true}},"s_payer":{"get":{"result":true}},"s_promotion_convert":{"get":{"result":true}},"s_purchase":{"get":{"result":true}},"s_recipient":{"get":{"result":true}},"s_sender":{"get":{"result":true}},"s_title":{"get":{"result":true}},"sid_value":{"get":{"result":true}},"text_expire":{"get":{"result":true}},"text_guest_pass":{"get":{"result":true}},"text_promotion_payer":{"get":{"result":true}},"uid_payer":{"get":{"result":true}},"uid_promotion_payer":{"get":{"result":true}},"uid_recipient":{"get":{"result":true}}}};
+  return {"a_field":{"a_component":{"get":{"result":true}},"a_logo":{"get":{"result":true}},"a_restrict":{"get":{"result":true}},"a_tax":{"get":{"result":true}},"can_renew":{"get":{"result":true}},"dl_cancel":{"get":{"result":true}},"dl_end":{"get":{"result":true}},"dl_purchase":{"get":{"result":true}},"dl_renew_next":{"get":{"result":true}},"dl_send":{"get":{"result":true}},"dl_start":{"get":{"result":true}},"dl_start_first":{"get":{"result":true}},"dt_cancel":{"get":{"result":true}},"dt_hold_end":{"get":{"result":true}},"dt_hold_start":{"get":{"result":true}},"dt_purchase":{"get":{"result":true}},"dt_redeem":{"get":{"result":true}},"dtu_edit":{"get":{"result":true}},"f_discount_login_type_percent":{"get":{"result":true}},"html_description":{"get":{"result":true}},"i_book":{"get":{"result":true}},"i_book_duration":{"get":{"result":true}},"i_buy":{"get":{"result":true}},"i_client_cancel_notice_days":{"get":{"result":true}},"i_discount_count":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_image_height":{"get":{"get":true}},"i_image_width":{"get":{"get":true}},"i_left":{"get":{"result":true}},"i_limit":{"get":{"result":true}},"i_payment_period":{"get":{"result":true}},"i_remain":{"get":{"result":true}},"i_remain_duration":{"get":{"result":true}},"i_renew":{"get":{"result":true}},"i_use":{"get":{"result":true}},"i_use_duration":{"get":{"result":true}},"id_activation":{"get":{"result":true}},"id_discount_commission_type":{"get":{"result":true}},"id_duration":{"get":{"result":true}},"id_program_type":{"get":{"result":true}},"id_purchase_item":{"get":{"result":true}},"id_sale":{"get":{"result":true}},"is_active":{"get":{"result":true}},"is_asset":{"get":{"result":true}},"is_cancel_pending":{"get":{"result":true}},"is_client_cancel_allow":{"get":{"result":true}},"is_component":{"get":{"result":true}},"is_convert":{"get":{"result":true}},"is_edited":{"get":{"result":true}},"is_event":{"get":{"result":true}},"is_expire":{"get":{"result":true}},"is_hold":{"get":{"result":true}},"is_limit":{"get":{"result":true}},"is_login_type_member":{"get":{"result":true}},"is_mail":{"get":{"result":true}},"is_past":{"get":{"result":true}},"is_redeem":{"get":{"result":true}},"is_renew":{"get":{"result":true}},"is_transfer":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_code":{"get":{"get":true}},"k_code_result":{"get":{"result":true}},"k_currency":{"get":{"result":true}},"k_enrollment_book":{"get":{"get":true}},"k_id":{"get":{"result":true}},"k_login_product":{"get":{"get":true}},"k_login_promotion":{"get":{"get":true}},"k_login_promotion_result":{"get":{"result":true}},"k_promotion":{"get":{"result":true}},"k_promotion_base":{"get":{"result":true}},"k_purchase_item":{"get":{"get":true}},"k_purchase_result":{"get":{"result":true}},"k_session_pass":{"get":{"get":true}},"m_cost_item":{"get":{"result":true}},"m_cost_total":{"get":{"result":true}},"m_discount_amount":{"get":{"result":true}},"m_discount_login_type_amount":{"get":{"result":true}},"m_discount_manual":{"get":{"result":true}},"m_period_price":{"get":{"result":true}},"m_price":{"get":{"result":true}},"m_refund":{"get":{"result":true}},"m_terminate_fee":{"get":{"result":true}},"s_code":{"get":{"result":true}},"s_gift_code":{"get":{"result":true}},"s_gift_recipient":{"get":{"result":true}},"s_limit_actor":{"get":{"result":true}},"s_mail":{"get":{"result":true}},"s_message":{"get":{"result":true}},"s_payer":{"get":{"result":true}},"s_promotion_convert":{"get":{"result":true}},"s_purchase":{"get":{"result":true}},"s_recipient":{"get":{"result":true}},"s_sender":{"get":{"result":true}},"s_title":{"get":{"result":true}},"sid_value":{"get":{"result":true}},"text_expire":{"get":{"result":true}},"text_guest_pass":{"get":{"result":true}},"text_promotion_payer":{"get":{"result":true}},"uid_edit":{"get":{"result":true}},"uid_payer":{"get":{"result":true}},"uid_promotion_payer":{"get":{"result":true}},"uid_recipient":{"get":{"result":true}}}};
 };
 
 /**

@@ -50,6 +50,21 @@ function Wl_Schedule_ScheduleList_StaffApp_ScheduleListByTokenModel()
    */
 
   /**
+   * @typedef {{}} Wl_Schedule_ScheduleList_StaffApp_ScheduleListByTokenModel_a_schedule_o_series
+   * @property {number[]} a_week The days of the week, sorted, one of {@link ADateWeekSid} each. For a weekly series, the days of the series. For a monthly series by the day of the week, the day of the week of the first session. Empty for the others.
+   * @property {string} dl_booked_end The local date of the last session of the series that is booked and not cancelled. A session of a denied request is not counted. Empty if there is no such session.
+   * @property {string} dl_end The local date when the series ends. For a series with an end date, this date. For a series of a number of sessions, the date of the last of these sessions. Empty for an ongoing series, and when the date can not be found.
+   * @property {number} i_day_month The day of the month of a monthly series by the date. `0` for the others.
+   * @property {number} i_period How many `id_period` units are between two repeats.
+   * @property {number} i_week_month The number of the week in the month of a monthly series by the day of the week: from `1` to `4`, or `-1` for the last week. `0` for the others.
+   * @property {number} id_end How the series ends. One of {@link RsRepeatEndSid}.
+   * @property {number} id_period The unit of the repeat. One of {@link ADurationSid}: day, week, month or year.
+   * @property {boolean} is_month `true` for a monthly series by the date, `false` otherwise.
+   * @property {boolean} is_partial `true` if the series is not booked to its end: it is stopped, nothing is booked, an ongoing series is booked less than 30 days ahead, a series of a number of sessions is booked before `dl_end`, or a series with an end date is booked before its last planned session. `false` otherwise.
+   * @property {boolean} is_stopped `true` if an ongoing series that is not cancelled can not be continued: its appointment type is deleted, or its staff member is removed. `false` otherwise.
+   */
+
+  /**
    * @typedef {{}} Wl_Schedule_ScheduleList_StaffApp_ScheduleListByTokenModel_a_schedule
    * @property {Wl_Schedule_ScheduleList_StaffApp_ScheduleListByTokenModel_a_schedule_a_appointment_visit_info} a_appointment_visit_info Additional visit information about this appointment. Empty array if it's a class.
    * @property {string[]} a_note List of notes.
@@ -82,6 +97,7 @@ function Wl_Schedule_ScheduleList_StaffApp_ScheduleListByTokenModel()
    * @property {string} k_class_period The class period key.  If the session isn't a class, this will be `0`.
    * @property {string} k_location The location key for where the session takes place.
    * @property {string} k_service This is the key of the appointment type, while `k_appointment` is the specific instance.
+   * @property {Wl_Schedule_ScheduleList_StaffApp_ScheduleListByTokenModel_a_schedule_o_series} o_series The series of a recurring appointment. Present only when `is_repeat` is `true`:
    * @property {string} s_title The name of the session.
    * @property {string} text_alert Alert message.
    * @property {string} text_color_background The background color in hex representation as used on WellnessLiving.

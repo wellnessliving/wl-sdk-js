@@ -124,7 +124,7 @@ function Wl_Promotion_Editor_List_ListModel()
    * @typedef {{}} Wl_Promotion_Editor_List_ListModel_a_promotion
    * @property {string[]} a_client_group With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The titles of the client groups that the Purchase Option is only for. Empty if it is not restricted to groups.
    * @property {string[]} a_client_type With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The titles of the client types that the Purchase Option is only for. Empty if it is not restricted to types.
-   * @property {string[]} a_location With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The titles of the locations where the Purchase Option is sold, in alphabetical order. Empty if it is sold in every location. A package is sold where its components are.
+   * @property {string[]} a_location With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The titles of the locations where the Purchase Option is sold, in alphabetical order. Empty if it is sold in every location. A package is sold where its components and the product options in it are.
    * @property {string[]} a_shop_category With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The titles of the store categories of the Purchase Option, in alphabetical order. Empty if it is in none.
    * @property {number} i_client The number of the clients who use the Purchase Option. A client counts once however many purchases they have, the purchases that are finished or cancelled do not count, and the purchases of the copies of the Purchase Option made for one client count under the Purchase Option itself.
    * @property {?number} i_quantity_limit With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. How many times one client can buy the Purchase Option. `null` if there is no limit.
@@ -168,9 +168,9 @@ function Wl_Promotion_Editor_List_ListModel()
   /**
    * The keys of the store categories to show. `null` to show every store category.
    *
-   * Each item is the key of a store category of the business. A key of a category that is not active, or that belongs to
-   * another business, is ignored. The Purchase Options that are in no store category are added by
-   * {@link Wl_Promotion_Editor_List_ListModel.is_shop_category_none}.
+   * Each item is the key of a store category of the business. A key of a category that is not active is ignored, a key
+   * of a category of another business is refused with the error `category-business-invalid`. The Purchase Options that
+   * are in no store category are added by {@link Wl_Promotion_Editor_List_ListModel.is_shop_category_none}.
    *
    * @get get
    * @type {?string[]}
