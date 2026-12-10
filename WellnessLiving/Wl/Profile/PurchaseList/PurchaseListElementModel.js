@@ -591,6 +591,9 @@ function Wl_Profile_PurchaseList_PurchaseListElementModel()
    * The business key. Used with {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_session_pass} variable and
    * also with gift card components.
    *
+   * The fields of the edited copy of the purchase option ({@link Wl_Profile_PurchaseList_PurchaseListElementModel.is_edited} and the fields
+   * it names) are given only when this is the business of the purchase.
+   *
    * @get get
    * @type {?string}
    */

@@ -177,6 +177,17 @@ function Wl_Appointment_Info_InfoModel()
   this.dt_date_local = undefined;
 
   /**
+   * The date and time when the appointment was cancelled, in UTC in MySQL format, for example `2026-03-06 09:00:00`.
+   *
+   * An empty string if the appointment is not cancelled (also if it is marked as a no-show and was not cancelled),
+   * and if the current user has no staff access to the appointment (a client who reads their own appointment).
+   *
+   * @get result
+   * @type {string}
+   */
+  this.dtu_cancel = undefined;
+
+  /**
    * Background color of the appointment on the schedule (RGB).
    *
    * Uses the service color, or the asset color for a booking with no service.
@@ -236,8 +247,10 @@ function Wl_Appointment_Info_InfoModel()
    * Whether a user marked the appointment as cancelled or as a no-show.
    *
    * `true` if a user marked it: a staff member, or a user who is not an active staff member of the business (then
-   * `text_cancel_name` is `Admin`). `false` if no user marked it, and the automatic attendance tracking did. The
-   * schedule shows the first case as "Marked as ... by ..." and the second one as "Marked as ... via ...".
+   * `text_cancel_name` is `Admin`). `false` if no user marked it: the automatic attendance tracking did, or the
+   * system removed a request of the appointment that was neither approved nor denied (then `text_cancel_name` says
+   * that the request was not paid or approved in time). The schedule shows the first case as "Marked as ... by ..."
+   * and the second one as "Marked as ... via ...".
    *
    * Also `false` if the appointment is not marked as cancelled (early or late) or as a no-show, and if the current
    * user has no staff access to the appointment (a client who reads their own appointment).
@@ -347,7 +360,9 @@ function Wl_Appointment_Info_InfoModel()
    * Who marked the appointment as cancelled or as a no-show, translated to the language of the current user.
    *
    * The full name of the staff member who marked it. `Admin` if the user who marked it is not an active staff member
-   * of the business. `automatic attendance tracking` if no user marked it (see `is_cancel_staff`).
+   * of the business. If no user marked it (see `is_cancel_staff`): `WellnessLiving: the request was not paid or
+   * approved in time` if the system removed a request of the appointment that was neither approved nor denied, and
+   * `automatic attendance tracking` otherwise.
    *
    * An empty string if the appointment is not marked as cancelled (early or late) or as a no-show, and if the
    * current user has no staff access to the appointment (a client who reads their own appointment).
@@ -428,7 +443,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Info_InfoModel);
  */
 Wl_Appointment_Info_InfoModel.prototype.config=function()
 {
-  return {"a_field":{"a_next":{"get":{"result":true}},"a_previous":{"get":{"result":true}},"a_question":{"get":{"result":true}},"a_repeat":{"get":{"result":true}},"a_request_answer":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_shop_product_option":{"get":{"result":true}},"a_uid_staff_list":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"i_color_background":{"get":{"result":true}},"i_color_border":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_index":{"get":{"result":true}},"id_appointment_pay":{"get":{"result":true}},"id_virtual_provider":{"get":{"result":true}},"is_cancel_staff":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_virtual":{"get":{"result":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"result":true}},"k_login_promotion":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_resource_type":{"get":{"result":true}},"k_service":{"get":{"result":true}},"k_service_category":{"get":{"result":true}},"k_session_pass":{"get":{"result":true}},"k_staff":{"get":{"result":true}},"text_cancel_name":{"get":{"result":true}},"text_cancel_reason":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_title":{"get":{"result":true}},"uid_appointment":{"get":{"result":true}},"uid_staff":{"get":{"result":true}},"url_cancel_staff":{"get":{"result":true}}}};
+  return {"a_field":{"a_next":{"get":{"result":true}},"a_previous":{"get":{"result":true}},"a_question":{"get":{"result":true}},"a_repeat":{"get":{"result":true}},"a_request_answer":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_shop_product_option":{"get":{"result":true}},"a_uid_staff_list":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"dtu_cancel":{"get":{"result":true}},"i_color_background":{"get":{"result":true}},"i_color_border":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_index":{"get":{"result":true}},"id_appointment_pay":{"get":{"result":true}},"id_virtual_provider":{"get":{"result":true}},"is_cancel_staff":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_virtual":{"get":{"result":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"result":true}},"k_login_promotion":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_resource_type":{"get":{"result":true}},"k_service":{"get":{"result":true}},"k_service_category":{"get":{"result":true}},"k_session_pass":{"get":{"result":true}},"k_staff":{"get":{"result":true}},"text_cancel_name":{"get":{"result":true}},"text_cancel_reason":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_title":{"get":{"result":true}},"uid_appointment":{"get":{"result":true}},"uid_staff":{"get":{"result":true}},"url_cancel_staff":{"get":{"result":true}}}};
 };
 
 /**

@@ -115,7 +115,7 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    *
    * * Keys are provider indexes from {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}.
    * * Values are the tax in the amount of {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit}, or `0.00` if nothing is due at
-   *   the appointment.
+   * the appointment.
    *
    * @get result
    * @type {string[]}
@@ -127,8 +127,8 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    *
    * * Keys are provider indexes from {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}.
    * * Values are `true` if the price of the service is hidden or varies, so
-   *   {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit} has only the add-ons, and the client pays the service at the visit
-   *   as well. Otherwise, `false`.
+   * {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit} has only the add-ons, and the client pays the service at the visit
+   * as well. Otherwise, `false`.
    *
    * @get result
    * @type {boolean[]}
@@ -309,7 +309,7 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    *
    * * Keys are provider indexes from {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}.
    * * Values are the total amount for the corresponding provider, or `0.00` if the provider has nothing to pay.
-   *   The amount due at the appointment is in {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit}.
+   * The amount due at the appointment is in {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit}.
    *
    * @get result
    * @type {string[]}

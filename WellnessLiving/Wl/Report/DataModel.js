@@ -49,6 +49,7 @@ function Wl_Report_DataModel()
    *     <li>{@link RsReportSid} - All Clients Report (Clients tab) Batch Report</li>
    *     <li>{@link RsReportSid} - Batch Report</li>
    *     <li>{@link RsReportSid} - Cash Closeout Report</li>
+   *     <li>{@link RsReportSid} - Transactions Report, payments with their payment method</li>
    *     <li>{@link RsReportSid} - Sales per Client Report</li>
    *     <li>{@link RsReportSid} - All Sales Report</li>
    *     <li>{@link RsReportSid} - All Sales Report (amounts of each sale line)</li>
@@ -130,7 +131,7 @@ Wl_Report_DataModel.prototype.config=function()
  * @function
  * @name Wl_Report_DataModel.instanceGet
  * @param {number} i_page The page of results to show, starting at zero. The API will return 256 results per page.
- * @param {number} id_report The report ID. The following reports are currently available via the API: <ul> <li>{@link RsReportSid} - All Clients Report (Reports tab, features date search)</li> <li>{@link RsReportSid} - All Clients Report (Clients tab) Batch Report</li> <li>{@link RsReportSid} - Batch Report</li> <li>{@link RsReportSid} - Cash Closeout Report</li> <li>{@link RsReportSid} - Sales per Client Report</li> <li>{@link RsReportSid} - All Sales Report</li> <li>{@link RsReportSid} - All Sales Report (amounts of each sale line)</li> <li>{@link RsReportSid} - Edit Log (staff activity log)</li> </ul>
+ * @param {number} id_report The report ID. The following reports are currently available via the API: <ul> <li>{@link RsReportSid} - All Clients Report (Reports tab, features date search)</li> <li>{@link RsReportSid} - All Clients Report (Clients tab) Batch Report</li> <li>{@link RsReportSid} - Batch Report</li> <li>{@link RsReportSid} - Cash Closeout Report</li> <li>{@link RsReportSid} - Transactions Report, payments with their payment method</li> <li>{@link RsReportSid} - Sales per Client Report</li> <li>{@link RsReportSid} - All Sales Report</li> <li>{@link RsReportSid} - All Sales Report (amounts of each sale line)</li> <li>{@link RsReportSid} - Edit Log (staff activity log)</li> </ul>
  * @param {number} id_report_group The report group ID.
  * @param {number} id_report_view The report view ID. One of the {@link RsReportChartViewSid} constants.
  * @param {string} k_business The key of business for which the report must be generated.

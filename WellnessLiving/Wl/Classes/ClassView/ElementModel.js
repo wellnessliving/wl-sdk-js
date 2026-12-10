@@ -26,9 +26,12 @@ function Wl_Classes_ClassView_ElementModel()
    * @property {string[]} a_uid_staff_key A list of staff member keys UID that provide sessions for this schedule.
    * @property {string} dl_end The end date of the schedule in the location's time zone. This will be empty or zero if the schedule is ongoing.
    * @property {string} dl_start The start date of the schedule in location's time zone.
+   * @property {?string} dtl_publish The date and time from which clients see the schedule, in the local time of the location, in the MySQL format (for example, `2026-05-25 09:00:00`). `null` if the schedule has no publish date. Returned only to staff members with backend access to the business, absent for other users.
+   * @property {?string} dtl_unpublish The date and time from which clients no longer see the schedule, in the local time of the location, in the MySQL format (for example, `2026-05-25 09:00:00`). `null` if the schedule has no unpublish date. Returned only to staff members with backend access to the business, absent for other users.
    * @property {number} i_day The day of the week, where the class schedule exists, starting with 1 for Monday and ending with 7 for Sunday.
    * @property {number} i_duration The duration of the schedule sessions in minutes.
    * @property {boolean} is_cancel Defines whether the schedule canceled or not.
+   * @property {boolean} is_published `true` if clients see the schedule now by its publish and unpublish dates, `false` otherwise. The cancellation and the end date of the schedule are not taken into account here: see `is_cancel` and `dl_end`. Returned only to staff members with backend access to the business, absent for other users.
    * @property {string} k_location The location key of the schedule.
    * @property {string} m_price The price of a single session of the schedule.
    * @property {string} text_room The room of the class period.

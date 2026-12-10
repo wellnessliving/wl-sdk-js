@@ -67,6 +67,30 @@ function Wl_Business_Config_BusinessPolicyModel()
   this.a_penalty = null;
 
   /**
+   * The purchase options to which a visit is returned on a late cancellation, while `can_return_penalty` is `true`.
+   *
+   * The keys of the purchase options as the business policy stores them, so a purchase option removed since may be
+   * listed. A purchase of a client that is based on another purchase option is matched by the key of that base
+   * purchase option.
+   *
+   * @get result
+   * @type {string[]}
+   */
+  this.a_return_penalty = undefined;
+
+  /**
+   * The purchase options to which a visit is returned on a no-show, while `can_return_truancy` is `true`.
+   *
+   * The keys of the purchase options as the business policy stores them, so a purchase option removed since may be
+   * listed. A purchase of a client that is based on another purchase option is matched by the key of that base
+   * purchase option.
+   *
+   * @get result
+   * @type {string[]}
+   */
+  this.a_return_truancy = undefined;
+
+  /**
    * The services that have a wait list.
    *
    * The keys are the IDs of the services, of {@link Wl_Service_ServiceSid} constants: classes, events, appointments and assets.
@@ -80,6 +104,28 @@ function Wl_Business_Config_BusinessPolicyModel()
    * @type {?{}}
    */
   this.a_wait_service = null;
+
+  /**
+   * Whether a visit is returned to the purchase option of the client on a late cancellation, the setting "Return
+   * visit on late cancel". `false` if the visit stays used.
+   *
+   * The visit is returned only for the purchase options of `a_return_penalty`.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.can_return_penalty = undefined;
+
+  /**
+   * Whether a visit is returned to the purchase option of the client on a no-show, the setting "Return visit on
+   * no-show". `false` if the visit stays used.
+   *
+   * The visit is returned only for the purchase options of `a_return_truancy`.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.can_return_truancy = undefined;
 
   /**
    * How long before the start of a session the clients may book it at the latest, in the unit of `id_book_before`.
@@ -501,7 +547,7 @@ WlSdk_ModelAbstract.extend(Wl_Business_Config_BusinessPolicyModel);
  */
 Wl_Business_Config_BusinessPolicyModel.prototype.config=function()
 {
-  return {"a_field":{"a_member_group_book_window":{"get":{"result":true},"post":{"post":true,"result":true}},"a_penalty":{"get":{"result":true},"post":{"post":true,"result":true}},"a_wait_service":{"get":{"result":true},"post":{"post":true,"result":true}},"i_book_before":{"get":{"result":true},"post":{"post":true,"result":true}},"i_book_future":{"get":{"result":true},"post":{"post":true,"result":true}},"i_book_in_progress":{"get":{"result":true},"post":{"post":true,"result":true}},"i_cancel":{"get":{"result":true},"post":{"post":true,"result":true}},"i_cancel_attendance":{"get":{"result":true},"post":{"post":true,"result":true}},"i_cancel_attendance_check":{"get":{"result":true},"post":{"post":true,"result":true}},"i_grace_period":{"get":{"result":true},"post":{"post":true,"result":true}},"i_promote":{"get":{"result":true},"post":{"post":true,"result":true}},"i_promote_fastest_response":{"get":{"result":true},"post":{"post":true,"result":true}},"i_promote_require_confirm":{"get":{"result":true},"post":{"post":true,"result":true}},"i_wait_list_limit":{"get":{"result":true},"post":{"post":true,"result":true}},"id_book_before":{"get":{"result":true},"post":{"post":true,"result":true}},"id_book_future":{"get":{"result":true},"post":{"post":true,"result":true}},"id_cancel":{"get":{"result":true},"post":{"post":true,"result":true}},"id_cancel_attendance_check":{"get":{"result":true},"post":{"post":true,"result":true}},"id_grace_period":{"get":{"result":true},"post":{"post":true,"result":true}},"id_promote":{"get":{"result":true},"post":{"post":true,"result":true}},"id_promote_fastest_response":{"get":{"result":true},"post":{"post":true,"result":true}},"id_promote_require_confirm":{"get":{"result":true},"post":{"post":true,"result":true}},"id_wait_list_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_already_scheduled":{"post":{"post":true}},"is_auto_charge_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_auto_charge_promotion_default":{"get":{"result":true},"post":{"post":true,"result":true}},"is_book_in_progress":{"get":{"result":true},"post":{"post":true,"result":true}},"is_cancel_attendance":{"get":{"result":true},"post":{"post":true,"result":true}},"is_enable_client_cancel":{"get":{"result":true},"post":{"post":true,"result":true}},"is_enable_grace_period":{"get":{"result":true},"post":{"post":true,"result":true}},"is_member_group_book_window":{"get":{"result":true},"post":{"post":true,"result":true}},"is_promote_waive_penalty":{"get":{"result":true},"post":{"post":true,"result":true}},"is_wait":{"get":{"result":true},"post":{"post":true,"result":true}},"is_wait_list_limit":{"get":{"result":true},"post":{"post":true,"result":true}},"is_wait_list_unpaid":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"show_cancel_attendance":{"get":{"result":true},"post":{"post":true,"result":true}}}};
+  return {"a_field":{"a_member_group_book_window":{"get":{"result":true},"post":{"post":true,"result":true}},"a_penalty":{"get":{"result":true},"post":{"post":true,"result":true}},"a_return_penalty":{"get":{"result":true}},"a_return_truancy":{"get":{"result":true}},"a_wait_service":{"get":{"result":true},"post":{"post":true,"result":true}},"can_return_penalty":{"get":{"result":true}},"can_return_truancy":{"get":{"result":true}},"i_book_before":{"get":{"result":true},"post":{"post":true,"result":true}},"i_book_future":{"get":{"result":true},"post":{"post":true,"result":true}},"i_book_in_progress":{"get":{"result":true},"post":{"post":true,"result":true}},"i_cancel":{"get":{"result":true},"post":{"post":true,"result":true}},"i_cancel_attendance":{"get":{"result":true},"post":{"post":true,"result":true}},"i_cancel_attendance_check":{"get":{"result":true},"post":{"post":true,"result":true}},"i_grace_period":{"get":{"result":true},"post":{"post":true,"result":true}},"i_promote":{"get":{"result":true},"post":{"post":true,"result":true}},"i_promote_fastest_response":{"get":{"result":true},"post":{"post":true,"result":true}},"i_promote_require_confirm":{"get":{"result":true},"post":{"post":true,"result":true}},"i_wait_list_limit":{"get":{"result":true},"post":{"post":true,"result":true}},"id_book_before":{"get":{"result":true},"post":{"post":true,"result":true}},"id_book_future":{"get":{"result":true},"post":{"post":true,"result":true}},"id_cancel":{"get":{"result":true},"post":{"post":true,"result":true}},"id_cancel_attendance_check":{"get":{"result":true},"post":{"post":true,"result":true}},"id_grace_period":{"get":{"result":true},"post":{"post":true,"result":true}},"id_promote":{"get":{"result":true},"post":{"post":true,"result":true}},"id_promote_fastest_response":{"get":{"result":true},"post":{"post":true,"result":true}},"id_promote_require_confirm":{"get":{"result":true},"post":{"post":true,"result":true}},"id_wait_list_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_already_scheduled":{"post":{"post":true}},"is_auto_charge_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_auto_charge_promotion_default":{"get":{"result":true},"post":{"post":true,"result":true}},"is_book_in_progress":{"get":{"result":true},"post":{"post":true,"result":true}},"is_cancel_attendance":{"get":{"result":true},"post":{"post":true,"result":true}},"is_enable_client_cancel":{"get":{"result":true},"post":{"post":true,"result":true}},"is_enable_grace_period":{"get":{"result":true},"post":{"post":true,"result":true}},"is_member_group_book_window":{"get":{"result":true},"post":{"post":true,"result":true}},"is_promote_waive_penalty":{"get":{"result":true},"post":{"post":true,"result":true}},"is_wait":{"get":{"result":true},"post":{"post":true,"result":true}},"is_wait_list_limit":{"get":{"result":true},"post":{"post":true,"result":true}},"is_wait_list_unpaid":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"show_cancel_attendance":{"get":{"result":true},"post":{"post":true,"result":true}}}};
 };
 
 /**
@@ -516,7 +562,9 @@ Wl_Business_Config_BusinessPolicyModel.prototype.config=function()
  * Gets the booking, cancellation and wait list policies of a business, and its penalties.
  *
  * The result holds the values of the page "Business Policies" of the setup of the business, the same values that
- * the method POST takes. The current user needs the privilege to edit the business policies in the business.
+ * the method POST takes. The result also holds the return-visit policy of the section "Cancellation" of the page,
+ * which the method POST does not take: `can_return_penalty`, `can_return_truancy`, `a_return_penalty` and
+ * `a_return_truancy`. The current user needs the privilege to edit the business policies in the business.
  *
  * @function
  * @name Wl_Business_Config_BusinessPolicyModel.get

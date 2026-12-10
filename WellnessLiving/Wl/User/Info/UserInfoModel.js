@@ -76,6 +76,7 @@ function Wl_User_Info_UserInfoModel()
    * @property {number} id_gender The ID of the user's gender. One of the {@link AGenderSid} constants.
    * @property {number} id_language The ID of the language that is effective for the user.   One of the {@link Core_Locale_Language_LocaleLanguageSid} constants.
    * @property {boolean} is_customer_new This will be `true` if the user has never made purchases or reservations in this business. Otherwise, this will be `false`.
+   * @property {boolean} is_reward This will be `true` if the user takes part in the rewards program (earns points and appears on the leaderboard). This will be `false` if the switch of the rewards program on the client profile of the user is turned off. The switch belongs to the user, not to a business, so the value is the same for every `k_business`. It is not combined with the rewards settings of the business.
    * @property {boolean} is_traveller This will be `true` if the user is a traveler. A traveler is someone whose home location isn't the current location in the Enterprise business.
    * @property {string} k_business The key of the business. This may be empty if system-wide information is needed.
    * @property {string} k_login_type The key of the login type. The login type describes the user's client type in this business.
@@ -187,6 +188,18 @@ function Wl_User_Info_UserInfoModel()
    * @type {boolean}
    */
   this.is_customer_new = undefined;
+
+  /**
+   * This will be `true` if the user takes part in the rewards program (earns points and appears on the leaderboard).
+   * This will be `false` if the switch of the rewards program on the client profile of the user is turned off.
+   *
+   * The switch belongs to the user, not to a business, so the value is the same for every `k_business`. It is not
+   * combined with the rewards settings of the business.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_reward = undefined;
 
   /**
    * This will be `true` if the user is a traveler. A traveler is someone whose home location isn't the current location
@@ -355,7 +368,7 @@ WlSdk_ModelAbstract.extend(Wl_User_Info_UserInfoModel);
  */
 Wl_User_Info_UserInfoModel.prototype.config=function()
 {
-  return {"a_field":{"a_custom_field":{"get":{"result":true}},"a_member_group":{"get":{"result":true}},"a_photo":{"get":{"result":true}},"a_result_list":{"get":{"result":true}},"a_user_list":{"get":{"get":true}},"can_introductory":{"get":{"result":true}},"dt_add":{"get":{"result":true}},"dt_birth":{"get":{"result":true}},"has_discount":{"get":{"result":true}},"id_gender":{"get":{"result":true}},"id_language":{"get":{"result":true}},"is_calendar_google":{"get":{"result":true}},"is_calendar_microsoft":{"get":{"result":true}},"is_customer_new":{"get":{"result":true}},"is_traveller":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_city":{"get":{"result":true}},"k_login_type":{"get":{"result":true}},"not_cached":{"get":{"get":true}},"s_first_name":{"get":{"result":true}},"s_last_name":{"get":{"result":true}},"s_mail":{"get":{"result":true}},"s_member":{"get":{"result":true}},"s_phone":{"get":{"result":true}},"s_phone_home":{"get":{"result":true}},"s_phone_work":{"get":{"result":true}},"text_address":{"get":{"result":true}},"text_city":{"get":{"result":true}},"text_login_type":{"get":{"result":true}},"text_postal":{"get":{"result":true}},"uid":{"get":{"get":true,"result":true}},"url_photo":{"get":{"result":true}}}};
+  return {"a_field":{"a_custom_field":{"get":{"result":true}},"a_member_group":{"get":{"result":true}},"a_photo":{"get":{"result":true}},"a_result_list":{"get":{"result":true}},"a_user_list":{"get":{"get":true}},"can_introductory":{"get":{"result":true}},"dt_add":{"get":{"result":true}},"dt_birth":{"get":{"result":true}},"has_discount":{"get":{"result":true}},"id_gender":{"get":{"result":true}},"id_language":{"get":{"result":true}},"is_calendar_google":{"get":{"result":true}},"is_calendar_microsoft":{"get":{"result":true}},"is_customer_new":{"get":{"result":true}},"is_reward":{"get":{"result":true}},"is_traveller":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_city":{"get":{"result":true}},"k_login_type":{"get":{"result":true}},"not_cached":{"get":{"get":true}},"s_first_name":{"get":{"result":true}},"s_last_name":{"get":{"result":true}},"s_mail":{"get":{"result":true}},"s_member":{"get":{"result":true}},"s_phone":{"get":{"result":true}},"s_phone_home":{"get":{"result":true}},"s_phone_work":{"get":{"result":true}},"text_address":{"get":{"result":true}},"text_city":{"get":{"result":true}},"text_login_type":{"get":{"result":true}},"text_postal":{"get":{"result":true}},"uid":{"get":{"get":true,"result":true}},"url_photo":{"get":{"result":true}}}};
 };
 
 /**

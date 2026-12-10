@@ -313,7 +313,7 @@ function Wl_Appointment_Book_Payment_PaymentModel()
 
   /**
    * Variable price. Is set only during booking an appointment with variable type of the price
-   *   {@link RsServicePriceSid} from spa backend {@link Wl_Mode_ModeSid}.
+   * {@link RsServicePriceSid} from spa backend {@link Wl_Mode_ModeSid}.
    *
    * @get get
    * @type {string}
