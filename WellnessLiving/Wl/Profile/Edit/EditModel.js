@@ -286,7 +286,7 @@ function Wl_Profile_Edit_EditModel()
 
   /**
    * `true` - user was shown checkboxes to subscribe to marketing and transactional sms messages.
-   *   This means we need to modify his subscription based on the values in these fields.
+   * This means we need to modify his subscription based on the values in these fields.
    * `false` - otherwise. This means we should not change subscription settings.
    *
    * @post post

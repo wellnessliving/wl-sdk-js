@@ -126,9 +126,6 @@ function Wl_Promotion_Editor_List_ListModel()
    * @property {string[]} a_client_type With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The titles of the client types that the Purchase Option is only for. Empty if it is not restricted to types.
    * @property {string[]} a_location With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The titles of the locations where the Purchase Option is sold, in alphabetical order. Empty if it is sold in every location. A package is sold where its components are.
    * @property {string[]} a_shop_category With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The titles of the store categories of the Purchase Option, in alphabetical order. Empty if it is in none.
-   * @property {?string} dl_terminate With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The date when the Purchase Option is planned to be switched off. `null` if none is planned.
-   * @property {?string} dtl_publish With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The date and time when the Purchase Option is published, local to the business. `null` if it is published at once.
-   * @property {?string} dtl_unpublish With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The date and time when the Purchase Option is unpublished, local to the business. `null` if it is published until it is removed.
    * @property {number} i_client The number of the clients who use the Purchase Option. A client counts once however many purchases they have, the purchases that are finished or cancelled do not count, and the purchases of the copies of the Purchase Option made for one client count under the Purchase Option itself.
    * @property {?number} i_quantity_limit With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. How many times one client can buy the Purchase Option. `null` if there is no limit.
    * @property {number} id_program The program of the Purchase Option. One of the {@link RsProgramSid} constants.
@@ -149,8 +146,11 @@ function Wl_Promotion_Editor_List_ListModel()
    * @property {string} text_price The price in the currency of the Purchase Option, or the word for a free one.
    * @property {string} text_price_period The period that the price of a membership is paid for. Empty for the other types.
    * @property {string} text_program_type The title of the type of the Purchase Option.
+   * @property {string} text_publish With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The date when the Purchase Option is published, in the format of the business. Empty if it is published at once.
    * @property {string} text_service_category The titles of the service categories of the Purchase Option, those of its components for a package.
+   * @property {string} text_terminate With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The date when the Purchase Option is planned to be switched off, in the format of the business. Empty if none is planned.
    * @property {string} text_title The title of the Purchase Option in the language of the business.
+   * @property {string} text_unpublish With the column {@link Wl_Promotion_Editor_List_ListColumnEnum}. The date when the Purchase Option is unpublished, in the format of the business. Empty if it is published until it is removed.
    * @property {string} text_visit The visits that the Purchase Option includes, with the attending restriction, or the word for no limit.
    * @property {string} url_edit The link to the page where the Purchase Option is edited.
    * @property {string} url_image The link to the small image of the Purchase Option. Empty if it has no image.
