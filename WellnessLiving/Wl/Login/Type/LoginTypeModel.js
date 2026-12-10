@@ -15,7 +15,9 @@ function Wl_Login_Type_LoginTypeModel()
 
   /**
    * @typedef {{}} Wl_Login_Type_LoginTypeModel_a_login_type_list
+   * @property {?number} i_priority The rank of the login type among the login types with the same `id_client_type`. A higher value ranks higher: when several login types fit a client, the client gets the one with the highest rank. If `is_franchisor` is `true`, the ranks compare only within the login types of one franchisee. `null` for the predefined login types other than {@link Wl_Login_Type_SystemSid}.
    * @property {number} id_client_type Client Type ID. One of {@link Wl_Login_Type_ClientTypeSid} constants.
+   * @property {?number} id_login_type_system The predefined kind of the login type. One of {@link Wl_Login_Type_SystemSid} constants. `null` for a custom login type, created by the business.
    * @property {boolean} is_member Deprecated Use `id_client_type` instead. It will be `1` if the record contains a type of member. It will be `0` if record contains some other type of client. It will be `null` if the record contains some type of prospect.
    * @property {string} k_login_type The login type key.
    * @property {string} s_title The name of the login type.
@@ -70,9 +72,9 @@ Wl_Login_Type_LoginTypeModel.prototype.config=function()
 /**
  * Gets a login types list of a business.
  *
- * Returns all client types configured for the specified business, each with its key, title, client type ID, and
- * a deprecated membership flag. If `is_franchisor` is `true`, returns the combined login types of all franchisees
- * under the franchisor business.
+ * Returns all client types configured for the specified business, each with its key, title, client type ID,
+ * priority, predefined kind, and a deprecated membership flag. If `is_franchisor` is `true`, returns the combined
+ * login types of all franchisees under the franchisor business.
  *
  * @function
  * @name Wl_Login_Type_LoginTypeModel.get
