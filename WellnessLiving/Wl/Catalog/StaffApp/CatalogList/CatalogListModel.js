@@ -21,7 +21,7 @@ function Wl_Catalog_StaffApp_CatalogList_CatalogListModel()
    * @property {string[]} a_shop_category A list of online store category keys.
    * @property {number} i_ticket_left The number of tickets that can still be sold for the event instance. Never negative, even when the capacity was lowered below the number of tickets already sold. Returned for ticket items only, that is when `is_ticket` is `true`.
    * @property {number} id_program The program ID, set for promotions. One of the {@link RsProgramSid} constants.  <p>If `id_program` is {@link RsProgramSid}, then use:</p>  <ul>    <li>{@link Wl_Insurance_Catalog_ProgramListModel} to obtain a list of active programs.</li>    <li>{@link Wl_Insurance_Enrollment_Field_EnrollmentFieldListModel} to get and validate fields for a given program.</li>    <li>{@link Wl_Catalog_Payment_PaymentModel} for a program purchase.</li>  </ul>
-   * @property {number} id_restriction The restriction ID. One of the {@link Wl_Shop_Product_PurchaseRestrictionSid} constants.
+   * @property {?number} id_restriction The restriction ID. One of the {@link Wl_Shop_Product_PurchaseRestrictionSid} constants.
    * @property {?number} id_sale The sale category ID. One of the {@link RsSaleSid} constants.
    * @property {boolean} is_online_sell Determines whether the sale item can be purchased by the client.
    * @property {boolean} is_sold_out `true` if all tickets of the event instance are sold and no more can be sold, `false` otherwise. A sold out instance is still returned, so that staff can see it. Returned for ticket items only, that is when `is_ticket` is `true`.

@@ -72,6 +72,52 @@ function Wl_Profile_PurchaseList_PurchaseListElementModel()
   this.a_restrict = undefined;
 
   /**
+   * @typedef {{}} Wl_Profile_PurchaseList_PurchaseListElementModel_a_restrict_log_a_list
+   * @property {string} dl_end The last day of the period, a local date in MySQL format, for example `2026-12-31`.
+   * @property {string} dl_start The first day of the period, a local date in MySQL format, for example `2026-12-01`.
+   * @property {number} i_add The number of visits added for the period according to the number of its active days.
+   * @property {number} i_day_active The number of active days of the period: the days of the period that are not on hold.
+   * @property {number} i_day_total The total number of days of the period.
+   * @property {number} i_rollup The number of visits of the period that can be rolled over to the next period.
+   * @property {number} i_rollup_total The accumulated number of rolled-over visits at the start of the period.
+   * @property {number} i_use The number of visits used in the period.
+   * @property {boolean} is_hold `true` if the period has days on hold: `i_day_total` is greater than `i_day_active`. `false` otherwise.
+   * @property {boolean} is_today `true` if today's date is within the period. `false` otherwise.
+   */
+
+  /**
+   * @typedef {{}} Wl_Profile_PurchaseList_PurchaseListElementModel_a_restrict_log
+   * @property {Wl_Profile_PurchaseList_PurchaseListElementModel_a_restrict_log_a_list} a_list The periods of the visit limit. Every element has the following keys:
+   * @property {number} i_limit The number of visits that the client can use in a period.
+   * @property {number} i_period The length of a period in the units of `id_duration`: "every n" units.
+   * @property {number} id_calculate How the periods are calculated: by the calendar, or by the payment cycles of the membership. One of {@link Wl_Login_Promotion_Attendance_RestrictionCalculateSid} constants.
+   * @property {number} id_duration The unit of a period. One of {@link ADurationSid} constants.
+   * @property {boolean} is_reconcile_visit `true` if unpaid visits are paid off when the visit limit resets. `false` otherwise.
+   * @property {boolean} is_roll_over_expire `true` if rolled-over visits expire. `false` otherwise.
+   * @property {boolean} is_roll_over_hold `true` if the client can use rolled-over visits during a hold. `false` otherwise.
+   * @property {boolean} is_visit_conversion `true` if the visits can be used after the purchase option expires. `false` otherwise.
+   * @property {string} text_calculate The title of `id_calculate`.
+   * @property {string} text_duration The title of `id_duration`.
+   */
+
+  /**
+   * The detailed calculation log of the visit limits of the purchase option: the same numbers as the "Detailed
+   * calculation log" of the passes and memberships of the client profile. The log is computed as of today's date in
+   * the time zone of the purchase option. There is one element for every visit limit of the purchase option, and
+   * every element has the following keys: 
+   *
+   * This is an empty array if the item is not a purchase option, if the purchase option has no visit limit, or if
+   * the current user is not a staff member of {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_business} with the privilege to view
+   * the purchases of the clients ({@link Wl_Privilege_PrivilegeSid}) and access to the profile of the client there.
+   * So it is empty as well if {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_business} is not given or is not the business of the
+   * purchase.
+   *
+   * @get result
+   * @type {Wl_Profile_PurchaseList_PurchaseListElementModel_a_restrict_log[]}
+   */
+  this.a_restrict_log = undefined;
+
+  /**
    * @typedef {{}} Wl_Profile_PurchaseList_PurchaseListElementModel_a_tax
    * @property {string} f_tax_discount The amount of tax.
    * @property {string} s_tax The name of the tax.
@@ -594,6 +640,9 @@ function Wl_Profile_PurchaseList_PurchaseListElementModel()
    * The fields of the edited copy of the purchase option ({@link Wl_Profile_PurchaseList_PurchaseListElementModel.is_edited} and the fields
    * it names) are given only when this is the business of the purchase.
    *
+   * It is also required to get {@link Wl_Profile_PurchaseList_PurchaseListElementModel.a_restrict_log}: the log is given only if this is the
+   * business of the purchase.
+   *
    * @get get
    * @type {?string}
    */
@@ -985,7 +1034,7 @@ WlSdk_ModelAbstract.extend(Wl_Profile_PurchaseList_PurchaseListElementModel);
  */
 Wl_Profile_PurchaseList_PurchaseListElementModel.prototype.config=function()
 {
-  return {"a_field":{"a_component":{"get":{"result":true}},"a_logo":{"get":{"result":true}},"a_restrict":{"get":{"result":true}},"a_tax":{"get":{"result":true}},"can_renew":{"get":{"result":true}},"dl_cancel":{"get":{"result":true}},"dl_end":{"get":{"result":true}},"dl_purchase":{"get":{"result":true}},"dl_renew_next":{"get":{"result":true}},"dl_send":{"get":{"result":true}},"dl_start":{"get":{"result":true}},"dl_start_first":{"get":{"result":true}},"dt_cancel":{"get":{"result":true}},"dt_hold_end":{"get":{"result":true}},"dt_hold_start":{"get":{"result":true}},"dt_purchase":{"get":{"result":true}},"dt_redeem":{"get":{"result":true}},"dtu_edit":{"get":{"result":true}},"f_discount_login_type_percent":{"get":{"result":true}},"html_description":{"get":{"result":true}},"i_book":{"get":{"result":true}},"i_book_duration":{"get":{"result":true}},"i_buy":{"get":{"result":true}},"i_client_cancel_notice_days":{"get":{"result":true}},"i_discount_count":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_image_height":{"get":{"get":true}},"i_image_width":{"get":{"get":true}},"i_left":{"get":{"result":true}},"i_limit":{"get":{"result":true}},"i_payment_period":{"get":{"result":true}},"i_remain":{"get":{"result":true}},"i_remain_duration":{"get":{"result":true}},"i_renew":{"get":{"result":true}},"i_use":{"get":{"result":true}},"i_use_duration":{"get":{"result":true}},"id_activation":{"get":{"result":true}},"id_discount_commission_type":{"get":{"result":true}},"id_duration":{"get":{"result":true}},"id_program_type":{"get":{"result":true}},"id_purchase_item":{"get":{"result":true}},"id_sale":{"get":{"result":true}},"is_active":{"get":{"result":true}},"is_asset":{"get":{"result":true}},"is_cancel_pending":{"get":{"result":true}},"is_client_cancel_allow":{"get":{"result":true}},"is_component":{"get":{"result":true}},"is_convert":{"get":{"result":true}},"is_edited":{"get":{"result":true}},"is_event":{"get":{"result":true}},"is_expire":{"get":{"result":true}},"is_hold":{"get":{"result":true}},"is_limit":{"get":{"result":true}},"is_login_type_member":{"get":{"result":true}},"is_mail":{"get":{"result":true}},"is_past":{"get":{"result":true}},"is_redeem":{"get":{"result":true}},"is_renew":{"get":{"result":true}},"is_transfer":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_code":{"get":{"get":true}},"k_code_result":{"get":{"result":true}},"k_currency":{"get":{"result":true}},"k_enrollment_book":{"get":{"get":true}},"k_id":{"get":{"result":true}},"k_login_product":{"get":{"get":true}},"k_login_promotion":{"get":{"get":true}},"k_login_promotion_result":{"get":{"result":true}},"k_promotion":{"get":{"result":true}},"k_promotion_base":{"get":{"result":true}},"k_purchase_item":{"get":{"get":true}},"k_purchase_result":{"get":{"result":true}},"k_session_pass":{"get":{"get":true}},"m_cost_item":{"get":{"result":true}},"m_cost_total":{"get":{"result":true}},"m_discount_amount":{"get":{"result":true}},"m_discount_login_type_amount":{"get":{"result":true}},"m_discount_manual":{"get":{"result":true}},"m_period_price":{"get":{"result":true}},"m_price":{"get":{"result":true}},"m_refund":{"get":{"result":true}},"m_terminate_fee":{"get":{"result":true}},"s_code":{"get":{"result":true}},"s_gift_code":{"get":{"result":true}},"s_gift_recipient":{"get":{"result":true}},"s_limit_actor":{"get":{"result":true}},"s_mail":{"get":{"result":true}},"s_message":{"get":{"result":true}},"s_payer":{"get":{"result":true}},"s_promotion_convert":{"get":{"result":true}},"s_purchase":{"get":{"result":true}},"s_recipient":{"get":{"result":true}},"s_sender":{"get":{"result":true}},"s_title":{"get":{"result":true}},"sid_value":{"get":{"result":true}},"text_expire":{"get":{"result":true}},"text_guest_pass":{"get":{"result":true}},"text_promotion_payer":{"get":{"result":true}},"uid_edit":{"get":{"result":true}},"uid_payer":{"get":{"result":true}},"uid_promotion_payer":{"get":{"result":true}},"uid_recipient":{"get":{"result":true}}}};
+  return {"a_field":{"a_component":{"get":{"result":true}},"a_logo":{"get":{"result":true}},"a_restrict":{"get":{"result":true}},"a_restrict_log":{"get":{"result":true}},"a_tax":{"get":{"result":true}},"can_renew":{"get":{"result":true}},"dl_cancel":{"get":{"result":true}},"dl_end":{"get":{"result":true}},"dl_purchase":{"get":{"result":true}},"dl_renew_next":{"get":{"result":true}},"dl_send":{"get":{"result":true}},"dl_start":{"get":{"result":true}},"dl_start_first":{"get":{"result":true}},"dt_cancel":{"get":{"result":true}},"dt_hold_end":{"get":{"result":true}},"dt_hold_start":{"get":{"result":true}},"dt_purchase":{"get":{"result":true}},"dt_redeem":{"get":{"result":true}},"dtu_edit":{"get":{"result":true}},"f_discount_login_type_percent":{"get":{"result":true}},"html_description":{"get":{"result":true}},"i_book":{"get":{"result":true}},"i_book_duration":{"get":{"result":true}},"i_buy":{"get":{"result":true}},"i_client_cancel_notice_days":{"get":{"result":true}},"i_discount_count":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_image_height":{"get":{"get":true}},"i_image_width":{"get":{"get":true}},"i_left":{"get":{"result":true}},"i_limit":{"get":{"result":true}},"i_payment_period":{"get":{"result":true}},"i_remain":{"get":{"result":true}},"i_remain_duration":{"get":{"result":true}},"i_renew":{"get":{"result":true}},"i_use":{"get":{"result":true}},"i_use_duration":{"get":{"result":true}},"id_activation":{"get":{"result":true}},"id_discount_commission_type":{"get":{"result":true}},"id_duration":{"get":{"result":true}},"id_program_type":{"get":{"result":true}},"id_purchase_item":{"get":{"result":true}},"id_sale":{"get":{"result":true}},"is_active":{"get":{"result":true}},"is_asset":{"get":{"result":true}},"is_cancel_pending":{"get":{"result":true}},"is_client_cancel_allow":{"get":{"result":true}},"is_component":{"get":{"result":true}},"is_convert":{"get":{"result":true}},"is_edited":{"get":{"result":true}},"is_event":{"get":{"result":true}},"is_expire":{"get":{"result":true}},"is_hold":{"get":{"result":true}},"is_limit":{"get":{"result":true}},"is_login_type_member":{"get":{"result":true}},"is_mail":{"get":{"result":true}},"is_past":{"get":{"result":true}},"is_redeem":{"get":{"result":true}},"is_renew":{"get":{"result":true}},"is_transfer":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_code":{"get":{"get":true}},"k_code_result":{"get":{"result":true}},"k_currency":{"get":{"result":true}},"k_enrollment_book":{"get":{"get":true}},"k_id":{"get":{"result":true}},"k_login_product":{"get":{"get":true}},"k_login_promotion":{"get":{"get":true}},"k_login_promotion_result":{"get":{"result":true}},"k_promotion":{"get":{"result":true}},"k_promotion_base":{"get":{"result":true}},"k_purchase_item":{"get":{"get":true}},"k_purchase_result":{"get":{"result":true}},"k_session_pass":{"get":{"get":true}},"m_cost_item":{"get":{"result":true}},"m_cost_total":{"get":{"result":true}},"m_discount_amount":{"get":{"result":true}},"m_discount_login_type_amount":{"get":{"result":true}},"m_discount_manual":{"get":{"result":true}},"m_period_price":{"get":{"result":true}},"m_price":{"get":{"result":true}},"m_refund":{"get":{"result":true}},"m_terminate_fee":{"get":{"result":true}},"s_code":{"get":{"result":true}},"s_gift_code":{"get":{"result":true}},"s_gift_recipient":{"get":{"result":true}},"s_limit_actor":{"get":{"result":true}},"s_mail":{"get":{"result":true}},"s_message":{"get":{"result":true}},"s_payer":{"get":{"result":true}},"s_promotion_convert":{"get":{"result":true}},"s_purchase":{"get":{"result":true}},"s_recipient":{"get":{"result":true}},"s_sender":{"get":{"result":true}},"s_title":{"get":{"result":true}},"sid_value":{"get":{"result":true}},"text_expire":{"get":{"result":true}},"text_guest_pass":{"get":{"result":true}},"text_promotion_payer":{"get":{"result":true}},"uid_edit":{"get":{"result":true}},"uid_payer":{"get":{"result":true}},"uid_promotion_payer":{"get":{"result":true}},"uid_recipient":{"get":{"result":true}}}};
 };
 
 /**

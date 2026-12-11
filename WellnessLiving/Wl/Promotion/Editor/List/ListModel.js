@@ -238,6 +238,16 @@ function Wl_Promotion_Editor_List_ListModel()
   this.is_sort_desc = false;
 
   /**
+   * Whether the user may change the status of the Purchase Options (Make active, Make inactive): the privilege of the
+   * admin of WellnessLiving, and the setting of the business that may not let its staff do it. The page hides the
+   * actions of the status when it is `false`, `post()` refuses them.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_status_edit = undefined;
+
+  /**
    * The key of the business whose Purchase Options are listed.
    *
    * @get get
@@ -283,7 +293,7 @@ WlSdk_ModelAbstract.extend(Wl_Promotion_Editor_List_ListModel);
  */
 Wl_Promotion_Editor_List_ListModel.prototype.config=function()
 {
-  return {"a_field":{"a_column":{"get":{"get":true}},"a_create":{"get":{"result":true}},"a_filter_location":{"get":{"result":true}},"a_filter_program_category":{"get":{"result":true}},"a_filter_shop_category":{"get":{"result":true}},"a_program_category":{"get":{"get":true}},"a_program_type":{"get":{"get":true}},"a_promotion":{"get":{"result":true}},"a_shop_category":{"get":{"get":true}},"i_page":{"get":{"get":true}},"i_page_size":{"get":{"get":true}},"i_total":{"get":{"result":true}},"id_sort":{"get":{"get":true}},"id_status":{"get":{"get":true}},"is_shop_category_none":{"get":{"get":true}},"is_sort_desc":{"get":{"get":true}},"k_business":{"get":{"get":true}},"k_location":{"get":{"get":true}},"text_search":{"get":{"get":true}},"url_import":{"get":{"result":true}}}};
+  return {"a_field":{"a_column":{"get":{"get":true}},"a_create":{"get":{"result":true}},"a_filter_location":{"get":{"result":true}},"a_filter_program_category":{"get":{"result":true}},"a_filter_shop_category":{"get":{"result":true}},"a_program_category":{"get":{"get":true}},"a_program_type":{"get":{"get":true}},"a_promotion":{"get":{"result":true}},"a_shop_category":{"get":{"get":true}},"i_page":{"get":{"get":true}},"i_page_size":{"get":{"get":true}},"i_total":{"get":{"result":true}},"id_sort":{"get":{"get":true}},"id_status":{"get":{"get":true}},"is_shop_category_none":{"get":{"get":true}},"is_sort_desc":{"get":{"get":true}},"is_status_edit":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_location":{"get":{"get":true}},"text_search":{"get":{"get":true}},"url_import":{"get":{"result":true}}}};
 };
 
 /**

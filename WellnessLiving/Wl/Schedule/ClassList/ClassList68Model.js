@@ -203,6 +203,9 @@ function Wl_Schedule_ClassList_ClassList68Model()
    * these events is used, or today if none of them has a start date.
    * Otherwise, it is required.
    *
+   * If {@link Wl_Schedule_ClassList_ClassList68Model.show_cancel} is `true`, the dates of an event are the dates of all its sessions that
+   * are not removed, the canceled ones included. Otherwise, they are the dates of its sessions that are not canceled.
+   *
    * @post post
    * @type {string}
    */
@@ -213,6 +216,8 @@ function Wl_Schedule_ClassList_ClassList68Model()
    *
    * If left empty and {@link Wl_Schedule_ClassList_ClassList68Model.a_event} is not empty, the day after the latest end date of these
    * events is used.
+   * If {@link Wl_Schedule_ClassList_ClassList68Model.show_cancel} is `true`, the dates of an event are the dates of all its sessions that
+   * are not removed, the canceled ones included. Otherwise, they are the dates of its sessions that are not canceled.
    *
    * @post post
    * @type {string}

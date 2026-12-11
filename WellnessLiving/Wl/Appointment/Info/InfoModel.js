@@ -177,6 +177,17 @@ function Wl_Appointment_Info_InfoModel()
   this.dt_date_local = undefined;
 
   /**
+   * Date and time when the booking was made, in UTC, in MySQL format.
+   *
+   * Returned only to staff with the privilege to view the appointment.
+   * `null` for every other user, or when the date of the booking is not known.
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.dtu_book = null;
+
+  /**
    * The date and time when the appointment was cancelled, in UTC in MySQL format, for example `2026-03-06 09:00:00`.
    *
    * An empty string if the appointment is not cancelled (also if it is marked as a no-show and was not cancelled),
@@ -357,6 +368,20 @@ function Wl_Appointment_Info_InfoModel()
   this.k_staff = null;
 
   /**
+   * Who made the booking, as plain text, the same as the class roster shows it.
+   *
+   * The full name of the staff member, the client or the relative who booked, or a label such as `AI`, `GymPass`,
+   * `System` or `Admin`. The labels are translated into the language of the user.
+   *
+   * Returned only to staff with the privilege to view the appointment.
+   * `null` for every other user.
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.text_book_by = null;
+
+  /**
    * Who marked the appointment as cancelled or as a no-show, translated to the language of the current user.
    *
    * The full name of the staff member who marked it. `Admin` if the user who marked it is not an active staff member
@@ -413,6 +438,18 @@ function Wl_Appointment_Info_InfoModel()
   this.uid_appointment = undefined;
 
   /**
+   * User who made the booking.
+   *
+   *
+   * Returned only to staff with the privilege to view the appointment.
+   * `null` for every other user, or when the booking has no author (a booking of the system or an import).
+   *
+   * @get result
+   * @type {?string}
+   */
+  this.uid_book = null;
+
+  /**
    * Staff member who conducts this appointment.
    *
    * @get result
@@ -443,7 +480,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Info_InfoModel);
  */
 Wl_Appointment_Info_InfoModel.prototype.config=function()
 {
-  return {"a_field":{"a_next":{"get":{"result":true}},"a_previous":{"get":{"result":true}},"a_question":{"get":{"result":true}},"a_repeat":{"get":{"result":true}},"a_request_answer":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_shop_product_option":{"get":{"result":true}},"a_uid_staff_list":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"dtu_cancel":{"get":{"result":true}},"i_color_background":{"get":{"result":true}},"i_color_border":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_index":{"get":{"result":true}},"id_appointment_pay":{"get":{"result":true}},"id_virtual_provider":{"get":{"result":true}},"is_cancel_staff":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_virtual":{"get":{"result":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"result":true}},"k_login_promotion":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_resource_type":{"get":{"result":true}},"k_service":{"get":{"result":true}},"k_service_category":{"get":{"result":true}},"k_session_pass":{"get":{"result":true}},"k_staff":{"get":{"result":true}},"text_cancel_name":{"get":{"result":true}},"text_cancel_reason":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_title":{"get":{"result":true}},"uid_appointment":{"get":{"result":true}},"uid_staff":{"get":{"result":true}},"url_cancel_staff":{"get":{"result":true}}}};
+  return {"a_field":{"a_next":{"get":{"result":true}},"a_previous":{"get":{"result":true}},"a_question":{"get":{"result":true}},"a_repeat":{"get":{"result":true}},"a_request_answer":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_shop_product_option":{"get":{"result":true}},"a_uid_staff_list":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"dtu_book":{"get":{"result":true}},"dtu_cancel":{"get":{"result":true}},"i_color_background":{"get":{"result":true}},"i_color_border":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_index":{"get":{"result":true}},"id_appointment_pay":{"get":{"result":true}},"id_virtual_provider":{"get":{"result":true}},"is_cancel_staff":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_virtual":{"get":{"result":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"result":true}},"k_login_promotion":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_resource_type":{"get":{"result":true}},"k_service":{"get":{"result":true}},"k_service_category":{"get":{"result":true}},"k_session_pass":{"get":{"result":true}},"k_staff":{"get":{"result":true}},"text_book_by":{"get":{"result":true}},"text_cancel_name":{"get":{"result":true}},"text_cancel_reason":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_title":{"get":{"result":true}},"uid_appointment":{"get":{"result":true}},"uid_book":{"get":{"result":true}},"uid_staff":{"get":{"result":true}},"url_cancel_staff":{"get":{"result":true}}}};
 };
 
 /**

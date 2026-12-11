@@ -28,8 +28,8 @@ function Wl_Reward_Prize_PrizeWriteModel()
    * @property {string} k_reward_prize The key of the prize.
    * @property {?string} k_service The appointment type of a free appointment. `null` for any appointment type.
    * @property {?string} k_shop_product The product of the store that a discount applies to. `null` for any product.
-   * @property {string} s_prize The text of a custom prize. An empty string if it is not set.
    * @property {string} text_description The description of the prize as plain text, the one that the clients see. An empty string for a membership without a duration.
+   * @property {string} text_prize The text of a custom prize. An empty string if it is not set.
    */
 
   /**
@@ -247,7 +247,7 @@ function Wl_Reward_Prize_PrizeWriteModel()
    * @post post
    * @type {?string}
    */
-  this.s_prize = null;
+  this.text_prize = null;
 
   this.changeInit();
 }
@@ -259,7 +259,7 @@ WlSdk_ModelAbstract.extend(Wl_Reward_Prize_PrizeWriteModel);
  */
 Wl_Reward_Prize_PrizeWriteModel.prototype.config=function()
 {
-  return {"a_field":{"a_prize":{"get":{"result":true},"post":{"result":true}},"f_count":{"post":{"post":true}},"i_score":{"post":{"post":true}},"id_commission_type":{"post":{"post":true}},"id_duration":{"post":{"post":true}},"id_reward_prize":{"delete":{"get":true},"post":{"get":true}},"id_sale":{"post":{"post":true}},"id_service":{"post":{"post":true}},"is_restore":{"post":{"result":true}},"k_business":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"k_class":{"post":{"post":true}},"k_enrollment":{"post":{"post":true}},"k_promotion":{"post":{"post":true}},"k_reward_prize":{"delete":{"get":true},"post":{"get":true}},"k_service":{"post":{"post":true}},"k_shop_product":{"post":{"post":true}},"s_prize":{"post":{"post":true}}}};
+  return {"a_field":{"a_prize":{"get":{"result":true},"post":{"result":true}},"f_count":{"post":{"post":true}},"i_score":{"post":{"post":true}},"id_commission_type":{"post":{"post":true}},"id_duration":{"post":{"post":true}},"id_reward_prize":{"delete":{"get":true},"post":{"get":true}},"id_sale":{"post":{"post":true}},"id_service":{"post":{"post":true}},"is_restore":{"post":{"result":true}},"k_business":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"k_class":{"post":{"post":true}},"k_enrollment":{"post":{"post":true}},"k_promotion":{"post":{"post":true}},"k_reward_prize":{"delete":{"get":true},"post":{"get":true}},"k_service":{"post":{"post":true}},"k_shop_product":{"post":{"post":true}},"text_prize":{"post":{"post":true}}}};
 };
 
 /**

@@ -171,7 +171,7 @@ function Wl_Shop_Product_Edit_ProductEditModel()
    * @property {string[]} a_tax The keys of the taxes of the product. A new product has the taxes of the business that have a rate when the business charges taxes on products.
    * @property {string[]} a_type_only The keys of the client types whose clients may buy the product when `id_restriction` is {@link Wl_Shop_Product_PurchaseRestrictionSid}.
    * @property {boolean} hide_application Whether the product is hidden in the application. Only an administrator may change it.
-   * @property {number} id_restriction Who may buy the product. One of the {@link Wl_Shop_Product_PurchaseRestrictionSid} constants.
+   * @property {?number} id_restriction Who may buy the product. One of the {@link Wl_Shop_Product_PurchaseRestrictionSid} constants.
    * @property {boolean} is_active Whether the product is active. A product that is switched off is removed from all the packages.
    * @property {boolean} is_component Whether the product may be a component of a package only.
    * @property {boolean} is_inventory Whether the stock of the product is tracked.

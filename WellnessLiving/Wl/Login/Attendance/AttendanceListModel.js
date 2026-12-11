@@ -145,6 +145,8 @@ function Wl_Login_Attendance_AttendanceListModel()
    * @property {string} dt_date The date of the session, in UTC.
    * @property {string} dt_expire The date the Purchase Option that was used will expire, in UTC.
    * @property {string} dt_register The date the client checked in for the visit, in UTC.
+   * @property {string} dtu_wait_confirm The date and time in UTC when the last offer of a spot from the wait list (the confirmation email) was sent for the visit, for example `2026-12-10 14:30:00`. An empty string if none is stored: a booking from the wait list and a session that becomes full clear it.
+   * @property {string} dtu_wait_promote The date and time in UTC when the visit moved from the wait list to the active list, for example `2026-12-10 14:30:00`. An empty string if the visit did not come from the wait list.
    * @property {string} html_age The client age.
    * @property {string} html_book_by The name of the person who booked this visit.
    * @property {string} html_gender_class The name of the icon to show under gender in the class attendance list.
@@ -176,6 +178,7 @@ function Wl_Login_Attendance_AttendanceListModel()
    * @property {boolean} is_visit This will be `true` if this visit is still considered valid. If visit was removed by the system or a staff member, this will be `false`.
    * @property {boolean} is_wait This will be `true` if the visit is on the waiting list.
    * @property {boolean} is_wait_confirm This will be `true` if the visit is awaiting confirmation.
+   * @property {boolean} is_wait_confirm_expire `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `false` otherwise.
    * @property {boolean} is_wait_priority This will be `true` if the visit has priority on the wait list.
    * @property {string} k_location The key of the location.
    * @property {string} k_login_promotion The key of the client's Purchase Option.
@@ -351,6 +354,8 @@ function Wl_Login_Attendance_AttendanceListModel()
    * @property {string} dt_date The date of the session, in UTC.
    * @property {string} dt_expire The date the Purchase Option that was used will expire, in UTC.
    * @property {string} dt_register The date the client checked in for the visit, in UTC.
+   * @property {string} dtu_wait_confirm The date and time in UTC when the last offer of a spot from the wait list (the confirmation email) was sent for the visit, for example `2026-12-10 14:30:00`. An empty string if none is stored: a booking from the wait list and a session that becomes full clear it.
+   * @property {string} dtu_wait_promote The date and time in UTC when the visit moved from the wait list to the active list, for example `2026-12-10 14:30:00`. An empty string if the visit did not come from the wait list.
    * @property {string} html_age The client age.
    * @property {string} html_book_by The name of the person who booked this visit.
    * @property {string} html_gender_class The name of the icon to show under gender in the class attendance list.
@@ -382,6 +387,7 @@ function Wl_Login_Attendance_AttendanceListModel()
    * @property {boolean} is_visit This will be `true` if this visit is still considered valid. If visit was removed by the system or a staff member, this will be `false`.
    * @property {boolean} is_wait This will be `true` if the visit is on the waiting list.
    * @property {boolean} is_wait_confirm This will be `true` if the visit is awaiting confirmation.
+   * @property {boolean} is_wait_confirm_expire `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `false` otherwise.
    * @property {boolean} is_wait_priority This will be `true` if the visit has priority on the wait list.
    * @property {string} k_location The key of the location.
    * @property {string} k_login_promotion The key of the client's Purchase Option.
@@ -556,6 +562,8 @@ function Wl_Login_Attendance_AttendanceListModel()
    * @property {string} dt_date The date of the session, in UTC.
    * @property {string} dt_expire The date the Purchase Option that was used will expire, in UTC.
    * @property {string} dt_register The date the client checked in for the visit, in UTC.
+   * @property {string} dtu_wait_confirm The date and time in UTC when the last offer of a spot from the wait list (the confirmation email) was sent for the visit, for example `2026-12-10 14:30:00`. An empty string if none is stored: a booking from the wait list and a session that becomes full clear it.
+   * @property {string} dtu_wait_promote The date and time in UTC when the visit moved from the wait list to the active list, for example `2026-12-10 14:30:00`. An empty string if the visit did not come from the wait list.
    * @property {string} html_age The client age.
    * @property {string} html_book_by The name of the person who booked this visit.
    * @property {string} html_gender_class The name of the icon to show under gender in the class attendance list.
@@ -587,6 +595,7 @@ function Wl_Login_Attendance_AttendanceListModel()
    * @property {boolean} is_visit This will be `true` if this visit is still considered valid. If visit was removed by the system or a staff member, this will be `false`.
    * @property {boolean} is_wait This will be `true` if the visit is on the waiting list.
    * @property {boolean} is_wait_confirm This will be `true` if the visit is awaiting confirmation.
+   * @property {boolean} is_wait_confirm_expire `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `false` otherwise.
    * @property {boolean} is_wait_priority This will be `true` if the visit has priority on the wait list.
    * @property {string} k_location The key of the location.
    * @property {string} k_login_promotion The key of the client's Purchase Option.
