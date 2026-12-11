@@ -106,7 +106,7 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   /**
    * @typedef {{}} Wl_Business_Config_Edit_StoreSetting_StoreSettingModel_a_tax
    * @property {string[]} a_location The keys of the locations where the tax applies. Empty, or not sent, when the tax applies to all the locations. In a POST request a location must be an active location of the business, or one that the tax already has.
-   * @property {number} f_value The value of the tax. Its meaning depends on `id_tax`: a percent of the price for a percent tax.
+   * @property {number} f_value The value of the tax. Its meaning depends on `id_tax`: a percent of the price for a percent tax. In a POST request a value sent as a string is 20 characters at most.
    * @property {?number} id_tax The type of the tax. One of {@link RsTaxSid} constants.
    * @property {boolean} is_location_all `true` if the tax applies to all the locations of the business, the locations added later included; then `a_location` is empty. `false`, or not sent, if the tax applies to the locations of `a_location`.
    * @property {string} k_tax The key of the tax. Not sent, or empty, in a POST request for a new tax.
