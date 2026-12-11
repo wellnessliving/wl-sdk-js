@@ -385,9 +385,9 @@ function Wl_Appointment_Info_InfoModel()
    * Who marked the appointment as cancelled or as a no-show, translated to the language of the current user.
    *
    * The full name of the staff member who marked it. `Admin` if the user who marked it is not an active staff member
-   * of the business. If no user marked it (see `is_cancel_staff`): `WellnessLiving: the request was not paid or
-   * approved in time` if the system removed a request of the appointment that was neither approved nor denied, and
-   * `automatic attendance tracking` otherwise.
+   * of the business. If no user marked it (see `is_cancel_staff`): `automatic removal of a request that was not paid
+   * or approved in time` if the system removed a request of the appointment that was neither approved nor denied,
+   * and `automatic attendance tracking` otherwise.
    *
    * An empty string if the appointment is not marked as cancelled (early or late) or as a no-show, and if the
    * current user has no staff access to the appointment (a client who reads their own appointment).
