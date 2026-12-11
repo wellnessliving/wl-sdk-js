@@ -9,8 +9,26 @@ function Wl_Appointment_Book_Conflict_Conflict78Model()
   WlSdk_ModelAbstract.apply(this);
 
   /**
+   * @typedef {{}} Wl_Appointment_Book_Conflict_Conflict78Model_a_conflict_a_session_a_client
+   * @property {string} text_name Full name of the client, or the word "Walk-in" for a walk-in.
+   * @property {?string} uid Key of the client. `null` for a walk-in.
+   */
+
+  /**
+   * @typedef {{}} Wl_Appointment_Book_Conflict_Conflict78Model_a_conflict_a_session
+   * @property {Wl_Appointment_Book_Conflict_Conflict78Model_a_conflict_a_session_a_client} a_client The clients who hold the session, one for each booked, attended or pending visit, in the order of the   visits:
+   * @property {string[]} a_uid_wait The clients of the request who are already on the wait list of the session, in the order of the request.
+   * @property {number} i_wait Number of the clients on the wait list of the session, including the clients awaiting   confirmation.
+   * @property {number} i_wait_confirm Number of the clients on the wait list of the session who are awaiting confirmation, and only   them.
+   * @property {boolean} is_wait_enabled `true` if the wait list of the service is on, so clients may be added to the wait list of the session;   `false` otherwise.
+   * @property {boolean} is_wait_full `true` if no client may join the session, also not by the wait list: the wait list is full, or the wait   lists are off and the session is full. `false` otherwise.
+   * @property {string} k_appointment Key of the appointment of the session, the lowest key among its appointments with a booked, attended   or pending visit.
+   */
+
+  /**
    * @typedef {{}} Wl_Appointment_Book_Conflict_Conflict78Model_a_conflict
    * @property {string[]} a_resource Titles of assets that cause the conflict. Not empty only if the conflict is caused by assets.
+   * @property {Wl_Appointment_Book_Conflict_Conflict78Model_a_conflict_a_session} a_session The appointment session that makes the staff member busy: an appointment of the same service, staff member, location and start time that other clients already hold, and that has no room for the clients of the request. Given only for a conflict of the staff member of a service booking, and only to a user who may book appointments for other clients in the business. Absent for every other conflict and for the other users.
    * @property {string} dt_date_global Date and time of the conflict in UTC, in MySQL format.
    * @property {string} dt_date_local Date and time of the conflict in the location timezone, in MySQL format.
    * @property {string} html_title Message describing a client age restriction conflict, already HTML-escaped.

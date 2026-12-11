@@ -103,7 +103,7 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
    * @property {string} k_login_promotion The user's Purchase Option. Specify this if you want to use a specific Purchase Option to pay for the booking. For a recurring booking, the Purchase Option must cover the first session; it pays the sessions it covers, and the other sessions are booked unpaid.
    * @property {string} k_resource The asset booking. Specify this for separate asset bookings only.
    * @property {string} k_service The appointment booking. Specify this for appointment bookings only.
-   * @property {string} k_session_pass The user's pass (for example, a membership or a package). Specify this if you want to set the pass to use to pay for the booking.
+   * @property {string} k_session_pass The user's pass (for example, a membership or a package). Specify this if you want to set the pass to use to pay for the booking. On a recurring booking (`a_repeat`), the pass pays only the first session of the series, and the other sessions are booked unpaid.
    * @property {string} k_staff The staff member conducting the appointment. Specify this for appointment bookings only. deprecated Use `uid_staff`. Available for legacy allow-list only.
    * @property {string} k_staff_date The staff member conducting the appointment. The difference between this and `k_staff` is that this value must be set only in cases when you want to add customer to an appointment that already exists. Specify this for appointment bookings only.
    * @property {string} k_timezone The time zone key. This will be 'null' if the time zone used matches the time zone of the location.

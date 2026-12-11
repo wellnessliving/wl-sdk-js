@@ -16,6 +16,9 @@ function Wl_Schedule_ClassList_ClassList68Model()
    * Each key is a date string in `YYYY-MM-DD` format (local date in the business time zone).
    * Each value is an empty array reserved for future use.
    *
+   * {@link Wl_Schedule_ClassList_ClassList68Model.hide_past} does not change this list: the days of the sessions that have ended stay
+   * listed.
+   *
    * @post result
    * @type {{}}
    */
@@ -99,6 +102,9 @@ function Wl_Schedule_ClassList_ClassList68Model()
    * - {@link Wl_Schedule_ClassList_ClassList68Model.a_event};
    * - {@link Wl_Schedule_ClassList_ClassList68Model.show_class};
    * - {@link Wl_Schedule_ClassList_ClassList68Model.show_event}.
+   *
+   * If {@link Wl_Schedule_ClassList_ClassList68Model.hide_past} is `true`, the sessions that have ended are not counted, and a class or an
+   * event that has no other sessions is not listed, whatever the selection of the classes and the events is.
    *
    * @post result
    * @type {Wl_Schedule_ClassList_ClassList68Model_a_quick}
@@ -212,6 +218,20 @@ function Wl_Schedule_ClassList_ClassList68Model()
    * @type {string}
    */
   this.dt_end = "";
+
+  /**
+   * If `true`, the sessions that have ended are not returned in {@link Wl_Schedule_ClassList_ClassList68Model.a_session} and are not
+   * counted in {@link Wl_Schedule_ClassList_ClassList68Model.a_quick}, while {@link Wl_Schedule_ClassList_ClassList68Model.a_calendar} still lists their days.
+   * A session has ended when its end, the start `dt_date` in UTC plus `i_duration` minutes, is before the current
+   * time. A session that has started and has not ended yet is returned.
+   * This holds for the canceled sessions of {@link Wl_Schedule_ClassList_ClassList68Model.show_cancel} as well.
+   *
+   * If `false`, the sessions that have ended are returned and counted as all the other sessions.
+   *
+   * @post post
+   * @type {boolean}
+   */
+  this.hide_past = false;
 
   /**
    * ID of tab. One of {@link Wl_Classes_Tab_TabSid} constants.
@@ -398,7 +418,7 @@ WlSdk_ModelAbstract.extend(Wl_Schedule_ClassList_ClassList68Model);
  */
 Wl_Schedule_ClassList_ClassList68Model.prototype.config=function()
 {
-  return {"a_field":{"a_calendar":{"post":{"result":true}},"a_class":{"post":{"post":true}},"a_class_tab":{"post":{"post":true}},"a_day":{"post":{"post":true}},"a_event":{"post":{"post":true}},"a_location":{"post":{"post":true}},"a_quick":{"post":{"result":true}},"a_session":{"post":{"result":true}},"a_time":{"post":{"post":true}},"dt_date":{"post":{"post":true}},"dt_end":{"post":{"post":true}},"id_class_tab":{"post":{"post":true}},"is_response_short":{"post":{"post":true}},"is_tab_all":{"post":{"post":true}},"is_timezone_different":{"post":{"result":true}},"is_virtual":{"post":{"post":true}},"is_virtual_service":{"post":{"result":true}},"k_business":{"post":{"post":true}},"k_class_tab":{"post":{"post":true}},"k_timezone":{"post":{"post":true}},"s_staff":{"post":{"post":true}},"s_staff_uid":{"post":{"post":true}},"show_book_status":{"post":{"post":true}},"show_cancel":{"post":{"post":true}},"show_class":{"post":{"post":true}},"show_event":{"post":{"post":true}},"show_quick_filter":{"post":{"post":true}},"show_ticket":{"post":{"post":true}},"uid":{"post":{"post":true}}}};
+  return {"a_field":{"a_calendar":{"post":{"result":true}},"a_class":{"post":{"post":true}},"a_class_tab":{"post":{"post":true}},"a_day":{"post":{"post":true}},"a_event":{"post":{"post":true}},"a_location":{"post":{"post":true}},"a_quick":{"post":{"result":true}},"a_session":{"post":{"result":true}},"a_time":{"post":{"post":true}},"dt_date":{"post":{"post":true}},"dt_end":{"post":{"post":true}},"hide_past":{"post":{"post":true}},"id_class_tab":{"post":{"post":true}},"is_response_short":{"post":{"post":true}},"is_tab_all":{"post":{"post":true}},"is_timezone_different":{"post":{"result":true}},"is_virtual":{"post":{"post":true}},"is_virtual_service":{"post":{"result":true}},"k_business":{"post":{"post":true}},"k_class_tab":{"post":{"post":true}},"k_timezone":{"post":{"post":true}},"s_staff":{"post":{"post":true}},"s_staff_uid":{"post":{"post":true}},"show_book_status":{"post":{"post":true}},"show_cancel":{"post":{"post":true}},"show_class":{"post":{"post":true}},"show_event":{"post":{"post":true}},"show_quick_filter":{"post":{"post":true}},"show_ticket":{"post":{"post":true}},"uid":{"post":{"post":true}}}};
 };
 
 /**

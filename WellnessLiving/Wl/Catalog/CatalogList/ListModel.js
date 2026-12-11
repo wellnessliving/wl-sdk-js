@@ -25,6 +25,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * only by such link.
    *
    * @get get
+   * @post get
    * @type {Wl_Catalog_CatalogList_ListModel_a_direct_link}
    */
   this.a_direct_link = undefined;
@@ -39,7 +40,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_filter_a_schema
    * @property {Wl_Catalog_CatalogList_ListModel_a_filter_a_schema_a_item} a_item The items of the category to show. Each element has the following keys:
    * @property {boolean} is_all `true` to show all the items of the category, `false` to show only the items of `a_item`.
-   * @property {string} k_shop_category Key of the category. `0` for the items without a category.
+   * @property {string} k_shop_category Key of the category. `0` for the items without a category. An element whose key is not a category of the business (a category of another business, or a deleted one) is skipped. A schema that has no element left acts as an empty one.
    */
 
   /**
@@ -55,7 +56,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * @property {number[]} a_sale_id Sale types to show. One of {@link RsSaleSid} constants each. Empty to show all the types. The catalog is considered empty when this filter leaves nothing, see {@link Wl_Catalog_CatalogList_ListModel.is_catalog_empty}.
    * @property {Wl_Catalog_CatalogList_ListModel_a_filter_a_schema} a_schema The categories and the items a widget is configured to show. Empty to show everything. An item is shown when one of its categories is listed here with `is_all` set, or with the item in its `a_item`. The sidebar of {@link Wl_Catalog_CatalogList_ListModel.a_shop_category} lists only these categories. Each element has the following keys:
    * @property {Wl_Catalog_CatalogList_ListModel_a_filter_a_settings} a_settings The items a widget is configured to show, by their types. When at least one of the keys below is set, an item is shown only when the key of its type is set and holds its `k_id`; a type whose key is not set or is empty is not shown at all. The keys:
-   * @property {string[]} a_shop_category Categories to show the items of. `0` for the items without a category. Empty to not filter by category. Not used when `is_category_default` is `true`.
+   * @property {string[]} a_shop_category Categories to show the items of. `0` for the items without a category. Empty to not filter by category. A key that is not a category of the business (a category of another business, or a deleted one) is skipped, and a list that has no key left acts as an empty one. Not used when `is_category_default` is `true`.
    * @property {?number} id_order Sort order. One of {@link Core_Sid_SortOrderSid} constants. Empty for the default order of the sort: ascending for the name and the price, descending for the date. Not used by the custom sort.
    * @property {number} id_sort Sort of the items. One of {@link Wl_Shop_Category_ShopCategorySortSid} constants. Empty for the custom sort, the order of the catalog. Equal items are ordered by `k_id`, then by `id_sale`.
    * @property {boolean} is_application_hide `true` to leave out the items hidden from the application, `false` to show them.
@@ -72,6 +73,51 @@ function Wl_Catalog_CatalogList_ListModel()
    * @type {Wl_Catalog_CatalogList_ListModel_a_filter}
    */
   this.a_filter = undefined;
+
+  /**
+   * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_filter_post_a_schema_a_item
+   * @property {?number} id_sale Sale type of the item. One of {@link RsSaleSid} constants. Any type of a purchase option matches any other type of a purchase option.
+   * @property {string} k_id Key of the item, as `k_id` of {@link Wl_Catalog_CatalogList_ListModel.a_product}.
+   */
+
+  /**
+   * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_filter_post_a_schema
+   * @property {Wl_Catalog_CatalogList_ListModel_a_filter_post_a_schema_a_item} a_item The items of the category to show. Each element has the following keys:
+   * @property {boolean} is_all `true` to show all the items of the category, `false` to show only the items of `a_item`.
+   * @property {string} k_shop_category Key of the category. `0` for the items without a category. An element whose key is not a category of the business (a category of another business, or a deleted one) is skipped. A schema that has no element left acts as an empty one.
+   */
+
+  /**
+   * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_filter_post_a_settings
+   * @property {string[]} a_coupon Keys of the gift cards to show, as `k_id` of {@link Wl_Catalog_CatalogList_ListModel.a_product}.
+   * @property {string[]} a_event Keys of the events to show, as `k_id` of {@link Wl_Catalog_CatalogList_ListModel.a_product}.
+   * @property {string[]} a_product Keys of the products to show, as `k_id` of {@link Wl_Catalog_CatalogList_ListModel.a_product}.
+   * @property {string[]} a_promotion Keys of the purchase options to show, as `k_id` of {@link Wl_Catalog_CatalogList_ListModel.a_product}.
+   */
+
+  /**
+   * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_filter_post
+   * @property {number[]} a_sale_id Sale types to show. One of {@link RsSaleSid} constants each. Empty to show all the types. The catalog is considered empty when this filter leaves nothing, see {@link Wl_Catalog_CatalogList_ListModel.is_catalog_empty}.
+   * @property {Wl_Catalog_CatalogList_ListModel_a_filter_post_a_schema} a_schema The categories and the items a widget is configured to show. Empty to show everything. An item is shown when one of its categories is listed here with `is_all` set, or with the item in its `a_item`. The sidebar of {@link Wl_Catalog_CatalogList_ListModel.a_shop_category} lists only these categories. Each element has the following keys:
+   * @property {Wl_Catalog_CatalogList_ListModel_a_filter_post_a_settings} a_settings The items a widget is configured to show, by their types. When at least one of the keys below is set, an item is shown only when the key of its type is set and holds its `k_id`; a type whose key is not set or is empty is not shown at all. The keys:
+   * @property {string[]} a_shop_category Categories to show the items of. `0` for the items without a category. Empty to not filter by category. A key that is not a category of the business (a category of another business, or a deleted one) is skipped, and a list that has no key left acts as an empty one. Not used when `is_category_default` is `true`.
+   * @property {?number} id_order Sort order. One of {@link Core_Sid_SortOrderSid} constants. Empty for the default order of the sort: ascending for the name and the price, descending for the date. Not used by the custom sort.
+   * @property {number} id_sort Sort of the items. One of {@link Wl_Shop_Category_ShopCategorySortSid} constants. Empty for the custom sort, the order of the catalog. Equal items are ordered by `k_id`, then by `id_sale`.
+   * @property {boolean} is_application_hide `true` to leave out the items hidden from the application, `false` to show them.
+   * @property {boolean} is_category_default `true` to show only the items of the default categories of the sidebar, or all the items when the sidebar has no default category. `false` to use `a_shop_category`.
+   * @property {string} k_location Location to show the items of. Empty to show the items of all the locations.
+   * @property {string} text_search Text to search in the titles of the items. Empty to not search.
+   */
+
+  /**
+   * Filter and sort of the paged mode for a POST request: the same keys with the same meaning as
+   * {@link Wl_Catalog_CatalogList_ListModel.a_filter}, sent in the body of the request instead of the URL, so that a long filter is not
+   * limited by the length of the URL.
+   *
+   * @post post
+   * @type {Wl_Catalog_CatalogList_ListModel_a_filter_post}
+   */
+  this.a_filter_post = undefined;
 
   /**
    * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_item
@@ -91,6 +137,24 @@ function Wl_Catalog_CatalogList_ListModel()
    * @type {Wl_Catalog_CatalogList_ListModel_a_item[]}
    */
   this.a_item = undefined;
+
+  /**
+   * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_item_post
+   * @property {?number} id_sale Sale type of the item. One of {@link RsSaleSid} constants. Not needed for a product option.
+   * @property {boolean} is_promotion `true` to find a purchase option by `k_id` whatever its sale type is, `false` otherwise.
+   * @property {string} k_id Key of the item, as `k_id` of {@link Wl_Catalog_CatalogList_ListModel.a_product}. Not needed for a product option.
+   * @property {string} k_shop_product_option Key of a product option. When set, the product of this option is found, and the other keys are not used.
+   */
+
+  /**
+   * Items to look up by their keys, for a POST request: the same elements with the same meaning as
+   * {@link Wl_Catalog_CatalogList_ListModel.a_item}, sent in the body of the request instead of the URL, so that a long list is not
+   * limited by the length of the URL.
+   *
+   * @post post
+   * @type {Wl_Catalog_CatalogList_ListModel_a_item_post[]}
+   */
+  this.a_item_post = undefined;
 
   /**
    * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_product_a_ticket_inventory
@@ -132,6 +196,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * items, see {@link Wl_Catalog_CatalogList_ListModel.i_last} and {@link Wl_Catalog_CatalogList_ListModel.a_item}. Each element has the following keys:
    *
    * @get result
+   * @post result
    * @type {Wl_Catalog_CatalogList_ListModel_a_product[]}
    */
   this.a_product = undefined;
@@ -179,6 +244,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * Empty in the paged mode, see {@link Wl_Catalog_CatalogList_ListModel.i_last} and {@link Wl_Catalog_CatalogList_ListModel.a_item}.
    *
    * @get result
+   * @post result
    * @type {Wl_Catalog_CatalogList_ListModel_a_product_duplicate}
    */
   this.a_product_duplicate = undefined;
@@ -200,6 +266,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * Each element has the following keys:
    *
    * @get result
+   * @post result
    * @type {Wl_Catalog_CatalogList_ListModel_a_shop_category[]}
    */
   this.a_shop_category = undefined;
@@ -212,6 +279,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * items, filtered and sorted by {@link Wl_Catalog_CatalogList_ListModel.a_filter}.
    *
    * @get get
+   * @post get
    * @type {?number}
    */
   this.i_last = null;
@@ -220,6 +288,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * Number of the items in a page of the paged mode. See {@link Wl_Catalog_CatalogList_ListModel.i_last}.
    *
    * @get get
+   * @post get
    * @type {number}
    */
   this.i_limit = 20;
@@ -232,6 +301,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * do not change it. Always `false` when the paged mode is not used.
    *
    * @get result
+   * @post result
    * @type {boolean}
    */
   this.is_catalog_empty = undefined;
@@ -242,6 +312,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * `false` to ignore it.
    *
    * @get get
+   * @post get
    * @type {boolean}
    */
   this.is_credit_card_check = true;
@@ -253,6 +324,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * {@link Wl_Catalog_CatalogList_ListModel.a_item} or if the paged mode is not used.
    *
    * @get result
+   * @post result
    * @type {boolean}
    */
   this.is_load_more = undefined;
@@ -267,6 +339,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * {@link Wl_Catalog_CatalogList_ListModel.uid} is empty.
    *
    * @get get
+   * @post get
    * @type {boolean}
    */
   this.is_visitor = false;
@@ -275,6 +348,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * The business key.
    *
    * @get get
+   * @post get
    * @type {string}
    */
   this.k_business = "";
@@ -283,6 +357,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * The key of a location. If `0`, all products in the business are retrieved.
    *
    * @get get
+   * @post get
    * @type {string}
    */
   this.k_location = "";
@@ -291,6 +366,7 @@ function Wl_Catalog_CatalogList_ListModel()
    * The key of user.
    *
    * @get get
+   * @post get
    * @type {string}
    */
   this.uid = "";
@@ -305,7 +381,7 @@ WlSdk_ModelAbstract.extend(Wl_Catalog_CatalogList_ListModel);
  */
 Wl_Catalog_CatalogList_ListModel.prototype.config=function()
 {
-  return {"a_field":{"a_direct_link":{"get":{"get":true}},"a_filter":{"get":{"get":true}},"a_item":{"get":{"get":true}},"a_product":{"get":{"result":true}},"a_product_duplicate":{"get":{"result":true}},"a_shop_category":{"get":{"result":true}},"i_last":{"get":{"get":true}},"i_limit":{"get":{"get":true}},"is_catalog_empty":{"get":{"result":true}},"is_credit_card_check":{"get":{"get":true}},"is_load_more":{"get":{"result":true}},"is_visitor":{"get":{"get":true}},"k_business":{"get":{"get":true}},"k_location":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
+  return {"a_field":{"a_direct_link":{"get":{"get":true},"post":{"get":true}},"a_filter":{"get":{"get":true}},"a_filter_post":{"post":{"post":true}},"a_item":{"get":{"get":true}},"a_item_post":{"post":{"post":true}},"a_product":{"get":{"result":true},"post":{"result":true}},"a_product_duplicate":{"get":{"result":true},"post":{"result":true}},"a_shop_category":{"get":{"result":true},"post":{"result":true}},"i_last":{"get":{"get":true},"post":{"get":true}},"i_limit":{"get":{"get":true},"post":{"get":true}},"is_catalog_empty":{"get":{"result":true},"post":{"result":true}},"is_credit_card_check":{"get":{"get":true},"post":{"get":true}},"is_load_more":{"get":{"result":true},"post":{"result":true}},"is_visitor":{"get":{"get":true},"post":{"get":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_location":{"get":{"get":true},"post":{"get":true}},"uid":{"get":{"get":true},"post":{"get":true}}}};
 };
 
 /**
@@ -331,8 +407,25 @@ Wl_Catalog_CatalogList_ListModel.prototype.config=function()
  * 10 minutes, filtered and sorted by `a_filter`, and one page of them is returned with the categories of the
  * sidebar; or the items of `a_item` are looked up.
  *
+ * POST does the same with `a_filter_post` and `a_item_post`, sent in the body of the request.
+ *
  * @function
  * @name Wl_Catalog_CatalogList_ListModel.get
  * @returns {WlSdk_Deferred_Promise}
  * @see WlSdk_ModelAbstract.get()
+ */
+
+/**
+ * Retrieves a list of all sale items, with the filter and the items to look up sent in the body of the request.
+ *
+ * Works exactly as `get()` method. This method exists so that the filter and the sort of the
+ * paged mode ({@link Wl_Catalog_CatalogList_ListModel.a_filter_post}) and the items to look up ({@link Wl_Catalog_CatalogList_ListModel.a_item_post}) can be
+ * sent in the body of the request instead of the URL, which avoids the limit of the length of the URL. They
+ * replace {@link Wl_Catalog_CatalogList_ListModel.a_filter} and {@link Wl_Catalog_CatalogList_ListModel.a_item}, which are not read from a POST request; the
+ * other inputs stay in the URL.
+ *
+ * @function
+ * @name Wl_Catalog_CatalogList_ListModel.post
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.post()
  */

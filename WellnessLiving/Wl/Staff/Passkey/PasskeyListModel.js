@@ -19,6 +19,9 @@ function Wl_Staff_Passkey_PasskeyListModel()
    * @property {?string} dtu_last_use Date and time when the passkey was last used to sign in, or `null` if it was never used.
    * @property {string} k_passkey_credential Passkey key.
    * @property {string} text_device Name of the passkey.
+   * @property {string} text_provider Name of the provider of the authenticator (for example the password manager) in the current language, or an empty string if the provider is not known, which includes the passkeys registered before the provider was recorded.
+   * @property {string} url_icon_dark URL of the icon of the provider for a dark theme, or an empty string if the provider is not known or has no such icon.
+   * @property {string} url_icon_light URL of the icon of the provider for a light theme, or an empty string if the provider is not known or has no such icon.
    */
 
   /**

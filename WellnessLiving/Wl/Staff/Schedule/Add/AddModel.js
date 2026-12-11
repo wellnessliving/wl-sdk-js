@@ -111,6 +111,17 @@ function Wl_Staff_Schedule_Add_AddModel()
   this.is_eternal = false;
 
   /**
+   * Whether to save the working time also when it overlaps the unavailable time of the staff member.
+   *
+   * `false` to refuse such working time with the error `intersection-time-conflict-message`. Not used for
+   * unavailable time, and not used when the smart availability is on in the business.
+   *
+   * @post post
+   * @type {boolean}
+   */
+  this.is_intersection_ignore = false;
+
+  /**
    * Whether all services selected on form.
    *
    * @post post
@@ -169,7 +180,7 @@ WlSdk_ModelAbstract.extend(Wl_Staff_Schedule_Add_AddModel);
  */
 Wl_Staff_Schedule_Add_AddModel.prototype.config=function()
 {
-  return {"a_field":{"a_day":{"post":{"post":true}},"a_service":{"post":{"post":true}},"a_staff_period":{"post":{"result":true}},"dt_end_date":{"post":{"post":true}},"dt_end_time":{"post":{"post":true}},"dt_start_date":{"post":{"post":true}},"dt_start_time":{"post":{"post":true}},"i_repeat":{"post":{"post":true}},"id_repeat":{"post":{"post":true}},"is_break":{"post":{"post":true}},"is_eternal":{"post":{"post":true}},"is_service_all":{"post":{"post":true}},"k_business":{"post":{"get":true}},"k_location":{"post":{"post":true}},"k_staff":{"post":{"post":true}},"text_note":{"post":{"post":true}},"uid_staff":{"post":{"post":true}}}};
+  return {"a_field":{"a_day":{"post":{"post":true}},"a_service":{"post":{"post":true}},"a_staff_period":{"post":{"result":true}},"dt_end_date":{"post":{"post":true}},"dt_end_time":{"post":{"post":true}},"dt_start_date":{"post":{"post":true}},"dt_start_time":{"post":{"post":true}},"i_repeat":{"post":{"post":true}},"id_repeat":{"post":{"post":true}},"is_break":{"post":{"post":true}},"is_eternal":{"post":{"post":true}},"is_intersection_ignore":{"post":{"post":true}},"is_service_all":{"post":{"post":true}},"k_business":{"post":{"get":true}},"k_location":{"post":{"post":true}},"k_staff":{"post":{"post":true}},"text_note":{"post":{"post":true}},"uid_staff":{"post":{"post":true}}}};
 };
 
 /**
@@ -178,7 +189,8 @@ Wl_Staff_Schedule_Add_AddModel.prototype.config=function()
  * Validates the business, location, and staff identifiers, resolving the deprecated `k_staff`
  * input to `uid_staff` when needed. Checks that the current staff member has access to edit
  * the target staff schedule, validates the submitted schedule data, and saves the new working
- * or unavailable time interval.
+ * or unavailable time interval. Working time that overlaps the unavailable time of the staff member is refused,
+ * unless `is_intersection_ignore` is set or the smart availability is on in the business.
  *
  * @function
  * @name Wl_Staff_Schedule_Add_AddModel.post
