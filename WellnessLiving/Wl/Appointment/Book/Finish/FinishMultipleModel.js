@@ -357,6 +357,21 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
   this.k_location = "";
 
   /**
+   * The date that was not booked, which this booking books again: a key of the list "Dates not booked".
+   *
+   * When the booking is made, the row is resolved with the new appointment, whatever its date, time or staff member.
+   * A row that is not waiting for action, or is not a row of the business, stays as it is, and the booking is made
+   * all the same.
+   * Works only in the staff modes: in another mode the request is refused with the error `skip-access`.
+   * Not used for a test booking (`is_try`).
+   * Omitted or empty if the booking does not book a date again.
+   *
+   * @post post
+   * @type {string}
+   */
+  this.k_skip = "";
+
+  /**
    * Unique identifier of the wizard.
    *
    * @post post
@@ -388,7 +403,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Finish_FinishMultipleModel);
  */
 Wl_Appointment_Book_Finish_FinishMultipleModel.prototype.config=function()
 {
-  return {"a_field":{"a_answer":{"post":{"post":true}},"a_appointment":{"post":{"result":true}},"a_book_data":{"post":{"post":true}},"a_login_activity_visit":{"post":{"result":true}},"a_notification":{"post":{"post":true}},"a_paid":{"post":{"post":true}},"a_pay":{"post":{"get":true}},"a_pay_form":{"post":{"post":true}},"a_payment_data":{"post":{"post":true}},"a_purchase_item":{"post":{"post":true}},"a_quiz_response":{"post":{"post":true}},"a_uid":{"post":{"get":true}},"a_user":{"post":{"get":true}},"a_visit":{"post":{"result":true}},"a_visit_provider":{"post":{"result":true}},"id_mode":{"post":{"post":true}},"is_back_to_back":{"post":{"post":true}},"is_try":{"post":{"post":true}},"is_walk_in":{"post":{"get":true}},"k_appointment":{"post":{"get":true}},"k_business":{"post":{"get":true}},"k_location":{"post":{"get":true}},"s_id":{"post":{"post":true}},"uid":{"post":{"get":true}}}};
+  return {"a_field":{"a_answer":{"post":{"post":true}},"a_appointment":{"post":{"result":true}},"a_book_data":{"post":{"post":true}},"a_login_activity_visit":{"post":{"result":true}},"a_notification":{"post":{"post":true}},"a_paid":{"post":{"post":true}},"a_pay":{"post":{"get":true}},"a_pay_form":{"post":{"post":true}},"a_payment_data":{"post":{"post":true}},"a_purchase_item":{"post":{"post":true}},"a_quiz_response":{"post":{"post":true}},"a_uid":{"post":{"get":true}},"a_user":{"post":{"get":true}},"a_visit":{"post":{"result":true}},"a_visit_provider":{"post":{"result":true}},"id_mode":{"post":{"post":true}},"is_back_to_back":{"post":{"post":true}},"is_try":{"post":{"post":true}},"is_walk_in":{"post":{"get":true}},"k_appointment":{"post":{"get":true}},"k_business":{"post":{"get":true}},"k_location":{"post":{"get":true}},"k_skip":{"post":{"post":true}},"s_id":{"post":{"post":true}},"uid":{"post":{"get":true}}}};
 };
 
 /**
