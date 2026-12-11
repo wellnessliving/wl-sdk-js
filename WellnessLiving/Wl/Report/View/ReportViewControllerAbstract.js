@@ -543,6 +543,13 @@ Wl_Report_View_ReportViewControllerAbstract.PurchaseTipReportController = 1669;
 Wl_Report_View_ReportViewControllerAbstract.PurchaseTipSumReportController = 1665;
 
 /**
+ * Page of the report "Recurring Appointments". The table of the series of the business.
+ *
+ * @type {number}
+ */
+Wl_Report_View_ReportViewControllerAbstract.RepeatReportController = 2646;
+
+/**
  * View controller for {@link \Thoth\ReportCore\QueryEngine\Report\ReportQueryReport}.
  *
  * Renders a registry-stored SQL report in table mode.

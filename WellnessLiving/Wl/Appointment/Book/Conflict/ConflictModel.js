@@ -179,6 +179,22 @@ function Wl_Appointment_Book_Conflict_ConflictModel()
   this.k_appointment = "";
 
   /**
+   * A session of a recurring series to extend. Empty for a booking that does not extend a series.
+   *
+   * Given, the request checks the new sessions of the series as {@link Wl_Appointment_Book_Finish_FinishMultipleModel.a_book_data} books them
+   * (key `k_appointment_extend` of a provider): `dt_date` is the first new session, `a_repeat` has only the new end
+   * of the series (`id_end` with `i_occurrence`, the new total of the sessions, or with `dl_end`, the new last day),
+   * and the pattern, the staff member and the time of the sessions are the ones of the series. The conflicts are
+   * the ones of the new sessions alone. Requires exactly one client, who is the client of the series, a staff
+   * member with access to the back office, no `k_appointment` and no `id_edit_range` other than
+   * {@link Wl_Appointment_Edit_EditRangeSid}.
+   *
+   * @get get
+   * @type {string}
+   */
+  this.k_appointment_extend = "";
+
+  /**
    * Location to show available appointment booking schedule.
    *
    * @get get,result
@@ -243,7 +259,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Conflict_ConflictModel);
  */
 Wl_Appointment_Book_Conflict_ConflictModel.prototype.config=function()
 {
-  return {"a_field":{"a_conflict":{"get":{"result":true}},"a_product":{"get":{"get":true}},"a_repeat":{"get":{"get":true}},"a_resource":{"get":{"get":true}},"a_uid":{"get":{"get":true}},"a_week":{"get":{"get":true}},"dl_edit_from":{"get":{"get":true}},"dl_edit_to":{"get":{"get":true}},"dt_date":{"get":{"get":true}},"i_duration":{"get":{"get":true}},"id_edit_range":{"get":{"get":true}},"is_walk_in":{"get":{"get":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_staff":{"get":{"get":true}},"uid":{"get":{"get":true}},"uid_staff":{"get":{"get":true}}}};
+  return {"a_field":{"a_conflict":{"get":{"result":true}},"a_product":{"get":{"get":true}},"a_repeat":{"get":{"get":true}},"a_resource":{"get":{"get":true}},"a_uid":{"get":{"get":true}},"a_week":{"get":{"get":true}},"dl_edit_from":{"get":{"get":true}},"dl_edit_to":{"get":{"get":true}},"dt_date":{"get":{"get":true}},"i_duration":{"get":{"get":true}},"id_edit_range":{"get":{"get":true}},"is_walk_in":{"get":{"get":true}},"k_appointment":{"get":{"get":true}},"k_appointment_extend":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_staff":{"get":{"get":true}},"uid":{"get":{"get":true}},"uid_staff":{"get":{"get":true}}}};
 };
 
 /**
