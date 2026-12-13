@@ -358,8 +358,8 @@ Wl_Task_Edit_EditModel.prototype.config=function()
  * already assigned to the edited task may stay there. The keys of the saved tasks are returned in `a_k_task`.
  *
  * A save that sets the task to Completed, where the task repeats "when this one is completed", makes the next task
- * of the repeat, and its key is returned in `k_task_next`. The repeat of the saved task as `get()` would show it
- * is returned in `is_repeat`.
+ * of the repeat, and its key is returned in `k_task_next`. The repeat of the saved task as `get()`
+ * would show it is returned in `is_repeat`.
  *
  * @function
  * @name Wl_Task_Edit_EditModel.post

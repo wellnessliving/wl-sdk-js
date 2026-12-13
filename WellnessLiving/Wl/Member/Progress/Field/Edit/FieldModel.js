@@ -157,6 +157,10 @@ Wl_Member_Progress_Field_Edit_FieldModel.prototype.config=function()
  * Loads the configuration of the specified progress field for the given business, including its type,
  * measurement unit, visibility settings, and title, and populates the result properties accordingly.
  *
+ * The user must be able to enter the backend of the business (a staff member or a user of the system allowed
+ * there, from an allowed IP address, while the business is active and not removed) and have the privilege to
+ * manage the Progress Log there, or be an administrator of the system.
+ *
  * @function
  * @name Wl_Member_Progress_Field_Edit_FieldModel.get
  * @returns {WlSdk_Deferred_Promise}
@@ -171,6 +175,10 @@ Wl_Member_Progress_Field_Edit_FieldModel.prototype.config=function()
  *
  * This is a partial update: only the values that are sent change. A value that is not sent keeps the saved one,
  * so a flag is switched off only by sending `false`.
+ *
+ * The user must be able to enter the backend of the business (a staff member or a user of the system allowed
+ * there, from an allowed IP address, while the business is active and not removed) and have the privilege to
+ * manage the Progress Log there, or be an administrator of the system.
  *
  * @function
  * @name Wl_Member_Progress_Field_Edit_FieldModel.post

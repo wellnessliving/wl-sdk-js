@@ -18,7 +18,7 @@ function Wl_Member_Progress_Config_ConfigModel()
    *
    * It is used only when {@link Wl_Member_Progress_Config_ConfigModel.id_duration} is {@link ADurationSid} and
    * {@link Wl_Member_Progress_Config_ConfigModel.id_date_month} is {@link Wl_Member_Progress_Config_MonthDateSid}. In the result it is `null` in the other
-   * cases.
+   * cases, and sent in them it is refused.
    *
    * `null` on `post()` means that the stored value is kept.
    *
@@ -32,7 +32,8 @@ function Wl_Member_Progress_Config_ConfigModel()
    * Number of days before the due date of a required update in which an update of a client already counts.
    *
    * `0` means that an update counts only from the due date. It is used only when {@link Wl_Member_Progress_Config_ConfigModel.is_require}
-   * is `true`, and the result is `0` when it is `false`.
+   * is `true`, and the result is `0` when it is `false`; a number other than `0` sent then is refused. A negative
+   * number and a number greater than `2147483647` are refused.
    *
    * `null` on `post()` means that the stored value is kept. Not `null` in the result.
    *
@@ -57,7 +58,7 @@ function Wl_Member_Progress_Config_ConfigModel()
    * Day of the month on which a period starts.
    *
    * It is used only when {@link Wl_Member_Progress_Config_ConfigModel.id_duration} is {@link ADurationSid}. In the result it is `null`
-   * in the other cases, and when it is not set.
+   * in the other cases, and when it is not set; sent with another period it is refused.
    *
    * `null` on `post()` means that the stored value is kept.
    *
@@ -72,7 +73,8 @@ function Wl_Member_Progress_Config_ConfigModel()
    * Day of the week on which a period starts.
    *
    * It is used only when {@link Wl_Member_Progress_Config_ConfigModel.id_duration} is {@link ADurationSid}, and is required then: a
-   * weekly period without it is refused. In the result it is `null` in the other cases.
+   * weekly period without it is refused. In the result it is `null` in the other cases, and sent with another
+   * period it is refused.
    *
    * `null` on `post()` means that the stored value is kept.
    *
@@ -121,7 +123,7 @@ function Wl_Member_Progress_Config_ConfigModel()
    * `true` if staff must verify the measurements that clients add, `false` otherwise.
    *
    * It works only when {@link Wl_Member_Progress_Config_ConfigModel.is_client} is `true`: the result is `false` when clients cannot add
-   * measurements, also when `true` was sent.
+   * measurements, and `true` sent then is refused.
    *
    * `null` on `post()` means that the stored value is kept. Not `null` in the result.
    *
@@ -164,8 +166,8 @@ Wl_Member_Progress_Config_ConfigModel.prototype.config=function()
 /**
  * Returns the Progress Log settings of a business.
  *
- * The caller must be a staff member of the business with the privilege to manage the Progress Log settings.
- * A business that has never saved its settings gets the defaults: an update every day, nothing required.
+ * The caller must be a staff member of the business with the privilege to manage the Progress Log settings
+ * there, or an administrator of the system. A business that has never saved its settings gets the defaults: an update every day, nothing required.
  *
  * @function
  * @name Wl_Member_Progress_Config_ConfigModel.get
@@ -180,8 +182,8 @@ Wl_Member_Progress_Config_ConfigModel.prototype.config=function()
  * setting that works only together with another one is cleared when that one is switched off or changed. So
  * {@link Wl_Member_Progress_Config_ConfigModel.i_day_prior} is cleared when {@link Wl_Member_Progress_Config_ConfigModel.is_require} becomes `false`,
  * {@link Wl_Member_Progress_Config_ConfigModel.is_staff} when {@link Wl_Member_Progress_Config_ConfigModel.is_client} becomes `false`, and the day of the week and
- * of the month when {@link Wl_Member_Progress_Config_ConfigModel.id_duration} changes. Such a setting is not saved either when it is sent
- * while the other one is off.
+ * of the month when {@link Wl_Member_Progress_Config_ConfigModel.id_duration} changes. Such a setting sent while the other one is off, or
+ * is switched off in the same call, is refused.
  *
  * The settings are checked together after the change, and nothing is saved when any of them is wrong. The result
  * holds all the settings as they are saved.

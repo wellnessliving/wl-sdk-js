@@ -93,6 +93,10 @@ Wl_Member_Progress_Field_StateModel.prototype.config=function()
  * progress field and returns the new values. At least one flag must be provided; the field must be active to
  * change its required state.
  *
+ * The user must be able to enter the backend of the business (a staff member or a user of the system allowed
+ * there, from an allowed IP address, while the business is active and not removed) and have the privilege to
+ * manage the Progress Log there, or be an administrator of the system.
+ *
  * @function
  * @name Wl_Member_Progress_Field_StateModel.put
  * @returns {WlSdk_Deferred_Promise}

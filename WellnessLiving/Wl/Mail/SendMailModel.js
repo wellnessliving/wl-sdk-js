@@ -79,8 +79,10 @@ function Wl_Mail_SendMailModel()
   /**
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_H
    * @property {string} k_appointment If you want to send simple cancellation email to appointment staff - pass this parameter only.  In other cases - read further.
-   * @property {string} k_staff If you want to send an appointment cancellation email to some other staff(business owner) - use his  `k_staff` in addition to `k_appointment`
-   * @property {string} k_staff_old In case you want to send an appointment cancellation email to substituted staff - pass his  `k_staff` as `k_staff_old` in addition to `k_appointment`
+   * @property {string} k_staff Deprecated, use `uid_staff`. Key of the other staff member that `uid_staff` describes.
+   * @property {string} k_staff_old Deprecated, use `uid_staff_old`. Key of the substituted staff member.
+   * @property {string} uid_staff If you want to send an appointment cancellation email to some other staff(business owner) - use his  user key in addition to `k_appointment`.
+   * @property {string} uid_staff_old In case you want to send an appointment cancellation email to substituted staff - pass his  user key as `uid_staff_old` in addition to `k_appointment`.
    */
 
   /**
@@ -155,7 +157,8 @@ function Wl_Mail_SendMailModel()
    * @property {string} k_appointment Key of the appointment.
    * @property {string} k_location Key of the location of the appointment.
    * @property {string} k_service Key of the service of the appointment.
-   * @property {string} k_staff Key of the staff member who is notified.
+   * @property {string} k_staff Deprecated, use `uid_staff`. Key of the staff member who is notified.
+   * @property {string} uid_staff User key of the staff member who is notified.
    */
 
   /**
@@ -174,8 +177,9 @@ function Wl_Mail_SendMailModel()
    * @property {Wl_Mail_SendMailModel_a_data_N_a_asset} a_asset Optional. Assets connected to the visit. Default is an empty array. Each element:
    * @property {string} k_appointment Key of the appointment.
    * @property {string} k_business Key of the business to which the appointment belongs.
-   * @property {string} k_staff Optional. Key of the staff member who is notified.  If empty, the staff member assigned to the appointment is used; if there is none, the email is not formed.
+   * @property {string} k_staff Optional. Deprecated, use `uid_staff`. Key of the staff member who is notified.
    * @property {string} k_visit Optional. Key of the visit.
+   * @property {string} uid_staff Optional. User key of the staff member who is notified.  If empty, the staff member assigned to the appointment is used; if there is none, the email is not formed.
    */
 
   /**
@@ -225,15 +229,11 @@ function Wl_Mail_SendMailModel()
    */
 
   /**
-   * @typedef {{}} Wl_Mail_SendMailModel_a_data_T_a_visit
-   * @property {string} k_visit Visit key.
-   */
-
-  /**
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_T
-   * @property {Wl_Mail_SendMailModel_a_data_T_a_visit} a_visit List of visit IDs for canceling the reservation. Optional. If it is empty or not set, the e-mail is not formed and `false` is returned. Each element:
+   * @property {string[]} a_visit Keys of the visits of the canceled reservation.  Optional. If it is empty or not set, the e-mail is not formed and `false` is returned.
    * @property {string} k_business Business key.  Required.
-   * @property {string} k_staff Key of the staff member who receives the e-mail.  Required.
+   * @property {string} k_staff Deprecated, use `uid_staff`. Key of the staff member who receives the e-mail.
+   * @property {string} uid_staff User key of the staff member who receives the e-mail.  Required.
    */
 
   /**
@@ -265,6 +265,8 @@ function Wl_Mail_SendMailModel()
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_X
    * @property {boolean} is_send_force `true` if mail should be sent even if this pattern is disabled on the mails page.
    * @property {string} k_appointment Appointment ID.
+   * @property {string} k_staff Deprecated, use `uid_staff`. Key of the staff member who is notified.
+   * @property {string} uid_staff User key of the staff member who is notified.  If empty, the staff member assigned to the appointment is notified.
    */
 
   /**
@@ -311,10 +313,11 @@ function Wl_Mail_SendMailModel()
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_28
    * @property {boolean} is_secondary Optional. Whether the e-mail is sent to a secondary e-mail address. If `true`, the button to start the virtual service is disabled. If not set, the e-mail is built as for the primary address.
    * @property {string} k_business Business key.
-   * @property {string} k_staff Staff key.
+   * @property {string} k_staff Optional. Deprecated, use `uid_staff`. Staff key.
    * @property {string} k_visit Visit key (book ID).
    * @property {string} s_mail Optional. E-mail address of the staff member. Empty string by default.
    * @property {string} uid Optional. Key of the client user. If empty, the default user settings are used to build the e-mail, and `uid` of the result is an empty string.
+   * @property {string} uid_staff User key of the staff member.
    */
 
   /**
@@ -350,16 +353,17 @@ function Wl_Mail_SendMailModel()
    * @property {Wl_Mail_SendMailModel_a_data_31_a_asset} a_asset Optional. Assets connected to the visit. Empty array by default. They are listed in the e-mail without the number of sessions. Each element:
    * @property {boolean} is_calendar_attachment Optional. `true` to attach an .ics calendar file with the sessions to the e-mail.
    * @property {boolean} is_client_book Optional. `true` - only the schedule that is booked by the user `uid` is included in the schedule of the e-mail; `false` or not set - the whole schedule of the event is included.
-   * @property {boolean} is_own Optional. `true` - the schedule is derived for the staff member `k_staff` only; `false` or not set - for all staff.
+   * @property {boolean} is_own Optional. `true` - the schedule is derived for the staff member `uid_staff` only; `false` or not set - for all staff.
    * @property {boolean} is_secondary Optional. Whether the e-mail is sent to a secondary e-mail address. If `true`, the button to join the virtual session is disabled. If not set, the e-mail is built as for the primary address.
    * @property {string} k_business Business key.
    * @property {string} k_class Optional. Class key.  Required unless it is derived from `k_visit` or `k_enrollment_book`. If the class does not exist, the e-mail is not sent.
    * @property {string} k_enrollment_book Optional. Enrollment book key.  The class and the user are taken from it when `k_visit` and `k_class` are not set; it also selects the sessions of the enrollment that are listed in the e-mail.
    * @property {string} k_mail_pattern_live Optional. Live mail pattern key.  This method does not read it; it is used when the e-mail is built from its pattern.
-   * @property {string} k_staff Optional. Staff key.  Required if `is_own` is set or if `uid` is empty.
+   * @property {string} k_staff Optional. Deprecated, use `uid_staff`. Staff key.
    * @property {string} k_visit Optional. Visit key (book ID).  When it is set, the class, the user and the location are taken from the visit.
    * @property {string} s_mail Optional. E-mail address of the receiver. Empty string by default.
-   * @property {string} uid Optional. Key of the client user. It is derived automatically when `k_visit` or `k_enrollment_book` is set. If it is empty, the e-mail is built for the staff member `k_staff`.
+   * @property {string} uid Optional. Key of the client user. It is derived automatically when `k_visit` or `k_enrollment_book` is set. If it is empty, the e-mail is built for the staff member `uid_staff`.
+   * @property {string} uid_staff Optional. User key of the staff member.  Required if `is_own` is set or if `uid` is empty.
    */
 
   /**
@@ -401,16 +405,17 @@ function Wl_Mail_SendMailModel()
    * @property {Wl_Mail_SendMailModel_a_data_34_a_asset} a_asset Optional. Assets connected to the visit. Empty array by default. They are listed in the e-mail without the number of sessions. Each element:
    * @property {boolean} is_calendar_attachment Optional. `true` to attach an .ics calendar file with the sessions to the e-mail.
    * @property {boolean} is_client_book Optional. `true` - only the schedule that is booked by the user `uid` is included in the schedule of the e-mail; `false` or not set - the whole schedule of the event is included.
-   * @property {boolean} is_own Optional. `true` - the schedule is derived for the staff member `k_staff` only; `false` or not set - for all staff.
+   * @property {boolean} is_own Optional. `true` - the schedule is derived for the staff member `uid_staff` only; `false` or not set - for all staff.
    * @property {boolean} is_secondary Optional. Whether the e-mail is sent to a secondary e-mail address. If `true`, the button to join the virtual session is disabled. If not set, the e-mail is built as for the primary address.
    * @property {string} k_business Business key.
    * @property {string} k_class Optional. Class key.  Required unless it is derived from `k_visit` or `k_enrollment_book`. If the class does not exist, the e-mail is not sent.
    * @property {string} k_enrollment_book Optional. Enrollment book key.  The class and the user are taken from it when `k_visit` and `k_class` are not set; it also selects the sessions of the enrollment that are listed in the e-mail.
    * @property {string} k_mail_pattern_live Optional. Live mail pattern key.  This method does not read it; it is used when the e-mail is built from its pattern.
-   * @property {string} k_staff Optional. Staff key.  Required if `is_own` is set or if `uid` is empty.
+   * @property {string} k_staff Optional. Deprecated, use `uid_staff`. Staff key.
    * @property {string} k_visit Optional. Visit key (book ID).  When it is set, the class, the user and the location are taken from the visit.
    * @property {string} s_mail Optional. E-mail address of the receiver. Empty string by default.
-   * @property {string} uid Optional. Key of the client user. It is derived automatically when `k_visit` or `k_enrollment_book` is set. If it is empty, the e-mail is built for the staff member `k_staff`.
+   * @property {string} uid Optional. Key of the client user. It is derived automatically when `k_visit` or `k_enrollment_book` is set. If it is empty, the e-mail is built for the staff member `uid_staff`.
+   * @property {string} uid_staff Optional. User key of the staff member.  Required if `is_own` is set or if `uid` is empty.
    */
 
   /**
@@ -439,16 +444,17 @@ function Wl_Mail_SendMailModel()
    * @property {Wl_Mail_SendMailModel_a_data_36_a_asset} a_asset Optional. Assets connected to the visit. Empty array by default. They are listed in the e-mail without the number of sessions. Each element:
    * @property {boolean} is_calendar_attachment Optional. `true` to attach an .ics calendar file with the sessions to the e-mail.
    * @property {boolean} is_client_book Optional. `true` - only the schedule that is booked by the user `uid` is included in the schedule of the e-mail; `false` or not set - the whole schedule of the event is included.
-   * @property {boolean} is_own Optional. `true` - the schedule is derived for the staff member `k_staff` only; `false` or not set - for all staff.
+   * @property {boolean} is_own Optional. `true` - the schedule is derived for the staff member `uid_staff` only; `false` or not set - for all staff.
    * @property {boolean} is_secondary Optional. Whether the e-mail is sent to a secondary e-mail address. If `true`, the button to join the virtual session is disabled. If not set, the e-mail is built as for the primary address.
    * @property {string} k_business Business key.
    * @property {string} k_class Optional. Class key.  Required unless it is derived from `k_visit` or `k_enrollment_book`. If the class does not exist, the e-mail is not sent.
    * @property {string} k_enrollment_book Optional. Enrollment book key.  The class and the user are taken from it when `k_visit` and `k_class` are not set; it also selects the sessions of the enrollment that are listed in the e-mail.
    * @property {string} k_mail_pattern_live Optional. Live mail pattern key.  This method does not read it; it is used when the e-mail is built from its pattern.
-   * @property {string} k_staff Optional. Staff key.  Required if `is_own` is set or if `uid` is empty.
+   * @property {string} k_staff Optional. Deprecated, use `uid_staff`. Staff key.
    * @property {string} k_visit Optional. Visit key (book ID).  When it is set, the class, the user and the location are taken from the visit.
    * @property {string} s_mail Optional. E-mail address of the receiver. Empty string by default.
-   * @property {string} uid Optional. Key of the client user. It is derived automatically when `k_visit` or `k_enrollment_book` is set. If it is empty, the e-mail is built for the staff member `k_staff`.
+   * @property {string} uid Optional. Key of the client user. It is derived automatically when `k_visit` or `k_enrollment_book` is set. If it is empty, the e-mail is built for the staff member `uid_staff`.
+   * @property {string} uid_staff Optional. User key of the staff member.  Required if `is_own` is set or if `uid` is empty.
    */
 
   /**
@@ -460,10 +466,11 @@ function Wl_Mail_SendMailModel()
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_37
    * @property {Wl_Mail_SendMailModel_a_data_37_a_asset} a_asset Optional. Assets connected to the visit. Empty array by default. They are passed to the function that loads the visit, because the assets of a cancelled visit are released already. Each element:
    * @property {string} k_business Business key.
-   * @property {string} k_staff Staff key.
+   * @property {string} k_staff Optional. Deprecated, use `uid_staff`. Staff key.
    * @property {string} k_visit Visit key (book ID).
    * @property {string} s_mail Optional. E-mail address of the staff member. Empty string by default.
    * @property {string} uid Optional. Key of the client user. If empty, the default user settings are used to build the e-mail, and `uid` of the result is an empty string.
+   * @property {string} uid_staff User key of the staff member.
    */
 
   /**
@@ -483,15 +490,16 @@ function Wl_Mail_SendMailModel()
    * @property {Wl_Mail_SendMailModel_a_data_39_a_asset} a_asset Optional. Assets connected to the visit. Empty array by default. They are listed in the e-mail without the number of sessions. Each element:
    * @property {boolean} is_calendar_attachment Optional. `true` to attach an .ics calendar file with the sessions to the e-mail.
    * @property {boolean} is_client_book Optional. `true` - only the schedule that is booked by the user `uid` is included in the schedule of the e-mail; `false` or not set - the whole schedule of the event is included.
-   * @property {boolean} is_own Optional. `true` - the schedule is derived for the staff member `k_staff` only; `false` or not set - for all staff.
+   * @property {boolean} is_own Optional. `true` - the schedule is derived for the staff member `uid_staff` only; `false` or not set - for all staff.
    * @property {boolean} is_secondary Optional. Whether the e-mail is sent to a secondary e-mail address. If `true`, the button to join the virtual session is disabled. If not set, the e-mail is built as for the primary address.
    * @property {string} k_business Business key.
    * @property {string} k_class Optional. Class key.  Required unless it is derived from `k_visit` or `k_enrollment_book`. If the class does not exist, the e-mail is not sent.
    * @property {string} k_enrollment_book Enrollment book key.  If the record does not exist, the e-mail is not sent. The class and the user are taken from it.
-   * @property {string} k_staff Optional. Staff key.  Required if `is_own` is set or if `uid` is empty.
+   * @property {string} k_staff Optional. Deprecated, use `uid_staff`. Staff key.
    * @property {string} k_visit Optional. Visit key (book ID).  When it is set, the class, the user and the location are taken from the visit.
    * @property {string} s_mail Optional. E-mail address of the receiver. Empty string by default.
-   * @property {string} uid Optional. Key of the client user. It is derived automatically when `k_visit` or `k_enrollment_book` is set. If it is empty, the e-mail is built for the staff member `k_staff`.
+   * @property {string} uid Optional. Key of the client user. It is derived automatically when `k_visit` or `k_enrollment_book` is set. If it is empty, the e-mail is built for the staff member `uid_staff`.
+   * @property {string} uid_staff Optional. User key of the staff member.  Required if `is_own` is set or if `uid` is empty.
    */
 
   /**
@@ -505,15 +513,16 @@ function Wl_Mail_SendMailModel()
    * @property {Wl_Mail_SendMailModel_a_data_40_a_asset} a_asset Optional. Assets connected to the visit. Empty array by default. They are listed in the e-mail without the number of sessions. Each element:
    * @property {boolean} is_calendar_attachment Optional. `true` to attach an .ics calendar file with the sessions to the e-mail.
    * @property {boolean} is_client_book Optional. `true` - only the schedule that is booked by the user `uid` is included in the schedule of the e-mail; `false` or not set - the whole schedule of the event is included.
-   * @property {boolean} is_own Optional. `true` - the schedule is derived for the staff member `k_staff` only; `false` or not set - for all staff.
+   * @property {boolean} is_own Optional. `true` - the schedule is derived for the staff member `uid_staff` only; `false` or not set - for all staff.
    * @property {boolean} is_secondary Optional. Whether the e-mail is sent to a secondary e-mail address. If `true`, the button to join the virtual session is disabled. If not set, the e-mail is built as for the primary address.
    * @property {string} k_business Business key.
    * @property {string} k_class Optional. Class key.  Required unless it is derived from `k_visit` or `k_enrollment_book`. If the class does not exist, the e-mail is not sent.
    * @property {string} k_enrollment_book Enrollment book key.  If the record does not exist, the e-mail is not sent. The class and the user are taken from it.
-   * @property {string} k_staff Optional. Staff key.  Required if `is_own` is set or if `uid` is empty.
+   * @property {string} k_staff Optional. Deprecated, use `uid_staff`. Staff key.
    * @property {string} k_visit Optional. Visit key (book ID).  When it is set, the class, the user and the location are taken from the visit.
    * @property {string} s_mail Optional. E-mail address of the receiver. Empty string by default.
-   * @property {string} uid Optional. Key of the client user. It is derived automatically when `k_visit` or `k_enrollment_book` is set. If it is empty, the e-mail is built for the staff member `k_staff`.
+   * @property {string} uid Optional. Key of the client user. It is derived automatically when `k_visit` or `k_enrollment_book` is set. If it is empty, the e-mail is built for the staff member `uid_staff`.
+   * @property {string} uid_staff Optional. User key of the staff member.  Required if `is_own` is set or if `uid` is empty.
    */
 
   /**
@@ -642,10 +651,11 @@ function Wl_Mail_SendMailModel()
   /**
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_51
    * @property {string} k_business Business key.
-   * @property {string} k_staff Staff key.
+   * @property {string} k_staff Optional. Deprecated, use `uid_staff`. Staff key.
    * @property {string} k_visit Visit key (book ID).
    * @property {string} s_mail Optional. E-mail address of the staff member. Empty string by default.
    * @property {string} uid Optional. Key of the client user. If empty, the default user settings are used to build the e-mail, and `uid` of the result is an empty string.
+   * @property {string} uid_staff User key of the staff member.
    */
 
   /**
@@ -1289,7 +1299,8 @@ function Wl_Mail_SendMailModel()
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_105
    * @property {string[]} a_visit Visit keys.
    * @property {string} k_mail_pattern_live Email pattern live key.
-   * @property {string} k_staff Staff key.
+   * @property {string} k_staff Deprecated, use `uid_staff`. Staff key.
+   * @property {string} uid_staff User key of the staff member.
    */
 
   /**
@@ -2091,15 +2102,18 @@ function Wl_Mail_SendMailModel()
 
   /**
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_197
-   * @property {string} k_staff Identifier of the staff assigned to task.
-   * @property {string} k_task Task ID.
+   * @property {string} k_business Key of the business of the request. If it is given, it must be the business of the task.
+   * @property {string} k_staff Deprecated, use `uid_staff`. Key of the staff member assigned to the task.
+   * @property {string} k_task Key of the task.
+   * @property {string} uid_staff User key of the staff member assigned to the task.
    */
 
   /**
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_198
    * @property {string} k_business Key of the business of the request. If it is given, it must be the business of the task.
-   * @property {string} k_staff Key of the staff member assigned to the task.
+   * @property {string} k_staff Deprecated, use `uid_staff`. Key of the staff member assigned to the task.
    * @property {string} k_task Key of the task.
+   * @property {string} uid_staff User key of the staff member assigned to the task.
    */
 
   /**
@@ -2274,6 +2288,18 @@ Wl_Mail_SendMailModel.prototype.config=function()
  *
  * Validates the recipient address, business email, subject, and HTML content, then saves the email pattern
  * and dispatches the message to the specified recipient. Rate limiting is applied per hour and per minute.
+ *
+ * The keys of the staff member in the data of a mail to a staff member are checked: the API returns
+ * `staff-uid-syntax` or `staff-key-syntax` for a value that is not a key, `staff-uid-nx` or `staff-key-nx` for a key
+ * that no staff member has, and `staff-key-mismatch` for `k_staff` and `uid_staff` (`k_staff_old` and
+ * `uid_staff_old`) of different staff members.
+ *
+ * The keys of the records in the data of a mail to a staff member are checked to belong to the business of the
+ * request: the API returns `appointment-syntax`, `class-syntax`, `enrollment-syntax`, `location-syntax`,
+ * `resource-syntax`, `service-syntax`, `task-syntax` or `visit-syntax` for a value that is not a key, and
+ * `appointment-business`, `class-business`, `enrollment-business`, `location-business`, `resource-business`,
+ * `service-business`, `staff-business`, `task-business` or `visit-business` for a key that the business has no
+ * record of.
  *
  * @function
  * @name Wl_Mail_SendMailModel.post
