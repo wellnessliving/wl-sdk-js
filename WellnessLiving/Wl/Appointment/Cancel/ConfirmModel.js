@@ -24,7 +24,7 @@ function Wl_Appointment_Cancel_ConfirmModel()
    * Information about the appointment.
    *
    * `null` in case of cancellation of single appointment. Otherwise a list of the recurring
-   *  appointments within the selected date range:
+   * appointments within the selected date range:
    *
    * @get result
    * @post get

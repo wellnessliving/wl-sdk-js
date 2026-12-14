@@ -159,7 +159,7 @@ function Wl_Appointment_Book_Conflict_Conflict56Model()
    * @see Wl_Appointment_Edit_EditRangeSid
    * @type {number}
    */
-  this.id_edit_range = 1;
+  this.id_edit_range = 0;
 
   /**
    * If `true`, the client is a walk-in. Otherwise, this will be `false`.

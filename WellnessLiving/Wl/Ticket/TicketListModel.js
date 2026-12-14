@@ -59,6 +59,7 @@ function Wl_Ticket_TicketListModel()
    * @property {?string} uid Key of the buyer, for the link to the profile. `null` for a guest.
    * @property {?string} uid_contract_skip Key of the staff member who skipped the contract: the user who was signed in at the sale. `null` if the contract is not skipped, or if the account of the staff member is deleted.
    * @property {string} url_pdf Link to the PDF file with the tickets of the order for the event of the list, not for its other instances. The browser opens the file, it does not save it. .
+   * @property {string} url_transaction Full link to the page for staff with the details of the transaction of the sale of the order: the first payment of the purchase of the order, where failed attempts of the sale and top-ups of an account are not counted. The page lists the other transactions of the purchase too. Empty when the order has no payment transaction, or when the current user may not open the page.
    * @property {string} url_viewer Link to the page with the tickets of the order for the event of the list, not for its other instances, to view and print them. .
    */
 

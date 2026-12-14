@@ -20,10 +20,3 @@ Wl_Appointment_Edit_EditRangeSid.FORWARD = 2;
  * @type {number}
  */
 Wl_Appointment_Edit_EditRangeSid.ONCE = 1;
-
-/**
- * Change all appointments withing the given date range.
- *
- * @type {number}
- */
-Wl_Appointment_Edit_EditRangeSid.RANGE = 3;

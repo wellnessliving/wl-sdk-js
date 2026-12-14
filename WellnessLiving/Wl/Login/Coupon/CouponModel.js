@@ -72,7 +72,8 @@ Wl_Login_Coupon_CouponModel.prototype.config=function()
  *
  * Validates the gift card code against the specified business, enforces a per-IP rate limit, and checks that the
  * card is active, not already redeemed, not expired, and in the correct currency before returning its key and
- * remaining balance.
+ * remaining balance. Product and Quick Gift Cards are refused because they hold items, not money, and must be
+ * redeemed from the client profile.
  *
  * @function
  * @name Wl_Login_Coupon_CouponModel.get
