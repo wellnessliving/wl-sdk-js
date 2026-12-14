@@ -34,18 +34,14 @@ function Wl_Classes_StaffNote_StaffNoteModel()
   this.dtu_date = "";
 
   /**
-   * HTML of the note the session shows.
-   *
-   * On POST it is the note to save, as the editor produced it. On return it is the clean saved note.
-   *
-   * A note of more than 600 visible characters is refused.
+   * HTML of the note the session shows, cleaned. On POST it is the note that was saved.
    *
    * @delete result
    * @get result
-   * @post post,result
+   * @post result
    * @type {string}
    */
-  this.html_note = "";
+  this.html_note = undefined;
 
   /**
    * Where the shown note comes from. One of {@link Wl_Classes_StaffNote_StaffNoteLayerEnum} values.
@@ -90,6 +86,17 @@ function Wl_Classes_StaffNote_StaffNoteModel()
    */
   this.k_class_period = "";
 
+  /**
+   * XML of the note to save, as the visual editor produced it. The server cleans it and returns the result in
+   * {@link Wl_Classes_StaffNote_StaffNoteModel.html_note}.
+   *
+   * A note of more than 600 visible characters is refused.
+   *
+   * @post post
+   * @type {string}
+   */
+  this.xml_note = "";
+
   this.changeInit();
 }
 
@@ -100,7 +107,7 @@ WlSdk_ModelAbstract.extend(Wl_Classes_StaffNote_StaffNoteModel);
  */
 Wl_Classes_StaffNote_StaffNoteModel.prototype.config=function()
 {
-  return {"a_field":{"can_edit":{"delete":{"result":true},"get":{"result":true},"post":{"result":true}},"dtu_date":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"html_note":{"delete":{"result":true},"get":{"result":true},"post":{"post":true,"result":true}},"id_layer":{"delete":{"result":true},"get":{"result":true},"post":{"result":true}},"id_layer_fallback":{"delete":{"result":true},"get":{"result":true},"post":{"result":true}},"k_business":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"k_class_period":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}}}};
+  return {"a_field":{"can_edit":{"delete":{"result":true},"get":{"result":true},"post":{"result":true}},"dtu_date":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"html_note":{"delete":{"result":true},"get":{"result":true},"post":{"result":true}},"id_layer":{"delete":{"result":true},"get":{"result":true},"post":{"result":true}},"id_layer_fallback":{"delete":{"result":true},"get":{"result":true},"post":{"result":true}},"k_business":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"k_class_period":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"xml_note":{"post":{"post":true}}}};
 };
 
 /**

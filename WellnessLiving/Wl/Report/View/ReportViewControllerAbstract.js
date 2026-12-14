@@ -580,6 +580,27 @@ Wl_Report_View_ReportViewControllerAbstract.SalesCloseoutReportPageController = 
 Wl_Report_View_ReportViewControllerAbstract.SettledReportController = 1559;
 
 /**
+ * Controller of the report "Dates not booked" of the page "Dates not booked".
+ *
+ * @type {number}
+ */
+Wl_Report_View_ReportViewControllerAbstract.SkipDateReportController = 2658;
+
+/**
+ * Controller of the page "Dates not booked".
+ *
+ * @type {number}
+ */
+Wl_Report_View_ReportViewControllerAbstract.SkipReportPageController = 2655;
+
+/**
+ * Controller of the report "Series that stopped booking" of the page "Dates not booked".
+ *
+ * @type {number}
+ */
+Wl_Report_View_ReportViewControllerAbstract.SkipStopReportController = 2660;
+
+/**
  * "SMS History" report controller.
  *
  * @type {number}

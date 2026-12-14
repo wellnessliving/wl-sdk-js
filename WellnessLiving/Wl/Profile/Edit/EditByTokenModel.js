@@ -302,6 +302,7 @@ function Wl_Profile_Edit_EditByTokenModel()
   /**
    * Indicates whether to display the form as a user or as a staff member.
    * Staff members may have access to different fields than the user.
+   * Creating a user as a staff member needs the privilege to manage client profiles.
    *
    * @get get
    * @post get
@@ -463,7 +464,7 @@ Wl_Profile_Edit_EditByTokenModel.prototype.config=function()
  * @name Wl_Profile_Edit_EditByTokenModel.instanceGet
  * @param {string} k_business The key of the business you're editing. An empty value will return the system-wide fields.
  * @param {string} uid The key of the user to edit. If empty, an empty form will be displayed to add a new user.
- * @param {boolean} is_staff Indicates whether to display the form as a user or as a staff member. Staff members may have access to different fields than the user.
+ * @param {boolean} is_staff Indicates whether to display the form as a user or as a staff member. Staff members may have access to different fields than the user. Creating a user as a staff member needs the privilege to manage client profiles.
  * @param {?number} id_register_source Registration source ID. One of {@link Wl_Profile_RegisterSourceSid} constants. Used only to register new clients. * If the client is already authorized, the field value will not be used. * If the client is not authorized and no value is set, {@link Wl_Profile_RegisterSourceSid} will be used.
  * @returns {Wl_Profile_Edit_EditByTokenModel}
  * @see WlSdk_ModelAbstract.instanceGet()

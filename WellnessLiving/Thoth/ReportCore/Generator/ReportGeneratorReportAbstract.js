@@ -520,6 +520,20 @@ Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.RevenueProcessingReport
 Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.SettledReport = 1560;
 
 /**
+ * Report of the page "Dates not booked": the dates that were not booked.
+ *
+ * @type {number}
+ */
+Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.SkipDateReport = 2657;
+
+/**
+ * Report of the page "Dates not booked": the series that stopped booking.
+ *
+ * @type {number}
+ */
+Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.SkipStopReport = 2659;
+
+/**
  * "SMS History" report.
  *
  * @type {number}

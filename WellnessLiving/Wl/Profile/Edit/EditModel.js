@@ -308,6 +308,7 @@ function Wl_Profile_Edit_EditModel()
   /**
    * Indicates whether to display the form as a user or as a staff member.
    * Staff members may have access to different fields than the user.
+   * Creating a user as a staff member needs the privilege to manage client profiles.
    *
    * @get get
    * @post get
@@ -461,7 +462,7 @@ Wl_Profile_Edit_EditModel.prototype.config=function()
  * @name Wl_Profile_Edit_EditModel.instanceGet
  * @param {string} k_business The key of the business you're editing. An empty value will return the system-wide fields.
  * @param {string} uid The key of the user to edit. If empty, an empty form will be displayed to add a new user.
- * @param {boolean} is_staff Indicates whether to display the form as a user or as a staff member. Staff members may have access to different fields than the user.
+ * @param {boolean} is_staff Indicates whether to display the form as a user or as a staff member. Staff members may have access to different fields than the user. Creating a user as a staff member needs the privilege to manage client profiles.
  * @param {?number} id_register_source Registration source ID. One of {@link Wl_Profile_RegisterSourceSid} constants. Used only to register new clients. * If the client is already authorized, the field value will not be used. * If the client is not authorized and no value is set, {@link Wl_Profile_RegisterSourceSid} will be used. {@link Wl_Profile_RegisterSourceSid} is the Self Registration Kiosk. It is used also when a staff member or an administrator is signed in: the fields, their order and whether they are required follow the sign-up settings for every role, and the Email is always asked. When nobody is signed in and a new main contact is registered (no relative and no existing account is given), the Email and {@link Wl_Profile_Edit_EditModel.text_password} are required. A staff member is asked for no password, and the GET method returns no short form for a staff member.
  * @returns {Wl_Profile_Edit_EditModel}
  * @see WlSdk_ModelAbstract.instanceGet()

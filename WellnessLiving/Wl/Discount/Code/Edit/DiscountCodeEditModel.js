@@ -73,6 +73,32 @@ function Wl_Discount_Code_Edit_DiscountCodeEditModel()
   this.dl_start = null;
 
   /**
+   * The first date of the service that the code applies to. Empty if it is not set.
+   *
+   * It limits the code only while {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.is_take_place_limit} is `true`, and is required then.
+   * The date stays stored when the limit is turned off. `null` on an edit keeps the stored date. `null` on a create
+   * leaves the date empty.
+   *
+   * @get result
+   * @post post
+   * @type {?string}
+   */
+  this.dl_take_place_from = null;
+
+  /**
+   * The last date of the service that the code applies to. Empty if it is not set.
+   *
+   * It limits the code only while {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.is_take_place_limit} is `true`, and is required then,
+   * not before {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.dl_take_place_from}. The date stays stored when the limit is turned off.
+   * `null` on an edit keeps the stored date. `null` on a create leaves the date empty.
+   *
+   * @get result
+   * @post post
+   * @type {?string}
+   */
+  this.dl_take_place_to = null;
+
+  /**
    * Value of the percentage or fixed discount.
    *
    * `null` on an edit keeps the stored value, and is refused when {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.is_percent} changes
@@ -239,6 +265,19 @@ function Wl_Discount_Code_Edit_DiscountCodeEditModel()
   this.is_purchase_all = null;
 
   /**
+   * `true` means the code applies only to a class, an event, an appointment or an asset booking whose date is from
+   * {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.dl_take_place_from} to {@link Wl_Discount_Code_Edit_DiscountCodeEditModel.dl_take_place_to}.
+   * `false` means the date of the service does not matter.
+   *
+   * `null` on an edit keeps the stored value. `null` on a create is `false`.
+   *
+   * @get result
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_take_place_limit = null;
+
+  /**
    * Business key.
    *
    * @get get
@@ -318,7 +357,7 @@ WlSdk_ModelAbstract.extend(Wl_Discount_Code_Edit_DiscountCodeEditModel);
  */
 Wl_Discount_Code_Edit_DiscountCodeEditModel.prototype.config=function()
 {
-  return {"a_field":{"a_component":{"get":{"result":true}},"a_login_type":{"get":{"result":true},"post":{"post":true}},"a_member_group":{"get":{"result":true},"post":{"post":true}},"dl_end":{"get":{"result":true},"post":{"post":true}},"dl_start":{"get":{"result":true},"post":{"post":true}},"f_value":{"get":{"result":true},"post":{"post":true}},"i_duration":{"get":{"result":true},"post":{"post":true}},"i_limit":{"get":{"result":true},"post":{"post":true}},"id_duration":{"get":{"result":true},"post":{"post":true}},"id_duration_type":{"get":{"result":true},"post":{"post":true}},"is_active":{"get":{"result":true},"post":{"post":true}},"is_auto_renew":{"get":{"result":true},"post":{"post":true}},"is_coupon":{"get":{"result":true},"post":{"post":true}},"is_first_payment":{"get":{"result":true},"post":{"post":true}},"is_login_type":{"get":{"result":true},"post":{"post":true}},"is_online":{"get":{"result":true},"post":{"post":true}},"is_percent":{"get":{"result":true},"post":{"post":true}},"is_purchase_all":{"get":{"result":true},"post":{"post":true}},"k_business":{"get":{"get":true},"post":{"get":true},"put":{"get":true}},"k_discount_code":{"get":{"get":true},"post":{"get":true,"result":true},"put":{"get":true,"result":true}},"s_component":{"get":{"result":true},"post":{"post":true}},"text_code":{"get":{"result":true},"post":{"post":true}},"text_description":{"get":{"result":true},"post":{"post":true}},"text_title":{"get":{"result":true},"post":{"post":true}}}};
+  return {"a_field":{"a_component":{"get":{"result":true}},"a_login_type":{"get":{"result":true},"post":{"post":true}},"a_member_group":{"get":{"result":true},"post":{"post":true}},"dl_end":{"get":{"result":true},"post":{"post":true}},"dl_start":{"get":{"result":true},"post":{"post":true}},"dl_take_place_from":{"get":{"result":true},"post":{"post":true}},"dl_take_place_to":{"get":{"result":true},"post":{"post":true}},"f_value":{"get":{"result":true},"post":{"post":true}},"i_duration":{"get":{"result":true},"post":{"post":true}},"i_limit":{"get":{"result":true},"post":{"post":true}},"id_duration":{"get":{"result":true},"post":{"post":true}},"id_duration_type":{"get":{"result":true},"post":{"post":true}},"is_active":{"get":{"result":true},"post":{"post":true}},"is_auto_renew":{"get":{"result":true},"post":{"post":true}},"is_coupon":{"get":{"result":true},"post":{"post":true}},"is_first_payment":{"get":{"result":true},"post":{"post":true}},"is_login_type":{"get":{"result":true},"post":{"post":true}},"is_online":{"get":{"result":true},"post":{"post":true}},"is_percent":{"get":{"result":true},"post":{"post":true}},"is_purchase_all":{"get":{"result":true},"post":{"post":true}},"is_take_place_limit":{"get":{"result":true},"post":{"post":true}},"k_business":{"get":{"get":true},"post":{"get":true},"put":{"get":true}},"k_discount_code":{"get":{"get":true},"post":{"get":true,"result":true},"put":{"get":true,"result":true}},"s_component":{"get":{"result":true},"post":{"post":true}},"text_code":{"get":{"result":true},"post":{"post":true}},"text_description":{"get":{"result":true},"post":{"post":true}},"text_title":{"get":{"result":true},"post":{"post":true}}}};
 };
 
 /**

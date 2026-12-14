@@ -22,6 +22,7 @@ function Wl_Book_Process_Purchase_PurchaseElementListModel()
   /**
    * @typedef {{}} Wl_Book_Process_Purchase_PurchaseElementListModel_a_purchase_item_request
    * @property {Wl_Book_Process_Purchase_PurchaseElementListModel_a_purchase_item_request_a_config} a_config Additional configuration.
+   * @property {string} dl_service Date of the service in the format `Y-m-d`, the date at the location of the service. Used to check a discount code limited to the service dates.
    * @property {number} i_session The number of sessions booked simultaneously.
    * @property {number} id_purchase_item The ID of the purchase item type. One of the {@link RsPurchaseItemSid} constants.
    * @property {string} k_id The key of the purchase item in the database. The name of the table in the database depends on `id_purchase_item`

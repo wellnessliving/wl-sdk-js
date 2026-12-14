@@ -45,6 +45,15 @@ Thoth_ReportCore_Generator_ReportPageAbstract.PurchaseLocationSummaryReportPage 
 Thoth_ReportCore_Generator_ReportPageAbstract.SalesCloseoutReportPage = 1566;
 
 /**
+ * The page "Dates not booked": the dates of recurring series that were not booked and the series that stopped booking.
+ *
+ * The page stands inside the report "Recurring Appointments" (`Wl\Appointment\Repeat\Report\RepeatReport`).
+ *
+ * @type {number}
+ */
+Thoth_ReportCore_Generator_ReportPageAbstract.SkipReportPage = 2656;
+
+/**
  * "Batch Reconciliation Summary" report page.
  *
  * @type {number}

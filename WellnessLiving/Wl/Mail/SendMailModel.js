@@ -2296,10 +2296,13 @@ Wl_Mail_SendMailModel.prototype.config=function()
  *
  * The keys of the records in the data of a mail to a staff member are checked to belong to the business of the
  * request: the API returns `appointment-syntax`, `class-syntax`, `enrollment-syntax`, `location-syntax`,
- * `resource-syntax`, `service-syntax`, `task-syntax` or `visit-syntax` for a value that is not a key, and
- * `appointment-business`, `class-business`, `enrollment-business`, `location-business`, `resource-business`,
- * `service-business`, `staff-business`, `task-business` or `visit-business` for a key that the business has no
- * record of.
+ * `pattern-syntax`, `resource-syntax`, `service-syntax`, `task-syntax` or `visit-syntax` for a value that is not a
+ * key, and `appointment-business`, `class-business`, `enrollment-business`, `location-business`,
+ * `pattern-business`, `resource-business`, `service-business`, `staff-business`, `task-business` or
+ * `visit-business` for a key that the business has no record of. The keys `k_location` and `k_mail_pattern` are
+ * checked so in the data of every mail (`location-syntax`, `location-business`, `pattern-syntax`,
+ * `pattern-business`), and a pattern of the system passes; `k_mail_pattern_live` of the data is dropped, not
+ * checked, since the API sets its own.
  *
  * @function
  * @name Wl_Mail_SendMailModel.post

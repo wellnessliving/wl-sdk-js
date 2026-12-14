@@ -149,18 +149,6 @@ function Wl_Classes_Period_Edit_PeriodEditModel()
   this.has_virtual_location = false;
 
   /**
-   * The staff note of the schedules, which the staff sees on the attendance list. 600 visible characters at most.
-   * An event has no staff note, and this field is ignored for it.
-   *
-   * A longer HTML is refused before the sanitizer reads it, because the limit of the visible text is checked only
-   * after the cleaning. 16383 characters of 4 bytes of UTF-8 each fill the `blob` column of the note.
-   *
-   * @post post
-   * @type {string}
-   */
-  this.html_staff_note = "";
-
-  /**
    * The number of the spots of the sessions that are offered through `WellnessLiving` Promote, with
    * {@link Wl_Classes_Period_Edit_PeriodEditModel.is_prospect} set. It is not more than the capacity.
    *
@@ -379,6 +367,19 @@ function Wl_Classes_Period_Edit_PeriodEditModel()
    */
   this.url_join = "";
 
+  /**
+   * The staff note of the schedules, which the staff sees on the attendance list. 600 visible characters at most.
+   * An event has no staff note, and this field is ignored for it.
+   *
+   * It is the XML of the visual editor; the server cleans it before it is saved. A longer XML is refused before the
+   * sanitizer reads it, because the limit of the visible text is checked only after the cleaning. 16383 characters
+   * of 4 bytes of UTF-8 each fill the `blob` column of the note.
+   *
+   * @post post
+   * @type {string}
+   */
+  this.xml_staff_note = "";
+
   this.changeInit();
 }
 
@@ -389,7 +390,7 @@ WlSdk_ModelAbstract.extend(Wl_Classes_Period_Edit_PeriodEditModel);
  */
 Wl_Classes_Period_Edit_PeriodEditModel.prototype.config=function()
 {
-  return {"a_field":{"a_class_period":{"post":{"result":true}},"a_class_period_remove":{"delete":{"result":true}},"a_day":{"post":{"post":true}},"a_resource":{"post":{"post":true}},"a_staff":{"post":{"post":true}},"a_start":{"post":{"post":true}},"a_virtual_location":{"post":{"post":true}},"dl_end":{"post":{"post":true}},"dl_start":{"post":{"post":true}},"dtl_publish":{"post":{"post":true}},"dtl_unpublish":{"post":{"post":true}},"has_virtual_location":{"post":{"post":true}},"html_staff_note":{"post":{"post":true}},"i_available":{"post":{"post":true}},"i_capacity":{"post":{"post":true}},"i_repeat":{"post":{"post":true}},"id_repeat":{"post":{"post":true}},"is_block_new":{"post":{"post":true}},"is_class_pass":{"post":{"post":true}},"is_confirm":{"post":{"post":true}},"is_gym_pass":{"post":{"post":true}},"is_notify_skip":{"post":{"post":true}},"is_postpone":{"post":{"result":true}},"is_prospect":{"post":{"post":true}},"is_tuition_fail":{"post":{"result":true}},"k_business":{"delete":{"get":true},"post":{"get":true}},"k_class":{"delete":{"get":true},"post":{"get":true}},"k_class_new":{"post":{"result":true}},"k_class_take":{"delete":{"result":true}},"k_location":{"post":{"post":true}},"m_price":{"post":{"post":true}},"m_revenue_class_pass":{"post":{"post":true}},"m_revenue_gym_pass":{"post":{"post":true}},"s_room":{"post":{"post":true}},"s_special":{"post":{"post":true}},"text_tuition_id":{"post":{"post":true}},"url_join":{"post":{"post":true}}}};
+  return {"a_field":{"a_class_period":{"post":{"result":true}},"a_class_period_remove":{"delete":{"result":true}},"a_day":{"post":{"post":true}},"a_resource":{"post":{"post":true}},"a_staff":{"post":{"post":true}},"a_start":{"post":{"post":true}},"a_virtual_location":{"post":{"post":true}},"dl_end":{"post":{"post":true}},"dl_start":{"post":{"post":true}},"dtl_publish":{"post":{"post":true}},"dtl_unpublish":{"post":{"post":true}},"has_virtual_location":{"post":{"post":true}},"i_available":{"post":{"post":true}},"i_capacity":{"post":{"post":true}},"i_repeat":{"post":{"post":true}},"id_repeat":{"post":{"post":true}},"is_block_new":{"post":{"post":true}},"is_class_pass":{"post":{"post":true}},"is_confirm":{"post":{"post":true}},"is_gym_pass":{"post":{"post":true}},"is_notify_skip":{"post":{"post":true}},"is_postpone":{"post":{"result":true}},"is_prospect":{"post":{"post":true}},"is_tuition_fail":{"post":{"result":true}},"k_business":{"delete":{"get":true},"post":{"get":true}},"k_class":{"delete":{"get":true},"post":{"get":true}},"k_class_new":{"post":{"result":true}},"k_class_take":{"delete":{"result":true}},"k_location":{"post":{"post":true}},"m_price":{"post":{"post":true}},"m_revenue_class_pass":{"post":{"post":true}},"m_revenue_gym_pass":{"post":{"post":true}},"s_room":{"post":{"post":true}},"s_special":{"post":{"post":true}},"text_tuition_id":{"post":{"post":true}},"url_join":{"post":{"post":true}},"xml_staff_note":{"post":{"post":true}}}};
 };
 
 /**

@@ -18,6 +18,7 @@ function Wl_Appointment_Book_Payment_PaymentModel()
    * @typedef {{}} Wl_Appointment_Book_Payment_PaymentModel_a_book_data
    * @property {number[]} a_product Add-on list. Keys are add-on option keys, values are quantities.
    * @property {string} dl_client_prorate Client prorate date. Used when the purchased promotion is prorated.
+   * @property {string} dt_date Date and time of the appointment in the time zone of the location, in MySQL format. It is the date of the service for a discount code that is limited by the dates of the services. May be missing.
    * @property {number} i_duration Asset booking duration in minutes. Used only for asset bookings.
    * @property {number} id_class_tab The "Book now" tab. One of {@link Wl_Classes_Tab_TabSid} constants.
    * @property {boolean} is_pay_later `true` if the client wants to pay upon their visit, `false` if paying now.

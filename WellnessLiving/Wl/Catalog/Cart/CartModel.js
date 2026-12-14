@@ -61,6 +61,7 @@ function Wl_Catalog_Cart_CartModel()
    * @typedef {{}} Wl_Catalog_Cart_CartModel_a_item
    * @property {Wl_Catalog_Cart_CartModel_a_item_a_config} a_config Additional configuration. Used only for `id_sale` = {@link RsSaleSid} and `id_sale` = {@link RsSaleSid}.
    * @property {string} dl_client_prorate The client prorate date. This will be `null` in cases where the client prorate date hasn't passed.
+   * @property {string} dl_service Date of the service in the format `Y-m-d`, the date at the location of the service.   Used to check a discount code limited to the service dates. Optional.
    * @property {number} i_quantity The quantity of sale items.
    * @property {?number} id_sale The sale item type, one of the {@link RsSaleSid} constants.
    * @property {string} k_id The sale item key.   Note:

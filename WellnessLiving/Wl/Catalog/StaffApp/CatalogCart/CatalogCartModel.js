@@ -110,6 +110,7 @@ function Wl_Catalog_StaffApp_CatalogCart_CatalogCartModel()
    * @typedef {{}} Wl_Catalog_StaffApp_CatalogCart_CatalogCartModel_a_item
    * @property {Wl_Catalog_StaffApp_CatalogCart_CatalogCartModel_a_item_a_config} a_config The list of purchase item additional options:
    * @property {Wl_Catalog_StaffApp_CatalogCart_CatalogCartModel_a_item_a_tax_custom} a_tax_custom Information about taxes. If not passed, no custom taxes have been applied to the sale item. If a record is present, the tax is custom using the next structure:
+   * @property {string} dl_service Date of the service in the format `Y-m-d`, the date at the location of the service. Used to check a discount code limited to the service dates. Optional.
    * @property {number} f_discount_percent The discount percentage, applied to the current item.
    * @property {number} i_quantity The quantity of sale items.
    * @property {?number} id_sale The sale item type. One of the {@link RsSaleSid} constants.
