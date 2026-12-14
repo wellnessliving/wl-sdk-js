@@ -123,6 +123,9 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * its active locations. `null` if it is not sent: the taxes are kept. An empty list can not be sent by a form, so
    * all the taxes are removed by {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tax_clear}.
    *
+   * Together with {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tax_change} the list holds only the taxes to create or to change, and
+   * the saved taxes that are not in it are kept; the taxes to remove are in {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tax_remove}.
+   *
    * In the result: the saved taxes.
    *
    * Each element:
@@ -132,6 +135,20 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * @type {?Wl_Business_Config_Edit_StoreSetting_StoreSettingModel_a_tax[]}
    */
   this.a_tax = null;
+
+  /**
+   * The keys of the sales taxes to remove, when the taxes are sent as changes.
+   *
+   * In a POST request: the saved taxes to remove, the other saved taxes are kept. It is sent only together with
+   * {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tax_change}. A tax of this list must be a saved tax of the business, and may not be
+   * in {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tax} too. An empty list can not be sent by a form, and `null` removes nothing.
+   *
+   * Not in the result: the saved taxes are in {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tax}.
+   *
+   * @post post
+   * @type {?string[]}
+   */
+  this.a_tax_remove = null;
 
   /**
    * @typedef {{}} Wl_Business_Config_Edit_StoreSetting_StoreSettingModel_a_timezone
@@ -493,6 +510,20 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   this.is_sync_batch_number = null;
 
   /**
+   * `true` if the sales taxes are sent as changes and not as the whole list.
+   *
+   * In a POST request: {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tax} holds only the taxes to create or to change, and
+   * {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tax_remove} the taxes to remove; every other saved tax is kept, so a tax that another
+   * user has added since the page was loaded is not removed. It can not be sent together with
+   * {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tax_clear}. `false` or `null` if it is not sent: {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tax} is the
+   * whole list.
+   *
+   * @post post
+   * @type {?boolean}
+   */
+  this.is_tax_change = null;
+
+  /**
    * `true` to remove all the sales taxes of the business.
    *
    * The same as an empty list of {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tax}, which a form can not send. Must not be sent
@@ -770,7 +801,7 @@ WlSdk_ModelAbstract.extend(Wl_Business_Config_Edit_StoreSetting_StoreSettingMode
  */
 Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function()
 {
-  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_card_system_available":{"get":{"result":true},"post":{"result":true}},"a_location":{"get":{"result":true},"post":{"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method_standard":{"get":{"result":true},"post":{"result":true}},"a_tax":{"get":{"result":true},"post":{"post":true,"result":true}},"a_timezone":{"get":{"result":true},"post":{"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"i_time_batch_report":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"id_location_default":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_auto_product_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_batch_available":{"get":{"result":true},"post":{"result":true}},"is_booking_require_card":{"get":{"result":true},"post":{"post":true,"result":true}},"is_client_remove_method":{"get":{"result":true},"post":{"post":true,"result":true}},"is_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_custom_receipt_note":{"get":{"result":true},"post":{"post":true,"result":true}},"is_discount_code_mode_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_guest_purchase":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_client_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_regardless":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_pay_method_clear":{"post":{"post":true}},"is_product_track":{"get":{"result":true},"post":{"post":true,"result":true}},"is_register_require_card":{"get":{"result":true},"post":{"post":true,"result":true}},"is_save":{"get":{"result":true},"post":{"post":true,"result":true}},"is_save_optional":{"get":{"result":true},"post":{"post":true,"result":true}},"is_sync_batch_number":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_clear":{"post":{"post":true}},"is_tax_product":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_visit":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_clear":{"post":{"post":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_timezone_batch_report":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"s_receipt":{"get":{"result":true},"post":{"post":true,"result":true}},"text_currency":{"get":{"result":true},"post":{"result":true}},"text_currency_sign":{"get":{"result":true},"post":{"result":true}},"text_date_current":{"get":{"result":true},"post":{"result":true}},"url_discount_code":{"get":{"result":true},"post":{"result":true}},"url_field":{"get":{"result":true},"post":{"result":true}},"url_product":{"get":{"result":true},"post":{"result":true}},"url_staff":{"get":{"result":true},"post":{"result":true}}}};
+  return {"a_field":{"a_card_system":{"get":{"result":true},"post":{"post":true,"result":true}},"a_card_system_available":{"get":{"result":true},"post":{"result":true}},"a_location":{"get":{"result":true},"post":{"result":true}},"a_pay_method":{"get":{"result":true},"post":{"post":true,"result":true}},"a_pay_method_standard":{"get":{"result":true},"post":{"result":true}},"a_tax":{"get":{"result":true},"post":{"post":true,"result":true}},"a_tax_remove":{"post":{"post":true}},"a_timezone":{"get":{"result":true},"post":{"result":true}},"a_tip_percent":{"get":{"result":true},"post":{"post":true,"result":true}},"i_time_batch_report":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type":{"get":{"result":true},"post":{"post":true,"result":true}},"id_commission_type_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"id_location_default":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"is_apply_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"is_auto_product_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_batch_available":{"get":{"result":true},"post":{"result":true}},"is_booking_require_card":{"get":{"result":true},"post":{"post":true,"result":true}},"is_client_remove_method":{"get":{"result":true},"post":{"post":true,"result":true}},"is_commission":{"get":{"result":true},"post":{"post":true,"result":true}},"is_custom_receipt_note":{"get":{"result":true},"post":{"post":true,"result":true}},"is_discount_code_mode_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_guest_purchase":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_client_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_regardless":{"get":{"result":true},"post":{"post":true,"result":true}},"is_location_select":{"get":{"result":true},"post":{"post":true,"result":true}},"is_pay_method_clear":{"post":{"post":true}},"is_product_track":{"get":{"result":true},"post":{"post":true,"result":true}},"is_register_require_card":{"get":{"result":true},"post":{"post":true,"result":true}},"is_save":{"get":{"result":true},"post":{"post":true,"result":true}},"is_save_optional":{"get":{"result":true},"post":{"post":true,"result":true}},"is_sync_batch_number":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_change":{"post":{"post":true}},"is_tax_clear":{"post":{"post":true}},"is_tax_product":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_promotion":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tax_visit":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_clear":{"post":{"post":true}},"is_tip_no":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_predefine":{"get":{"result":true},"post":{"post":true,"result":true}},"is_tip_sign":{"get":{"result":true},"post":{"post":true,"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_timezone_batch_report":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge":{"get":{"result":true},"post":{"post":true,"result":true}},"m_surcharge_ach":{"get":{"result":true},"post":{"post":true,"result":true}},"s_receipt":{"get":{"result":true},"post":{"post":true,"result":true}},"text_currency":{"get":{"result":true},"post":{"result":true}},"text_currency_sign":{"get":{"result":true},"post":{"result":true}},"text_date_current":{"get":{"result":true},"post":{"result":true}},"url_discount_code":{"get":{"result":true},"post":{"result":true}},"url_field":{"get":{"result":true},"post":{"result":true}},"url_product":{"get":{"result":true},"post":{"result":true}},"url_staff":{"get":{"result":true},"post":{"result":true}}}};
 };
 
 /**
