@@ -147,6 +147,22 @@ function Wl_Appointment_Book_Schedule_DayTime79Model()
   this.is_back_to_back = false;
 
   /**
+   * `true` to return the times when at least one asset of the location that clients can book is free, without
+   * naming the asset. It works whatever the business setting "Allow clients to select a date and time, then the
+   * available asset" is.
+   * `false` to return the times of the service or of the asset of the request.
+   *
+   * It cannot be combined with {@link Wl_Appointment_Book_Schedule_DayTime78Model.k_service}, {@link Wl_Appointment_Book_Schedule_DayTime78Model.k_resource},
+   * {@link Wl_Appointment_Book_Schedule_DayTime78Model.s_appointment} or {@link Wl_Appointment_Book_Schedule_DayTime78Model.is_back_to_back}.
+   * With {@link Wl_Appointment_Book_Schedule_DayTime78Model.i_duration}, only the assets that offer that duration count. Without it, the first
+   * duration of each asset is used.
+   *
+   * @get get
+   * @type {boolean}
+   */
+  this.is_resource_any = false;
+
+  /**
    * `true` if the services of {@link Wl_Appointment_Book_Schedule_DayTimeModel.s_appointment} are booked at one time, as the services of a
    * service bundle of {@link Wl_Service_Bundle_BundleScheduleEnum} are: a time is offered only when
    * every service of the list is free at it.
@@ -263,6 +279,16 @@ function Wl_Appointment_Book_Schedule_DayTime79Model()
   this.k_resource = "";
 
   /**
+   * Key of the asset category that limits {@link Wl_Appointment_Book_Schedule_DayTime78Model.is_resource_any} to the assets of that category.
+   * `'0'` for the assets of all the categories.
+   * It may be set only together with {@link Wl_Appointment_Book_Schedule_DayTime78Model.is_resource_any}.
+   *
+   * @get get
+   * @type {string}
+   */
+  this.k_resource_category = "";
+
+  /**
    * The service key used for showing the available appointment booking schedule.
    * In case of back-to-back booking - service key of first appointment.
    *
@@ -351,7 +377,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Schedule_DayTime79Model);
  */
 Wl_Appointment_Book_Schedule_DayTime79Model.prototype.config=function()
 {
-  return {"a_field":{"a_staff":{"get":{"get":true}},"a_time":{"get":{"result":true}},"a_uid":{"get":{"get":true}},"a_uid_staff_list":{"get":{"get":true}},"dt_date":{"get":{"get":true,"result":true}},"i_capacity":{"get":{"result":true}},"i_capacity_waitlist":{"get":{"result":true}},"i_duration":{"get":{"get":true}},"i_index":{"get":{"get":true}},"id_gender_staff":{"get":{"get":true}},"is_back_to_back":{"get":{"get":true}},"is_same_time":{"get":{"get":true}},"is_staff":{"get":{"get":true}},"is_staff_same":{"get":{"get":true}},"is_tab_all":{"get":{"get":true}},"is_unavailable":{"get":{"get":true}},"is_waitlist":{"get":{"result":true}},"is_walk_in":{"get":{"get":true}},"json_service_addon":{"get":{"get":true}},"k_class_tab":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_service_bundle":{"get":{"get":true}},"k_timezone":{"get":{"get":true}},"s_appointment":{"get":{"get":true}},"s_product":{"get":{"get":true}},"uid":{"get":{"get":true}},"uid_staff":{"get":{"get":true}}}};
+  return {"a_field":{"a_staff":{"get":{"get":true}},"a_time":{"get":{"result":true}},"a_uid":{"get":{"get":true}},"a_uid_staff_list":{"get":{"get":true}},"dt_date":{"get":{"get":true,"result":true}},"i_capacity":{"get":{"result":true}},"i_capacity_waitlist":{"get":{"result":true}},"i_duration":{"get":{"get":true}},"i_index":{"get":{"get":true}},"id_gender_staff":{"get":{"get":true}},"is_back_to_back":{"get":{"get":true}},"is_resource_any":{"get":{"get":true}},"is_same_time":{"get":{"get":true}},"is_staff":{"get":{"get":true}},"is_staff_same":{"get":{"get":true}},"is_tab_all":{"get":{"get":true}},"is_unavailable":{"get":{"get":true}},"is_waitlist":{"get":{"result":true}},"is_walk_in":{"get":{"get":true}},"json_service_addon":{"get":{"get":true}},"k_class_tab":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_resource":{"get":{"get":true}},"k_resource_category":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_service_bundle":{"get":{"get":true}},"k_timezone":{"get":{"get":true}},"s_appointment":{"get":{"get":true}},"s_product":{"get":{"get":true}},"uid":{"get":{"get":true}},"uid_staff":{"get":{"get":true}}}};
 };
 
 /**

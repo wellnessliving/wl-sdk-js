@@ -53,6 +53,9 @@ function Wl_Profile_Edit_EditByTokenModel()
 
   /**
    * Family relation data for the newly created user.
+   * When the email of the new user is their own (not inherited), it must not belong to any user; otherwise the
+   * error `mail-exists` is returned. Not checked when an existing profile is added by
+   * {@link Wl_Profile_Edit_EditModel.uid_existed} or {@link Wl_Profile_Edit_EditModel.text_business_uid_key}.
    * `null` if no family relation is required:
    *
    * @post post
