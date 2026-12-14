@@ -14,6 +14,21 @@ function Wl_Facebook_Login_FacebookLoginModel()
   this._s_key = "s_token";
 
   /**
+   * The mode of the page where the client signs in: a client made by the sign-in gets the lead source and the way of
+   * the arrival of that page.
+   *
+   * One of {@link Wl_Mode_ModeSid}, {@link Wl_Mode_ModeSid}, {@link Wl_Mode_ModeSid},
+   * {@link Wl_Mode_ModeSid} and {@link Wl_Mode_ModeSid}. `null` keeps the mode that the request has by itself.
+   * Any other value is ignored, and the sign-in goes on. The application of Explorer gets
+   * {@link Wl_Mode_ModeSid} whatever it sends.
+   *
+   * @post post
+   * @see Wl_Mode_ModeSid
+   * @type {?number}
+   */
+  this.id_mode = null;
+
+  /**
    * Business in which authorization is performed.
    *
    * @post post
@@ -53,7 +68,7 @@ WlSdk_ModelAbstract.extend(Wl_Facebook_Login_FacebookLoginModel);
  */
 Wl_Facebook_Login_FacebookLoginModel.prototype.config=function()
 {
-  return {"a_field":{"k_business":{"post":{"post":true}},"s_application":{"post":{"post":true}},"s_token":{"post":{"post":true}}}};
+  return {"a_field":{"id_mode":{"post":{"post":true}},"k_business":{"post":{"post":true}},"s_application":{"post":{"post":true}},"s_token":{"post":{"post":true}}}};
 };
 
 /**
@@ -67,8 +82,8 @@ Wl_Facebook_Login_FacebookLoginModel.prototype.config=function()
 /**
  * Performs Facebook authorization within the context of the specified business.
  *
- * Validates that the given business is active, sets it as the current frontend context, and then
- * delegates to the parent Facebook login flow to authenticate the user.
+ * Validates that the given business is active, sets it as the current frontend context, takes the mode of the page
+ * where the client signs in, and then delegates to the parent Facebook login flow to authenticate the user.
  *
  * @function
  * @name Wl_Facebook_Login_FacebookLoginModel.post

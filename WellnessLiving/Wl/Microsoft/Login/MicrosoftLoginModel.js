@@ -9,6 +9,21 @@ function Wl_Microsoft_Login_MicrosoftLoginModel()
   WlSdk_ModelAbstract.apply(this);
 
   /**
+   * The mode of the page where the client signs in: a client made by the sign-in gets the lead source and the way of
+   * the arrival of that page.
+   *
+   * One of {@link Wl_Mode_ModeSid}, {@link Wl_Mode_ModeSid}, {@link Wl_Mode_ModeSid},
+   * {@link Wl_Mode_ModeSid} and {@link Wl_Mode_ModeSid}. `null` keeps the mode that the request has by itself.
+   * Any other value is ignored, and the sign-in goes on. The application of Explorer gets
+   * {@link Wl_Mode_ModeSid} whatever it sends.
+   *
+   * @post post
+   * @see Wl_Mode_ModeSid
+   * @type {?number}
+   */
+  this.id_mode = null;
+
+  /**
    * If `true`, the user has a bound Microsoft account. Otherwise, this will be `false`.
    *
    * @get result
@@ -93,7 +108,7 @@ WlSdk_ModelAbstract.extend(Wl_Microsoft_Login_MicrosoftLoginModel);
  */
 Wl_Microsoft_Login_MicrosoftLoginModel.prototype.config=function()
 {
-  return {"a_field":{"is_exists":{"get":{"result":true}},"is_external":{"post":{"get":true}},"k_business":{"post":{"post":true}},"s_code":{"post":{"post":true}},"s_state":{"post":{"post":true}},"uid":{"delete":{"get":true},"get":{"get":true}},"url_login":{"get":{"result":true}},"url_redirect":{"get":{"get":true},"post":{"get":true}}}};
+  return {"a_field":{"id_mode":{"post":{"post":true}},"is_exists":{"get":{"result":true}},"is_external":{"post":{"get":true}},"k_business":{"post":{"post":true}},"s_code":{"post":{"post":true}},"s_state":{"post":{"post":true}},"uid":{"delete":{"get":true},"get":{"get":true}},"url_login":{"get":{"result":true}},"url_redirect":{"get":{"get":true},"post":{"get":true}}}};
 };
 
 /**
@@ -124,8 +139,8 @@ Wl_Microsoft_Login_MicrosoftLoginModel.prototype.config=function()
 /**
  * Authenticates a user via Microsoft OAuth for the specified business.
  *
- * Validates the business key, sets it as the current frontend business context, and then delegates to the
- * parent Microsoft OAuth flow to complete sign-in.
+ * Validates the business key, sets it as the current frontend business context, takes the mode of the page where
+ * the client signs in, and then delegates to the parent Microsoft OAuth flow to complete sign-in.
  *
  * @function
  * @name Wl_Microsoft_Login_MicrosoftLoginModel.post

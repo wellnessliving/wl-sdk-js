@@ -36,7 +36,7 @@ function Wl_Staff_StaffList_StaffListModel()
    * @property {string[]} a_pay_rate A list of internal pay rate keys applicable to the staff member.
    * @property {Wl_Staff_StaffList_StaffListModel_a_staff_a_staff_service} a_staff_service A list of all services, provided by the staff member. Each element is an array with structure:
    * @property {string} html_name Staff name.
-   * @property {number} i_order Order for sorting.
+   * @property {number} i_order Custom order of the staff member. It is used only when the custom sort is set in Setup. To order the list use {@link Wl_Staff_StaffList_StaffListModel.a_staff_order}.
    * @property {boolean} is_appointment Whether this staff provides appointments service.
    * @property {boolean} is_class Whether this staff provides class service.
    * @property {boolean} is_event Whether this staff provides events service.
@@ -62,10 +62,23 @@ function Wl_Staff_StaffList_StaffListModel()
   this.a_staff = undefined;
 
   /**
+   * The staff members in the order set in Setup > Staff > Staff Members.
+   *
+   * Contains the `uid_staff` of every staff member of {@link Wl_Staff_StaffList_StaffListModel.a_staff}, in the order to show them in.
+   * Use it instead of the order of the keys of `a_staff`: a JSON object keyed by numeric values loses its order
+   * on the client.
+   * It always holds `uid_staff`, even for applications that receive `k_staff` as the keys of `a_staff`.
+   *
+   * @get result
+   * @type {string[]}
+   */
+  this.a_staff_order = undefined;
+
+  /**
    * Determines that only staff members which the current user has access to should be retrieved.
    *
-   *  `true` if only staff members which the current user has access to should be retrieved.
-   *  `false` otherwise.
+   * `true` if only staff members which the current user has access to should be retrieved.
+   * `false` otherwise.
    *
    * @get get
    * @type {boolean}
@@ -99,7 +112,7 @@ WlSdk_ModelAbstract.extend(Wl_Staff_StaffList_StaffListModel);
  */
 Wl_Staff_StaffList_StaffListModel.prototype.config=function()
 {
-  return {"a_field":{"a_privilege":{"get":{"get":true}},"a_staff":{"get":{"result":true}},"is_check_staff_access":{"get":{"get":true}},"is_staff_inactive":{"get":{"get":true}},"k_business":{"get":{"get":true}}}};
+  return {"a_field":{"a_privilege":{"get":{"get":true}},"a_staff":{"get":{"result":true}},"a_staff_order":{"get":{"result":true}},"is_check_staff_access":{"get":{"get":true}},"is_staff_inactive":{"get":{"get":true}},"k_business":{"get":{"get":true}}}};
 };
 
 /**

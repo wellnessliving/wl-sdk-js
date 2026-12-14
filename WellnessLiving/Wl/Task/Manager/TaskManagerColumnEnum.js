@@ -4,7 +4,7 @@
  * A staff member shows, hides and orders the columns in the panel "Columns" of the page; the shown columns in their
  * order are kept by {@link Wl_User_Config_Option_OptionAbstract}.
  *
- * Last used ID: 7.
+ * Last used ID: 8.
  */
 function Wl_Task_Manager_TaskManagerColumnEnum()
 {
@@ -38,6 +38,13 @@ Wl_Task_Manager_TaskManagerColumnEnum.DATE_ADD = 7;
  * @type {number}
  */
 Wl_Task_Manager_TaskManagerColumnEnum.DUE = 4;
+
+/**
+ * How the task repeats, and how the series ends. Empty for a task that does not repeat. It is not sortable.
+ *
+ * @type {number}
+ */
+Wl_Task_Manager_TaskManagerColumnEnum.REPEAT = 8;
 
 /**
  * The staff member the task is assigned to.

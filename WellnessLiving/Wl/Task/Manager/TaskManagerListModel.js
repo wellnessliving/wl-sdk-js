@@ -50,7 +50,8 @@ function Wl_Task_Manager_TaskManagerListModel()
    * @property {string} text_create Who created the task. An empty string when the task keeps no author.
    * @property {string} text_due The date and the time when the task is due, as the page shows it: "Fri, Dec 30, 2022 at 3:00 pm".
    * @property {string} text_overdue How late the task is, as the page shows it under the due date: "2 days overdue" for whole days of 24 hours, "Overdue" when the task is late less than a day. An empty string when the task is not overdue.
-   * @property {string} text_repeat Text that tells how the task repeats, such as "Repeats every week on Friday". An empty string if the task does not repeat.
+   * @property {string} text_repeat Text that tells how the task repeats, for the column "Repeats", such as "Every week on Friday". An empty string if the task does not repeat.
+   * @property {string} text_repeat_end Text that tells how the series of the task ends, such as "Ends Jun 11, 2027" or "Ends after 10 tasks". An empty string if the task does not repeat or its series never ends.
    * @property {string} text_staff The full name of the staff member the task is assigned to. An empty string when that user is no staff member of the business of the task.
    * @property {string} text_title The name of the task.
    * @property {?string} uid Key of the client of the task. `null` when the task has no client.
@@ -256,6 +257,16 @@ function Wl_Task_Manager_TaskManagerListModel()
   this.id_view = null;
 
   /**
+   * Whether to show the tasks that do not repeat now: the box "One-time tasks" of the group "Repeats". It narrows the
+   * list only while the box "Repeating tasks" {@link Wl_Task_Manager_TaskManagerListModel.is_repeat} is not checked: both boxes
+   * checked or none give the tasks of any repeat. `null` or `false` when the box is not checked.
+   *
+   * @get get
+   * @type {?boolean}
+   */
+  this.is_one_time = null;
+
+  /**
    * Whether to show only the overdue tasks: the tab Overdue. They are the tasks that are not completed and whose due
    * date and time have passed, and the other filters narrow them. `null` or `false` for the tasks of any due time.
    *
@@ -263,6 +274,16 @@ function Wl_Task_Manager_TaskManagerListModel()
    * @type {?boolean}
    */
   this.is_overdue = null;
+
+  /**
+   * Whether to show the tasks that repeat now: the box "Repeating tasks" of the group "Repeats". It narrows the list
+   * only while the box "One-time tasks" {@link Wl_Task_Manager_TaskManagerListModel.is_one_time} is not checked. `null` or `false` when
+   * the box is not checked.
+   *
+   * @get get
+   * @type {?boolean}
+   */
+  this.is_repeat = null;
 
   /**
    * Whether the list is sorted in the reverse order: Z to A, newest first.
@@ -326,7 +347,7 @@ WlSdk_ModelAbstract.extend(Wl_Task_Manager_TaskManagerListModel);
  */
 Wl_Task_Manager_TaskManagerListModel.prototype.config=function()
 {
-  return {"a_field":{"a_count":{"get":{"result":true}},"a_row":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"a_task_location":{"get":{"get":true}},"a_task_status":{"get":{"get":true}},"a_uid_staff":{"get":{"get":true}},"a_view":{"get":{"result":true}},"can_add":{"get":{"result":true}},"can_edit":{"get":{"result":true}},"can_view":{"get":{"result":true}},"dl_due_end":{"get":{"get":true}},"dl_due_start":{"get":{"get":true}},"dl_today":{"get":{"result":true}},"i_page":{"get":{"get":true}},"i_page_size":{"get":{"get":true}},"i_total":{"get":{"result":true}},"id_column_sort":{"get":{"get":true}},"id_privilege_role":{"get":{"get":true}},"id_tab":{"get":{"result":true}},"id_view":{"get":{"get":true}},"is_overdue":{"get":{"get":true}},"is_sort_desc":{"get":{"get":true}},"is_task_location":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_business_role":{"get":{"get":true}},"text_search":{"get":{"get":true}},"url_add":{"get":{"result":true}}}};
+  return {"a_field":{"a_count":{"get":{"result":true}},"a_row":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"a_task_location":{"get":{"get":true}},"a_task_status":{"get":{"get":true}},"a_uid_staff":{"get":{"get":true}},"a_view":{"get":{"result":true}},"can_add":{"get":{"result":true}},"can_edit":{"get":{"result":true}},"can_view":{"get":{"result":true}},"dl_due_end":{"get":{"get":true}},"dl_due_start":{"get":{"get":true}},"dl_today":{"get":{"result":true}},"i_page":{"get":{"get":true}},"i_page_size":{"get":{"get":true}},"i_total":{"get":{"result":true}},"id_column_sort":{"get":{"get":true}},"id_privilege_role":{"get":{"get":true}},"id_tab":{"get":{"result":true}},"id_view":{"get":{"get":true}},"is_one_time":{"get":{"get":true}},"is_overdue":{"get":{"get":true}},"is_repeat":{"get":{"get":true}},"is_sort_desc":{"get":{"get":true}},"is_task_location":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_business_role":{"get":{"get":true}},"text_search":{"get":{"get":true}},"url_add":{"get":{"result":true}}}};
 };
 
 /**
