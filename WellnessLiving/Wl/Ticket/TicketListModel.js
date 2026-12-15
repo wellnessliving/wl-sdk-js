@@ -72,6 +72,22 @@ function Wl_Ticket_TicketListModel()
   this.a_order = undefined;
 
   /**
+   * @typedef {{}} Wl_Ticket_TicketListModel_a_resource_location
+   * @property {string} k_resource_location Key of the asset. The same value as `k_resource_location` of {@link Wl_Schedule_ClassList_ClassList68Model.a_session}.
+   * @property {string} text_title Name of the asset in the current language.
+   */
+
+  /**
+   * Off-site location of the session: an asset of the Off-site Location category assigned to the class period of
+   * the session, which the schedule shows instead of the location. `null` if the session has no off-site location.
+   * Has the next structure:
+   *
+   * @get result
+   * @type {?Wl_Ticket_TicketListModel_a_resource_location}
+   */
+  this.a_resource_location = null;
+
+  /**
    * @typedef {{}} Wl_Ticket_TicketListModel_a_staff
    * @property {string} text_name Full name of the staff member.
    * @property {string} uid Key of the staff member.
@@ -96,6 +112,7 @@ function Wl_Ticket_TicketListModel()
    * @property {boolean} is_paid Whether the ticket is paid. `false` if it was reserved to be paid at the door: its session pass is not tied to a purchase item. A cancelled ticket cannot be paid.
    * @property {boolean} is_refund Whether something was refunded for the ticket, see `m_refund`. Unlike `is_cancel`, a refunded ticket can stay active.
    * @property {string} k_purchase Order of the ticket, see {@link Wl_Ticket_TicketListModel.a_order}.
+   * @property {?string} k_purchase_item Purchase item the ticket was sold as: the line of the purchase that a refund shows for the ticket. Tickets bought in one line of the cart with a quantity above 1 share one purchase item: they return the same key, a refund of that line covers all of them, and "Cancel Event Purchase" on that item cancels all of them. `null` if the ticket was reserved to be paid at the door, see `is_paid`.
    * @property {string} k_ticket_item Key of the ticket, the one {@link Wl_Ticket_TicketScanModel} takes.
    * @property {string} k_ticket_option Key of the ticket type.
    * @property {string} m_price Price of the ticket: how much was paid for it, not net of refunds. Decimal string, in the currency {@link Wl_Ticket_TicketListModel.k_currency}. The paid amount of the purchase item of the ticket divided by the number of tickets bought with it.
@@ -295,7 +312,7 @@ WlSdk_ModelAbstract.extend(Wl_Ticket_TicketListModel);
  */
 Wl_Ticket_TicketListModel.prototype.config=function()
 {
-  return {"a_field":{"a_location":{"get":{"result":true}},"a_order":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"a_ticket":{"get":{"result":true}},"a_ticket_option":{"get":{"result":true}},"can_refund":{"get":{"result":true}},"can_sell":{"get":{"result":true}},"dtl_end":{"get":{"result":true}},"dtl_start":{"get":{"result":true}},"dtu_start":{"get":{"get":true}},"i_attend":{"get":{"result":true}},"i_capacity":{"get":{"result":true}},"i_sold":{"get":{"result":true}},"is_past":{"get":{"result":true}},"is_sales_report":{"get":{"result":true}},"is_sell":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_class_period":{"get":{"get":true}},"k_currency":{"get":{"result":true}},"m_total":{"get":{"result":true}},"text_title":{"get":{"result":true}},"url_booking":{"get":{"result":true}},"url_checkout":{"get":{"result":true}}}};
+  return {"a_field":{"a_location":{"get":{"result":true}},"a_order":{"get":{"result":true}},"a_resource_location":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"a_ticket":{"get":{"result":true}},"a_ticket_option":{"get":{"result":true}},"can_refund":{"get":{"result":true}},"can_sell":{"get":{"result":true}},"dtl_end":{"get":{"result":true}},"dtl_start":{"get":{"result":true}},"dtu_start":{"get":{"get":true}},"i_attend":{"get":{"result":true}},"i_capacity":{"get":{"result":true}},"i_sold":{"get":{"result":true}},"is_past":{"get":{"result":true}},"is_sales_report":{"get":{"result":true}},"is_sell":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_class_period":{"get":{"get":true}},"k_currency":{"get":{"result":true}},"m_total":{"get":{"result":true}},"text_title":{"get":{"result":true}},"url_booking":{"get":{"result":true}},"url_checkout":{"get":{"result":true}}}};
 };
 
 /**
@@ -312,7 +329,7 @@ Wl_Ticket_TicketListModel.prototype.config=function()
  * Returns tickets and orders of the session.
  *
  * Returns every ticket of the session, cancelled ones included, the orders they belong to, the counters of the
- * session, and the data needed to show the session: its name, location, start and end.
+ * session, and the data needed to show the session: its name, location, off-site location, start and end.
  * Requires access of the current staff member to the business.
  *
  * @function
