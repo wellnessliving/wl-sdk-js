@@ -150,6 +150,21 @@ function Wl_Ticket_TicketListModel()
   this.a_ticket_option = undefined;
 
   /**
+   * Whether the current user may cancel this session, by the same check as the form that modifies the schedule: the
+   * form lets the user in, and accepts a change of this single session on save. A WL admin needs the
+   * `rs.class.period.edit` privilege. A staff member needs a privilege to edit the schedule of events (of classes for
+   * a class), access to the class, and the privilege to edit the events (classes) of others or to own the class. A
+   * session that starts in the past also needs the privilege to edit the past schedule, and a session that starts in
+   * the future the privilege to edit the future schedule.
+   *
+   * Always the same as {@link Wl_Ticket_TicketListModel.can_substitute}.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.can_cancel = undefined;
+
+  /**
    * Whether the current user may refund a purchase in the business, by the same check as the refund panel. A staff
    * member needs access to the business and the privilege to refund transactions. A WL admin needs the
    * `wl.pay.refund` privilege.
@@ -169,6 +184,21 @@ function Wl_Ticket_TicketListModel()
    * @type {boolean}
    */
   this.can_sell = undefined;
+
+  /**
+   * Whether the current user may substitute the instructor of this session, by the same check as the form that
+   * modifies the schedule: the form lets the user in, and accepts a change of this single session on save. A WL
+   * admin needs the `rs.class.period.edit` privilege. A staff member needs a privilege to edit the schedule of events
+   * (of classes for a class), access to the class, and the privilege to edit the events (classes) of others or to own
+   * the class. A session that starts in the past also needs the privilege to edit the past schedule, and a session
+   * that starts in the future the privilege to edit the future schedule.
+   *
+   * Always the same as {@link Wl_Ticket_TicketListModel.can_cancel}.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.can_substitute = undefined;
 
   /**
    * End of the session, in the local time of the location, MySQL format.
@@ -313,7 +343,7 @@ WlSdk_ModelAbstract.extend(Wl_Ticket_TicketListModel);
  */
 Wl_Ticket_TicketListModel.prototype.config=function()
 {
-  return {"a_field":{"a_location":{"get":{"result":true}},"a_order":{"get":{"result":true}},"a_resource_location":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"a_ticket":{"get":{"result":true}},"a_ticket_option":{"get":{"result":true}},"can_refund":{"get":{"result":true}},"can_sell":{"get":{"result":true}},"dtl_end":{"get":{"result":true}},"dtl_start":{"get":{"result":true}},"dtu_start":{"get":{"get":true}},"i_attend":{"get":{"result":true}},"i_capacity":{"get":{"result":true}},"i_sold":{"get":{"result":true}},"is_past":{"get":{"result":true}},"is_sales_report":{"get":{"result":true}},"is_sell":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_class_period":{"get":{"get":true}},"k_currency":{"get":{"result":true}},"m_total":{"get":{"result":true}},"text_title":{"get":{"result":true}},"url_booking":{"get":{"result":true}},"url_checkout":{"get":{"result":true}}}};
+  return {"a_field":{"a_location":{"get":{"result":true}},"a_order":{"get":{"result":true}},"a_resource_location":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"a_ticket":{"get":{"result":true}},"a_ticket_option":{"get":{"result":true}},"can_cancel":{"get":{"result":true}},"can_refund":{"get":{"result":true}},"can_sell":{"get":{"result":true}},"can_substitute":{"get":{"result":true}},"dtl_end":{"get":{"result":true}},"dtl_start":{"get":{"result":true}},"dtu_start":{"get":{"get":true}},"i_attend":{"get":{"result":true}},"i_capacity":{"get":{"result":true}},"i_sold":{"get":{"result":true}},"is_past":{"get":{"result":true}},"is_sales_report":{"get":{"result":true}},"is_sell":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_class_period":{"get":{"get":true}},"k_currency":{"get":{"result":true}},"m_total":{"get":{"result":true}},"text_title":{"get":{"result":true}},"url_booking":{"get":{"result":true}},"url_checkout":{"get":{"result":true}}}};
 };
 
 /**
