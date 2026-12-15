@@ -124,7 +124,10 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * all the taxes are removed by {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tax_clear}.
    *
    * Together with {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tax_change} the list holds only the taxes to create or to change, and
-   * the saved taxes that are not in it are kept; the taxes to remove are in {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tax_remove}.
+   * the saved taxes that are not in it are kept; the taxes to remove are in {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tax_remove}. A
+   * saved tax of such a list may be sent as its key and the fields that have changed: the fields that are not sent keep
+   * their saved values. The names of the taxes of the list are compared with the names of the saved taxes that stay,
+   * and those taxes are not validated otherwise.
    *
    * In the result: the saved taxes.
    *
@@ -835,8 +838,11 @@ Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.prototype.config=function
  * Saves the payment settings of the store of a business.
  *
  * Saves only the fields that are sent: a field that is not sent keeps the value of the row that is locked for the
- * saving. Nothing is saved if any of the sent fields is invalid. A sent list replaces the saved one. The change is
- * written to the log of the store settings. Returns the saved settings, as the GET request does.
+ * saving. Nothing is saved if any of the sent fields is invalid. A sent list replaces the saved one, except the list
+ * of the taxes that is sent as changes ({@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tax_change}): it holds only the taxes to create
+ * or to change, the keys of the taxes to remove are in {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tax_remove}, and every other saved
+ * tax is kept. The change is written to the log of the store settings. Returns the saved settings, as the GET request
+ * does.
  *
  * @function
  * @name Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.post
