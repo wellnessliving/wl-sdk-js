@@ -51,7 +51,7 @@ function Wl_Task_Manager_TaskManagerListModel()
    * @property {string} text_due The date and the time when the task is due, as the page shows it: "Fri, Dec 30, 2022 at 3:00 pm".
    * @property {string} text_overdue How late the task is, as the page shows it under the due date: "2 days overdue" for whole days of 24 hours, "Overdue" when the task is late less than a day. An empty string when the task is not overdue.
    * @property {string} text_repeat Text that tells how the task repeats, for the column "Repeats", such as "Every week on Friday". An empty string if the task does not repeat.
-   * @property {string} text_repeat_end Text that tells how the series of the task ends, such as "Ends Jun 11, 2027" or "Ends after 10 tasks". An empty string if the task does not repeat or its series never ends.
+   * @property {string} text_repeat_end Text that tells how the series of the task ends, such as "Ends Jun 11, 2027" or "Ends after 4 more tasks" (the number of the tasks left). An empty string if the task does not repeat or its series never ends.
    * @property {string} text_staff The full name of the staff member the task is assigned to. An empty string when that user is no staff member of the business of the task.
    * @property {string} text_title The name of the task.
    * @property {?string} uid Key of the client of the task. `null` when the task has no client.

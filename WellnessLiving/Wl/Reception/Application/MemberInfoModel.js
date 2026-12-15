@@ -74,6 +74,8 @@ function Wl_Reception_Application_MemberInfoModel()
   /**
    * Additional member data or `null` if any data can be shown.
    * Will be filled if {@link Wl_Member_Info_InfoModel.is_full} flag is set.
+   * `text_mail` and `text_phone_cell` are empty strings when the current user is not the client or the client's
+   * relative and lacks the "View client details" privilege ({@link Wl_Privilege_PrivilegeSid}) in the business.
    * Besides the keys below, it has the keys of the member information:
    *
    * @get result
@@ -160,7 +162,7 @@ function Wl_Reception_Application_MemberInfoModel()
 
   /**
    * @typedef {{}} Wl_Reception_Application_MemberInfoModel_a_result_list
-   * @property {Wl_Reception_Application_MemberInfoModel_a_result_list_a_info} a_info Additional user's information. Besides the keys below, it has the keys of the member information:
+   * @property {Wl_Reception_Application_MemberInfoModel_a_result_list_a_info} a_info Additional user's information. `text_mail` and `text_phone_cell` are empty strings when the current user is not the client or the client's relative and lacks the "View client details" privilege ({@link Wl_Privilege_PrivilegeSid}) in the business. Besides the keys below, it has the keys of the member information:
    * @property {boolean} is_traveller `true` - user is traveller; `false` - not traveller.
    * @property {string} s_member User's member number.
    * @property {string} text_first_name User's first name.

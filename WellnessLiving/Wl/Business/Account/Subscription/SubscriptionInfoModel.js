@@ -25,7 +25,8 @@ function Wl_Business_Account_Subscription_SubscriptionInfoModel()
   /**
    * Date since which the currently active plan of the subscription is active.
    *
-   * A local date of the business in MySQL format (`Y-m-d`). `null` if the subscription is not active.
+   * A local date of the business in MySQL format (`Y-m-d`). `null` if the subscription is not active, or if it is
+   * active only because of a trial and its plan is not a paid one.
    *
    * @get result
    * @type {?string}

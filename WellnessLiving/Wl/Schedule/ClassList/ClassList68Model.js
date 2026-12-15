@@ -363,10 +363,30 @@ function Wl_Schedule_ClassList_ClassList68Model()
   /**
    * If `true`, canceled sessions will be returned. If `false`, canceled sessions won't be returned.
    *
+   * Only the canceled sessions that are shown on the schedule are returned, unless
+   * {@link Wl_Schedule_ClassList_ClassList68Model.show_cancel_all} is `true`.
+   *
    * @post post
    * @type {boolean}
    */
   this.show_cancel = false;
+
+  /**
+   * If `true` together with {@link Wl_Schedule_ClassList_ClassList68Model.show_cancel} and a non-empty {@link Wl_Schedule_ClassList_ClassList68Model.a_event},
+   * canceled sessions are returned whether they are shown on the schedule or not: also the sessions canceled with
+   * the option "Display as canceled on schedule" turned off.
+   * If {@link Wl_Schedule_ClassList_ClassList68Model.a_event} is empty, or {@link Wl_Schedule_ClassList_ClassList68Model.show_cancel} is `false`, this flag has
+   * no effect on the list.
+   *
+   * If `true`, the current user must be signed in and have access to the backend of the business of
+   * {@link Wl_Schedule_ClassList_ClassList68Model.k_business}, otherwise the request fails with the error `access-backend`.
+   *
+   * If `false`, the canceled sessions are returned as {@link Wl_Schedule_ClassList_ClassList68Model.show_cancel} says.
+   *
+   * @post post
+   * @type {boolean}
+   */
+  this.show_cancel_all = false;
 
   /**
    * If `true`, classes will be included in the response. `false` - otherwise.
@@ -423,7 +443,7 @@ WlSdk_ModelAbstract.extend(Wl_Schedule_ClassList_ClassList68Model);
  */
 Wl_Schedule_ClassList_ClassList68Model.prototype.config=function()
 {
-  return {"a_field":{"a_calendar":{"post":{"result":true}},"a_class":{"post":{"post":true}},"a_class_tab":{"post":{"post":true}},"a_day":{"post":{"post":true}},"a_event":{"post":{"post":true}},"a_location":{"post":{"post":true}},"a_quick":{"post":{"result":true}},"a_session":{"post":{"result":true}},"a_time":{"post":{"post":true}},"dt_date":{"post":{"post":true}},"dt_end":{"post":{"post":true}},"hide_past":{"post":{"post":true}},"id_class_tab":{"post":{"post":true}},"is_response_short":{"post":{"post":true}},"is_tab_all":{"post":{"post":true}},"is_timezone_different":{"post":{"result":true}},"is_virtual":{"post":{"post":true}},"is_virtual_service":{"post":{"result":true}},"k_business":{"post":{"post":true}},"k_class_tab":{"post":{"post":true}},"k_timezone":{"post":{"post":true}},"s_staff":{"post":{"post":true}},"s_staff_uid":{"post":{"post":true}},"show_book_status":{"post":{"post":true}},"show_cancel":{"post":{"post":true}},"show_class":{"post":{"post":true}},"show_event":{"post":{"post":true}},"show_quick_filter":{"post":{"post":true}},"show_ticket":{"post":{"post":true}},"uid":{"post":{"post":true}}}};
+  return {"a_field":{"a_calendar":{"post":{"result":true}},"a_class":{"post":{"post":true}},"a_class_tab":{"post":{"post":true}},"a_day":{"post":{"post":true}},"a_event":{"post":{"post":true}},"a_location":{"post":{"post":true}},"a_quick":{"post":{"result":true}},"a_session":{"post":{"result":true}},"a_time":{"post":{"post":true}},"dt_date":{"post":{"post":true}},"dt_end":{"post":{"post":true}},"hide_past":{"post":{"post":true}},"id_class_tab":{"post":{"post":true}},"is_response_short":{"post":{"post":true}},"is_tab_all":{"post":{"post":true}},"is_timezone_different":{"post":{"result":true}},"is_virtual":{"post":{"post":true}},"is_virtual_service":{"post":{"result":true}},"k_business":{"post":{"post":true}},"k_class_tab":{"post":{"post":true}},"k_timezone":{"post":{"post":true}},"s_staff":{"post":{"post":true}},"s_staff_uid":{"post":{"post":true}},"show_book_status":{"post":{"post":true}},"show_cancel":{"post":{"post":true}},"show_cancel_all":{"post":{"post":true}},"show_class":{"post":{"post":true}},"show_event":{"post":{"post":true}},"show_quick_filter":{"post":{"post":true}},"show_ticket":{"post":{"post":true}},"uid":{"post":{"post":true}}}};
 };
 
 /**

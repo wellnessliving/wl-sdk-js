@@ -182,6 +182,7 @@ function Wl_Login_Attendance_AttendanceListByTokenModel()
    * @property {boolean} is_wait_priority This will be `true` if the visit has priority on the wait list.
    * @property {string} k_location The key of the location.
    * @property {string} k_login_promotion The key of the client's Purchase Option.
+   * @property {string} k_login_promotion_spend The key of the Purchase Option whose visit was spent when the visit was cancelled early and a make-up pass was issued. Such a visit is returned with `id_visit` {@link Wl_Visit_VisitSid} and has no `k_login_promotion`. The Purchase Option may belong to another client (a shared pass). An empty string for any other visit, including an early cancel that issued no make-up pass (the client holds the maximum of the make-up passes or reached their purchase limit) and a visit whose status was changed after such a cancel.
    * @property {string} k_visit The key of the visit.
    * @property {?string} o_purchase_item The purchase used to pay for the session. Instance of {@link Wl_Profile_PurchaseList_PurchaseListElementModel}. `null` if the visit has no associated purchase or access is denied. Only present when `is_purchase_info_return` is `true`.
    * @property {string} s_expire The expiry information for the Purchase Option. This field is deprecated, use the text_ version instead.
@@ -200,6 +201,7 @@ function Wl_Login_Attendance_AttendanceListByTokenModel()
    * @property {?string} text_phone The phone number the staff calls for a Phone Call booking, in the international E.164 format, for example `+15550101001`. `null` if the visit is not a Phone Call or has no number. The number is returned wherever the visit is returned, like the meeting link of a virtual appointment, also to a caller with a token or a guest application and without the {@link Wl_Privilege_PrivilegeSid} privilege.
    * @property {string} text_promotion The description of the type of Purchase Option. When `is_guest` is `true`, this contains a formatted label such as "Guest of [Member Name] - [Pass Name]" instead of the raw Purchase Option title.
    * @property {string} text_promotion_return Title of purchase option usages of that was returned to user.
+   * @property {string} text_promotion_spend The title of the Purchase Option whose visit was spent when the visit was cancelled early and a make-up pass was issued, see `k_login_promotion_spend`. The plain title, without the guest label of `text_promotion`. An empty string when `k_login_promotion_spend` is empty.
    * @property {string} text_restrict_title The Purchase Option restriction description. It can be empty string when the Purchase Option has no restrictions.
    * @property {string} text_visit_status_class The class visit status.
    * @property {string} text_visit_status_icon The icon to use for the class visit status.
@@ -391,6 +393,7 @@ function Wl_Login_Attendance_AttendanceListByTokenModel()
    * @property {boolean} is_wait_priority This will be `true` if the visit has priority on the wait list.
    * @property {string} k_location The key of the location.
    * @property {string} k_login_promotion The key of the client's Purchase Option.
+   * @property {string} k_login_promotion_spend The key of the Purchase Option whose visit was spent when the visit was cancelled early and a make-up pass was issued. Such a visit is returned with `id_visit` {@link Wl_Visit_VisitSid} and has no `k_login_promotion`. The Purchase Option may belong to another client (a shared pass). An empty string for any other visit, including an early cancel that issued no make-up pass (the client holds the maximum of the make-up passes or reached their purchase limit) and a visit whose status was changed after such a cancel.
    * @property {string} k_visit The key of the visit.
    * @property {?string} o_purchase_item The purchase used to pay for the session. Instance of {@link Wl_Profile_PurchaseList_PurchaseListElementModel}. `null` if the visit has no associated purchase or access is denied. Only present when `is_purchase_info_return` is `true`.
    * @property {string} s_expire The expiry information for the Purchase Option. This field is deprecated, use the text_ version instead.
@@ -409,6 +412,7 @@ function Wl_Login_Attendance_AttendanceListByTokenModel()
    * @property {?string} text_phone The phone number the staff calls for a Phone Call booking, in the international E.164 format, for example `+15550101001`. `null` if the visit is not a Phone Call or has no number. The number is returned wherever the visit is returned, like the meeting link of a virtual appointment, also to a caller with a token or a guest application and without the {@link Wl_Privilege_PrivilegeSid} privilege.
    * @property {string} text_promotion The description of the type of Purchase Option. When `is_guest` is `true`, this contains a formatted label such as "Guest of [Member Name] - [Pass Name]" instead of the raw Purchase Option title.
    * @property {string} text_promotion_return Title of purchase option usages of that was returned to user.
+   * @property {string} text_promotion_spend The title of the Purchase Option whose visit was spent when the visit was cancelled early and a make-up pass was issued, see `k_login_promotion_spend`. The plain title, without the guest label of `text_promotion`. An empty string when `k_login_promotion_spend` is empty.
    * @property {string} text_restrict_title The Purchase Option restriction description. It can be empty string when the Purchase Option has no restrictions.
    * @property {string} text_visit_status_class The class visit status.
    * @property {string} text_visit_status_icon The icon to use for the class visit status.
@@ -599,6 +603,7 @@ function Wl_Login_Attendance_AttendanceListByTokenModel()
    * @property {boolean} is_wait_priority This will be `true` if the visit has priority on the wait list.
    * @property {string} k_location The key of the location.
    * @property {string} k_login_promotion The key of the client's Purchase Option.
+   * @property {string} k_login_promotion_spend The key of the Purchase Option whose visit was spent when the visit was cancelled early and a make-up pass was issued. Such a visit is returned with `id_visit` {@link Wl_Visit_VisitSid} and has no `k_login_promotion`. The Purchase Option may belong to another client (a shared pass). An empty string for any other visit, including an early cancel that issued no make-up pass (the client holds the maximum of the make-up passes or reached their purchase limit) and a visit whose status was changed after such a cancel.
    * @property {string} k_visit The key of the visit.
    * @property {?string} o_purchase_item The purchase used to pay for the session. Instance of {@link Wl_Profile_PurchaseList_PurchaseListElementModel}. `null` if the visit has no associated purchase or access is denied. Only present when `is_purchase_info_return` is `true`.
    * @property {string} s_expire The expiry information for the Purchase Option. This field is deprecated, use the text_ version instead.
@@ -617,6 +622,7 @@ function Wl_Login_Attendance_AttendanceListByTokenModel()
    * @property {?string} text_phone The phone number the staff calls for a Phone Call booking, in the international E.164 format, for example `+15550101001`. `null` if the visit is not a Phone Call or has no number. The number is returned wherever the visit is returned, like the meeting link of a virtual appointment, also to a caller with a token or a guest application and without the {@link Wl_Privilege_PrivilegeSid} privilege.
    * @property {string} text_promotion The description of the type of Purchase Option. When `is_guest` is `true`, this contains a formatted label such as "Guest of [Member Name] - [Pass Name]" instead of the raw Purchase Option title.
    * @property {string} text_promotion_return Title of purchase option usages of that was returned to user.
+   * @property {string} text_promotion_spend The title of the Purchase Option whose visit was spent when the visit was cancelled early and a make-up pass was issued, see `k_login_promotion_spend`. The plain title, without the guest label of `text_promotion`. An empty string when `k_login_promotion_spend` is empty.
    * @property {string} text_restrict_title The Purchase Option restriction description. It can be empty string when the Purchase Option has no restrictions.
    * @property {string} text_visit_status_class The class visit status.
    * @property {string} text_visit_status_icon The icon to use for the class visit status.

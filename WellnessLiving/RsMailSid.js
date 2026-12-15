@@ -9,7 +9,7 @@
  *
  * Pay attention that all `\MailPrioritySid` must start with backslash.
  *
- * Last used ID: 236.
+ * Last used ID: 238.
  */
 function RsMailSid()
 {
@@ -866,6 +866,20 @@ RsMailSid.CLASS_PERIOD_CHANGE_ENROLLMENT = 65;
 RsMailSid.CLIENT_BIRTHDAY = 221;
 
 /**
+ * Sent to a client who referred another client (used in automations: the trigger "Client made a referral").
+ *
+ * @type {number}
+ */
+RsMailSid.CLIENT_MADE_REFERRAL = 238;
+
+/**
+ * Sent to a client who was referred by another client (used in automations: the trigger "Client was referred").
+ *
+ * @type {number}
+ */
+RsMailSid.CLIENT_REFERRED = 237;
+
+/**
  * Send a copy of contract.
  *
  * @type {number}
@@ -1555,7 +1569,7 @@ RsMailSid.PURCHASE_PRODUCT_INVENTORY = 95;
  * Sent to the client after they purchase an introductory offer.
  *
  * Whether delay sending email after purchasing is set to 0 the introductory email will be delayed 5 - 10 minutes
- *  to allow for client group recalculation to occur .
+ * to allow for client group recalculation to occur .
  *
  * @type {number}
  */

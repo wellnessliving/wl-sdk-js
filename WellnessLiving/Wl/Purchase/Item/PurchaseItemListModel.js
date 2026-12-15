@@ -20,6 +20,7 @@ function Wl_Purchase_Item_PurchaseItemListModel()
    * @property {string} html_business_phone Business phone.
    * @property {string} html_business_title Business name.
    * @property {string} html_receipt Text which will be in footer of receipt check.
+   * @property {string} html_surcharge_disclosure Disclosure of the card surcharge, an empty string if there is nothing to disclose.
    * @property {string} html_user_address Customer address.
    * @property {string} html_user_mail Customer mail.
    * @property {string} html_user_name Customer name.

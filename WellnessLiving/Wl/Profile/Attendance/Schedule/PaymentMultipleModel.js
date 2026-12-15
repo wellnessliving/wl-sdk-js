@@ -66,8 +66,8 @@ function Wl_Profile_Attendance_Schedule_PaymentMultipleModel()
    * @property {Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_client_a_service_a_promotion_applicable} a_promotion_applicable Promotions that can be used to pay for appointment:
    * @property {Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_client_a_service_a_promotion_owned} a_promotion_owned Promotions owned by the client, which can be used to pay for appointment:
    * @property {string[]} a_uid_staff_list The staff members of the appointment, the main one first, for the tip rows of a shared appointment (WL-27036): one tip row for each. One element for an appointment of one staff member and while the feature {@link Wl_FeatureFlag_BusinessFeatureFlagAbstract} is off for the business, empty for an asset.
-   * @property {boolean} has_unpaid_addon `true` if appointment has unpaid add-ons, otherwise `false`.
-   * @property {boolean} is_pay_need `true` if the appointment is not free and not paid, otherwise `false`.
+   * @property {boolean} has_unpaid_addon `true` if appointment has unpaid add-ons, otherwise `false`. Always `false` for an early-cancelled appointment.
+   * @property {boolean} is_pay_need `true` if the appointment is not free and not paid, otherwise `false`. Always `false` for an early-cancelled appointment.
    * @property {boolean} is_required `true` if the payment is required, otherwise `false`.
    * @property {string} k_appointment Appointment key.
    * @property {string} text_date Appointment date.
@@ -81,7 +81,7 @@ function Wl_Profile_Attendance_Schedule_PaymentMultipleModel()
   /**
    * @typedef {{}} Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_client
    * @property {?Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_client_a_relation} a_relation Information about relation. `null` if there is no relation, in particular when appointments  are loaded by {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.a_appointment}.
-   * @property {Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_client_a_service} a_service Unpaid appointments data.
+   * @property {Wl_Profile_Attendance_Schedule_PaymentMultipleModel_a_client_a_service} a_service Appointments data: the unpaid appointments, or all the appointments when {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.is_unpaid} is `false`. With {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.is_cancel} and {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.is_simple} set to `true`, also the early-cancelled appointments, which owe nothing.
    * @property {string} uid The user for whom the appointment is booked.
    */
 
@@ -152,6 +152,21 @@ function Wl_Profile_Attendance_Schedule_PaymentMultipleModel()
    * @type {number}
    */
   this.i_unpaid_number = undefined;
+
+  /**
+   * `true` to also list the early-cancelled appointments, `false` to leave them out.
+   *
+   * An early-cancelled appointment is one whose visit has the status {@link Wl_Visit_VisitSid} or
+   * {@link Wl_Visit_VisitSid}. It owes nothing: its `is_pay_need` and `has_unpaid_addon` are `false`, its
+   * `a_addon` has no unpaid add-ons, and it has no purchase options. The flag works only together with
+   * {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.is_simple} set to `true`, and is ignored when it is `false`. When
+   * {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.is_unpaid} is `true`, early-cancelled appointments are not listed, since they owe
+   * nothing.
+   *
+   * @get get
+   * @type {boolean}
+   */
+  this.is_cancel = false;
 
   /**
    * Determines for which store page the redirection url should be generated.
@@ -255,7 +270,7 @@ WlSdk_ModelAbstract.extend(Wl_Profile_Attendance_Schedule_PaymentMultipleModel);
  */
 Wl_Profile_Attendance_Schedule_PaymentMultipleModel.prototype.config=function()
 {
-  return {"a_field":{"a_appointment":{"get":{"get":true}},"a_client":{"get":{"result":true}},"a_staff_list":{"get":{"result":true}},"a_visit_pay":{"post":{"get":true}},"dtl_date":{"get":{"get":true}},"i_unpaid_number":{"get":{"result":true}},"is_checkout":{"post":{"get":true}},"is_relationship":{"get":{"get":true}},"is_simple":{"get":{"get":true}},"is_tip":{"get":{"result":true}},"is_unpaid":{"get":{"get":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_location":{"get":{"get":true}},"k_visit":{"get":{"get":true}},"uid":{"get":{"get":true},"post":{"get":true}},"url_redirect":{"post":{"result":true}}}};
+  return {"a_field":{"a_appointment":{"get":{"get":true}},"a_client":{"get":{"result":true}},"a_staff_list":{"get":{"result":true}},"a_visit_pay":{"post":{"get":true}},"dtl_date":{"get":{"get":true}},"i_unpaid_number":{"get":{"result":true}},"is_cancel":{"get":{"get":true}},"is_checkout":{"post":{"get":true}},"is_relationship":{"get":{"get":true}},"is_simple":{"get":{"get":true}},"is_tip":{"get":{"result":true}},"is_unpaid":{"get":{"get":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_location":{"get":{"get":true}},"k_visit":{"get":{"get":true}},"uid":{"get":{"get":true},"post":{"get":true}},"url_redirect":{"post":{"result":true}}}};
 };
 
 /**

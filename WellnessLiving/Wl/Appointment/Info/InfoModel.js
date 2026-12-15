@@ -169,6 +169,24 @@ function Wl_Appointment_Info_InfoModel()
   this.a_uid_staff_list = undefined;
 
   /**
+   * @typedef {{}} Wl_Appointment_Info_InfoModel_a_visit_note
+   * @property {number} id_note Type of the note. One of {@link Wl_Visit_Note_Sid_NoteSid} constants.
+   * @property {string} text_preview Text of a quick note without HTML tags, shortened to 100 characters with three dots at the end . An empty string for a SOAP note and for a quick note without text.
+   */
+
+  /**
+   * Preview of the note of the visit of this appointment, as the staff see it when they hover over the appointment
+   * on the schedule.
+   *
+   * `null` if the visit has no note, and if the current user may not view the appointment as staff (a client who
+   * reads their own appointment). Otherwise:
+   *
+   * @get result
+   * @type {?Wl_Appointment_Info_InfoModel_a_visit_note}
+   */
+  this.a_visit_note = null;
+
+  /**
    * Date/time of appointment in location timezone.
    *
    * @get result
@@ -480,7 +498,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Info_InfoModel);
  */
 Wl_Appointment_Info_InfoModel.prototype.config=function()
 {
-  return {"a_field":{"a_next":{"get":{"result":true}},"a_previous":{"get":{"result":true}},"a_question":{"get":{"result":true}},"a_repeat":{"get":{"result":true}},"a_request_answer":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_shop_product_option":{"get":{"result":true}},"a_uid_staff_list":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"dtu_book":{"get":{"result":true}},"dtu_cancel":{"get":{"result":true}},"i_color_background":{"get":{"result":true}},"i_color_border":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_index":{"get":{"result":true}},"id_appointment_pay":{"get":{"result":true}},"id_virtual_provider":{"get":{"result":true}},"is_cancel_staff":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_virtual":{"get":{"result":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"result":true}},"k_login_promotion":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_resource_type":{"get":{"result":true}},"k_service":{"get":{"result":true}},"k_service_category":{"get":{"result":true}},"k_session_pass":{"get":{"result":true}},"k_staff":{"get":{"result":true}},"text_book_by":{"get":{"result":true}},"text_cancel_name":{"get":{"result":true}},"text_cancel_reason":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_title":{"get":{"result":true}},"uid_appointment":{"get":{"result":true}},"uid_book":{"get":{"result":true}},"uid_staff":{"get":{"result":true}},"url_cancel_staff":{"get":{"result":true}}}};
+  return {"a_field":{"a_next":{"get":{"result":true}},"a_previous":{"get":{"result":true}},"a_question":{"get":{"result":true}},"a_repeat":{"get":{"result":true}},"a_request_answer":{"get":{"result":true}},"a_resource":{"get":{"result":true}},"a_shop_product_option":{"get":{"result":true}},"a_uid_staff_list":{"get":{"result":true}},"a_visit_note":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"dtu_book":{"get":{"result":true}},"dtu_cancel":{"get":{"result":true}},"i_color_background":{"get":{"result":true}},"i_color_border":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_index":{"get":{"result":true}},"id_appointment_pay":{"get":{"result":true}},"id_virtual_provider":{"get":{"result":true}},"is_cancel_staff":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_virtual":{"get":{"result":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"result":true}},"k_login_promotion":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_resource_type":{"get":{"result":true}},"k_service":{"get":{"result":true}},"k_service_category":{"get":{"result":true}},"k_session_pass":{"get":{"result":true}},"k_staff":{"get":{"result":true}},"text_book_by":{"get":{"result":true}},"text_cancel_name":{"get":{"result":true}},"text_cancel_reason":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_title":{"get":{"result":true}},"uid_appointment":{"get":{"result":true}},"uid_book":{"get":{"result":true}},"uid_staff":{"get":{"result":true}},"url_cancel_staff":{"get":{"result":true}}}};
 };
 
 /**

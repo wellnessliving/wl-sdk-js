@@ -1,7 +1,7 @@
 /**
  * Manages mails groups.
  *
- * Last used ID: 48.
+ * Last used ID: 49.
  */
 function RsMailGroupSid()
 {
@@ -270,6 +270,14 @@ RsMailGroupSid.PURCHASES_STAFF = 29;
  * @type {number}
  */
 RsMailGroupSid.PURCHASE_CAMPAIGN = 19;
+
+/**
+ * The mails of the automations started by the triggers "Client was referred" and "Client made a referral"
+ * ({@link Wl_Marketing_Automation_TriggerSid.CLIENT_REFERRED}, {@link Wl_Marketing_Automation_TriggerSid.CLIENT_MADE_REFERRAL}).
+ *
+ * @type {number}
+ */
+RsMailGroupSid.REFERRAL = 49;
 
 /**
  * Group of mails that been used in registration
