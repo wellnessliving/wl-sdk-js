@@ -68,7 +68,7 @@ function Wl_Profile_Attendance_Schedule_PaymentMultipleModel()
    * @property {string[]} a_uid_staff_list The staff members of the appointment, the main one first, for the tip rows of a shared appointment (WL-27036): one tip row for each. One element for an appointment of one staff member and while the feature {@link Wl_FeatureFlag_BusinessFeatureFlagAbstract} is off for the business, empty for an asset.
    * @property {boolean} has_unpaid_addon `true` if appointment has unpaid add-ons, otherwise `false`. Always `false` for an early-cancelled appointment.
    * @property {boolean} is_pay_need `true` if the appointment is not free and not paid, otherwise `false`. Always `false` for an early-cancelled appointment.
-   * @property {boolean} is_required `true` if the payment is required, otherwise `false`.
+   * @property {boolean} is_required `true` if the payment is required, otherwise `false`. Always `false` for an early-cancelled appointment, even when it is the one passed in {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.k_visit}.
    * @property {string} k_appointment Appointment key.
    * @property {string} text_date Appointment date.
    * @property {string} text_service Appointment title.
@@ -146,7 +146,12 @@ function Wl_Profile_Attendance_Schedule_PaymentMultipleModel()
   this.dtl_date = null;
 
   /**
-   * Total number of unpaid appointments.
+   * Total number of the listed appointments.
+   *
+   * It is the number of the rows of `a_service` of all the clients. With {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.is_unpaid} set
+   * to `true` they are the unpaid appointments only. With {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.is_cancel} and
+   * {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.is_simple} set to `true` and {@link Wl_Profile_Attendance_Schedule_PaymentMultipleModel.is_unpaid} set to `false`
+   * the early-cancelled appointments are counted too, although they owe nothing.
    *
    * @get result
    * @type {number}

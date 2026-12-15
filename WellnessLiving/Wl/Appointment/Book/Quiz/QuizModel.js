@@ -15,6 +15,7 @@ function Wl_Appointment_Book_Quiz_QuizModel()
 
   /**
    * @typedef {{}} Wl_Appointment_Book_Quiz_QuizModel_a_quiz
+   * @property {boolean} is_repeat `true` if the service is booked in a bundle that asks its own forms, and is not the first service of the bundle: the person fills in the form of the bundle once, with the first service, the form is not asked again, its response is linked to this visit too, and `is_require` is `false`. `false` otherwise.
    * @property {boolean} is_require Whether the quiz is required.
    * @property {string} k_quiz Quiz key.
    * @property {string} text_title Quiz title.
@@ -88,6 +89,10 @@ function Wl_Appointment_Book_Quiz_QuizModel()
   /**
    * Key of the service bundle the service is booked in. `null` if the service is booked on its own.
    *
+   * A bundle that asks its own forms (Bundle::formBundleIs()) gives them in place of the forms of the
+   * service, and marks them as a repeat for every service of the bundle but the first (`is_repeat` of
+   * {@link Wl_Appointment_Book_Quiz_QuizModel.a_quiz}).
+   *
    * @get get
    * @type {?string}
    */
@@ -120,7 +125,7 @@ Wl_Appointment_Book_Quiz_QuizModel.prototype.config=function()
  * @name Wl_Appointment_Book_Quiz_QuizModel.instanceGet
  * @param {string} k_business Business key.
  * @param {?string} k_service Service key.
- * @param {?string} k_service_bundle Key of the service bundle the service is booked in. `null` if the service is booked on its own.
+ * @param {?string} k_service_bundle Key of the service bundle the service is booked in. `null` if the service is booked on its own. A bundle that asks its own forms (Bundle::formBundleIs()) gives them in place of the forms of the service, and marks them as a repeat for every service of the bundle but the first (`is_repeat` of {@link Wl_Appointment_Book_Quiz_QuizModel.a_quiz}).
  * @param {?string} k_resource Resource key.
  * @param {?string} uid User key. Empty if guest.
  * @param {?number} id_purchase_item Purchase item ID.
