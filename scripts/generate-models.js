@@ -874,8 +874,9 @@ function collectFields(pathItem, spec, className)
       }
     }
 
-    // x-error-fields: result fields that the API also returns with an error
-    // (`@{method} result,error` in the monolith). ModelAbstract copies only fields with `error` on a failed response.
+    // x-error-fields: fields that the API also returns with an error (`@{method} result,error` or `@{method} error`
+    // in the monolith). The OpenAPI compiler puts them to the 200 response schema as optional properties, so they are
+    // already `result` here. ModelAbstract copies only fields with `error` on a failed response.
     const errorFields = op['x-error-fields'];
     if (Array.isArray(errorFields))
     {
