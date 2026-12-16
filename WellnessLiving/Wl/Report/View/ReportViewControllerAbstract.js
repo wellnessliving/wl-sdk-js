@@ -35,6 +35,13 @@ Wl_Report_View_ReportViewControllerAbstract.ApprovedReportController = 1558;
 Wl_Report_View_ReportViewControllerAbstract.BatchReportController = 1286;
 
 /**
+ * Controller of the page "Billing History" (WL-97155): the list of the bills of WellnessLiving of the business.
+ *
+ * @type {number}
+ */
+Wl_Report_View_ReportViewControllerAbstract.BillingHistoryReportController = 2668;
+
+/**
  * "Appointment Booking Flow report" view controller. Table representation.
  *
  * @type {number}

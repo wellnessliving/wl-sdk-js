@@ -46,6 +46,17 @@ Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.AutymateTransactionAllI
 Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.BatchReport = 1283;
 
 /**
+ * Report of Billing History: the bills of WellnessLiving that a business was charged (WL-97155).
+ *
+ * It replaces the Payment History report. A row is one bill, read with {@link \Wl\Business\Account\Invoice\InvoiceBill::load()} as the invoice of the
+ * bill reads it, so the list and the invoice never disagree. The report works in the backend of the business alone: the
+ * bills are the business's own (decision 9 of `namespace.Wl/Business/Account/doc/billing-invoice-and-history-design.md`).
+ *
+ * @type {number}
+ */
+Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.BillingHistoryReport = 2667;
+
+/**
  * Client Appointment Booking Flow report.
  *
  * @type {number}
