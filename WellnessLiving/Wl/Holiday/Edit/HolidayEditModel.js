@@ -59,6 +59,23 @@ function Wl_Holiday_Edit_HolidayEditModel()
   this.a_inform_client = null;
 
   /**
+   * The locations that the closed day closes, a list of keys. Taken into account only when
+   * {@link Wl_Holiday_Edit_HolidayEditModel.is_business_scale} is `false`. Each location is closed on the dates of the closed day in
+   * its own time zone.
+   *
+   * `get()` returns the stored list, and an empty list for a closed day of the whole business
+   * and for a new closed day. For `post()` a list that is not empty replaces the stored
+   * locations and makes the closed day one of the listed locations; `null` or an empty list means that the locations
+   * are not sent, see {@link Wl_Holiday_Edit_HolidayEditModel.is_business_scale}. Must not be sent together with
+   * {@link Wl_Holiday_Edit_HolidayEditModel.k_location}.
+   *
+   * @get result
+   * @post post
+   * @type {?string[]}
+   */
+  this.a_location = null;
+
+  /**
    * The services that the closed day cancels, a list of keys. Taken into account only when
    * {@link Wl_Holiday_Edit_HolidayEditModel.is_all_service} is `false`.
    *
@@ -73,8 +90,8 @@ function Wl_Holiday_Edit_HolidayEditModel()
   this.a_service = null;
 
   /**
-   * The last date of the closed day, in the time zone of its location or, for the whole business, of the business.
-   * For example `2026-12-31`.
+   * The last date of the closed day, in the time zone of each of its locations or, for the whole business, of the
+   * business. For example `2026-12-31`.
    *
    * `get()` returns today for a new closed day. Required to create a closed day. `null` keeps
    * the stored date of an edited closed day.
@@ -86,7 +103,7 @@ function Wl_Holiday_Edit_HolidayEditModel()
   this.dl_end = null;
 
   /**
-   * The first date of the closed day, in the time zone of its location or, for the whole business, of the
+   * The first date of the closed day, in the time zone of each of its locations or, for the whole business, of the
    * business. For example `2026-12-24`.
    *
    * `get()` returns today for a new closed day. Required to create a closed day. `null` keeps
@@ -169,14 +186,16 @@ function Wl_Holiday_Edit_HolidayEditModel()
   this.is_all_service = null;
 
   /**
-   * Whether the closed day closes the whole business, all of its locations.
+   * Whether the closed day closes the whole business: all of its locations, the ones added later included.
    *
-   * `true` closes the whole business: {@link Wl_Holiday_Edit_HolidayEditModel.k_location} must not be sent then. `false` closes one
-   * location: the sent {@link Wl_Holiday_Edit_HolidayEditModel.k_location}, or the stored location of an edited closed day.
+   * `true` closes the whole business: {@link Wl_Holiday_Edit_HolidayEditModel.a_location} and {@link Wl_Holiday_Edit_HolidayEditModel.k_location}
+   * must not be sent then. `false` closes the selected locations: the sent ones, or the stored locations of an
+   * edited closed day.
    *
    * For `post()`, `null` keeps the scale of an edited closed day, and closes the whole
-   * business by a new closed day unless {@link Wl_Holiday_Edit_HolidayEditModel.k_location} is sent. Only the staff that may manage
-   * all the locations may close a whole business that has several locations.
+   * business by a new closed day unless locations are sent. Only the staff that may manage all the locations may
+   * close a whole business that has several locations, and only the staff with the access to every selected
+   * location may close the selected locations.
    *
    * @get result
    * @post post
@@ -249,12 +268,15 @@ function Wl_Holiday_Edit_HolidayEditModel()
   this.k_holiday_save = null;
 
   /**
-   * The key of the location that the closed day closes.
+   * The key of the one location that the closed day closes.
    *
-   * `get()` returns `null` for a closed day of the whole business. For
-   * `post()`, `null` or an empty string means that the location is not sent; see
-   * {@link Wl_Holiday_Edit_HolidayEditModel.is_business_scale}.
+   * `get()` returns the location of a closed day of exactly one location, and `null` for a
+   * closed day of the whole business or of several locations. For `post()` a sent location is
+   * the same as {@link Wl_Holiday_Edit_HolidayEditModel.a_location} of that one location; `null` or an empty string means that the
+   * location is not sent, see {@link Wl_Holiday_Edit_HolidayEditModel.is_business_scale}. Must not be sent together with
+   * {@link Wl_Holiday_Edit_HolidayEditModel.a_location}.
    *
+   * @deprecated Use {@link Wl_Holiday_Edit_HolidayEditModel.a_location} instead.
    * @get result
    * @post post
    * @type {?string}
@@ -376,7 +398,7 @@ WlSdk_ModelAbstract.extend(Wl_Holiday_Edit_HolidayEditModel);
  */
 Wl_Holiday_Edit_HolidayEditModel.prototype.config=function()
 {
-  return {"a_field":{"a_class":{"get":{"result":true},"post":{"post":true}},"a_event":{"get":{"result":true},"post":{"post":true}},"a_inform_client":{"get":{"result":true},"post":{"post":true}},"a_service":{"get":{"result":true},"post":{"post":true}},"dl_end":{"get":{"result":true},"post":{"post":true}},"dl_start":{"get":{"result":true},"post":{"post":true}},"html_mail":{"get":{"result":true},"post":{"post":true}},"id_mail_copy_business":{"get":{"result":true},"post":{"post":true}},"is_all_class":{"get":{"result":true},"post":{"post":true}},"is_all_event":{"get":{"result":true},"post":{"post":true}},"is_all_service":{"get":{"result":true},"post":{"post":true}},"is_business_scale":{"get":{"result":true},"post":{"post":true}},"is_inform_mail":{"get":{"result":true},"post":{"post":true}},"is_inform_push":{"get":{"result":true},"post":{"post":true}},"is_inform_sms":{"get":{"result":true},"post":{"post":true}},"k_business":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"k_holiday":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"k_holiday_save":{"post":{"result":true}},"k_location":{"get":{"result":true},"post":{"post":true}},"text_business_mail":{"get":{"result":true},"post":{"post":true}},"text_business_name":{"get":{"result":true},"post":{"post":true}},"text_business_reply":{"get":{"result":true},"post":{"post":true}},"text_campaign":{"get":{"result":true},"post":{"post":true}},"text_mail":{"get":{"result":true},"post":{"post":true}},"text_mail_subject":{"get":{"result":true},"post":{"post":true}},"text_push":{"get":{"result":true},"post":{"post":true}},"text_sms":{"get":{"result":true},"post":{"post":true}},"text_title":{"get":{"result":true},"post":{"post":true}}}};
+  return {"a_field":{"a_class":{"get":{"result":true},"post":{"post":true}},"a_event":{"get":{"result":true},"post":{"post":true}},"a_inform_client":{"get":{"result":true},"post":{"post":true}},"a_location":{"get":{"result":true},"post":{"post":true}},"a_service":{"get":{"result":true},"post":{"post":true}},"dl_end":{"get":{"result":true},"post":{"post":true}},"dl_start":{"get":{"result":true},"post":{"post":true}},"html_mail":{"get":{"result":true},"post":{"post":true}},"id_mail_copy_business":{"get":{"result":true},"post":{"post":true}},"is_all_class":{"get":{"result":true},"post":{"post":true}},"is_all_event":{"get":{"result":true},"post":{"post":true}},"is_all_service":{"get":{"result":true},"post":{"post":true}},"is_business_scale":{"get":{"result":true},"post":{"post":true}},"is_inform_mail":{"get":{"result":true},"post":{"post":true}},"is_inform_push":{"get":{"result":true},"post":{"post":true}},"is_inform_sms":{"get":{"result":true},"post":{"post":true}},"k_business":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"k_holiday":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"k_holiday_save":{"post":{"result":true}},"k_location":{"get":{"result":true},"post":{"post":true}},"text_business_mail":{"get":{"result":true},"post":{"post":true}},"text_business_name":{"get":{"result":true},"post":{"post":true}},"text_business_reply":{"get":{"result":true},"post":{"post":true}},"text_campaign":{"get":{"result":true},"post":{"post":true}},"text_mail":{"get":{"result":true},"post":{"post":true}},"text_mail_subject":{"get":{"result":true},"post":{"post":true}},"text_push":{"get":{"result":true},"post":{"post":true}},"text_sms":{"get":{"result":true},"post":{"post":true}},"text_title":{"get":{"result":true},"post":{"post":true}}}};
 };
 
 /**
@@ -402,7 +424,7 @@ Wl_Holiday_Edit_HolidayEditModel.prototype.config=function()
 /**
  * Returns a closed day.
  *
- * Returns the dates, the title, the scale and the classes, the events and the services of the closed day, and
+ * Returns the dates, the title, the locations and the classes, the events and the services of the closed day, and
  * the default texts that inform the clients about the cancellation of their visits. Without the key of a closed
  * day returns the values of a new closed day: today, for the whole business, cancelling all the classes, the
  * events and the services.

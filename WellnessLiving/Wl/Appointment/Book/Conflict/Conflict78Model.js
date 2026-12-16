@@ -213,7 +213,7 @@ function Wl_Appointment_Book_Conflict_Conflict78Model()
   /**
    * A session of a recurring series to extend. Empty for a booking that does not extend a series.
    *
-   * Given, the request checks the new sessions of the series as the booking with ExtendModel::create() makes them.
+   * Given, the request checks the new sessions of the series as the booking with  makes them.
    *
    * @get get
    * @type {string}
