@@ -118,7 +118,7 @@ function Wl_Ticket_TicketScanModel()
   /**
    * Key of the class period the session being checked in belongs to.
    *
-   * @post post
+   * @post post,result,error
    * @type {string}
    */
   this.k_class_period = "";
@@ -187,7 +187,7 @@ WlSdk_ModelAbstract.extend(Wl_Ticket_TicketScanModel);
  */
 Wl_Ticket_TicketScanModel.prototype.config=function()
 {
-  return {"a_field":{"dtu_attend":{"post":{"result":true,"error":true}},"dtu_cancel":{"post":{"result":true,"error":true}},"dtu_session_end":{"post":{"result":true}},"dtu_session_start":{"post":{"result":true,"error":true}},"dtu_start":{"post":{"post":true}},"i_attend":{"post":{"result":true}},"i_sold":{"post":{"result":true}},"id_mode":{"post":{"post":true}},"is_paid":{"post":{"result":true}},"is_past_allowed":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_class_period":{"post":{"post":true}},"k_class_period_ticket":{"post":{"result":true,"error":true}},"k_ticket_item":{"post":{"result":true}},"k_visit":{"post":{"result":true}},"text_ticket":{"post":{"post":true}},"text_ticket_code":{"post":{"result":true}},"text_title":{"post":{"result":true,"error":true}}}};
+  return {"a_field":{"dtu_attend":{"post":{"result":true,"error":true}},"dtu_cancel":{"post":{"result":true,"error":true}},"dtu_session_end":{"post":{"result":true}},"dtu_session_start":{"post":{"result":true,"error":true}},"dtu_start":{"post":{"post":true}},"i_attend":{"post":{"result":true}},"i_sold":{"post":{"result":true}},"id_mode":{"post":{"post":true}},"is_paid":{"post":{"result":true}},"is_past_allowed":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_class_period":{"post":{"post":true,"result":true,"error":true}},"k_class_period_ticket":{"post":{"result":true,"error":true}},"k_ticket_item":{"post":{"result":true}},"k_visit":{"post":{"result":true}},"text_ticket":{"post":{"post":true}},"text_ticket_code":{"post":{"result":true}},"text_title":{"post":{"result":true,"error":true}}}};
 };
 
 /**

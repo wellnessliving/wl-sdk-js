@@ -479,11 +479,12 @@ Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.ReconcileReport = 1713;
 /**
  * The report "Recurring Appointments": every recurring series of the business with its next session and its end.
  *
- * The rows are built by the class {@link \Wl\Appointment\Repeat\Report\SeriesList}: the series that are not cancelled and have a session in the range of the
+ * The rows are built by the class `SeriesList`: the series that are not cancelled and have a session in the range of the
  * report, or that ended in the 30 days before today. Which tile a series is in, and how the filters take the series, is
- * decision 7 of `namespace.Wl/Appointment/Repeat/doc/recurring-report-design.md`.
+ * decision 7 of `namespace.Wl/Appointment/Repeat/doc/recurring-report-design.md`; the overview of the report is
+ * `namespace.Wl/Appointment/Repeat/doc/recurring-report-intro.md`.
  *
- * The page of the report is the class {@link \Wl\Appointment\Repeat\Report\RepeatReportController}, its SPA is `RepeatReportSpa.js`.
+ * The page of the report is the class `RepeatReportController`, its SPA is `RepeatReportSpa.js`.
  *
  * @type {number}
  */
@@ -520,18 +521,11 @@ Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.RevenueProcessingReport
 Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.SettledReport = 1560;
 
 /**
- * Report of the page "Dates not booked": the dates that were not booked.
+ * Report of the page "Dates not booked": the dates that were not booked and the series that stopped booking, in one list.
  *
  * @type {number}
  */
 Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.SkipDateReport = 2657;
-
-/**
- * Report of the page "Dates not booked": the series that stopped booking.
- *
- * @type {number}
- */
-Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.SkipStopReport = 2659;
 
 /**
  * "SMS History" report.

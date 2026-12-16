@@ -98,6 +98,15 @@ function Wl_Profile_Setting_Delete_DeleteModel()
   this.text_application = "";
 
   /**
+   * The reason why the account cannot be deleted, returned with the error.
+   *
+   * @get result,error
+   * @post result,error
+   * @type {string}
+   */
+  this.text_reason = undefined;
+
+  /**
    * The address to which the whole window must be redirected to sign the deleted user out of `FusionAuth`.
    *
    * Empty string if the user has not signed in through `FusionAuth`, was not deleted completely, or the client cannot
@@ -118,7 +127,7 @@ WlSdk_ModelAbstract.extend(Wl_Profile_Setting_Delete_DeleteModel);
  */
 Wl_Profile_Setting_Delete_DeleteModel.prototype.config=function()
 {
-  return {"a_field":{"a_business":{"get":{"get":true},"post":{"get":true}},"a_delete_result":{"post":{"result":true}},"a_error_info":{"get":{"result":true},"post":{"result":true}},"a_uid":{"get":{"get":true},"post":{"get":true}},"a_uid_valid":{"get":{"result":true},"post":{"result":true}},"is_backend":{"get":{"get":true},"post":{"get":true}},"is_redirect":{"post":{"post":true}},"text_application":{"get":{"get":true},"post":{"get":true}},"url_sign_out":{"post":{"result":true}}}};
+  return {"a_field":{"a_business":{"get":{"get":true},"post":{"get":true}},"a_delete_result":{"post":{"result":true}},"a_error_info":{"get":{"result":true},"post":{"result":true}},"a_uid":{"get":{"get":true},"post":{"get":true}},"a_uid_valid":{"get":{"result":true},"post":{"result":true}},"is_backend":{"get":{"get":true},"post":{"get":true}},"is_redirect":{"post":{"post":true}},"text_application":{"get":{"get":true},"post":{"get":true}},"text_reason":{"get":{"result":true,"error":true},"post":{"result":true,"error":true}},"url_sign_out":{"post":{"result":true}}}};
 };
 
 /**

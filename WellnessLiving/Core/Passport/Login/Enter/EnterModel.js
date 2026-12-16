@@ -68,6 +68,16 @@ function Core_Passport_Login_Enter_EnterModel()
   this.s_remember = "";
 
   /**
+   * Optional URL to get captcha image.
+   *
+   * This field is filled in a case when a captcha code is required to sign in.
+   *
+   * @post result,error
+   * @type {string}
+   */
+  this.url_captcha = undefined;
+
+  /**
    * An optional URL for redirection after the user has signed in to the web application.
    *
    * @post result
@@ -93,7 +103,7 @@ WlSdk_ModelAbstract.extend(Core_Passport_Login_Enter_EnterModel);
  */
 Core_Passport_Login_Enter_EnterModel.prototype.config=function()
 {
-  return {"a_field":{"json_data":{"post":{"post":true}},"s_captcha":{"post":{"post":true}},"s_login":{"post":{"post":true}},"s_notepad":{"post":{"post":true}},"s_password":{"post":{"post":true}},"s_remember":{"post":{"post":true}},"url_redirect":{"post":{"result":true}},"url_return":{"post":{"post":true}}}};
+  return {"a_field":{"json_data":{"post":{"post":true}},"s_captcha":{"post":{"post":true}},"s_login":{"post":{"post":true}},"s_notepad":{"post":{"post":true}},"s_password":{"post":{"post":true}},"s_remember":{"post":{"post":true}},"url_captcha":{"post":{"result":true,"error":true}},"url_redirect":{"post":{"result":true}},"url_return":{"post":{"post":true}}}};
 };
 
 /**

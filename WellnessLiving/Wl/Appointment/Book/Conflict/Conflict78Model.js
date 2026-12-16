@@ -213,13 +213,7 @@ function Wl_Appointment_Book_Conflict_Conflict78Model()
   /**
    * A session of a recurring series to extend. Empty for a booking that does not extend a series.
    *
-   * Given, the request checks the new sessions of the series as {@link Wl_Appointment_Book_Finish_FinishMultipleModel.a_book_data} books them
-   * (key `k_appointment_extend` of a provider): `dt_date` is the first new session, `a_repeat` has only the new end
-   * of the series (`id_end` with `i_occurrence`, the new total of the sessions, or with `dl_end`, the new last day),
-   * and the pattern, the staff member and the time of the sessions are the ones of the series. The conflicts are
-   * the ones of the new sessions alone. Requires exactly one client, who is the client of the series, a staff
-   * member with access to the back office, no `k_appointment` and no `id_edit_range` other than
-   * {@link Wl_Appointment_Edit_EditRangeSid}.
+   * Given, the request checks the new sessions of the series as the booking with ExtendModel::create() makes them.
    *
    * @get get
    * @type {string}

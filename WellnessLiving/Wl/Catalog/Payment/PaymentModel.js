@@ -20,7 +20,15 @@ function Wl_Catalog_Payment_PaymentModel()
   this.a_answer = undefined;
 
   /**
+   * @typedef {{}} Wl_Catalog_Payment_PaymentModel_a_commission_a_split
+   * @property {string} k_staff <b>Deprecated!</b> Use `uid_staff` instead. Staff key of the second staff member.  If `uid_staff` is sent too, both must be keys of the same staff member.
+   * @property {string} k_staff_pay The payment schema key of the second staff member: a commission schema of this staff member. Required if the second staff member is specified.
+   * @property {string} uid_staff The user ID of the second staff member. `0` or an empty string if there is no second staff member.
+   */
+
+  /**
    * @typedef {{}} Wl_Catalog_Payment_PaymentModel_a_commission
+   * @property {Wl_Catalog_Payment_PaymentModel_a_commission_a_split} a_split The second staff member who shares the commission. Empty if the commission is not shared. The second staff member must work in the business and differ from the main one. A wrong second staff member or a wrong payment schema is refused before the payment.
    * @property {string} k_staff <b>Deprecated!</b>   Staff key.
    * @property {string} k_staff_pay The payment schema key.
    * @property {string} uid_staff The staff user ID.
