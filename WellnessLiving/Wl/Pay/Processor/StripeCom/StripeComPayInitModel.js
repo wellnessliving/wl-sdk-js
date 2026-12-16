@@ -70,6 +70,19 @@ function Wl_Pay_Processor_StripeCom_StripeComPayInitModel()
   this.a_line_item = undefined;
 
   /**
+   * Version of the text of the mandate that the client accepted on the payment form, for a bank payment in US dollars.
+   *
+   * The form shows the mandate of the US bank debit with a checkbox and posts the version of the text that it showed,
+   * only when the client checked it. A bank payment in US dollars is started only with the current version, which is
+   * saved in the metadata of the Payment Intent (`i_mandate_version`), and so in the log of the transaction too.
+   * `null` for every other payment.
+   *
+   * @post post
+   * @type {?number}
+   */
+  this.i_mandate_version = null;
+
+  /**
    * ID of the currency.
    *
    * One of {@link Core_Locale_CurrencySid} constants.
@@ -198,6 +211,7 @@ function Wl_Pay_Processor_StripeCom_StripeComPayInitModel()
    *
    * `null` if the payer enters a new bank account in the modal of Stripe. Used only if the payment method is
    * {@link RsPayMethodSid}. The payer confirms the mandate in the modal of Stripe for every payment.
+   * A bank payment in US dollars refuses it: a bank account in the United States is never saved.
    *
    * @post post
    * @type {?string}
@@ -326,7 +340,7 @@ WlSdk_ModelAbstract.extend(Wl_Pay_Processor_StripeCom_StripeComPayInitModel);
  */
 Wl_Pay_Processor_StripeCom_StripeComPayInitModel.prototype.config=function()
 {
-  return {"a_field":{"a_card":{"post":{"post":true}},"a_line_item":{"post":{"post":true}},"id_currency":{"post":{"post":true}},"id_pay_actor":{"post":{"post":true}},"id_pay_method":{"post":{"post":true}},"id_status":{"post":{"result":true}},"is_authorize":{"post":{"post":true}},"is_checkout_session":{"post":{"post":true}},"is_pos":{"post":{"post":true}},"is_stripe_elements":{"post":{"post":true}},"is_surcharge_raised":{"post":{"result":true}},"k_business":{"post":{"post":true}},"k_business_merchant":{"post":{"post":true}},"k_pay_bank":{"post":{"post":true}},"k_pay_method":{"post":{"post":true}},"k_pay_transaction":{"post":{"result":true}},"m_amount":{"post":{"post":true,"result":true}},"m_surcharge":{"post":{"post":true,"result":true}},"s_checkout_session":{"post":{"result":true}},"s_client_secret":{"post":{"result":true}},"s_payment_intent":{"post":{"result":true}},"s_payment_method":{"post":{"post":true}},"text_mail_payer":{"post":{"result":true}},"text_message":{"post":{"result":true}},"uid_purchase":{"post":{"post":true}}}};
+  return {"a_field":{"a_card":{"post":{"post":true}},"a_line_item":{"post":{"post":true}},"i_mandate_version":{"post":{"post":true}},"id_currency":{"post":{"post":true}},"id_pay_actor":{"post":{"post":true}},"id_pay_method":{"post":{"post":true}},"id_status":{"post":{"result":true}},"is_authorize":{"post":{"post":true}},"is_checkout_session":{"post":{"post":true}},"is_pos":{"post":{"post":true}},"is_stripe_elements":{"post":{"post":true}},"is_surcharge_raised":{"post":{"result":true}},"k_business":{"post":{"post":true}},"k_business_merchant":{"post":{"post":true}},"k_pay_bank":{"post":{"post":true}},"k_pay_method":{"post":{"post":true}},"k_pay_transaction":{"post":{"result":true}},"m_amount":{"post":{"post":true,"result":true}},"m_surcharge":{"post":{"post":true,"result":true}},"s_checkout_session":{"post":{"result":true}},"s_client_secret":{"post":{"result":true}},"s_payment_intent":{"post":{"result":true}},"s_payment_method":{"post":{"post":true}},"text_mail_payer":{"post":{"result":true}},"text_message":{"post":{"result":true}},"uid_purchase":{"post":{"post":true}}}};
 };
 
 /**

@@ -42,8 +42,8 @@ Wl_Promotion_Editor_List_ListSortEnum.PRICE = 2;
 /**
  * By the number of the visits that the Purchase Option includes.
  *
- * The order follows the limit that is saved with the Purchase Option, as the old list does. A guest pass shows the
- * limit of its own settings, so its place may differ from the visits shown.
+ * The order follows the number of the visits that the column shows. A guest pass with settings is sorted by the
+ * limit of its settings, and the settings with no limit count as one visit; the options with no limit go last.
  *
  * @type {number}
  */

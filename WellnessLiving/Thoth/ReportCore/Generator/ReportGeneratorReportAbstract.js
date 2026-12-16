@@ -479,11 +479,11 @@ Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.ReconcileReport = 1713;
 /**
  * The report "Recurring Appointments": every recurring series of the business with its next session and its end.
  *
- * The rows are built by the class `SeriesList`: the series that are not cancelled and have a session in the range of the
+ * The rows are built by the class {@link \Wl\Appointment\Repeat\Report\SeriesList}: the series that are not cancelled and have a session in the range of the
  * report, or that ended in the 30 days before today. Which tile a series is in, and how the filters take the series, is
  * decision 7 of `namespace.Wl/Appointment/Repeat/doc/recurring-report-design.md`.
  *
- * The page of the report is the class `RepeatReportController`, its SPA is `RepeatReportSpa.js`.
+ * The page of the report is the class {@link \Wl\Appointment\Repeat\Report\RepeatReportController}, its SPA is `RepeatReportSpa.js`.
  *
  * @type {number}
  */

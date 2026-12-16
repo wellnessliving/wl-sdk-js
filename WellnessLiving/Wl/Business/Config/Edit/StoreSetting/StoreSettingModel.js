@@ -126,8 +126,9 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
    * Together with {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.is_tax_change} the list holds only the taxes to create or to change, and
    * the saved taxes that are not in it are kept; the taxes to remove are in {@link Wl_Business_Config_Edit_StoreSetting_StoreSettingModel.a_tax_remove}. A
    * saved tax of such a list may be sent as its key and the fields that have changed: the fields that are not sent keep
-   * their saved values. The names of the taxes of the list are compared with the names of the saved taxes that stay,
-   * and those taxes are not validated otherwise.
+   * their saved values, with the groups `f_value` with `id_tax` and `a_location` with `is_location_all` taken as one
+   * field (a group of which one field is sent has the other as sent, empty if not). The names of the taxes of the list
+   * are compared with the names of the saved taxes that stay, and those taxes are not validated otherwise.
    *
    * In the result: the saved taxes.
    *
