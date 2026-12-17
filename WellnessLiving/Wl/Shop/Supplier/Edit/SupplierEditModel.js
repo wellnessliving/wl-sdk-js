@@ -28,16 +28,50 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
    * fields are all empty is skipped. `null` keeps the stored contact people of an edited supplier, and gives a new
    * supplier none.
    *
+   * `get()` returns all the contact people of the supplier in this field, each element with
+   * the four fields above, a field that is not filled being an empty string.
+   *
+   * @get result
    * @post post
    * @type {?Wl_Shop_Supplier_Edit_SupplierEditModel_a_contact[]}
    */
   this.a_contact = null;
 
   /**
+   * @typedef {{}} Wl_Shop_Supplier_Edit_SupplierEditModel_a_product
+   * @property {string} k_shop_product The key of the product.
+   * @property {string} text_title The title of the product, in the language of the request.
+   * @property {string} url_view The URL of the page of the product.
+   */
+
+  /**
+   * The products of the store that use the supplier and that the user may open, in alphabetical order of the title.
+   * Filled by `get()`. Each element is an array with the following fields: 
+   *
+   * The products that use the supplier and that the user may not open are only counted in
+   * {@link Wl_Shop_Supplier_Edit_SupplierEditModel.i_product_other}.
+   *
+   * @get result
+   * @type {Wl_Shop_Supplier_Edit_SupplierEditModel_a_product[]}
+   */
+  this.a_product = undefined;
+
+  /**
+   * The number of the products of the store that use the supplier and that the user may not open. They are not in
+   * {@link Wl_Shop_Supplier_Edit_SupplierEditModel.a_product}. Filled by `get()`.
+   *
+   * @get result
+   * @type {number}
+   */
+  this.i_product_other = undefined;
+
+  /**
    * Whether the supplier is active.
    *
    * `null` keeps the stored value of an edited supplier, and makes a new supplier active.
+   * `get()` returns the stored value.
    *
+   * @get result
    * @post post
    * @type {?boolean}
    */
@@ -47,6 +81,7 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
    * The key of the business that the supplier belongs to.
    *
    * @delete get
+   * @get get
    * @post get
    * @type {string}
    */
@@ -57,23 +92,25 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
    *
    *
    * An empty string removes the city of an edited supplier. `null` keeps the stored city of an edited supplier, and
-   * gives a new supplier no city.
+   * gives a new supplier no city. `get()` returns the stored key, an empty string for no city.
    *
+   * @get result
    * @post post
    * @type {?string}
    */
   this.k_city = null;
 
   /**
-   * The key of the supplier to edit or to remove.
+   * The key of the supplier to read, to edit or to remove.
    *
-   * `null` for `post()` creates a new supplier. `delete()` requires
-   * the key.
+   * `null` for `post()` creates a new supplier. `delete()` and
+   * `get()` require the key.
    *
    * `post()` returns the key of the saved supplier in this field: the key of the new supplier
    * when a supplier is created.
    *
    * @delete get
+   * @get get
    * @post get,result
    * @type {?string}
    */
@@ -84,16 +121,36 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
    *
    * `null` keeps the stored address of an edited supplier, and gives a new supplier an empty one.
    *
+   * @get result
    * @post post
    * @type {?string}
    */
   this.text_address = null;
 
   /**
+   * The title of the city of the supplier, in the language of the request. An empty string when the supplier has no
+   * city. Filled by `get()`.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.text_city = undefined;
+
+  /**
+   * The title of the country of the city of the supplier, in the language of the request. An empty string when the
+   * supplier has no city. Filled by `get()`.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.text_country = undefined;
+
+  /**
    * The note about the supplier, in the language of the request, at most 10240 characters.
    *
    * `null` keeps the stored note of an edited supplier, and gives a new supplier an empty one.
    *
+   * @get result
    * @post post
    * @type {?string}
    */
@@ -104,10 +161,20 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
    *
    * `null` keeps the stored postal code of an edited supplier, and gives a new supplier an empty one.
    *
+   * @get result
    * @post post
    * @type {?string}
    */
   this.text_postal = null;
+
+  /**
+   * The title of the region of the city of the supplier, in the language of the request. An empty string when the
+   * supplier has no city or the city has no region. Filled by `get()`.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.text_region = undefined;
 
   /**
    * The name of the supplier, in the language of the request. The spaces at its start and at its end are removed,
@@ -115,6 +182,7 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
    *
    * Required for a new supplier. `null` keeps the stored name of an edited supplier.
    *
+   * @get result
    * @post post
    * @type {?string}
    */
@@ -125,6 +193,7 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
    *
    * `null` keeps the stored URL of an edited supplier, and gives a new supplier an empty one.
    *
+   * @get result
    * @post post
    * @type {?string}
    */
@@ -140,7 +209,7 @@ WlSdk_ModelAbstract.extend(Wl_Shop_Supplier_Edit_SupplierEditModel);
  */
 Wl_Shop_Supplier_Edit_SupplierEditModel.prototype.config=function()
 {
-  return {"a_field":{"a_contact":{"post":{"post":true}},"is_active":{"post":{"post":true}},"k_business":{"delete":{"get":true},"post":{"get":true}},"k_city":{"post":{"post":true}},"k_shop_supplier":{"delete":{"get":true},"post":{"get":true,"result":true}},"text_address":{"post":{"post":true}},"text_note":{"post":{"post":true}},"text_postal":{"post":{"post":true}},"text_title":{"post":{"post":true}},"url_site":{"post":{"post":true}}}};
+  return {"a_field":{"a_contact":{"get":{"result":true},"post":{"post":true}},"a_product":{"get":{"result":true}},"i_product_other":{"get":{"result":true}},"is_active":{"get":{"result":true},"post":{"post":true}},"k_business":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"k_city":{"get":{"result":true},"post":{"post":true}},"k_shop_supplier":{"delete":{"get":true},"get":{"get":true},"post":{"get":true,"result":true}},"text_address":{"get":{"result":true},"post":{"post":true}},"text_city":{"get":{"result":true}},"text_country":{"get":{"result":true}},"text_note":{"get":{"result":true},"post":{"post":true}},"text_postal":{"get":{"result":true},"post":{"post":true}},"text_region":{"get":{"result":true}},"text_title":{"get":{"result":true},"post":{"post":true}},"url_site":{"get":{"result":true},"post":{"post":true}}}};
 };
 
 /**
@@ -161,6 +230,23 @@ Wl_Shop_Supplier_Edit_SupplierEditModel.prototype.config=function()
  * @name Wl_Shop_Supplier_Edit_SupplierEditModel.delete
  * @returns {WlSdk_Deferred_Promise}
  * @see WlSdk_ModelAbstract.delete()
+ */
+
+/**
+ * Returns a supplier.
+ *
+ * Returns the stored fields of the supplier of the business, the title of its city, region and country, and all its
+ * contact people. The name and the note are returned in the language of the request, or in the nearest language
+ * that has them.
+ *
+ * Also returns the products of the store that use the supplier: the ones the user may open in
+ * {@link Wl_Shop_Supplier_Edit_SupplierEditModel.a_product}, and the number of the others in {@link Wl_Shop_Supplier_Edit_SupplierEditModel.i_product_other}.
+ * A supplier that a product uses cannot be removed, so the products tell the user why.
+ *
+ * @function
+ * @name Wl_Shop_Supplier_Edit_SupplierEditModel.get
+ * @returns {WlSdk_Deferred_Promise}
+ * @see WlSdk_ModelAbstract.get()
  */
 
 /**
