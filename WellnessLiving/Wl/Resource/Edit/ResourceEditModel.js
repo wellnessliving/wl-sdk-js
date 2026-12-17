@@ -30,7 +30,9 @@ function Wl_Resource_Edit_ResourceEditModel()
   /**
    * Count of the records of the removed asset that were removed with it.
    *
-   * Each count is the count of the records that existed right before the removal:
+   * Each count is the count of the records found in the transaction of the removal. The counts of `i_discount_code`,
+   * `i_promotion`, `i_shop_product` and `i_work_period` are exactly the records that were removed; the other counts
+   * are the records found at the time of the removal, so a record added at the same moment may not be counted:
    *
    * @delete result
    * @type {Wl_Resource_Edit_ResourceEditModel_a_delete}
@@ -38,30 +40,13 @@ function Wl_Resource_Edit_ResourceEditModel()
   this.a_delete = undefined;
 
   /**
-   * @typedef {{}} Wl_Resource_Edit_ResourceEditModel_a_resource_a_member_group_book_window
-   * @property {number} i_book_future Clients of the group may book at most this time before the start of a session.
-   * @property {number} id_book_future Unit of `i_book_future`. One of {@link ADurationSid} constants.
-   */
-
-  /**
-   * @typedef {{}} Wl_Resource_Edit_ResourceEditModel_a_resource_a_period
-   * @property {number} id_price Kind of the price. One of {@link RsServicePriceSid} constants.
-   * @property {string} m_price Price of the duration. `0.00` for a free duration.
-   */
-
-  /**
-   * @typedef {{}} Wl_Resource_Edit_ResourceEditModel_a_resource_a_tag
-   * @property {boolean} is_primary `true` if the category is the primary one, `false` otherwise.
-   */
-
-  /**
    * @typedef {{}} Wl_Resource_Edit_ResourceEditModel_a_resource
    * @property {string[]} a_class_tab Keys of the Book Now tabs of the assets in which the asset is shown. `'0'` is the default tab of the assets of the business.
-   * @property {Wl_Resource_Edit_ResourceEditModel_a_resource_a_member_group_book_window} a_member_group_book_window Booking windows of the member groups, while `is_member_group_book_window` is set. The keys are the keys of the member groups ; each value:
-   * @property {Wl_Resource_Edit_ResourceEditModel_a_resource_a_period} a_period Booking durations and their prices. The keys are the durations in minutes; each value:
+   * @property {{}} a_member_group_book_window Booking windows of the member groups, while `is_member_group_book_window` is set. The keys are the keys of the member groups ; each value:
+   * @property {{}} a_period Booking durations and their prices. The keys are the durations in minutes; each value:
    * @property {string[]} a_search_tag Keys of the search tags of the asset.
    * @property {string[]} a_shop_product Keys of the QUICK buy products of the asset, while `is_quick_buy` is set.
-   * @property {Wl_Resource_Edit_ResourceEditModel_a_resource_a_tag} a_tag Revenue categories of the asset, while the booking is on. The keys are the keys of the categories ; each value:
+   * @property {{}} a_tag Revenue categories of the asset, while the booking is on. The keys are the keys of the categories ; each value:
    * @property {string[]} a_tax Keys of the taxes of the booking, while `is_tax_enable` is set.
    * @property {string} f_deposit Deposit of the booking, while `id_service_require` is {@link RsServiceRequireSid}. A percent of the price while `is_deposit_percent` is set, an amount otherwise.
    * @property {boolean} hide_application `true` if the asset is hidden in the mobile application, `false` otherwise. Changed by an administrator only.
@@ -80,10 +65,10 @@ function Wl_Resource_Edit_ResourceEditModel()
    * @property {number} i_interval Booking interval in minutes. `0` for the custom interval of `i_interval_hour` and `i_interval_minute`.
    * @property {number} i_interval_hour Hours of the custom booking interval.
    * @property {number} i_interval_minute Minutes of the custom booking interval.
-   * @property {number} i_padding_after_hour Hours of the time the asset is blocked after each booking, while `is_padding` is set.
-   * @property {number} i_padding_after_minute Minutes of the time the asset is blocked after each booking, while `is_padding` is set.
-   * @property {number} i_padding_before_hour Hours of the time the asset is blocked before each booking, while `is_padding` is set.
-   * @property {number} i_padding_before_minute Minutes of the time the asset is blocked before each booking, while `is_padding` is set.
+   * @property {number} i_padding_after_hour Hours of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to RsServiceEditDurationView::HOUR_MAX.
+   * @property {number} i_padding_after_minute Minutes of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to 59.
+   * @property {number} i_padding_before_hour Hours of the time the asset is blocked before each booking, while `is_padding` is set. From 0 to RsServiceEditDurationView::HOUR_MAX.
+   * @property {number} i_padding_before_minute Minutes of the time the asset is blocked before each booking, while `is_padding` is set. From 0 to 59.
    * @property {number} i_promote Time before a session when a client is moved from the wait list to the active list.
    * @property {number} i_promote_fastest_response Time before a session in which the clients of the wait list are notified.
    * @property {number} i_promote_require_confirm Time in which a client must confirm the move from the wait list to the active list.

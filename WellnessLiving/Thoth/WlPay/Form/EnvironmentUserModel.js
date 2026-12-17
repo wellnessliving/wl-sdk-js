@@ -275,6 +275,16 @@ function Thoth_WlPay_Form_EnvironmentUserModel()
   this.id_locale = undefined;
 
   /**
+   * `true` if the mobile application can use the Stripe readers S700 and S710: then they are listed in the readers
+   * of the application in {@link Thoth_WlPay_Form_EnvironmentUserModel.a_mobile_config}.
+   * `false` or not sent: they are not listed, for the versions of the application that cannot use them.
+   *
+   * @get get
+   * @type {boolean}
+   */
+  this.is_reader_s700 = false;
+
+  /**
    * `true` if clients can choose whether their banking and credit card information is saved at checkout,
    * `false` if this information is always saved.
    *
@@ -411,7 +421,7 @@ WlSdk_ModelAbstract.extend(Thoth_WlPay_Form_EnvironmentUserModel);
  */
 Thoth_WlPay_Form_EnvironmentUserModel.prototype.config=function()
 {
-  return {"a_field":{"a_card_system":{"get":{"result":true}},"a_method_staff":{"get":{"result":true}},"a_method_support":{"get":{"result":true}},"a_mobile_config":{"get":{"result":true}},"a_pay_processor":{"get":{"result":true}},"dl_now":{"get":{"result":true}},"f_surcharge":{"get":{"result":true}},"f_surcharge_ach":{"get":{"result":true}},"id_locale":{"get":{"result":true}},"is_save_optional":{"get":{"result":true}},"is_save_source":{"get":{"result":true}},"is_surcharge_card_present_blocked":{"get":{"result":true}},"is_surcharge_tender_contract":{"get":{"result":true}},"is_tip":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_currency":{"get":{"get":true}},"k_location":{"get":{"get":true}},"m_surcharge":{"get":{"result":true}},"m_surcharge_ach":{"get":{"result":true}},"text_surcharge_disclosure":{"get":{"result":true}},"uid_owner":{"get":{"get":true}}}};
+  return {"a_field":{"a_card_system":{"get":{"result":true}},"a_method_staff":{"get":{"result":true}},"a_method_support":{"get":{"result":true}},"a_mobile_config":{"get":{"result":true}},"a_pay_processor":{"get":{"result":true}},"dl_now":{"get":{"result":true}},"f_surcharge":{"get":{"result":true}},"f_surcharge_ach":{"get":{"result":true}},"id_locale":{"get":{"result":true}},"is_reader_s700":{"get":{"get":true}},"is_save_optional":{"get":{"result":true}},"is_save_source":{"get":{"result":true}},"is_surcharge_card_present_blocked":{"get":{"result":true}},"is_surcharge_tender_contract":{"get":{"result":true}},"is_tip":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_currency":{"get":{"get":true}},"k_location":{"get":{"get":true}},"m_surcharge":{"get":{"result":true}},"m_surcharge_ach":{"get":{"result":true}},"text_surcharge_disclosure":{"get":{"result":true}},"uid_owner":{"get":{"get":true}}}};
 };
 
 /**
