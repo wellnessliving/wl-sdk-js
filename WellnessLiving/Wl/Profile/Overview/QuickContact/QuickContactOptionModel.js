@@ -33,6 +33,18 @@ function Wl_Profile_Overview_QuickContact_QuickContactOptionModel()
   this.is_password_reset = undefined;
 
   /**
+   * Whether an SMS can be sent to this client.
+   * `true` if the client has a cell phone number in this business, `false` otherwise.
+   * The phone number itself is not returned. The trial of the business and the SMS A2P registration are not
+   * considered. The flag is returned to any staff member who has access to the client profile, regardless of the
+   * "View client details" privilege.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_sms = undefined;
+
+  /**
    * Whether the Welcome email action is available for this client.
    * `true` if the Welcome email template is enabled for this business and the client has
    * an email address, `false` otherwise.
@@ -78,7 +90,7 @@ WlSdk_ModelAbstract.extend(Wl_Profile_Overview_QuickContact_QuickContactOptionMo
  */
 Wl_Profile_Overview_QuickContact_QuickContactOptionModel.prototype.config=function()
 {
-  return {"a_field":{"is_brivo":{"get":{"result":true}},"is_password_reset":{"get":{"result":true}},"is_welcome":{"get":{"result":true}},"is_welcome_sent":{"get":{"result":true}},"k_business":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
+  return {"a_field":{"is_brivo":{"get":{"result":true}},"is_password_reset":{"get":{"result":true}},"is_sms":{"get":{"result":true}},"is_welcome":{"get":{"result":true}},"is_welcome_sent":{"get":{"result":true}},"k_business":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**
@@ -95,7 +107,8 @@ Wl_Profile_Overview_QuickContact_QuickContactOptionModel.prototype.config=functi
  *
  * Checks whether the Welcome email, Password Reset email and Brivo mobile pass invitation
  * actions are available for the client identified by {@link Wl_Profile_Overview_QuickContact_QuickContactOptionModel.k_business}
- * and {@link Wl_Profile_Overview_QuickContact_QuickContactOptionModel.uid}.
+ * and {@link Wl_Profile_Overview_QuickContact_QuickContactOptionModel.uid}, and whether an SMS can be sent to the client: the client has a cell
+ * phone number in this business.
  *
  * @function
  * @name Wl_Profile_Overview_QuickContact_QuickContactOptionModel.get

@@ -180,8 +180,9 @@ function Wl_Appointment_Info_InfoModel()
    * Preview of the note of the visit of this appointment, as the staff see it when they hover over the appointment
    * on the schedule.
    *
-   * `null` if the visit has no note, and if the current user may not view the appointment as staff (a client who
-   * reads their own appointment). Otherwise:
+   * `null` if the visit has no note, if the current user may not view the appointment as staff (a client who
+   * reads their own appointment), if the current user is an admin of `WellnessLiving`, and if the current user is
+   * staff who have neither the privilege to view nor the privilege to edit the notes of visits. Otherwise:
    *
    * @get result
    * @type {?Wl_Appointment_Info_InfoModel_a_visit_note}

@@ -14,8 +14,7 @@ function Wl_Microsoft_Login_MicrosoftLoginModel()
    *
    * One of {@link Wl_Mode_ModeSid}, {@link Wl_Mode_ModeSid}, {@link Wl_Mode_ModeSid},
    * {@link Wl_Mode_ModeSid} and {@link Wl_Mode_ModeSid}. `null` keeps the mode that the request has by itself.
-   * Any other value is ignored, and the sign-in goes on. The application of Explorer gets
-   * {@link Wl_Mode_ModeSid} whatever it sends.
+   * Any other value is ignored, and the sign-in goes on.
    *
    * @post post
    * @see Wl_Mode_ModeSid

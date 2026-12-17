@@ -65,9 +65,9 @@ function Wl_Resource_Edit_ResourceEditModel()
    * @property {number} i_interval Booking interval in minutes. `0` for the custom interval of `i_interval_hour` and `i_interval_minute`.
    * @property {number} i_interval_hour Hours of the custom booking interval.
    * @property {number} i_interval_minute Minutes of the custom booking interval.
-   * @property {number} i_padding_after_hour Hours of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to RsServiceEditDurationView::HOUR_MAX.
+   * @property {number} i_padding_after_hour Hours of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to 8.
    * @property {number} i_padding_after_minute Minutes of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to 59.
-   * @property {number} i_padding_before_hour Hours of the time the asset is blocked before each booking, while `is_padding` is set. From 0 to RsServiceEditDurationView::HOUR_MAX.
+   * @property {number} i_padding_before_hour Hours of the time the asset is blocked before each booking, while `is_padding` is set. From 0 to 8.
    * @property {number} i_padding_before_minute Minutes of the time the asset is blocked before each booking, while `is_padding` is set. From 0 to 59.
    * @property {number} i_promote Time before a session when a client is moved from the wait list to the active list.
    * @property {number} i_promote_fastest_response Time before a session in which the clients of the wait list are notified.
