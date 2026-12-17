@@ -48,9 +48,11 @@ function Wl_Reception_Application_ReceptionScheduleModel()
 
   /**
    * @typedef {{}} Wl_Reception_Application_ReceptionScheduleModel_a_confirmation_data_a_payment_a_restrict
-   * @property {number} i_limit The count of possible visits.
-   * @property {number} i_remain The count of remaining visits.
+   * @property {number} i_limit The count of possible visits. Minutes where `sid_limit_unit` counts time.
+   * @property {number} i_remain The count of remaining visits. Minutes where `sid_limit_unit` counts time.
+   * @property {?number} i_remain_minute The whole minutes left of a restriction counting time, `0` where more time was used than allowed. `null` where the restriction counts visits.
    * @property {string} s_date The calendar period name.
+   * @property {string} sid_limit_unit The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_remain` are minutes in both).
    */
 
   /**
@@ -68,8 +70,11 @@ function Wl_Reception_Application_ReceptionScheduleModel()
    * @property {number} i_visit_past The count of attended sessions before the last renewal.   If `0`, there were no sessions before last renewal or the promotion doesn't auto-renew.
    * @property {number} id_program_type The promotion's program type ID. One of {@link RsProgramTypeSid} constants.
    * @property {boolean} is_last_use If `true`, the promotion has a usage limit and no remaining visits. Otherwise, this will be `false`.
+   * @property {boolean} is_limit_time If `true`, a calendar restriction of the promotion counts time (WL-97026). Otherwise, this will be `false`.
    * @property {boolean} is_package If `true`, the promotion is a package. Otherwise, this will be `false`.
+   * @property {boolean} is_remain_pass If `true`, the promotion is a session pass with a limit of visits whose calendar restrictions count time   (WL-97026): its visits left are shown above its restrictions. Otherwise, this will be `false`.
    * @property {boolean} is_restrict_multiply If `true`, there's more than one calendar restriction on the pass. Otherwise, this will be `false`.
+   * @property {boolean} is_usage_time If `true`, the promotion is a membership whose calendar restrictions count time (WL-97026): its booked and   used time (`text_book_duration`, `text_use_duration`) are shown instead of the counts. Otherwise, this will   be `false`.
    * @property {string} k_login_promotion The login promotion key.
    * @property {string} s_remain_measure The formatted remaining duration on the promotion.
    * @property {boolean} show_remain If `true`, there's a rollover on the pass with calendar restrictions. Otherwise, this will be `false`.

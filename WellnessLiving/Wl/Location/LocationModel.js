@@ -278,7 +278,8 @@ function Wl_Location_LocationModel()
   /**
    * The postal code.
    * `null` if the field is not sent: an edit keeps the stored value, and a new location gets no postal code.
-   * An empty string removes the stored value.
+   * An empty string removes the stored value, unless the location needs the postal code for Stripe: then the error
+   * `postal-required` is returned, see `post()`.
    *
    * In a GET result: the stored value. An empty string if the location has none.
    *
@@ -437,6 +438,10 @@ Wl_Location_LocationModel.prototype.config=function()
  * Returns the key of the created or updated location.
  * An empty string in {@link Wl_Location_LocationModel.text_email}, {@link Wl_Location_LocationModel.text_phone} or
  * {@link Wl_Location_LocationModel.text_postal} removes the stored value of that field.
+ * A location of a business that takes payments through Stripe, in a country where Stripe requires the postal code,
+ * cannot be created or saved without the postal code: the error `postal-required` on
+ * {@link Wl_Location_LocationModel.text_postal} is returned, also when another field of the general information is edited
+ * while the stored postal code is empty.
  * Changing or clearing the city, address, mail address, phone, postal code or title of an existing location needs
  * the privilege to manage the general information of locations.
  *

@@ -39,6 +39,7 @@ function Wl_Classes_Period_Modify_ModifyModel()
    * @property {boolean} is_inform_mail_staff Send email notification to staff. Used in {@link RsClassModifyStepSid}.
    * @property {boolean} is_inform_sms Send SMS notification to clients. Used in {@link RsClassModifyStepSid}.
    * @property {boolean} is_inform_sms_staff Send SMS notification to staff. Used in {@link RsClassModifyStepSid}.
+   * @property {boolean} is_remove Remove the clients from the changed sessions: their reservations and the wait list are cancelled. Used in {@link RsClassModifyStepSid}. Missing means `false`: when one session of a session-by-session event moves to another date, its clients are kept on the new date.
    * @property {boolean} show_canceled_class Show canceled classes in the result list. Used in {@link RsClassModifyStepSid}.
    */
 

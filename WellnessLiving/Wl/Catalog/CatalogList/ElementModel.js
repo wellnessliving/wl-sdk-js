@@ -55,6 +55,24 @@ function Wl_Catalog_CatalogList_ElementModel()
    */
 
   /**
+   * @typedef {{}} Wl_Catalog_CatalogList_ElementModel_a_data_a_visit_limit
+   * @property {string} dt_from The local date from which the restriction is counted, in MySQL format. Empty if it is not set.
+   * @property {number} i_limit The number of visits every `i_period`. Minutes where `sid_limit_unit` counts time.
+   * @property {number} i_period The number of periods of `id_period` in one period of the restriction.
+   * @property {number} i_roll_over_cap The limit of the rolled-over visits. Minutes where `sid_limit_unit` counts time.
+   * @property {number} i_roll_over_expire The number of periods of `id_roll_over_expire` after which the rolled-over visits expire.
+   * @property {number} id_limit_cycle The type of the cycle of the restriction. One of {@link Wl_Promotion_Edit_Limit_Cycle_Sid} constants.
+   * @property {number} id_period The period of the restriction. One of {@link ADurationSid} constants.
+   * @property {number} id_roll_over_expire The period of `i_roll_over_expire`. One of {@link ADurationSid} constants, `0` if it is not set.
+   * @property {boolean} is_reconcile_visit `true` if the unpaid visits are paid off when the restriction resets, `false` otherwise.
+   * @property {boolean} is_roll_over_expire `true` if the rolled-over visits expire, `false` otherwise.
+   * @property {boolean} is_roll_over_renew `true` if the visits are rolled over upon auto-renew, `false` otherwise.
+   * @property {boolean} is_rollup `true` if the visits left are rolled over to the next period, `false` otherwise.
+   * @property {boolean} is_visit_conversion `true` if the visits left can be used after the purchase option expires, `false` otherwise.
+   * @property {string} sid_limit_unit The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_roll_over_cap` are minutes in both).
+   */
+
+  /**
    * @typedef {{}} Wl_Catalog_CatalogList_ElementModel_a_data_a_tickets
    * @property {string} k_ticket_option Globally unique identifier of the ticket option.
    * @property {string} m_price One ticket price.
@@ -67,6 +85,7 @@ function Wl_Catalog_CatalogList_ElementModel()
    * @property {number[]} a_service_access Access to services for a purchase option. Keys are one of the {@link Wl_Service_ServiceSid} constants, values are one of the {@link AFlagSid} constants. Set only for relevant purchase option service category. {@link AFlagSid} access to some services. {@link AFlagSid} no access to services. It can be set only for classes and events. {@link AFlagSid} access to all services. It can be set only for classes and events. For purchase options with appointments and assets service category status is always {@link AFlagSid}.
    * @property {Wl_Catalog_CatalogList_ElementModel_a_data_a_staff} a_staff This applies to enrollment/event items. Staff list for class periods. Each element contains:
    * @property {Wl_Catalog_CatalogList_ElementModel_a_data_a_tickets} a_tickets List of ticket options available for booking the event. Empty if the item is not a ticketed event.  Each element contains the following keys:
+   * @property {Wl_Catalog_CatalogList_ElementModel_a_data_a_visit_limit} a_visit_limit This applies to purchase options. The attendance restrictions of the purchase option, an empty array if it has none. Each element contains the following keys:
    * @property {?string} dl_expire Expiration date, local date in MySQL format. Example: `2027-02-01`. For a coupon: the expiration date of the coupon, `null` if the coupon has no expiration date. For a purchase option: the fixed expiration date. Set only when the duration type is a fixed date (`sid_duration_type` is `date`, see {@link RsDurationTypeSid}), `null` otherwise.
    * @property {string} dl_now Current date, local date in MySQL format.
    * @property {string} dl_start Date to activate the coupon on, local date in MySQL format.   When `id_activation`=FIXED, this field contains a custom date to activate the coupon on, local date in MySQL format.
@@ -212,6 +231,24 @@ function Wl_Catalog_CatalogList_ElementModel()
    */
 
   /**
+   * @typedef {{}} Wl_Catalog_CatalogList_ElementModel_a_item_a_data_a_visit_limit
+   * @property {string} dt_from The local date from which the restriction is counted, in MySQL format. Empty if it is not set.
+   * @property {number} i_limit The number of visits every `i_period`. Minutes where `sid_limit_unit` counts time.
+   * @property {number} i_period The number of periods of `id_period` in one period of the restriction.
+   * @property {number} i_roll_over_cap The limit of the rolled-over visits. Minutes where `sid_limit_unit` counts time.
+   * @property {number} i_roll_over_expire The number of periods of `id_roll_over_expire` after which the rolled-over visits expire.
+   * @property {number} id_limit_cycle The type of the cycle of the restriction. One of {@link Wl_Promotion_Edit_Limit_Cycle_Sid} constants.
+   * @property {number} id_period The period of the restriction. One of {@link ADurationSid} constants.
+   * @property {number} id_roll_over_expire The period of `i_roll_over_expire`. One of {@link ADurationSid} constants, `0` if it is not set.
+   * @property {boolean} is_reconcile_visit `true` if the unpaid visits are paid off when the restriction resets, `false` otherwise.
+   * @property {boolean} is_roll_over_expire `true` if the rolled-over visits expire, `false` otherwise.
+   * @property {boolean} is_roll_over_renew `true` if the visits are rolled over upon auto-renew, `false` otherwise.
+   * @property {boolean} is_rollup `true` if the visits left are rolled over to the next period, `false` otherwise.
+   * @property {boolean} is_visit_conversion `true` if the visits left can be used after the purchase option expires, `false` otherwise.
+   * @property {string} sid_limit_unit The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_roll_over_cap` are minutes in both).
+   */
+
+  /**
    * @typedef {{}} Wl_Catalog_CatalogList_ElementModel_a_item_a_data_a_tickets
    * @property {string} k_ticket_option Globally unique identifier of the ticket option.
    * @property {string} m_price One ticket price.
@@ -224,6 +261,7 @@ function Wl_Catalog_CatalogList_ElementModel()
    * @property {number[]} a_service_access Access to services for a purchase option. Keys are one of the {@link Wl_Service_ServiceSid} constants, values are one of the {@link AFlagSid} constants. Set only for relevant purchase option service category. {@link AFlagSid} access to some services. {@link AFlagSid} no access to services. It can be set only for classes and events. {@link AFlagSid} access to all services. It can be set only for classes and events. For purchase options with appointments and assets service category status is always {@link AFlagSid}.
    * @property {Wl_Catalog_CatalogList_ElementModel_a_item_a_data_a_staff} a_staff This applies to enrollment/event items. Staff list for class periods. Each element contains:
    * @property {Wl_Catalog_CatalogList_ElementModel_a_item_a_data_a_tickets} a_tickets List of ticket options available for booking the event. Empty if the item is not a ticketed event.  Each element contains the following keys:
+   * @property {Wl_Catalog_CatalogList_ElementModel_a_item_a_data_a_visit_limit} a_visit_limit This applies to purchase options. The attendance restrictions of the purchase option, an empty array if it has none. Each element contains the following keys:
    * @property {?string} dl_expire Expiration date, local date in MySQL format. Example: `2027-02-01`. For a coupon: the expiration date of the coupon, `null` if the coupon has no expiration date. For a purchase option: the fixed expiration date. Set only when the duration type is a fixed date (`sid_duration_type` is `date`, see {@link RsDurationTypeSid}), `null` otherwise.
    * @property {string} dl_now Current date, local date in MySQL format.
    * @property {string} dl_start Date to activate the coupon on, local date in MySQL format.   When `id_activation`=FIXED, this field contains a custom date to activate the coupon on, local date in MySQL format.

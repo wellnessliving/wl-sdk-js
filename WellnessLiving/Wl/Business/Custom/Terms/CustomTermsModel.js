@@ -1,5 +1,5 @@
 /**
- * Returns the current value of every term slot of {@link Wl_Business_Custom_Terms_CustomTermsModel.k_business}.
+ * Returns the current words of every term slot of {@link Wl_Business_Custom_Terms_CustomTermsModel.k_business}.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -30,8 +30,8 @@ function Wl_Business_Custom_Terms_CustomTermsModel()
    *
    * The rules are ready to use: they are built for the terms the business has chosen, with the singular, the plural
    * and the article of every word, so the client does not need {@link Wl_Business_Custom_Terms_CustomTermsModel.a_term_option} to apply them.
-   * The list is empty if every term of the business is the system default (or the business does not exist): then
-   * there is nothing to replace and the texts are shown as they are.
+   * The list is empty if every term of the business is the system default (or the business does not exist), or if the
+   * business does not use its own words now: then there is nothing to replace and the texts are shown as they are.
    *
    * How to apply the rules to a text:
    * - The terms are English words, so apply the rules only to texts in English. Never apply them to a translation
@@ -75,18 +75,43 @@ function Wl_Business_Custom_Terms_CustomTermsModel()
   /**
    * @typedef {{}} Wl_Business_Custom_Terms_CustomTermsModel_a_term_option
    * @property {number} id_term Term. One of {@link Wl_Business_Custom_Terms_CustomTermSid} constants.
-   * @property {?number} id_term_option Selected custom term option. Sid class depends on `id_term` (e.g. for {@link Wl_Business_Custom_Terms_CustomTermSid}, this is one of {@link Wl_Business_Custom_Terms_ClientTermOptionSid} constants).
+   * @property {?number} id_term_option Selected option of the list. Sid class depends on `id_term` (e.g. for {@link Wl_Business_Custom_Terms_CustomTermSid}, this is one of {@link Wl_Business_Custom_Terms_ClientTermOptionSid} constants).
    */
 
   /**
-   * Current value of every term slot. Returned by `get()`, posted to
-   * `post()` to save.
+   * Current value of every term slot whose word is a word of the list of the term. Returned by
+   * `get()`, posted to `post()` to save.
+   *
+   * A term whose word is typed by a person has no entry here: its word is in {@link Wl_Business_Custom_Terms_CustomTermsModel.a_term_word}.
+   * While the business does not use its own words, every term has the word of WellnessLiving.
    *
    * @get result
    * @post post
    * @type {Wl_Business_Custom_Terms_CustomTermsModel_a_term_option[]}
    */
   this.a_term_option = undefined;
+
+  /**
+   * @typedef {{}} Wl_Business_Custom_Terms_CustomTermsModel_a_term_word
+   * @property {number} id_term Term. One of {@link Wl_Business_Custom_Terms_CustomTermSid} constants.
+   * @property {?string} s_article The indefinite article of the word: `a` or `an`.
+   * @property {string} s_language The language of the word: `en`. Only English words are accepted now.
+   * @property {?string} s_many The plural of the word ("Athletes").
+   * @property {string} s_one The singular of the word ("Athlete"). 1 to 50 characters: letters, spaces, hyphens and apostrophes; the spaces at both ends are removed. A word of the list of the term, in any case, is saved as that word of the list, with its own plural and article.
+   */
+
+  /**
+   * The words of the terms with their forms: one entry per term and language whose word differs from the word of
+   * WellnessLiving, a word of the list or a word typed by a person. Returned by `get()`, posted
+   * to `post()` to save.
+   *
+   * Empty while the business does not use its own words.
+   *
+   * @get result
+   * @post post
+   * @type {Wl_Business_Custom_Terms_CustomTermsModel_a_term_word[]}
+   */
+  this.a_term_word = undefined;
 
   /**
    * Business key.
@@ -96,6 +121,15 @@ function Wl_Business_Custom_Terms_CustomTermsModel()
    * @type {string}
    */
   this.k_business = "";
+
+  /**
+   * The version of the words in use. It changes whenever a word in use changes, so a client can tell whether the
+   * words it keeps are still current.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.s_version = undefined;
 
   this.changeInit();
 }
@@ -107,22 +141,22 @@ WlSdk_ModelAbstract.extend(Wl_Business_Custom_Terms_CustomTermsModel);
  */
 Wl_Business_Custom_Terms_CustomTermsModel.prototype.config=function()
 {
-  return {"a_field":{"a_rule":{"get":{"result":true}},"a_term_option":{"get":{"result":true},"post":{"post":true}},"k_business":{"get":{"get":true},"post":{"get":true}}}};
+  return {"a_field":{"a_rule":{"get":{"result":true}},"a_term_option":{"get":{"result":true},"post":{"post":true}},"a_term_word":{"get":{"result":true},"post":{"post":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"s_version":{"get":{"result":true}}}};
 };
 
 /**
- * Returns the current value of every term slot of {@link Wl_Business_Custom_Terms_CustomTermsModel.k_business}.
+ * Returns the current words of every term slot of {@link Wl_Business_Custom_Terms_CustomTermsModel.k_business}.
  *
  * No access check - the terms a business picked (e.g. "Session" instead of "Class") are not sensitive, and
  * public-facing pages (the booking widget, for example) need them to render their own wording for a client
  * who is not signed in.
  *
  * Also returns {@link Wl_Business_Custom_Terms_CustomTermsModel.a_rule}, the ready rules that apply the terms to the English texts of a
- * client of the API. The rules are as public as the terms they are built from.
+ * client of the API, and {@link Wl_Business_Custom_Terms_CustomTermsModel.s_version}, the version of the words. The rules are as public as
+ * the terms they are built from.
  *
- * While the feature is disabled for the business, the saved terms (the preset of its business type is saved at
- * the creation of the business whether the feature is on or not) are not shown: every term has the platform
- * option, and there are no rules.
+ * While the business does not use its own words (it has not set them up or has turned them off), every term has
+ * the word of WellnessLiving, {@link Wl_Business_Custom_Terms_CustomTermsModel.a_term_word} is empty, and there are no rules.
  *
  * @function
  * @name Wl_Business_Custom_Terms_CustomTermsModel.get
@@ -131,13 +165,18 @@ Wl_Business_Custom_Terms_CustomTermsModel.prototype.config=function()
  */
 
 /**
- * Saves {@link Wl_Business_Custom_Terms_CustomTermsModel.a_term_option} as the custom terms of {@link Wl_Business_Custom_Terms_CustomTermsModel.k_business}.
+ * Saves {@link Wl_Business_Custom_Terms_CustomTermsModel.a_term_option} and {@link Wl_Business_Custom_Terms_CustomTermsModel.a_term_word} as the custom terms of
+ * {@link Wl_Business_Custom_Terms_CustomTermsModel.k_business}, and puts the words in use.
  *
- * Validates every posted term slot and its selected option, then writes. A save may post only some of the slots:
- * the slots that are not posted keep their current words. Each posted slot is checked against the other posted
- * slots and against the current terms of the business (the saved words, and the platform words of the slots
- * that were never saved): two terms may not share a word, except {@link Wl_Business_Custom_Terms_CustomTermSid} and
- * {@link Wl_Business_Custom_Terms_CustomTermSid}.
+ * A save may post only some of the slots: the slots that are not posted keep their current words. A slot is posted
+ * once, in one of the two fields; a slot posted in both is accepted only with the same word. A new word typed by a
+ * person needs its plural; its article, if not given, is suggested by the first letter. A posted word that is
+ * the word saved before keeps the plural and the article that are not posted. A word of the list of a term, posted
+ * in {@link Wl_Business_Custom_Terms_CustomTermsModel.a_term_word}, is that word of the list, with its own plural and article.
+ *
+ * Each posted slot is checked against the other posted slots and against the current terms of the business (the
+ * saved words, and the platform words of the slots that were never saved): two terms may not share a word,
+ * compared without the case, except {@link Wl_Business_Custom_Terms_CustomTermSid} and {@link Wl_Business_Custom_Terms_CustomTermSid}.
  *
  * @function
  * @name Wl_Business_Custom_Terms_CustomTermsModel.post

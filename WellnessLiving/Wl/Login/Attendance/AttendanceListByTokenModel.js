@@ -153,9 +153,9 @@ function Wl_Login_Attendance_AttendanceListByTokenModel()
    * @property {string} html_member The client's member ID, if set.
    * @property {string} html_tooltip_book_by When and where this visit was booked, along with who booked it.
    * @property {number} i The default place in the list to show this client. This is a deprecated copy of the `i_order` field.
-   * @property {number} i_left The number of visits left on this Purchase Option. This will be `NULL` if there's no limit.
+   * @property {number} i_left The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
    * @property {number} i_order The default place in the list to show this client.
-   * @property {number} i_total The total visits available from this Purchase Option.
+   * @property {number} i_total The total visits available from this Purchase Option. The limit in minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
    * @property {number} i_visit_return Number of purchase option usages that was returned to user.
    * @property {number} id_gender The gender ID of the client. One of the {@link AGenderSid} constants.
    * @property {number} id_pass_prospect If this visit was paid for by an external system, this ID will be set. Otherwise, it will be `0`. One of {@link Wl_Visit_PassProspectSid} constants.
@@ -191,10 +191,11 @@ function Wl_Login_Attendance_AttendanceListByTokenModel()
    * @property {string} s_note Any notes tied to the client. This field is deprecated, use the text_ version instead.
    * @property {string} s_promotion The description of the type of Purchase Option. This field is deprecated, use the text_ version instead.
    * @property {Wl_Login_Attendance_AttendanceListByTokenModel_a_list_active_sid_book_background} sid_book_background The status of background booking for a multi-session block event. One of the following values:
+   * @property {string} sid_limit_unit The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `hours` where the attendance restriction of the Purchase Option counts time, the unit in which its limit is set, and `minutes` for a time pass (`is_duration_pass`); in both cases `i_left` and `i_total` are minutes. `sessions` for a visit not paid with a Purchase Option.
    * @property {string} text_expire The expiry information for the Purchase Option.
    * @property {string} text_firstname The client first name.
    * @property {string} text_lastname The client last name.
-   * @property {string} text_left The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`. An empty string if the Purchase Option is not of type {@link RsProgramTypeSid}, or if it has no time limit.
+   * @property {string} text_left The time left on the Purchase Option, or of its attendance restriction counting time, in hours and minutes, for example `2 h 25 min`. An empty string if the Purchase Option is not of type {@link RsProgramTypeSid} and its attendance restrictions do not count time, or if it has no time limit.
    * @property {string} text_makeup_pass The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Make-up Class Pass. It expires on Nov 5, 2026.", "Jane already has 2 active make-up passes, which is the maximum." or "Jane has reached the purchase limit for Make-up Class Pass, so no pass will be issued.". An empty string if the visit does not qualify (`can_makeup_cancel` is `false`).
    * @property {string} text_makeup_status The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or "No make-up pass issued". When the current user is paid for the session, a middle dot between spaces and "You are paid for this session" follow: the user is the staff member of the appointment or an instructor of the class session, and the own pay rate pays the make-up early cancellations; or the user is neither, has the {@link Wl_Privilege_PrivilegeSid} privilege, and the pay rate of the staff member of the appointment or of any instructor of the class session pays them. The pay part is never given by {@link Wl_Login_Attendance_AttendanceListByTokenModel}. An empty string for any other visit.
    * @property {string} text_note Any notes tied to the client.
@@ -364,9 +365,9 @@ function Wl_Login_Attendance_AttendanceListByTokenModel()
    * @property {string} html_member The client's member ID, if set.
    * @property {string} html_tooltip_book_by When and where this visit was booked, along with who booked it.
    * @property {number} i The default place in the list to show this client. This is a deprecated copy of the `i_order` field.
-   * @property {number} i_left The number of visits left on this Purchase Option. This will be `NULL` if there's no limit.
+   * @property {number} i_left The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
    * @property {number} i_order The default place in the list to show this client.
-   * @property {number} i_total The total visits available from this Purchase Option.
+   * @property {number} i_total The total visits available from this Purchase Option. The limit in minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
    * @property {number} i_visit_return Number of purchase option usages that was returned to user.
    * @property {number} id_gender The gender ID of the client. One of the {@link AGenderSid} constants.
    * @property {number} id_pass_prospect If this visit was paid for by an external system, this ID will be set. Otherwise, it will be `0`. One of {@link Wl_Visit_PassProspectSid} constants.
@@ -402,10 +403,11 @@ function Wl_Login_Attendance_AttendanceListByTokenModel()
    * @property {string} s_note Any notes tied to the client. This field is deprecated, use the text_ version instead.
    * @property {string} s_promotion The description of the type of Purchase Option. This field is deprecated, use the text_ version instead.
    * @property {Wl_Login_Attendance_AttendanceListByTokenModel_a_list_confirm_sid_book_background} sid_book_background The status of background booking for a multi-session block event. One of the following values:
+   * @property {string} sid_limit_unit The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `hours` where the attendance restriction of the Purchase Option counts time, the unit in which its limit is set, and `minutes` for a time pass (`is_duration_pass`); in both cases `i_left` and `i_total` are minutes. `sessions` for a visit not paid with a Purchase Option.
    * @property {string} text_expire The expiry information for the Purchase Option.
    * @property {string} text_firstname The client first name.
    * @property {string} text_lastname The client last name.
-   * @property {string} text_left The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`. An empty string if the Purchase Option is not of type {@link RsProgramTypeSid}, or if it has no time limit.
+   * @property {string} text_left The time left on the Purchase Option, or of its attendance restriction counting time, in hours and minutes, for example `2 h 25 min`. An empty string if the Purchase Option is not of type {@link RsProgramTypeSid} and its attendance restrictions do not count time, or if it has no time limit.
    * @property {string} text_makeup_pass The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Make-up Class Pass. It expires on Nov 5, 2026.", "Jane already has 2 active make-up passes, which is the maximum." or "Jane has reached the purchase limit for Make-up Class Pass, so no pass will be issued.". An empty string if the visit does not qualify (`can_makeup_cancel` is `false`).
    * @property {string} text_makeup_status The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or "No make-up pass issued". When the current user is paid for the session, a middle dot between spaces and "You are paid for this session" follow: the user is the staff member of the appointment or an instructor of the class session, and the own pay rate pays the make-up early cancellations; or the user is neither, has the {@link Wl_Privilege_PrivilegeSid} privilege, and the pay rate of the staff member of the appointment or of any instructor of the class session pays them. The pay part is never given by {@link Wl_Login_Attendance_AttendanceListByTokenModel}. An empty string for any other visit.
    * @property {string} text_note Any notes tied to the client.
@@ -574,9 +576,9 @@ function Wl_Login_Attendance_AttendanceListByTokenModel()
    * @property {string} html_member The client's member ID, if set.
    * @property {string} html_tooltip_book_by When and where this visit was booked, along with who booked it.
    * @property {number} i The default place in the list to show this client. This is a deprecated copy of the `i_order` field.
-   * @property {number} i_left The number of visits left on this Purchase Option. This will be `NULL` if there's no limit.
+   * @property {number} i_left The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
    * @property {number} i_order The default place in the list to show this client.
-   * @property {number} i_total The total visits available from this Purchase Option.
+   * @property {number} i_total The total visits available from this Purchase Option. The limit in minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
    * @property {number} i_visit_return Number of purchase option usages that was returned to user.
    * @property {number} id_gender The gender ID of the client. One of the {@link AGenderSid} constants.
    * @property {number} id_pass_prospect If this visit was paid for by an external system, this ID will be set. Otherwise, it will be `0`. One of {@link Wl_Visit_PassProspectSid} constants.
@@ -612,10 +614,11 @@ function Wl_Login_Attendance_AttendanceListByTokenModel()
    * @property {string} s_note Any notes tied to the client. This field is deprecated, use the text_ version instead.
    * @property {string} s_promotion The description of the type of Purchase Option. This field is deprecated, use the text_ version instead.
    * @property {Wl_Login_Attendance_AttendanceListByTokenModel_a_list_wait_sid_book_background} sid_book_background The status of background booking for a multi-session block event. One of the following values:
+   * @property {string} sid_limit_unit The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `hours` where the attendance restriction of the Purchase Option counts time, the unit in which its limit is set, and `minutes` for a time pass (`is_duration_pass`); in both cases `i_left` and `i_total` are minutes. `sessions` for a visit not paid with a Purchase Option.
    * @property {string} text_expire The expiry information for the Purchase Option.
    * @property {string} text_firstname The client first name.
    * @property {string} text_lastname The client last name.
-   * @property {string} text_left The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`. An empty string if the Purchase Option is not of type {@link RsProgramTypeSid}, or if it has no time limit.
+   * @property {string} text_left The time left on the Purchase Option, or of its attendance restriction counting time, in hours and minutes, for example `2 h 25 min`. An empty string if the Purchase Option is not of type {@link RsProgramTypeSid} and its attendance restrictions do not count time, or if it has no time limit.
    * @property {string} text_makeup_pass The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Make-up Class Pass. It expires on Nov 5, 2026.", "Jane already has 2 active make-up passes, which is the maximum." or "Jane has reached the purchase limit for Make-up Class Pass, so no pass will be issued.". An empty string if the visit does not qualify (`can_makeup_cancel` is `false`).
    * @property {string} text_makeup_status The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or "No make-up pass issued". When the current user is paid for the session, a middle dot between spaces and "You are paid for this session" follow: the user is the staff member of the appointment or an instructor of the class session, and the own pay rate pays the make-up early cancellations; or the user is neither, has the {@link Wl_Privilege_PrivilegeSid} privilege, and the pay rate of the staff member of the appointment or of any instructor of the class session pays them. The pay part is never given by {@link Wl_Login_Attendance_AttendanceListByTokenModel}. An empty string for any other visit.
    * @property {string} text_note Any notes tied to the client.

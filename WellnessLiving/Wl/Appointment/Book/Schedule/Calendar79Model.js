@@ -37,6 +37,26 @@ function Wl_Appointment_Book_Schedule_Calendar79Model()
   this.a_date = undefined;
 
   /**
+   * Keys of the assets to mark the days of. Empty for no list.
+   * When it is set, a day is marked as available when at least one listed asset is free on it, without naming the
+   * asset. Only the listed assets that are active assets of the location and that clients can book count: the other
+   * assets of the location are ignored, and so are the listed keys that are not such assets. A key that is not a
+   * valid key is refused. It works whatever the business setting "Allow clients to select a date and time, then the
+   * available asset" and the role of the user are.
+   * With {@link Wl_Appointment_Book_Schedule_Calendar78Model.i_duration}, only the listed assets that offer that duration count. Without it, the
+   * first duration of each asset is used.
+   *
+   * It cannot be combined with {@link Wl_Appointment_Book_Schedule_Calendar78Model.k_service}, {@link Wl_Appointment_Book_Schedule_Calendar78Model.k_resource},
+   * {@link Wl_Appointment_Book_Schedule_Calendar78Model.s_appointment} or {@link Wl_Appointment_Book_Schedule_Calendar78Model.is_back_to_back}.
+   * It does not need {@link Wl_Appointment_Book_Schedule_Calendar78Model.is_resource_any} or {@link Wl_Appointment_Book_Schedule_Calendar78Model.k_resource_category}. When
+   * they are sent too, only the list limits the assets.
+   *
+   * @get get
+   * @type {string[]}
+   */
+  this.a_resource = undefined;
+
+  /**
    * The list of staff members to limit the availability to. Empty means no limit.
    * Each element is the user key of a staff member. 
    *
@@ -251,6 +271,7 @@ function Wl_Appointment_Book_Schedule_Calendar79Model()
    * {@link Wl_Appointment_Book_Schedule_Calendar78Model.s_appointment} or {@link Wl_Appointment_Book_Schedule_Calendar78Model.is_back_to_back}.
    * With {@link Wl_Appointment_Book_Schedule_Calendar78Model.i_duration}, only the assets that offer that duration count. Without it, the first
    * duration of each asset is used.
+   * {@link Wl_Appointment_Book_Schedule_Calendar78Model.a_resource} marks the days of the listed assets alone, also without this option.
    *
    * @get get
    * @type {boolean}
@@ -376,7 +397,9 @@ function Wl_Appointment_Book_Schedule_Calendar79Model()
   /**
    * Key of the asset category that limits {@link Wl_Appointment_Book_Schedule_Calendar78Model.is_resource_any} to the assets of that category.
    * `'0'` for the assets of all the categories.
-   * It may be set only together with {@link Wl_Appointment_Book_Schedule_Calendar78Model.is_resource_any}.
+   * It may be set only together with {@link Wl_Appointment_Book_Schedule_Calendar78Model.is_resource_any} or {@link Wl_Appointment_Book_Schedule_Calendar78Model.a_resource}.
+   * When {@link Wl_Appointment_Book_Schedule_Calendar78Model.a_resource} is set, the category is still checked, but only the list limits the
+   * assets.
    *
    * @get get
    * @type {string}
@@ -472,7 +495,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Schedule_Calendar79Model);
  */
 Wl_Appointment_Book_Schedule_Calendar79Model.prototype.config=function()
 {
-  return {"a_field":{"a_date":{"get":{"result":true}},"a_staff":{"get":{"get":true}},"a_time":{"get":{"result":true}},"a_timezone_data":{"get":{"result":true}},"a_uid":{"get":{"get":true}},"a_uid_staff_list":{"get":{"get":true}},"a_week_name":{"get":{"result":true}},"can_backwards":{"get":{"result":true}},"dt_date":{"get":{"get":true,"result":true}},"i_capacity":{"get":{"result":true}},"i_capacity_waitlist":{"get":{"result":true}},"i_duration":{"get":{"get":true}},"i_index":{"get":{"get":true}},"i_week_end":{"get":{"result":true}},"i_week_start":{"get":{"result":true}},"id_gender_staff":{"get":{"get":true}},"is_back_to_back":{"get":{"get":true}},"is_month_view":{"get":{"get":true}},"is_resource_any":{"get":{"get":true}},"is_same_time":{"get":{"get":true}},"is_staff":{"get":{"get":true}},"is_staff_same":{"get":{"get":true}},"is_tab_all":{"get":{"get":true}},"is_unavailable":{"get":{"get":true}},"is_waitlist":{"get":{"result":true}},"is_walk_in":{"get":{"get":true}},"json_service_addon":{"get":{"get":true}},"k_class_tab":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_resource":{"get":{"get":true}},"k_resource_category":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_service_bundle":{"get":{"get":true}},"k_timezone":{"get":{"get":true}},"s_appointment":{"get":{"get":true}},"s_product":{"get":{"get":true}},"uid":{"get":{"get":true}},"uid_staff":{"get":{"get":true}}}};
+  return {"a_field":{"a_date":{"get":{"result":true}},"a_resource":{"get":{"get":true}},"a_staff":{"get":{"get":true}},"a_time":{"get":{"result":true}},"a_timezone_data":{"get":{"result":true}},"a_uid":{"get":{"get":true}},"a_uid_staff_list":{"get":{"get":true}},"a_week_name":{"get":{"result":true}},"can_backwards":{"get":{"result":true}},"dt_date":{"get":{"get":true,"result":true}},"i_capacity":{"get":{"result":true}},"i_capacity_waitlist":{"get":{"result":true}},"i_duration":{"get":{"get":true}},"i_index":{"get":{"get":true}},"i_week_end":{"get":{"result":true}},"i_week_start":{"get":{"result":true}},"id_gender_staff":{"get":{"get":true}},"is_back_to_back":{"get":{"get":true}},"is_month_view":{"get":{"get":true}},"is_resource_any":{"get":{"get":true}},"is_same_time":{"get":{"get":true}},"is_staff":{"get":{"get":true}},"is_staff_same":{"get":{"get":true}},"is_tab_all":{"get":{"get":true}},"is_unavailable":{"get":{"get":true}},"is_waitlist":{"get":{"result":true}},"is_walk_in":{"get":{"get":true}},"json_service_addon":{"get":{"get":true}},"k_class_tab":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_resource":{"get":{"get":true}},"k_resource_category":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_service_bundle":{"get":{"get":true}},"k_timezone":{"get":{"get":true}},"s_appointment":{"get":{"get":true}},"s_product":{"get":{"get":true}},"uid":{"get":{"get":true}},"uid_staff":{"get":{"get":true}}}};
 };
 
 /**

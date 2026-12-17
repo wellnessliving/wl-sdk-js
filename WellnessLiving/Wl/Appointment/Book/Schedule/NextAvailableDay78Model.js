@@ -14,6 +14,24 @@ function Wl_Appointment_Book_Schedule_NextAvailableDay78Model()
   this._s_key = "id_gender_staff,dt_date,k_location,k_service,k_resource,i_index,i_duration,uid,s_product,s_appointment,is_staff,is_back_to_back,k_timezone,k_class_tab,is_tab_all,uid_staff,json_service_addon";
 
   /**
+   * Keys of the assets to find the next available date of. Empty for no list.
+   * When it is set, the next available date is the first day when at least one listed asset is free, without naming
+   * the asset. Only the listed assets that are active assets of the location and that clients can book count: the
+   * other assets of the location are ignored, and so are the listed keys that are not such assets. A key that is not
+   * a valid key is refused. It works whatever the business setting "Allow clients to select a date and time, then the
+   * available asset" and the role of the user are.
+   * With {@link Wl_Appointment_Book_Schedule_NextAvailableDayModel.i_duration}, only the listed assets that offer that duration count. Without
+   * it, the first duration of each asset is used.
+   *
+   * It cannot be combined with {@link Wl_Appointment_Book_Schedule_NextAvailableDayModel.k_service}, {@link Wl_Appointment_Book_Schedule_NextAvailableDayModel.k_resource},
+   * {@link Wl_Appointment_Book_Schedule_NextAvailableDayModel.s_appointment} or {@link Wl_Appointment_Book_Schedule_NextAvailableDayModel.is_back_to_back}.
+   *
+   * @get get
+   * @type {string[]}
+   */
+  this.a_resource = undefined;
+
+  /**
    * The list of staff members to limit the availability to. Empty means no limit.
    * Each element is the user key of a staff member. 
    *
@@ -304,7 +322,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Schedule_NextAvailableDay78Model)
  */
 Wl_Appointment_Book_Schedule_NextAvailableDay78Model.prototype.config=function()
 {
-  return {"a_field":{"a_staff":{"get":{"get":true}},"a_uid":{"get":{"get":true}},"dt_date":{"get":{"get":true,"result":true}},"dt_next":{"get":{"result":true}},"i_capacity":{"get":{"result":true}},"i_capacity_waitlist":{"get":{"result":true}},"i_duration":{"get":{"get":true}},"i_index":{"get":{"get":true}},"id_gender_staff":{"get":{"get":true}},"is_back_to_back":{"get":{"get":true}},"is_same_time":{"get":{"get":true}},"is_staff":{"get":{"get":true}},"is_staff_same":{"get":{"get":true}},"is_tab_all":{"get":{"get":true}},"is_waitlist":{"get":{"result":true}},"is_walk_in":{"get":{"get":true}},"json_service_addon":{"get":{"get":true}},"k_class_tab":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_service_bundle":{"get":{"get":true}},"k_timezone":{"get":{"get":true}},"s_appointment":{"get":{"get":true}},"s_product":{"get":{"get":true}},"uid":{"get":{"get":true}},"uid_staff":{"get":{"get":true}}}};
+  return {"a_field":{"a_resource":{"get":{"get":true}},"a_staff":{"get":{"get":true}},"a_uid":{"get":{"get":true}},"dt_date":{"get":{"get":true,"result":true}},"dt_next":{"get":{"result":true}},"i_capacity":{"get":{"result":true}},"i_capacity_waitlist":{"get":{"result":true}},"i_duration":{"get":{"get":true}},"i_index":{"get":{"get":true}},"id_gender_staff":{"get":{"get":true}},"is_back_to_back":{"get":{"get":true}},"is_same_time":{"get":{"get":true}},"is_staff":{"get":{"get":true}},"is_staff_same":{"get":{"get":true}},"is_tab_all":{"get":{"get":true}},"is_waitlist":{"get":{"result":true}},"is_walk_in":{"get":{"get":true}},"json_service_addon":{"get":{"get":true}},"k_class_tab":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_service_bundle":{"get":{"get":true}},"k_timezone":{"get":{"get":true}},"s_appointment":{"get":{"get":true}},"s_product":{"get":{"get":true}},"uid":{"get":{"get":true}},"uid_staff":{"get":{"get":true}}}};
 };
 
 /**
@@ -341,6 +359,9 @@ Wl_Appointment_Book_Schedule_NextAvailableDay78Model.prototype.config=function()
  *
  * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
  * own confirmed bookings of the same service are excluded.
+ *
+ * With a list of assets (`a_resource`) instead of a service or an asset, `dt_next` is the first day, from
+ * `dt_date`, when at least one listed asset can be booked, for `i_duration` when it is set.
  *
  * @function
  * @name Wl_Appointment_Book_Schedule_NextAvailableDay78Model.get

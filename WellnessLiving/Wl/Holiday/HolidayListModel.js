@@ -16,8 +16,8 @@ function Wl_Holiday_HolidayListModel()
   /**
    * @typedef {{}} Wl_Holiday_HolidayListModel_a_count
    * @property {number} i_all The number of every closed day that matches the search.
-   * @property {number} i_past The number of the closed days that match the search and ended before today in the time zone of the business.
-   * @property {number} i_upcoming The number of the closed days that match the search and end today or later in the time zone of the business, those that are running now included.
+   * @property {number} i_past The number of the closed days that match the search and ended before today in the time zones of all their locations.
+   * @property {number} i_upcoming The number of the closed days that match the search and end today or later in the time zone of at least one of their locations, those that are running now included. The locations of a closed day of all the locations are the locations of the business.
    */
 
   /**
@@ -52,7 +52,8 @@ function Wl_Holiday_HolidayListModel()
    * @property {Wl_Holiday_HolidayListModel_a_holiday_a_create} a_create Who added the closed day and when.
    * @property {?Wl_Holiday_HolidayListModel_a_holiday_a_edit} a_edit Who saved the closed day last and when. `null` if the closed day was never saved again after it was added.
    * @property {Wl_Holiday_HolidayListModel_a_holiday_a_location} a_location The locations that the closed day closes, in alphabetical order. Empty for a closed day of all the locations. A location that was removed since is listed too.
-   * @property {boolean} can_edit Whether the user may edit and remove the closed day: the user has the access to every location of it, and to all the locations for a closed day of all the locations or of selected locations none of which is left.
+   * @property {boolean} can_edit Whether the user may edit the closed day: the user has the access to every location of it, and to all the locations for a closed day of all the locations or of selected locations none of which is left.
+   * @property {boolean} can_remove Whether the user may remove the closed day, by the same rule as the removal itself: the user has the access to every location of it, and for a closed day of all the locations or of selected locations none of which is left also the access to all the locations and the privilege to edit the business.
    * @property {string} dl_end The last date of the closed day, in the time zone of its locations. For example `2026-12-31`.
    * @property {string} dl_start The first date of the closed day, in the time zone of its locations. For example `2026-12-24`.
    * @property {boolean} is_location_all Whether the closed day closes all the locations of the business, the ones added later included.
@@ -168,7 +169,7 @@ Wl_Holiday_HolidayListModel.prototype.config=function()
  * Returns a page of the closed days of the business that were not removed: those of the chosen quick filter that
  * match the search, in the chosen order. Also returns the numbers of the closed days of each quick filter that
  * match the search, for the counters of the filters. A closed day is listed whatever the access of the user to
- * its locations, and its field `can_edit` tells whether the user may edit and remove it.
+ * its locations, and its fields `can_edit` and `can_remove` tell whether the user may edit and remove it.
  *
  * @function
  * @name Wl_Holiday_HolidayListModel.get

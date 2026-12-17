@@ -45,6 +45,12 @@ function Wl_Book_Process_Purchase_Purchase56Model()
    * @typedef {{}} Wl_Book_Process_Purchase_Purchase56Model_a_login_promotion_a_restrict
    * @property {number} i_limit The limit of visits for the shortest restriction period.
    * @property {number} i_remain The number of remaining visits for the shortest restriction period.
+   * @property {?number} i_remain_minute The whole minutes left of a restriction counting time, `0` where more time was used than allowed. `null` where the restriction counts visits.
+   * @property {boolean} is_limit_time `true` if the restriction counts time.
+   * @property {string} sid_limit_unit The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_remain` are minutes in both).
+   * @property {string} text_limit The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits.
+   * @property {string} text_remain The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts visits.
+   * @property {string} text_remain_aria The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty if the restriction counts visits.
    * @property {string} text_restriction The description of the shortest restriction period (for example "this week" or "for a 4 day period").
    */
 
@@ -53,8 +59,14 @@ function Wl_Book_Process_Purchase_Purchase56Model()
    * @property {number} i_book The number of future sessions paid using this Purchase Option.
    * @property {number} i_limit The limit of visits for the restriction period.
    * @property {number} i_remain The number of remaining visits for the restriction period.
+   * @property {?number} i_remain_minute The whole minutes left of a restriction counting time, `0` where more time was used than allowed. `null` where the restriction counts visits.
    * @property {number} i_use The Purchase Option's usage count.
    * @property {number} i_visit_past The number of attended sessions before the last renewal. This will be `0` if there aren't any sessions before the last renewal or the Purchase Option doesn't auto-renew.
+   * @property {boolean} is_limit_time `true` if the restriction counts time.
+   * @property {string} sid_limit_unit The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_remain` are minutes in both).
+   * @property {string} text_limit The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits.
+   * @property {string} text_remain The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts visits.
+   * @property {string} text_remain_aria The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty if the restriction counts visits.
    * @property {string} text_restriction The description of restriction period (for example "this week" or "for a 4 day period").
    */
 
@@ -101,15 +113,15 @@ function Wl_Book_Process_Purchase_Purchase56Model()
    *
    * Note:
    * * It makes sense if for all clients the list is loaded within
-   *      the same pair {@link Wl_Book_Process_Purchase_PurchaseModel.dt_date_gmt} and {@link Wl_Book_Process_Purchase_PurchaseModel.k_class_period}.
+   * the same pair {@link Wl_Book_Process_Purchase_PurchaseModel.dt_date_gmt} and {@link Wl_Book_Process_Purchase_PurchaseModel.k_class_period}.
    * * If promotions are shared, the system will try to determine if there are enough sessions left for the next
-   *      client who has the same promotion.
+   * client who has the same promotion.
    * * A very simple check is carried out based on a comparison of the remaining sessions for the promotion
-   *      with the number of times it was selected.
+   * with the number of times it was selected.
    * * Can affect the list of available login promotions {@link Wl_Book_Process_Purchase_PurchaseModel.a_login_promotion}.
-   *      If a given client is eligible for such a promotion, but the remaining sessions (minus those previously
-   *      selected) in it do not allow it to be applied to the selected session, then such promotion will simply
-   *      not be returned for the client.
+   * If a given client is eligible for such a promotion, but the remaining sessions (minus those previously
+   * selected) in it do not allow it to be applied to the selected session, then such promotion will simply
+   * not be returned for the client.
    * * The order of clients across all APIs must be the same to guarantee their results.
    *
    * Each element has the following structure:

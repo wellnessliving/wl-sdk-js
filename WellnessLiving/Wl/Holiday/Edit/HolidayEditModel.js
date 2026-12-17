@@ -90,6 +90,18 @@ function Wl_Holiday_Edit_HolidayEditModel()
   this.a_service = null;
 
   /**
+   * Whether the current user may close the whole business, all of its locations.
+   *
+   * `false` if the business has several locations and the user may not manage all of them: such a user closes the
+   * selected locations only, and `post()` refuses a closed day of the whole business. `null`
+   * only in a request that is not a `get`: `get()` always sets it.
+   *
+   * @get result
+   * @type {?boolean}
+   */
+  this.can_business_scale = null;
+
+  /**
    * The last date of the closed day, in the time zone of each of its locations or, for the whole business, of the
    * business. For example `2026-12-31`.
    *
@@ -398,7 +410,7 @@ WlSdk_ModelAbstract.extend(Wl_Holiday_Edit_HolidayEditModel);
  */
 Wl_Holiday_Edit_HolidayEditModel.prototype.config=function()
 {
-  return {"a_field":{"a_class":{"get":{"result":true},"post":{"post":true}},"a_event":{"get":{"result":true},"post":{"post":true}},"a_inform_client":{"get":{"result":true},"post":{"post":true}},"a_location":{"get":{"result":true},"post":{"post":true}},"a_service":{"get":{"result":true},"post":{"post":true}},"dl_end":{"get":{"result":true},"post":{"post":true}},"dl_start":{"get":{"result":true},"post":{"post":true}},"html_mail":{"get":{"result":true},"post":{"post":true}},"id_mail_copy_business":{"get":{"result":true},"post":{"post":true}},"is_all_class":{"get":{"result":true},"post":{"post":true}},"is_all_event":{"get":{"result":true},"post":{"post":true}},"is_all_service":{"get":{"result":true},"post":{"post":true}},"is_business_scale":{"get":{"result":true},"post":{"post":true}},"is_inform_mail":{"get":{"result":true},"post":{"post":true}},"is_inform_push":{"get":{"result":true},"post":{"post":true}},"is_inform_sms":{"get":{"result":true},"post":{"post":true}},"k_business":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"k_holiday":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"k_holiday_save":{"post":{"result":true}},"k_location":{"get":{"result":true},"post":{"post":true}},"text_business_mail":{"get":{"result":true},"post":{"post":true}},"text_business_name":{"get":{"result":true},"post":{"post":true}},"text_business_reply":{"get":{"result":true},"post":{"post":true}},"text_campaign":{"get":{"result":true},"post":{"post":true}},"text_mail":{"get":{"result":true},"post":{"post":true}},"text_mail_subject":{"get":{"result":true},"post":{"post":true}},"text_push":{"get":{"result":true},"post":{"post":true}},"text_sms":{"get":{"result":true},"post":{"post":true}},"text_title":{"get":{"result":true},"post":{"post":true}}}};
+  return {"a_field":{"a_class":{"get":{"result":true},"post":{"post":true}},"a_event":{"get":{"result":true},"post":{"post":true}},"a_inform_client":{"get":{"result":true},"post":{"post":true}},"a_location":{"get":{"result":true},"post":{"post":true}},"a_service":{"get":{"result":true},"post":{"post":true}},"can_business_scale":{"get":{"result":true}},"dl_end":{"get":{"result":true},"post":{"post":true}},"dl_start":{"get":{"result":true},"post":{"post":true}},"html_mail":{"get":{"result":true},"post":{"post":true}},"id_mail_copy_business":{"get":{"result":true},"post":{"post":true}},"is_all_class":{"get":{"result":true},"post":{"post":true}},"is_all_event":{"get":{"result":true},"post":{"post":true}},"is_all_service":{"get":{"result":true},"post":{"post":true}},"is_business_scale":{"get":{"result":true},"post":{"post":true}},"is_inform_mail":{"get":{"result":true},"post":{"post":true}},"is_inform_push":{"get":{"result":true},"post":{"post":true}},"is_inform_sms":{"get":{"result":true},"post":{"post":true}},"k_business":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"k_holiday":{"delete":{"get":true},"get":{"get":true},"post":{"get":true}},"k_holiday_save":{"post":{"result":true}},"k_location":{"get":{"result":true},"post":{"post":true}},"text_business_mail":{"get":{"result":true},"post":{"post":true}},"text_business_name":{"get":{"result":true},"post":{"post":true}},"text_business_reply":{"get":{"result":true},"post":{"post":true}},"text_campaign":{"get":{"result":true},"post":{"post":true}},"text_mail":{"get":{"result":true},"post":{"post":true}},"text_mail_subject":{"get":{"result":true},"post":{"post":true}},"text_push":{"get":{"result":true},"post":{"post":true}},"text_sms":{"get":{"result":true},"post":{"post":true}},"text_title":{"get":{"result":true},"post":{"post":true}}}};
 };
 
 /**
@@ -413,7 +425,9 @@ Wl_Holiday_Edit_HolidayEditModel.prototype.config=function()
 /**
  * Removes a closed day.
  *
- * Removes the closed day of the business. The visits that the closed day canceled stay canceled.
+ * Removes the closed day of the business. The visits that the closed day canceled stay canceled. The user must have
+ * the access to every location of the closed day, and for a closed day of all the locations also the access to
+ * all the locations and the privilege to edit the business.
  *
  * @function
  * @name Wl_Holiday_Edit_HolidayEditModel.delete
@@ -425,9 +439,9 @@ Wl_Holiday_Edit_HolidayEditModel.prototype.config=function()
  * Returns a closed day.
  *
  * Returns the dates, the title, the locations and the classes, the events and the services of the closed day, and
- * the default texts that inform the clients about the cancellation of their visits. Without the key of a closed
- * day returns the values of a new closed day: today, for the whole business, cancelling all the classes, the
- * events and the services.
+ * the default texts that inform the clients about the cancellation of their visits, and whether the user may close
+ * the whole business. Without the key of a closed day returns the values of a new closed day: today, for the whole
+ * business, cancelling all the classes, the events and the services.
  *
  * @function
  * @name Wl_Holiday_Edit_HolidayEditModel.get

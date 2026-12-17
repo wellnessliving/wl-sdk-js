@@ -56,8 +56,10 @@ function Wl_Profile_PurchaseList_PurchaseListElementModel()
 
   /**
    * @typedef {{}} Wl_Profile_PurchaseList_PurchaseListElementModel_a_restrict
-   * @property {number} i_limit The number of sessions that may be booked during this period.
-   * @property {number} i_remain The number of sessions that remain available.
+   * @property {number} i_limit The number of sessions that may be booked during this period. Minutes when `sid_limit_unit` counts time.
+   * @property {number} i_remain The number of sessions that remain available, never more than the sessions left on the purchase. Minutes when `sid_limit_unit` counts time, not compared with the sessions left.
+   * @property {?number} i_remain_minute The whole minutes left of a restriction counting time, `0` where more time was used than allowed. `null` where the restriction counts visits.
+   * @property {string} sid_limit_unit The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_remain` are minutes in both).
    * @property {string} text_date The name of the period type.
    */
 
@@ -75,7 +77,7 @@ function Wl_Profile_PurchaseList_PurchaseListElementModel()
    * @typedef {{}} Wl_Profile_PurchaseList_PurchaseListElementModel_a_restrict_log_a_list
    * @property {string} dl_end The last day of the period, a local date in MySQL format, for example `2026-12-31`.
    * @property {string} dl_start The first day of the period, a local date in MySQL format, for example `2026-12-01`.
-   * @property {number} i_add The number of visits added for the period according to the number of its active days.
+   * @property {number} i_add The number of visits added for the period according to the number of its active days. Minutes where `sid_limit_unit` counts time, as are `i_rollup`, `i_rollup_total` and `i_use`.
    * @property {number} i_day_active The number of active days of the period: the days of the period that are not on hold.
    * @property {number} i_day_total The total number of days of the period.
    * @property {number} i_rollup The number of visits of the period that can be rolled over to the next period.
@@ -88,7 +90,7 @@ function Wl_Profile_PurchaseList_PurchaseListElementModel()
   /**
    * @typedef {{}} Wl_Profile_PurchaseList_PurchaseListElementModel_a_restrict_log
    * @property {Wl_Profile_PurchaseList_PurchaseListElementModel_a_restrict_log_a_list} a_list The periods of the visit limit. Every element has the following keys:
-   * @property {number} i_limit The number of visits that the client can use in a period.
+   * @property {number} i_limit The number of visits that the client can use in a period. Minutes where `sid_limit_unit` counts time.
    * @property {number} i_period The length of a period in the units of `id_duration`: "every n" units.
    * @property {number} id_calculate How the periods are calculated: by the calendar, or by the payment cycles of the membership. One of {@link Wl_Login_Promotion_Attendance_RestrictionCalculateSid} constants.
    * @property {number} id_duration The unit of a period. One of {@link ADurationSid} constants.
@@ -96,6 +98,7 @@ function Wl_Profile_PurchaseList_PurchaseListElementModel()
    * @property {boolean} is_roll_over_expire `true` if rolled-over visits expire. `false` otherwise.
    * @property {boolean} is_roll_over_hold `true` if the client can use rolled-over visits during a hold. `false` otherwise.
    * @property {boolean} is_visit_conversion `true` if the visits can be used after the purchase option expires. `false` otherwise.
+   * @property {string} sid_limit_unit The unit of the visit limit (WL-97026): `sessions` where it counts visits, `minutes` or `hours` where it counts time (the unit in which the limit is set); the numbers of the limit and of its periods are minutes in both.
    * @property {string} text_calculate The title of `id_calculate`.
    * @property {string} text_duration The title of `id_duration`.
    */
