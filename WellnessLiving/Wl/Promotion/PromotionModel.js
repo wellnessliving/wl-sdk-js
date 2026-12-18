@@ -52,6 +52,18 @@ function Wl_Promotion_PromotionModel()
    */
 
   /**
+   * @typedef {{}} Wl_Promotion_PromotionModel_a_promotion_a_package_item
+   * @property {string} f_discount The discount of the item within the package: an amount, or a percentage if `is_percent` is `true`.
+   * @property {number} i_quantity The quantity of the item in the package.
+   * @property {number} id_purchase_item The kind of the item, one of {@link RsPurchaseItemSid} constants: {@link RsPurchaseItemSid} for a Purchase Option, {@link RsPurchaseItemSid} for an event, {@link RsPurchaseItemSid} for a product.
+   * @property {boolean} is_active `true` if the Purchase Option is active, `false` if it is deactivated. Present only for a Purchase Option (`id_purchase_item` is {@link RsPurchaseItemSid}).
+   * @property {boolean} is_percent `true` if `f_discount` is a percentage, `false` if it is an amount.
+   * @property {string} k_id The key of the item: of the Purchase Option, of the event or of the product option.
+   * @property {string} m_price The price of one item within the package, after the discount of the package.
+   * @property {string} text_title The title of the item. For a product, the title of the product followed by the title of its option in parentheses.
+   */
+
+  /**
    * @typedef {{}} Wl_Promotion_PromotionModel_a_promotion
    * @property {Wl_Promotion_PromotionModel_a_promotion_a_access} a_access Information about services that can be attended with this pass or membership.
    * @property {string[]} a_franchise_region A list of franchise regions where a guest may redeem this Guest Pass, in addition to the location that sold it. Only meaningful when `is_regional_access` is `true` and `is_regional` is `true`.
@@ -59,7 +71,9 @@ function Wl_Promotion_PromotionModel()
    * @property {string[]} a_location A list of locations where this promotion is available.
    * @property {string[]} a_login_type A list of login types linked with this promotion.
    * @property {string[]} a_member_group A list of login types linked with this promotion.
+   * @property {Wl_Promotion_PromotionModel_a_promotion_a_package_item} a_package_item The items of the package: its Purchase Options, events and products. A deactivated Purchase Option is listed too, a removed one is not. An event is listed only when the events are turned on in the business. Present only for a user with access to the backend of the business and only for a package or a deal (`id_program` is {@link RsProgramSid} or {@link RsProgramSid}). Not saved by the POST method.
    * @property {string[]} a_tag List of selected tags.
+   * @property {string[]} a_video_category The video categories that the Purchase Option gives access to. Present only for a user with access to the backend of the business and only for a video program (the category of `id_program` is {@link RsProgramCategorySid}). Not saved by the POST method.
    * @property {string} dl_expire The local expiration date. This is the last day when the Purchase Option is active.  This is used only when the 'Expires on a certain date' duration type is set.
    * @property {string} dl_terminate Date when promotion should be terminated. `null` if there is no terminate date.
    * @property {?string} dtl_publish The local date and time from which clients can buy the Purchase Option online. `null` if the Purchase Option is published at once. The value has no time zone: the store reads it in the time zone of the location of the sale (of the only location of the business when no location is selected), or of the business when there is no location. Present only for a user with access to the backend of the business. Not saved by the POST method.
@@ -73,6 +87,7 @@ function Wl_Promotion_PromotionModel()
    * @property {number} id_hold The scheme of processing of on-hold periods of the purchases of this Purchase Option. One of {@link Wl_Promotion_Pay_PromotionPayHoldSid} constants for a membership, `0` for the other types that can be put on hold. Present only for a user with access to the backend of the business and only for a Purchase Option that can be put on hold; for a type other than a membership, only when its hold settings were saved.
    * @property {number} id_program The Purchase Option type. For more information, see {@link RsProgramSid}.
    * @property {number} id_restriction Purchase restriction for this product, one of {@link Wl_Promotion_PurchaseRestrictionSid} constants.
+   * @property {number} id_video_category_access Video category access flag, one of {@link AFlagSid} constants. {@link AFlagSid} if `a_video_category` holds every video category of the business: when staff choose all the categories, each category of the business is saved. {@link AFlagSid} if only the categories in `a_video_category` are available. Present only for a user with access to the backend of the business and only for a video program (the category of `id_program` is {@link RsProgramCategorySid}). Not saved by the POST method.
    * @property {boolean} is_active Whether this promotion is active.
    * @property {boolean} is_business_wide Whether this promotion is available for all locations of the business.
    * @property {boolean} is_hold `true` if new holds can be added to the purchases of this Purchase Option, `false` otherwise. Present only for a user with access to the backend of the business and only for a Purchase Option that can be put on hold: a membership, a pass, a limited pass or a duration pass.
@@ -84,6 +99,7 @@ function Wl_Promotion_PromotionModel()
    * @property {boolean} is_regional_access_readonly Whether the regional access setting is read-only for this business. `true` for a franchisee location, which can only view the regions selected by the franchisor.
    * @property {boolean} is_revenue_single If `true` need to add approximate revenue per session value.
    * @property {boolean} is_use Whether promotion can be used for booking. `null` if there is no termination.
+   * @property {boolean} is_visit `true` if the Purchase Option gives access to gym visits, `false` otherwise. Present only for a user with access to the backend of the business. Not saved by the POST method.
    * @property {string} k_promotion The key of the promotion.
    * @property {string} k_tag_primary Primary tag.
    * @property {string} m_price The price.

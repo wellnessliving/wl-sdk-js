@@ -23,6 +23,13 @@ RsMailFormSid.ALL = 1;
 RsMailFormSid.MAIL = 2;
 
 /**
+ * Form with postcard model. Only postcard form will be shown.
+ *
+ * @type {number}
+ */
+RsMailFormSid.POSTCARD = 4;
+
+/**
  * Form with push notification model.
  *
  * @type {number}

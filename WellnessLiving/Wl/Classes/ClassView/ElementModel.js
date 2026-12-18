@@ -53,6 +53,28 @@ function Wl_Classes_ClassView_ElementModel()
    */
 
   /**
+   * @typedef {{}} Wl_Classes_ClassView_ElementModel_a_class_list_a_makeup_class
+   * @property {string} k_class The key of the class or event.
+   * @property {?string} text_title The title of the class or event. `null` if the class or event has no title.
+   */
+
+  /**
+   * @typedef {{}} Wl_Classes_ClassView_ElementModel_a_class_list_a_notification_confirmation
+   * @property {boolean} is_active `true` if the class has its own active template of this notification, `false` otherwise.
+   * @property {boolean} is_mail `true` if the own template of the class is sent by email, `false` otherwise or if the class has no own template.
+   * @property {boolean} is_push `true` if the own template of the class is sent as a push notification, `false` otherwise or if the class has no own template.
+   * @property {boolean} is_sms `true` if the own template of the class is sent by SMS, `false` otherwise or if the class has no own template.
+   */
+
+  /**
+   * @typedef {{}} Wl_Classes_ClassView_ElementModel_a_class_list_a_notification_reminder
+   * @property {boolean} is_active `true` if the class has its own active template of this notification, `false` otherwise.
+   * @property {boolean} is_mail `true` if the own template of the class is sent by email, `false` otherwise or if the class has no own template.
+   * @property {boolean} is_push `true` if the own template of the class is sent as a push notification, `false` otherwise or if the class has no own template.
+   * @property {boolean} is_sms `true` if the own template of the class is sent by SMS, `false` otherwise or if the class has no own template.
+   */
+
+  /**
    * @typedef {{}} Wl_Classes_ClassView_ElementModel_a_class_list_a_search_tag
    * @property {string} k_search_tag Search tag key.
    * @property {string} text_title Name of the tag.
@@ -70,7 +92,10 @@ function Wl_Classes_ClassView_ElementModel()
    * @typedef {{}} Wl_Classes_ClassView_ElementModel_a_class_list
    * @property {?Wl_Classes_ClassView_ElementModel_a_class_list_a_config} a_config Class-specific business policies overriding the business defaults. Has the same structure as {@link Wl_Business_Config_BusinessConfigModel.a_business_policy}. `null` when the class uses the default business policy without overrides.
    * @property {{}} a_login_type_restriction Keys are client type keys.  Values are the titles of the client types. The active client types that can book the class online when `id_bookable` is {@link Wl_Service_BookableSid}. Empty otherwise. Returned only to staff members with backend access to the business, absent for other users.
+   * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_makeup_class} a_makeup_class The classes and events whose sessions a client can book as a make-up of this class or event. Inactive and removed classes and events are listed too. An empty array if make-ups are off. Returned only to staff members with backend access to the business, absent for other users. Each element has the next structure:
    * @property {{}} a_member_group_restriction Keys are client group keys.  Values are the titles of the client groups. The client groups that can book the class online when `id_bookable` is {@link Wl_Service_BookableSid}. Empty otherwise. Returned only to staff members with backend access to the business, absent for other users.
+   * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_notification_confirmation} a_notification_confirmation The custom confirmation of a booking of the class, as the notifications of the class setup show it. For an event it is the confirmation of an order of tickets for a ticketed event, the confirmation of a booking of a session for a non-block event, and the confirmation of a booking for a block event. Returned only to staff members with backend access to the business, absent for other users.
+   * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_notification_reminder} a_notification_reminder The custom reminder of a visit to the class, as the notifications of the class setup show it. For an event it is the reminder of the event. Returned only to staff members with backend access to the business, absent for other users.
    * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_resource_type} a_resource_type The asset categories that the class needs. An empty array if the class needs none. Returned only to the staff of the business in `k_business`; absent for the other users. Each element has the next structure:
    * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_schedule} a_schedule A list of class schedules. Each element has the next structure:
    * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_search_tag} a_search_tag Tags for quick search.
@@ -84,10 +109,15 @@ function Wl_Classes_ClassView_ElementModel()
    * @property {number} i_age_to The maximum age restriction. Deprecated and is left only for back compatibility.
    * @property {number} i_age_to_month The maximum age restriction (months).
    * @property {number} i_age_to_year The maximum age restriction (years).
+   * @property {number} i_makeup_cap The number of make-up sessions that a client may take, from `0` to `100`.
    * @property {number} id_bookable How the class can be booked online by clients. One of {@link Wl_Service_BookableSid} constants. Returned only to staff members with backend access to the business, absent for other users.
+   * @property {number} id_pay_require The purchase rule of the class or the event: how clients pay for a booking. One of {@link Wl_Classes_RequirePaySid} constants. This is the stored value. The class setup form offers the deposit only for events. When the business has no merchant for its currency, the class setup form shows only the payment at the visit, whatever is stored.
    * @property {boolean} is_age_public Determines whether age restriction exist and should be taken into account prior to booking this class/event.
    * @property {boolean} is_bookable Determines whether clients can book the class or event online.
+   * @property {boolean} is_client_notification The client notification switch of the class: `true` if it is on, `false` if it is off, and then the reminders of the class are not sent to clients. Returned only to staff members with backend access to the business, absent for other users.
+   * @property {boolean} is_deposit_percent `true` if the deposit in `m_deposit` is a percent of the price, `false` if it is an amount of money. This is the stored value, returned whatever the purchase rule in `id_pay_require` is.
    * @property {boolean} is_event Determines whether the item is an event or class instance. If `true`, the item is an event instance. Otherwise, this will be `false`.
+   * @property {boolean} is_makeup `true` if make-up sessions are allowed for the class or event: it has at least one class or event in `a_makeup_class`. `false` otherwise. Returned only to staff members with backend access to the business, absent for other users.
    * @property {boolean} is_online_private `true` - show classes only for clients who can book online. `false` - show classes for all clients.
    * @property {boolean} is_promotion_client Determines whether clients of the business can see a list of applicable Purchase Options.
    * @property {boolean} is_promotion_only Determines whether the item can be booked only using promotions.
@@ -96,6 +126,7 @@ function Wl_Classes_ClassView_ElementModel()
    * @property {boolean} is_virtual Determines whether the item is virtual.
    * @property {string} k_class The class key.
    * @property {string} k_promotion_default Promotion key of the default promotion to use when paying for the class. `null` if no promotion is selected.
+   * @property {?string} m_deposit The deposit that clients leave to book the class or the event: a percent of the price or an amount of money, as `is_deposit_percent` says. This is the stored value; `0.00` if no deposit is stored. `null` if the purchase rule in `id_pay_require` is not {@link Wl_Classes_RequirePaySid}.
    * @property {string} m_price Drop In price, if the class allows payment for one visit.
    * @property {boolean} show_special_instructions This will be `true` if special instructions can be public. Otherwise, this will be `false` if they should only be shown to the clients who booked the class.
    * @property {string} url_image The URL link to the item image.
