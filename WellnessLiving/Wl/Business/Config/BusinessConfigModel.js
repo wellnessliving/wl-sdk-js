@@ -90,6 +90,23 @@ function Wl_Business_Config_BusinessConfigModel()
   this.a_penalty = undefined;
 
   /**
+   * The account balance priority policy of the business for automatic payments, as it is now.
+   *
+   * It is set in Setup > Business > Business Policies > Payments & Statements.
+   *
+   * If `true`, a positive account balance of the client pays a scheduled automatic payment first: a balance that
+   * covers the payment pays all of it, and a smaller balance pays a part while the saved card or ACH account pays the
+   * rest. If `false`, the saved card or ACH account pays the whole amount. If the client has no saved recurring card
+   * or ACH account, the account balance pays in both cases.
+   *
+   * `null` if the current user is not a staff member of the business.
+   *
+   * @get result
+   * @type {?boolean}
+   */
+  this.is_account = null;
+
+  /**
    * Whether client must select a location at checkout.
    *
    * @get result
@@ -135,7 +152,7 @@ WlSdk_ModelAbstract.extend(Wl_Business_Config_BusinessConfigModel);
  */
 Wl_Business_Config_BusinessConfigModel.prototype.config=function()
 {
-  return {"a_field":{"a_business_policy":{"get":{"result":true}},"a_penalty":{"get":{"result":true}},"is_location_client_select":{"get":{"result":true}},"is_location_select":{"get":{"result":true}},"is_white_label":{"get":{"result":true}},"k_business":{"get":{"get":true}}}};
+  return {"a_field":{"a_business_policy":{"get":{"result":true}},"a_penalty":{"get":{"result":true}},"is_account":{"get":{"result":true}},"is_location_client_select":{"get":{"result":true}},"is_location_select":{"get":{"result":true}},"is_white_label":{"get":{"result":true}},"k_business":{"get":{"get":true}}}};
 };
 
 /**
@@ -151,7 +168,8 @@ Wl_Business_Config_BusinessConfigModel.prototype.config=function()
  *
  * Used by the booking widget and checkout flow to know the rules governing client interactions: which
  * family member relations are allowed, whether clients or staff must select a location at checkout,
- * what cancellation penalties apply, and whether white-label mode is active.
+ * what cancellation penalties apply, and whether white-label mode is active. Staff members of the business also
+ * get the account balance priority policy for automatic payments.
  *
  * @function
  * @name Wl_Business_Config_BusinessConfigModel.get

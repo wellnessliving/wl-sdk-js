@@ -64,6 +64,20 @@ function Wl_Promotion_PromotionModel()
    */
 
   /**
+   * @typedef {{}} Wl_Promotion_PromotionModel_a_promotion_a_visit_limit
+   * @property {number} i_limit The number of visits that the client can use in the period. Minutes for a restriction that counts the time of the visits.
+   * @property {number} i_period The length of the period: the number of `id_period` units.
+   * @property {number} i_roll_over_cap The largest number of rolled-over visits that a client can hold at one time, in the unit of `i_limit`. `0` if there is no cap.
+   * @property {number} i_roll_over_expire The number of `id_roll_over_expire` units after which the rolled-over visits that are not used are lost. `0` if they do not expire.
+   * @property {number} id_period The unit of the period. One of {@link ADurationSid} constants.
+   * @property {number} id_roll_over_expire The unit of `i_roll_over_expire`. One of {@link ADurationSid} constants. `0` if the rolled-over visits do not expire.
+   * @property {boolean} is_roll_over_expire `true` if the rolled-over visits expire after `i_roll_over_expire` units, `false` otherwise.
+   * @property {boolean} is_roll_over_hold `true` if clients can use the rolled-over visits during a hold, `false` otherwise.
+   * @property {boolean} is_roll_over_renew `true` if the rolled-over visits are kept when the Purchase Option renews, `false` otherwise.
+   * @property {boolean} is_rollup `true` if the visits that are not used in a period are rolled over, `false` otherwise.
+   */
+
+  /**
    * @typedef {{}} Wl_Promotion_PromotionModel_a_promotion
    * @property {Wl_Promotion_PromotionModel_a_promotion_a_access} a_access Information about services that can be attended with this pass or membership.
    * @property {string[]} a_franchise_region A list of franchise regions where a guest may redeem this Guest Pass, in addition to the location that sold it. Only meaningful when `is_regional_access` is `true` and `is_regional` is `true`.
@@ -74,6 +88,7 @@ function Wl_Promotion_PromotionModel()
    * @property {Wl_Promotion_PromotionModel_a_promotion_a_package_item} a_package_item The items of the package: its Purchase Options, events and products. A deactivated Purchase Option is listed too, a removed one is not. An event is listed only when the events are turned on in the business. Present only for a user with access to the backend of the business and only for a package or a deal (`id_program` is {@link RsProgramSid} or {@link RsProgramSid}). Not saved by the POST method.
    * @property {string[]} a_tag List of selected tags.
    * @property {string[]} a_video_category The video categories that the Purchase Option gives access to. Present only for a user with access to the backend of the business and only for a video program (the category of `id_program` is {@link RsProgramCategorySid}). Not saved by the POST method.
+   * @property {Wl_Promotion_PromotionModel_a_promotion_a_visit_limit} a_visit_limit The attendance restrictions of the Purchase Option, one item for each period. An empty array if the Purchase Option has no attendance restrictions. Present only for a user with access to the backend of the business. Not saved by the POST method.
    * @property {string} dl_expire The local expiration date. This is the last day when the Purchase Option is active.  This is used only when the 'Expires on a certain date' duration type is set.
    * @property {string} dl_terminate Date when promotion should be terminated. `null` if there is no terminate date.
    * @property {?string} dtl_publish The local date and time from which clients can buy the Purchase Option online. `null` if the Purchase Option is published at once. The value has no time zone: the store reads it in the time zone of the location of the sale (of the only location of the business when no location is selected), or of the business when there is no location. Present only for a user with access to the backend of the business. Not saved by the POST method.
@@ -82,25 +97,36 @@ function Wl_Promotion_PromotionModel()
    * @property {number} i_duration The number of periods for the 'Period' duration type. For example, if the duration of the Purchase Option is 12 months, this field will be 12.
    * @property {number} i_limit The number of visits that the owner can use for the Purchase Option. This will be `0` if the Purchase Option allows for unlimited visits.
    * @property {number} i_payment_period The number of `id_duration` periods between payments for memberships.
+   * @property {?number} i_quantity_limit The largest number of purchases of the Purchase Option that one client can make. `null` if the number of purchases is not limited. Present only for a user with access to the backend of the business. Not saved by the POST method.
+   * @property {number} id_after_expire What happens with the Purchase Option when it expires. One of {@link Wl_Promotion_AfterExpireSid} constants. When it is converted to another Purchase Option, `k_promotion_convert` and `id_convert` tell how. Present only for a user with access to the backend of the business. Not saved by the POST method.
+   * @property {number} id_cancel_policy Whether a client can use the remaining visits after the cancellation. One of {@link Wl_Promotion_CancelPolicySid} constants. `0` if the setting is not stored. Present only for a user with access to the backend of the business. Not saved by the POST method.
+   * @property {?number} id_convert The type of the conversion to `k_promotion_convert` after expiration. One of {@link Wl_Promotion_Convert_PromotionConvertSid} constants. `null` if `id_after_expire` is not the conversion, if the conversion is not stored, or if its type is not stored. Present only for a user with access to the backend of the business. Not saved by the POST method.
    * @property {number} id_duration The type of period for the 'Period' duration type. For example, if the duration of the Purchase Option is 12 months, this field will display the ID of the month. For all possible options, see {@link ADurationSid}.
    * @property {number} id_duration_type The duration type. Possible duration types can be 'Without End', 'Expires on a certain date', 'Period'. For more information, see {@link RsDurationTypeSid}.
    * @property {number} id_hold The scheme of processing of on-hold periods of the purchases of this Purchase Option. One of {@link Wl_Promotion_Pay_PromotionPayHoldSid} constants for a membership, `0` for the other types that can be put on hold. Present only for a user with access to the backend of the business and only for a Purchase Option that can be put on hold; for a type other than a membership, only when its hold settings were saved.
    * @property {number} id_program The Purchase Option type. For more information, see {@link RsProgramSid}.
+   * @property {?number} id_promotion_priority The priority of the Purchase Option. One of {@link Wl_Promotion_Priority_PromotionPrioritySid} constants. `null` if the priority of the Purchase Options is off in the business (`is_promotion_priority` is `false`) or no priority is stored for this Purchase Option. Present only for a user with access to the backend of the business. Not saved by the POST method.
    * @property {number} id_restriction Purchase restriction for this product, one of {@link Wl_Promotion_PurchaseRestrictionSid} constants.
+   * @property {number} id_sale_where Where clients can buy the Purchase Option online. One of {@link Wl_Promotion_SaleWhereSid} constants. Present only for a user with access to the backend of the business. Not saved by the POST method.
    * @property {number} id_video_category_access Video category access flag, one of {@link AFlagSid} constants. {@link AFlagSid} if `a_video_category` holds every video category of the business: when staff choose all the categories, each category of the business is saved. {@link AFlagSid} if only the categories in `a_video_category` are available. Present only for a user with access to the backend of the business and only for a video program (the category of `id_program` is {@link RsProgramCategorySid}). Not saved by the POST method.
    * @property {boolean} is_active Whether this promotion is active.
    * @property {boolean} is_business_wide Whether this promotion is available for all locations of the business.
+   * @property {boolean} is_component `true` if the Purchase Option can be bought only as a part of a package, `false` otherwise. Present only for a user with access to the backend of the business. Not saved by the POST method.
+   * @property {boolean} is_contract `true` if a client must sign the contract of the Purchase Option, `false` otherwise. The text of the contract is not returned. Present only for a user with access to the backend of the business. Not saved by the POST method.
    * @property {boolean} is_hold `true` if new holds can be added to the purchases of this Purchase Option, `false` otherwise. Present only for a user with access to the backend of the business and only for a Purchase Option that can be put on hold: a membership, a pass, a limited pass or a duration pass.
    * @property {boolean} is_introductory If `true`, this promotion is for introductory clients. Otherwise, this will be `false`.
    * @property {boolean} is_online If `true`, this promotion is available for online purchase. Otherwise, this will be `false`.
    * @property {boolean} is_payroll Whether clients who purchase this item excluded from payroll calculations.
+   * @property {boolean} is_promotion_priority `true` if the priority of the Purchase Options is on in the business, `false` otherwise.
    * @property {boolean} is_regional Whether a guest may redeem this Guest Pass at other locations within the regions listed in `a_franchise_region`, in addition to the location that sold it. `false` means the pass can only be redeemed at the location that sold it. Only meaningful when `is_regional_access` is `true`.
    * @property {boolean} is_regional_access Whether the regional access setting can be configured for this Guest Pass promotion and business at all. `false` if the business does not take part in a franchise region, in which case `is_regional` and `a_franchise_region` should be ignored.
    * @property {boolean} is_regional_access_readonly Whether the regional access setting is read-only for this business. `true` for a franchisee location, which can only view the regions selected by the franchisor.
    * @property {boolean} is_revenue_single If `true` need to add approximate revenue per session value.
+   * @property {boolean} is_transfer_contract_sign `true` if a client who was transferred the Purchase Option must sign its contract, `false` otherwise. Present only for a user with access to the backend of the business. Not saved by the POST method.
    * @property {boolean} is_use Whether promotion can be used for booking. `null` if there is no termination.
    * @property {boolean} is_visit `true` if the Purchase Option gives access to gym visits, `false` otherwise. Present only for a user with access to the backend of the business. Not saved by the POST method.
    * @property {string} k_promotion The key of the promotion.
+   * @property {?string} k_promotion_convert The key of the Purchase Option to which this Purchase Option is converted after expiration. `null` if `id_after_expire` is not the conversion or if the conversion is not stored. Present only for a user with access to the backend of the business. Not saved by the POST method.
    * @property {string} k_tag_primary Primary tag.
    * @property {string} m_price The price.
    * @property {string} text_description The description of the Purchase Option.

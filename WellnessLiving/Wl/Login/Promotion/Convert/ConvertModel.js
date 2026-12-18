@@ -77,9 +77,9 @@ function Wl_Login_Promotion_Convert_ConvertModel()
    * @get result
    * @post get
    * @see Wl_Promotion_Convert_PromotionConvertSid
-   * @type {number}
+   * @type {?number}
    */
-  this.id_convert = 0;
+  this.id_convert = null;
 
   /**
    * When conversion should be done. One of the {@link Wl_Login_Promotion_Convert_ConvertWhenSid} constants.
