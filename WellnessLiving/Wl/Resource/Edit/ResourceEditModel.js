@@ -135,7 +135,7 @@ function Wl_Resource_Edit_ResourceEditModel()
    * @property {string} k_city City of an off-site venue. `'0'` if not set.
    * @property {?string} k_class_tab Key of the Book Now tab of the asset, while the booking is on. `null` if not set.
    * @property {string} k_location Key of the location of the asset. The only location of the business when it has one.
-   * @property {?string} k_promotion_default Key of the default purchase option. `null` if not set.
+   * @property {?string} k_promotion_default Key of the default purchase option. `null` if not set, or if the option is not active or has expired. A `null` value or a missing key keeps such an option; `'0'` or an empty string clears it.
    * @property {string} s_color Colors of the background and of the border in the calendar, separated by a space.
    * @property {string} s_color_custom Color of the background in the calendar, used when `s_color` is empty. Not saved: `get()` returns an empty string.
    * @property {string} s_description Description of the asset.
@@ -155,7 +155,8 @@ function Wl_Resource_Edit_ResourceEditModel()
    * are absent then.
    *
    * `post()` takes any part of the settings: a key that is not sent keeps its saved value,
-   * or the value of a new asset. A `null` value takes the default value of the setting. An asset of an off-site
+   * or the value of a new asset. A `null` value takes the default value of the setting, except for
+   * `k_promotion_default` that is not active. An asset of an off-site
    * venue category takes only its own settings.
    *
    * While the booking is off (`is_book` is `false`), the prices, the purchase rule, the deposit, the taxes and the
