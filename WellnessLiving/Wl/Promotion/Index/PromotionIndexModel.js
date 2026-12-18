@@ -55,18 +55,18 @@ function Wl_Promotion_Index_PromotionIndexModel()
 
   /**
    * @typedef {{}} Wl_Promotion_Index_PromotionIndexModel_a_promotion_a_visit_limit
-   * @property {number} i_limit The quantity of sessions every `i_period`. Minutes where `sid_limit_unit` counts time.
+   * @property {number} i_limit The quantity of sessions every `i_period`. Minutes where `id_limit_unit` counts time.
    * @property {number} i_period The duration of the time period. This depends on a key of `a_visit_limit` array.
-   * @property {number} i_roll_over_cap The limit number of rollover sessions. Minutes where `sid_limit_unit` counts time.
+   * @property {number} i_roll_over_cap The limit number of rollover sessions. Minutes where `id_limit_unit` counts time.
    * @property {number} i_roll_over_expire The duration of the time period after which rolled over session will expire.
    * @property {number} id_limit_cycle The type of the limit cycle {@link Wl_Promotion_Edit_Limit_Cycle_Sid}.
+   * @property {number} id_limit_unit The unit of the restriction (WL-97026), one of {@link Wl_Promotion_Restriction_LimitUnitEnum} constants: {@link Wl_Promotion_Restriction_LimitUnitEnum} where it counts visits, {@link Wl_Promotion_Restriction_LimitUnitEnum} or {@link Wl_Promotion_Restriction_LimitUnitEnum} where it counts time (the unit in which its limit is set; `i_limit` and `i_roll_over_cap` are minutes in both).
    * @property {number} id_roll_over_expire The type of `i_roll_over_expire`. One of {@link ADurationSid} contantant. This can only be: <ul>     <li>{@link ADurationSid}</li>     <li>{@link ADurationSid}</li>     <li>{@link ADurationSid}</li>     <li>{@link ADurationSid}</li> </ul>
    * @property {boolean} is_reconcile_visit Determines whether to reconcile unpaid sessions on restrictions reset.
    * @property {boolean} is_roll_over_expire Determines if the rolled over session is expired.
    * @property {boolean} is_roll_over_renew Determines whether to rollover sessions upon auto-renew.
    * @property {boolean} is_rollup Determines Whether to rollover sessions.
    * @property {boolean} is_visit_conversion Determines whether to convert remaining visits.
-   * @property {string} sid_limit_unit The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_roll_over_cap` are minutes in both).
    */
 
   /**

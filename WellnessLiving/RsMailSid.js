@@ -9,7 +9,7 @@
  *
  * Pay attention that all `\MailPrioritySid` must start with backslash.
  *
- * Last used ID: 239.
+ * Last used ID: 240.
  */
 function RsMailSid()
 {
@@ -165,6 +165,14 @@ RsMailSid.APPOINTMENT_REPEAT_CANCEL_STAFF = 105;
  * @type {number}
  */
 RsMailSid.APPOINTMENT_REPEAT_CANCEL_USER = 131;
+
+/**
+ * Sends one email to a staff member with the recurring appointment series of clients whose last session comes within the
+ * number of days set in Email Send Rules, once a day at 8:00 in the time zone of the business.
+ *
+ * @type {number}
+ */
+RsMailSid.APPOINTMENT_REPEAT_ENDING_STAFF = 240;
 
 /**
  * Sends one email to a staff member with the dates of recurring appointments that could not be booked and the series that

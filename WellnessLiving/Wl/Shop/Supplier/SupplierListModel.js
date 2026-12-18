@@ -31,7 +31,7 @@ function Wl_Shop_Supplier_SupplierListModel()
    * @property {string} text_note The note about the supplier, in the language of the request. An empty string when there is none.
    * @property {string} text_postal The postal code of the supplier. An empty string when there is none.
    * @property {string} text_title The name of the supplier, in the language of the request or in the nearest language that has it.
-   * @property {string} url_site The URL of the website of the supplier. An empty string when there is none.
+   * @property {string} url_site The URL of the website of the supplier, as it was typed: a full link (`https://example.com/shop`) or a bare   domain (`example.com`). An empty string when there is none.
    */
 
   /**
@@ -71,7 +71,8 @@ function Wl_Shop_Supplier_SupplierListModel()
    * A supplier passes when the text is contained, capitals ignored, in its name, or in the name or the email of a
    * contact person, or when it is contained in the phone number of a contact person: for a phone number the dashes
    * and the spaces of the text and of the saved number are ignored. The spaces at the start and at the end of the text
-   * are ignored. The search narrows the suppliers that the status lets through.
+   * are ignored. The search narrows the suppliers that the status lets through. At most 128 characters, counted
+   * after the spaces at its start and at its end are removed.
    *
    * @get get
    * @type {string}

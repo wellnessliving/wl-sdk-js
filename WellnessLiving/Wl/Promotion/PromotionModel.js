@@ -65,10 +65,11 @@ function Wl_Promotion_PromotionModel()
 
   /**
    * @typedef {{}} Wl_Promotion_PromotionModel_a_promotion_a_visit_limit
-   * @property {number} i_limit The number of visits that the client can use in the period. Minutes for a restriction that counts the time of the visits.
+   * @property {number} i_limit The number of visits that the client can use in the period. Minutes where `id_limit_unit` is a unit of time.
    * @property {number} i_period The length of the period: the number of `id_period` units.
    * @property {number} i_roll_over_cap The largest number of rolled-over visits that a client can hold at one time, in the unit of `i_limit`. `0` if there is no cap.
    * @property {number} i_roll_over_expire The number of `id_roll_over_expire` units after which the rolled-over visits that are not used are lost. `0` if they do not expire.
+   * @property {number} id_limit_unit The unit that the restriction counts. One of {@link Wl_Promotion_Restriction_LimitUnitEnum} cases. For minutes and for hours `i_limit` and `i_roll_over_cap` are minutes, also where staff set the restriction in hours.
    * @property {number} id_period The unit of the period. One of {@link ADurationSid} constants.
    * @property {number} id_roll_over_expire The unit of `i_roll_over_expire`. One of {@link ADurationSid} constants. `0` if the rolled-over visits do not expire.
    * @property {boolean} is_roll_over_expire `true` if the rolled-over visits expire after `i_roll_over_expire` units, `false` otherwise.

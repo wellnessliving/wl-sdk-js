@@ -32,8 +32,9 @@ function Wl_Business_Edit_Mail_MailSettingModel()
    * Sender address on the email domain of the business: the part before `@`, for example `info` for
    * `info@example.com`.
    *
-   * In a POST request: the new part before `@`. The email domain of the business must be verified. An empty string
-   * removes the sender address. `null` if it is not sent: the sender address is kept.
+   * In a POST request: the new part before `@`, at most 64 characters, and at most 255 characters together with `@`
+   * and the email domain. The email domain of the business must be verified. An empty string removes the sender
+   * address. `null` if it is not sent: the sender address is kept.
    *
    * In the result: the saved part before `@`. `null` if the business has no email domain, or no sender address
    * on it.
@@ -117,10 +118,10 @@ Wl_Business_Edit_Mail_MailSettingModel.prototype.config=function()
 /**
  * Saves the email settings of a business.
  *
- * Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if any of the
- * sent fields is invalid. If the reply-to email address was verified, or was being verified, a new address ends
- * that verification, and the new address has to be verified again. Returns the saved values, as the GET request
- * does.
+ * Saves only the properties that are sent: a property that is not sent keeps its value. Nothing is saved if any
+ * of the sent properties is invalid. If the reply-to email address was verified, or was being verified, a new
+ * address ends that verification, and the new address has to be verified again. Returns the saved values, as the
+ * GET request does.
  *
  * @function
  * @name Wl_Business_Edit_Mail_MailSettingModel.post

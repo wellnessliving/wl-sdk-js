@@ -48,11 +48,11 @@ function Wl_Profile_Purchase_PurchaseElementModel()
 
   /**
    * @typedef {{}} Wl_Profile_Purchase_PurchaseElementModel_a_restrict
-   * @property {number} i_limit The number of sessions that may be booked during this period. Minutes when `sid_limit_unit` counts time.
-   * @property {number} i_remain The number of sessions that remain available, never more than the sessions left on the purchase. Minutes when `sid_limit_unit` counts time, not compared with the sessions left.
+   * @property {number} i_limit The number of sessions that may be booked during this period. Minutes when `id_limit_unit` counts time.
+   * @property {number} i_remain The number of sessions that remain available, never more than the sessions left on the purchase. Minutes when `id_limit_unit` counts time, not compared with the sessions left.
    * @property {?number} i_remain_minute The whole minutes left of a restriction counting time, `0` where more time was used than allowed. `null` where the restriction counts visits.
+   * @property {number} id_limit_unit The unit of `i_limit` and `i_remain`, one of {@link Wl_Promotion_Restriction_LimitUnitEnum} constants: {@link Wl_Promotion_Restriction_LimitUnitEnum} where the restriction counts visits, {@link Wl_Promotion_Restriction_LimitUnitEnum} or {@link Wl_Promotion_Restriction_LimitUnitEnum} where it counts time (the unit in which its limit is set; `i_limit` and `i_remain` are minutes in both).
    * @property {string} s_date The name of the period type.
-   * @property {string} sid_limit_unit The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_remain` are minutes in both).
    */
 
   /**
@@ -173,7 +173,7 @@ function Wl_Profile_Purchase_PurchaseElementModel()
   /**
    * Displays the number of minutes of sessions that were booked by this promotion.
    * `0` if the purchase is not a time-based promotion, that is, a promotion whose program is of the
-   * {@link RsProgramTypeSid} type, or a membership with a restriction that counts time (`sid_limit_unit`
+   * {@link RsProgramTypeSid} type, or a membership with a restriction that counts time (`id_limit_unit`
    * of {@link Wl_Profile_Purchase_PurchaseElementModel.a_restrict}).
    *
    * @get result
@@ -267,7 +267,7 @@ function Wl_Profile_Purchase_PurchaseElementModel()
   /**
    * The number of minutes the user has already used with this purchase of this promotion.
    * `0` if the purchase is not a time-based promotion, that is, a promotion whose program is of the
-   * {@link RsProgramTypeSid} type, or a membership with a restriction that counts time (`sid_limit_unit`
+   * {@link RsProgramTypeSid} type, or a membership with a restriction that counts time (`id_limit_unit`
    * of {@link Wl_Profile_Purchase_PurchaseElementModel.a_restrict}).
    *
    * @get result

@@ -31,7 +31,7 @@ function Wl_Business_Config_BusinessConfigModel()
    * @property {number} id_book_before Hours|days|months from {@link ADurationSid}.
    * @property {number} id_book_future Hours|days|months from {@link ADurationSid}.
    * @property {number} id_cancel Hours|days|months from {@link ADurationSid}.
-   * @property {number} id_cancel_attendance_check The unit of `i_cancel_attendance_check`: {@link ADurationSid} or {@link ADurationSid}.
+   * @property {number} id_cancel_attendance_check The unit of `i_cancel_attendance_check`, from {@link ADurationSid}: hours or days.
    * @property {number} id_promote Hours|days|months from {@link ADurationSid}.
    * @property {number} id_promote_fastest_response Hours|days|months from {@link ADurationSid}.
    * @property {number} id_promote_require_confirm Hours|days|months from {@link ADurationSid}.

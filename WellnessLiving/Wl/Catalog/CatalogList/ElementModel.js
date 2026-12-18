@@ -57,11 +57,12 @@ function Wl_Catalog_CatalogList_ElementModel()
   /**
    * @typedef {{}} Wl_Catalog_CatalogList_ElementModel_a_data_a_visit_limit
    * @property {string} dt_from The local date from which the restriction is counted, in MySQL format. Empty if it is not set.
-   * @property {number} i_limit The number of visits every `i_period`. Minutes where `sid_limit_unit` counts time.
+   * @property {number} i_limit The number of visits every `i_period`. Minutes where `id_limit_unit` counts time.
    * @property {number} i_period The number of periods of `id_period` in one period of the restriction.
-   * @property {number} i_roll_over_cap The limit of the rolled-over visits. Minutes where `sid_limit_unit` counts time.
+   * @property {number} i_roll_over_cap The limit of the rolled-over visits. Minutes where `id_limit_unit` counts time.
    * @property {number} i_roll_over_expire The number of periods of `id_roll_over_expire` after which the rolled-over visits expire.
    * @property {number} id_limit_cycle The type of the cycle of the restriction. One of {@link Wl_Promotion_Edit_Limit_Cycle_Sid} constants.
+   * @property {number} id_limit_unit The unit of the restriction (WL-97026), one of {@link Wl_Promotion_Restriction_LimitUnitEnum} constants: {@link Wl_Promotion_Restriction_LimitUnitEnum} where it counts visits, {@link Wl_Promotion_Restriction_LimitUnitEnum} or {@link Wl_Promotion_Restriction_LimitUnitEnum} where it counts time (the unit in which its limit is set; `i_limit` and `i_roll_over_cap` are minutes in both).
    * @property {number} id_period The period of the restriction. One of {@link ADurationSid} constants.
    * @property {number} id_roll_over_expire The period of `i_roll_over_expire`. One of {@link ADurationSid} constants, `0` if it is not set.
    * @property {boolean} is_reconcile_visit `true` if the unpaid visits are paid off when the restriction resets, `false` otherwise.
@@ -69,7 +70,6 @@ function Wl_Catalog_CatalogList_ElementModel()
    * @property {boolean} is_roll_over_renew `true` if the visits are rolled over upon auto-renew, `false` otherwise.
    * @property {boolean} is_rollup `true` if the visits left are rolled over to the next period, `false` otherwise.
    * @property {boolean} is_visit_conversion `true` if the visits left can be used after the purchase option expires, `false` otherwise.
-   * @property {string} sid_limit_unit The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_roll_over_cap` are minutes in both).
    */
 
   /**
@@ -233,11 +233,12 @@ function Wl_Catalog_CatalogList_ElementModel()
   /**
    * @typedef {{}} Wl_Catalog_CatalogList_ElementModel_a_item_a_data_a_visit_limit
    * @property {string} dt_from The local date from which the restriction is counted, in MySQL format. Empty if it is not set.
-   * @property {number} i_limit The number of visits every `i_period`. Minutes where `sid_limit_unit` counts time.
+   * @property {number} i_limit The number of visits every `i_period`. Minutes where `id_limit_unit` counts time.
    * @property {number} i_period The number of periods of `id_period` in one period of the restriction.
-   * @property {number} i_roll_over_cap The limit of the rolled-over visits. Minutes where `sid_limit_unit` counts time.
+   * @property {number} i_roll_over_cap The limit of the rolled-over visits. Minutes where `id_limit_unit` counts time.
    * @property {number} i_roll_over_expire The number of periods of `id_roll_over_expire` after which the rolled-over visits expire.
    * @property {number} id_limit_cycle The type of the cycle of the restriction. One of {@link Wl_Promotion_Edit_Limit_Cycle_Sid} constants.
+   * @property {number} id_limit_unit The unit of the restriction (WL-97026), one of {@link Wl_Promotion_Restriction_LimitUnitEnum} constants: {@link Wl_Promotion_Restriction_LimitUnitEnum} where it counts visits, {@link Wl_Promotion_Restriction_LimitUnitEnum} or {@link Wl_Promotion_Restriction_LimitUnitEnum} where it counts time (the unit in which its limit is set; `i_limit` and `i_roll_over_cap` are minutes in both).
    * @property {number} id_period The period of the restriction. One of {@link ADurationSid} constants.
    * @property {number} id_roll_over_expire The period of `i_roll_over_expire`. One of {@link ADurationSid} constants, `0` if it is not set.
    * @property {boolean} is_reconcile_visit `true` if the unpaid visits are paid off when the restriction resets, `false` otherwise.
@@ -245,7 +246,6 @@ function Wl_Catalog_CatalogList_ElementModel()
    * @property {boolean} is_roll_over_renew `true` if the visits are rolled over upon auto-renew, `false` otherwise.
    * @property {boolean} is_rollup `true` if the visits left are rolled over to the next period, `false` otherwise.
    * @property {boolean} is_visit_conversion `true` if the visits left can be used after the purchase option expires, `false` otherwise.
-   * @property {string} sid_limit_unit The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_roll_over_cap` are minutes in both).
    */
 
   /**

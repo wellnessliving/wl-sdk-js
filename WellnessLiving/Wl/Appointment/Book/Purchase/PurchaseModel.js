@@ -42,8 +42,8 @@ function Wl_Appointment_Book_Purchase_PurchaseModel()
    * @property {number} i_limit The limit of visits for the shortest restriction period.
    * @property {number} i_remain The number of remaining visits for the shortest restriction period.
    * @property {?number} i_remain_minute The whole minutes left of a restriction counting time, `0` where more time was used than allowed. `null` where the restriction counts visits.
+   * @property {number} id_limit_unit The unit of `i_limit` and `i_remain`, one of {@link Wl_Promotion_Restriction_LimitUnitEnum} constants: {@link Wl_Promotion_Restriction_LimitUnitEnum} where the restriction counts visits, {@link Wl_Promotion_Restriction_LimitUnitEnum} or {@link Wl_Promotion_Restriction_LimitUnitEnum} where it counts time (the unit in which its limit is set; `i_limit` and `i_remain` are minutes in both).
    * @property {boolean} is_limit_time `true` if the restriction counts time.
-   * @property {string} sid_limit_unit The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_remain` are minutes in both).
    * @property {string} text_limit The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits.
    * @property {string} text_remain The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts visits.
    * @property {string} text_remain_aria The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty if the restriction counts visits.
@@ -58,8 +58,8 @@ function Wl_Appointment_Book_Purchase_PurchaseModel()
    * @property {?number} i_remain_minute The whole minutes left of a restriction counting time, `0` where more time was used than allowed. `null` where the restriction counts visits.
    * @property {number} i_use The usage count of the Purchase Option.
    * @property {number} i_visit_past The count of attended sessions before the last renewal. This will be '0' if no sessions before the last renewal or if the Purchase Option doesn't auto-renew.
+   * @property {number} id_limit_unit The unit of `i_limit` and `i_remain`, one of {@link Wl_Promotion_Restriction_LimitUnitEnum} constants: {@link Wl_Promotion_Restriction_LimitUnitEnum} where the restriction counts visits, {@link Wl_Promotion_Restriction_LimitUnitEnum} or {@link Wl_Promotion_Restriction_LimitUnitEnum} where it counts time (the unit in which its limit is set; `i_limit` and `i_remain` are minutes in both).
    * @property {boolean} is_limit_time `true` if the restriction counts time.
-   * @property {string} sid_limit_unit The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_remain` are minutes in both).
    * @property {string} text_limit The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits.
    * @property {string} text_remain The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts visits.
    * @property {string} text_remain_aria The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty if the restriction counts visits.

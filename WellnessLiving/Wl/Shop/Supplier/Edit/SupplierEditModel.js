@@ -117,7 +117,7 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
   this.k_shop_supplier = null;
 
   /**
-   * The address of the supplier, at most 512 characters.
+   * The address of the supplier, at most 255 characters.
    *
    * `null` keeps the stored address of an edited supplier, and gives a new supplier an empty one.
    *

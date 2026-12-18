@@ -22,6 +22,8 @@ function Wl_Shop_Supplier_SupplierOrderModel()
    * named suppliers in the order they were sent, among the others, who stand where they stood. A supplier that has
    * no place yet gets one. A key can be named once. A list of at most one supplier changes nothing.
    *
+   * Every item must have the form of a key: digits only, the first one not a zero.
+   *
    * @post post
    * @type {string[]}
    */

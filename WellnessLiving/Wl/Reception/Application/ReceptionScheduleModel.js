@@ -48,11 +48,11 @@ function Wl_Reception_Application_ReceptionScheduleModel()
 
   /**
    * @typedef {{}} Wl_Reception_Application_ReceptionScheduleModel_a_confirmation_data_a_payment_a_restrict
-   * @property {number} i_limit The count of possible visits. Minutes where `sid_limit_unit` counts time.
-   * @property {number} i_remain The count of remaining visits. Minutes where `sid_limit_unit` counts time.
+   * @property {number} i_limit The count of possible visits. Minutes where `id_limit_unit` counts time.
+   * @property {number} i_remain The count of remaining visits. Minutes where `id_limit_unit` counts time.
    * @property {?number} i_remain_minute The whole minutes left of a restriction counting time, `0` where more time was used than allowed. `null` where the restriction counts visits.
+   * @property {number} id_limit_unit The unit of `i_limit` and `i_remain`, one of {@link Wl_Promotion_Restriction_LimitUnitEnum} constants: {@link Wl_Promotion_Restriction_LimitUnitEnum} where the restriction counts visits, {@link Wl_Promotion_Restriction_LimitUnitEnum} or {@link Wl_Promotion_Restriction_LimitUnitEnum} where it counts time (the unit in which its limit is set; `i_limit` and `i_remain` are minutes in both).
    * @property {string} s_date The calendar period name.
-   * @property {string} sid_limit_unit The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_remain` are minutes in both).
    */
 
   /**

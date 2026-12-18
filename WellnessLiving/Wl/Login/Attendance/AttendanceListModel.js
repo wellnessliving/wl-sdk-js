@@ -153,11 +153,12 @@ function Wl_Login_Attendance_AttendanceListModel()
    * @property {string} html_member The client's member ID, if set.
    * @property {string} html_tooltip_book_by When and where this visit was booked, along with who booked it.
    * @property {number} i The default place in the list to show this client. This is a deprecated copy of the `i_order` field.
-   * @property {number} i_left The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
+   * @property {number} i_left The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `id_limit_unit`.
    * @property {number} i_order The default place in the list to show this client.
-   * @property {number} i_total The total visits available from this Purchase Option. The limit in minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
+   * @property {number} i_total The total visits available from this Purchase Option. The limit in minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `id_limit_unit`.
    * @property {number} i_visit_return Number of purchase option usages that was returned to user.
    * @property {number} id_gender The gender ID of the client. One of the {@link AGenderSid} constants.
+   * @property {number} id_limit_unit The unit of `i_left` and `i_total` (WL-97026), one of {@link Wl_Promotion_Restriction_LimitUnitEnum} constants: {@link Wl_Promotion_Restriction_LimitUnitEnum} where they count visits; {@link Wl_Promotion_Restriction_LimitUnitEnum} or {@link Wl_Promotion_Restriction_LimitUnitEnum} where the attendance restriction of the Purchase Option counts time, the unit in which its limit is set, and {@link Wl_Promotion_Restriction_LimitUnitEnum} for a time pass (`is_duration_pass`); in both cases `i_left` and `i_total` are minutes. {@link Wl_Promotion_Restriction_LimitUnitEnum} for a visit not paid with a Purchase Option.
    * @property {number} id_pass_prospect If this visit was paid for by an external system, this ID will be set. Otherwise, it will be `0`. One of {@link Wl_Visit_PassProspectSid} constants.
    * @property {number} id_program The program ID of the Purchase Option. One of the {@link RsProgramSid} constants.
    * @property {number} id_visit The status of the visit. One of the {@link Wl_Visit_VisitSid} constants.
@@ -191,7 +192,6 @@ function Wl_Login_Attendance_AttendanceListModel()
    * @property {string} s_note Any notes tied to the client. This field is deprecated, use the text_ version instead.
    * @property {string} s_promotion The description of the type of Purchase Option. This field is deprecated, use the text_ version instead.
    * @property {Wl_Login_Attendance_AttendanceListModel_a_list_active_sid_book_background} sid_book_background The status of background booking for a multi-session block event. One of the following values:
-   * @property {string} sid_limit_unit The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `hours` where the attendance restriction of the Purchase Option counts time, the unit in which its limit is set, and `minutes` for a time pass (`is_duration_pass`); in both cases `i_left` and `i_total` are minutes. `sessions` for a visit not paid with a Purchase Option.
    * @property {string} text_expire The expiry information for the Purchase Option.
    * @property {string} text_firstname The client first name.
    * @property {string} text_lastname The client last name.
@@ -365,11 +365,12 @@ function Wl_Login_Attendance_AttendanceListModel()
    * @property {string} html_member The client's member ID, if set.
    * @property {string} html_tooltip_book_by When and where this visit was booked, along with who booked it.
    * @property {number} i The default place in the list to show this client. This is a deprecated copy of the `i_order` field.
-   * @property {number} i_left The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
+   * @property {number} i_left The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `id_limit_unit`.
    * @property {number} i_order The default place in the list to show this client.
-   * @property {number} i_total The total visits available from this Purchase Option. The limit in minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
+   * @property {number} i_total The total visits available from this Purchase Option. The limit in minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `id_limit_unit`.
    * @property {number} i_visit_return Number of purchase option usages that was returned to user.
    * @property {number} id_gender The gender ID of the client. One of the {@link AGenderSid} constants.
+   * @property {number} id_limit_unit The unit of `i_left` and `i_total` (WL-97026), one of {@link Wl_Promotion_Restriction_LimitUnitEnum} constants: {@link Wl_Promotion_Restriction_LimitUnitEnum} where they count visits; {@link Wl_Promotion_Restriction_LimitUnitEnum} or {@link Wl_Promotion_Restriction_LimitUnitEnum} where the attendance restriction of the Purchase Option counts time, the unit in which its limit is set, and {@link Wl_Promotion_Restriction_LimitUnitEnum} for a time pass (`is_duration_pass`); in both cases `i_left` and `i_total` are minutes. {@link Wl_Promotion_Restriction_LimitUnitEnum} for a visit not paid with a Purchase Option.
    * @property {number} id_pass_prospect If this visit was paid for by an external system, this ID will be set. Otherwise, it will be `0`. One of {@link Wl_Visit_PassProspectSid} constants.
    * @property {number} id_program The program ID of the Purchase Option. One of the {@link RsProgramSid} constants.
    * @property {number} id_visit The status of the visit. One of the {@link Wl_Visit_VisitSid} constants.
@@ -403,7 +404,6 @@ function Wl_Login_Attendance_AttendanceListModel()
    * @property {string} s_note Any notes tied to the client. This field is deprecated, use the text_ version instead.
    * @property {string} s_promotion The description of the type of Purchase Option. This field is deprecated, use the text_ version instead.
    * @property {Wl_Login_Attendance_AttendanceListModel_a_list_confirm_sid_book_background} sid_book_background The status of background booking for a multi-session block event. One of the following values:
-   * @property {string} sid_limit_unit The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `hours` where the attendance restriction of the Purchase Option counts time, the unit in which its limit is set, and `minutes` for a time pass (`is_duration_pass`); in both cases `i_left` and `i_total` are minutes. `sessions` for a visit not paid with a Purchase Option.
    * @property {string} text_expire The expiry information for the Purchase Option.
    * @property {string} text_firstname The client first name.
    * @property {string} text_lastname The client last name.
@@ -576,11 +576,12 @@ function Wl_Login_Attendance_AttendanceListModel()
    * @property {string} html_member The client's member ID, if set.
    * @property {string} html_tooltip_book_by When and where this visit was booked, along with who booked it.
    * @property {number} i The default place in the list to show this client. This is a deprecated copy of the `i_order` field.
-   * @property {number} i_left The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
+   * @property {number} i_left The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `id_limit_unit`.
    * @property {number} i_order The default place in the list to show this client.
-   * @property {number} i_total The total visits available from this Purchase Option. The limit in minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
+   * @property {number} i_total The total visits available from this Purchase Option. The limit in minutes where the attendance restriction of the Purchase Option that leaves the least counts time; see `id_limit_unit`.
    * @property {number} i_visit_return Number of purchase option usages that was returned to user.
    * @property {number} id_gender The gender ID of the client. One of the {@link AGenderSid} constants.
+   * @property {number} id_limit_unit The unit of `i_left` and `i_total` (WL-97026), one of {@link Wl_Promotion_Restriction_LimitUnitEnum} constants: {@link Wl_Promotion_Restriction_LimitUnitEnum} where they count visits; {@link Wl_Promotion_Restriction_LimitUnitEnum} or {@link Wl_Promotion_Restriction_LimitUnitEnum} where the attendance restriction of the Purchase Option counts time, the unit in which its limit is set, and {@link Wl_Promotion_Restriction_LimitUnitEnum} for a time pass (`is_duration_pass`); in both cases `i_left` and `i_total` are minutes. {@link Wl_Promotion_Restriction_LimitUnitEnum} for a visit not paid with a Purchase Option.
    * @property {number} id_pass_prospect If this visit was paid for by an external system, this ID will be set. Otherwise, it will be `0`. One of {@link Wl_Visit_PassProspectSid} constants.
    * @property {number} id_program The program ID of the Purchase Option. One of the {@link RsProgramSid} constants.
    * @property {number} id_visit The status of the visit. One of the {@link Wl_Visit_VisitSid} constants.
@@ -614,7 +615,6 @@ function Wl_Login_Attendance_AttendanceListModel()
    * @property {string} s_note Any notes tied to the client. This field is deprecated, use the text_ version instead.
    * @property {string} s_promotion The description of the type of Purchase Option. This field is deprecated, use the text_ version instead.
    * @property {Wl_Login_Attendance_AttendanceListModel_a_list_wait_sid_book_background} sid_book_background The status of background booking for a multi-session block event. One of the following values:
-   * @property {string} sid_limit_unit The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `hours` where the attendance restriction of the Purchase Option counts time, the unit in which its limit is set, and `minutes` for a time pass (`is_duration_pass`); in both cases `i_left` and `i_total` are minutes. `sessions` for a visit not paid with a Purchase Option.
    * @property {string} text_expire The expiry information for the Purchase Option.
    * @property {string} text_firstname The client first name.
    * @property {string} text_lastname The client last name.
