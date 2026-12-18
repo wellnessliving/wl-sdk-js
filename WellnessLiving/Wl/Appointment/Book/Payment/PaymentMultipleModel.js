@@ -29,6 +29,7 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    * @property {string} k_login_promotion The key of the Purchase Option. This won't be empty when using a Purchase Option that's already been purchased.
    * @property {string} k_resource The key of the asset booking. This is only used for asset bookings.
    * @property {string} k_service The key of the appointment booking service. This is only used for appointment bookings.
+   * @property {string} k_timezone The time zone in which the client wrote `dt_date`, the key of a time zone. It is read only where the time zone of the profile is enabled in the business, as the booking reads it. `'0'` or an empty string if `dt_date` is local time of the location.
    * @property {string} s_signature The signature for the Purchase Option contract. The data is returned from the canvas HTML element or the signature pad. This won't be empty if the Purchase Option requires contract signing.
    * @property {string} uid User's key.  Specify only in a case of booking for a lof of different users.
    */
@@ -72,6 +73,7 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    * @property {string} k_login_promotion The key of the Purchase Option. This won't be empty when using a Purchase Option that's already been purchased.
    * @property {string} k_resource The key of the asset booking. This is only used for asset bookings.
    * @property {string} k_service The key of the appointment booking service. This is only used for appointment bookings.
+   * @property {string} k_timezone The time zone in which the client wrote `dt_date`, the key of a time zone. It is read only where the time zone of the profile is enabled in the business, as the booking reads it. `'0'` or an empty string if `dt_date` is local time of the location.
    * @property {string} s_signature The signature for the Purchase Option contract. The data is returned from the canvas HTML element or the signature pad. This won't be empty if the Purchase Option requires contract signing.
    * @property {string} uid User's key.  Specify only in a case of booking for a lof of different users.
    */

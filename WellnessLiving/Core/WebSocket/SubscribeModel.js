@@ -11,7 +11,7 @@ function Core_WebSocket_SubscribeModel()
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_A
-   * @property {string} uid The user whose access has changed. Primary key in PassportLoginSql.
+   * @property {string} uid The user whose access has changed.
    */
 
   /**

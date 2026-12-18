@@ -80,7 +80,7 @@ Core_WebSocket_ChannelAbstract.AttemptChannel = 2461;
 /**
  * The channel "the access of a user has changed": the authorization page of the user loads the request again.
  *
- * A project sends a message when it changes what its {@link \Core\OAuth\OAuthAccessInterface::access()} checks for the user, for
+ * A project sends a message when it changes what its  checks for the user, for
  * example when an administrator approves or rejects a request for access. The page `Core_OAuth_AuthorizeSpa`
  * subscribes while it shows a refusal of the project to a signed-in user, and on a message asks
  * {@link Core_OAuth_AuthorizeModel} again: the consent or the new refusal appears without a reload of the page. The message has

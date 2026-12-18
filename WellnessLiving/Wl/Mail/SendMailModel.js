@@ -1726,6 +1726,7 @@ function Wl_Mail_SendMailModel()
 
   /**
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_153
+   * @property {boolean} is_owing `true` if the failure puts the amount back on the account of the client as owing. `false` if it does not: the payment was a refill of the account, or a part of a plan whose credit waited for the bank.
    * @property {string} k_business Business key.
    * @property {string} k_pay_transaction Key of the failed transaction.
    * @property {string} s_purchase The number of the purchase that the payment paid. Empty if the payment has no purchase.
@@ -1734,6 +1735,7 @@ function Wl_Mail_SendMailModel()
    * @property {string} text_date_payment Date of the payment in the time zone of the business.
    * @property {?string} text_reason_source The source of the translatable message of the reason of the failure, from `ErrorResolver::bankDeclineSource()`. `null` if the reason is not known.
    * @property {string} uid Key of the user who receives the mail.
+   * @property {string} url_transaction Address of the page with the details of the transaction, for the staff.
    */
 
   /**
