@@ -54,10 +54,12 @@ function Wl_Tuition_TuitionPlanModel()
   /**
    * Taxes of the registration fee of the plan, as the tuition service gives them.
    *
+   * Each element is the key of a tax.
+   *
    * @get result
    * @type {string[]}
    */
-  this.a_registration_fee_tax = undefined;
+  this.a_registration_fee_tax_key = undefined;
 
   /**
    * Number of the clients enrolled to the plan.
@@ -282,7 +284,7 @@ WlSdk_ModelAbstract.extend(Wl_Tuition_TuitionPlanModel);
  */
 Wl_Tuition_TuitionPlanModel.prototype.config=function()
 {
-  return {"a_field":{"a_event":{"get":{"result":true}},"a_installment_due_date":{"get":{"result":true}},"a_membership":{"get":{"result":true}},"a_registration_fee_tax":{"get":{"result":true}},"i_client_count":{"get":{"result":true}},"i_installment_repeat_interval":{"get":{"result":true}},"id_status":{"get":{"result":true}},"k_business":{"get":{"get":true}},"m_discount_value":{"get":{"result":true}},"m_registration_fee_family_cap_amount":{"get":{"result":true}},"m_registration_fee_per_participant":{"get":{"result":true}},"m_registration_fee_reduction_value":{"get":{"result":true}},"s_billing_model":{"get":{"result":true}},"s_discount_basis":{"get":{"result":true}},"s_discount_structure":{"get":{"result":true}},"s_discount_type":{"get":{"result":true}},"s_installment_repeat_unit":{"get":{"result":true}},"s_membership_end_by":{"get":{"result":true}},"s_proration_method":{"get":{"result":true}},"s_registration_fee_collection_trigger":{"get":{"result":true}},"s_registration_fee_reduction_type":{"get":{"result":true}},"s_tuition_id":{"get":{"get":true}},"text_installment_first_payment_date":{"get":{"result":true}},"text_plan_end_date":{"get":{"result":true}},"text_plan_start_date":{"get":{"result":true}},"text_title":{"get":{"result":true}}}};
+  return {"a_field":{"a_event":{"get":{"result":true}},"a_installment_due_date":{"get":{"result":true}},"a_membership":{"get":{"result":true}},"a_registration_fee_tax_key":{"get":{"result":true}},"i_client_count":{"get":{"result":true}},"i_installment_repeat_interval":{"get":{"result":true}},"id_status":{"get":{"result":true}},"k_business":{"get":{"get":true}},"m_discount_value":{"get":{"result":true}},"m_registration_fee_family_cap_amount":{"get":{"result":true}},"m_registration_fee_per_participant":{"get":{"result":true}},"m_registration_fee_reduction_value":{"get":{"result":true}},"s_billing_model":{"get":{"result":true}},"s_discount_basis":{"get":{"result":true}},"s_discount_structure":{"get":{"result":true}},"s_discount_type":{"get":{"result":true}},"s_installment_repeat_unit":{"get":{"result":true}},"s_membership_end_by":{"get":{"result":true}},"s_proration_method":{"get":{"result":true}},"s_registration_fee_collection_trigger":{"get":{"result":true}},"s_registration_fee_reduction_type":{"get":{"result":true}},"s_tuition_id":{"get":{"get":true}},"text_installment_first_payment_date":{"get":{"result":true}},"text_plan_end_date":{"get":{"result":true}},"text_plan_start_date":{"get":{"result":true}},"text_title":{"get":{"result":true}}}};
 };
 
 /**

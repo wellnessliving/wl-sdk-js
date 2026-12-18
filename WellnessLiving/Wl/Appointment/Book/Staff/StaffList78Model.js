@@ -23,7 +23,7 @@ function Wl_Appointment_Book_Staff_StaffList78Model()
    * @property {boolean} is_wait_list Whether staff member available only for wait list booking. <p>When {@link Wl_Appointment_Book_Staff_ListModel.is_dt_next} is `true`, the add-ons of {@link Wl_Appointment_Book_Staff_ListModel.s_product} count in the   duration.</p>
    * @property {string} k_staff **DEPRECATED** Legacy staff key.  Returned only for allow-listed apps.
    * @property {string} s_position Position of the staff member in the business.
-   * @property {string} s_staff Name of the staff member, in the form that the business shows to clients (the setting of the business, one   of {@link Wl_Schedule_Design_StaffNameSid} constants). <p>When {@link Wl_Appointment_Book_Staff_ListModel.id_role} is {@link Wl_Login_LoginRoleSid} and the current user has the access to the   back office of the business, the full first and last name of the staff member, for example   `Anne Smith`.</p>
+   * @property {string} s_staff Name of the staff member, in the form that the business shows to clients (the setting of the business, one   of {@link Wl_Schedule_Design_StaffNameSid} constants). <p>When {@link Wl_Appointment_Book_Staff_ListModel.id_role} is {@link Wl_Login_LoginRoleSid} and the current user has the access to the   back office of the business, the full first and last name of the staff member, for example   `Alice Smith`.</p>
    * @property {string} uid UID of the staff member.
    * @property {string} xml_biography Biography of the staff member.
    */
@@ -120,8 +120,8 @@ function Wl_Appointment_Book_Staff_StaffList78Model()
    * Whether to find the next time when every staff member can be booked.
    *
    * `true` together with a non-empty {@link Wl_Appointment_Book_Staff_ListModel.dt_date} turns the search on. Then the list holds every staff
-   *   member who can conduct the service at the location, whatever {@link Wl_Appointment_Book_Staff_ListModel.is_unavailable} says, no staff
-   *   member is left out for being unavailable, and every element of {@link Wl_Appointment_Book_Staff_ListModel.a_staff} gets `dt_next`.
+   * member who can conduct the service at the location, whatever {@link Wl_Appointment_Book_Staff_ListModel.is_unavailable} says, no staff
+   * member is left out for being unavailable, and every element of {@link Wl_Appointment_Book_Staff_ListModel.a_staff} gets `dt_next`.
    * `false` to return the list without this search. Without {@link Wl_Appointment_Book_Staff_ListModel.dt_date} this field changes nothing.
    *
    * @get get
@@ -200,8 +200,8 @@ function Wl_Appointment_Book_Staff_StaffList78Model()
    * Add-ons of the service, as a JSON array of the keys of the add-on options, for example `["15","27"]`.
    *
    * Read only when {@link Wl_Appointment_Book_Staff_ListModel.is_dt_next} is `true` and {@link Wl_Appointment_Book_Staff_ListModel.dt_date} is passed: then the duration
-   *   of these add-ons counts in `dt_next`, `is_available`, `is_daily_limit` and `is_wait_list` of
-   *   {@link Wl_Appointment_Book_Staff_ListModel.a_staff}. An empty string means no add-ons. At most 1000 characters.
+   * of these add-ons counts in `dt_next`, `is_available`, `is_daily_limit` and `is_wait_list` of
+   * {@link Wl_Appointment_Book_Staff_ListModel.a_staff}. An empty string means no add-ons. At most 1000 characters.
    *
    * @get get
    * @type {string}

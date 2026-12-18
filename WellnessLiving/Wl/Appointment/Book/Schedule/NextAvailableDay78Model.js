@@ -361,7 +361,8 @@ Wl_Appointment_Book_Schedule_NextAvailableDay78Model.prototype.config=function()
  * own confirmed bookings of the same service are excluded.
  *
  * With a list of assets (`a_resource`) instead of a service or an asset, `dt_next` is the first day, from
- * `dt_date`, when at least one listed asset can be booked, for `i_duration` when it is set.
+ * `dt_date`, when at least one listed asset can be booked, for `i_duration` when it is set. For a client, the day
+ * is inside the booking window of the listed assets.
  *
  * @function
  * @name Wl_Appointment_Book_Schedule_NextAvailableDay78Model.get

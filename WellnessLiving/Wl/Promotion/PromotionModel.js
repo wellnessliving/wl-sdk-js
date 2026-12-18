@@ -69,6 +69,7 @@ function Wl_Promotion_PromotionModel()
    * @property {number} i_period The length of the period: the number of `id_period` units.
    * @property {number} i_roll_over_cap The largest number of rolled-over visits that a client can hold at one time, in the unit of `i_limit`. `0` if there is no cap.
    * @property {number} i_roll_over_expire The number of `id_roll_over_expire` units after which the rolled-over visits that are not used are lost. `0` if they do not expire.
+   * @property {number} id_limit_cycle Where a period of the restriction starts: at the start of the calendar cycle or of the payment cycle. One of {@link Wl_Promotion_Edit_Limit_Cycle_Sid} constants.
    * @property {number} id_limit_unit The unit that the restriction counts. One of {@link Wl_Promotion_Restriction_LimitUnitEnum} cases. For minutes and for hours `i_limit` and `i_roll_over_cap` are minutes, also where staff set the restriction in hours.
    * @property {number} id_period The unit of the period. One of {@link ADurationSid} constants.
    * @property {number} id_roll_over_expire The unit of `i_roll_over_expire`. One of {@link ADurationSid} constants. `0` if the rolled-over visits do not expire.
@@ -139,6 +140,8 @@ function Wl_Promotion_PromotionModel()
   /**
    * Promotion information.
    * When an existing promotion is edited (`k_promotion` is set), a key that is not sent keeps the stored value.
+   * The keys that are present only for a user with access to the backend of the business are given to every such
+   * user, also without the privilege to manage Purchase Options.
    *
    * @get result
    * @post post
