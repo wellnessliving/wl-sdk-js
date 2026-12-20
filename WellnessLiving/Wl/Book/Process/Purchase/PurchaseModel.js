@@ -114,15 +114,15 @@ function Wl_Book_Process_Purchase_PurchaseModel()
    *
    * Note:
    * * It makes sense if for all clients the list is loaded within
-   * the same pair {@link Wl_Book_Process_Purchase_PurchaseModel.dt_date_gmt} and {@link Wl_Book_Process_Purchase_PurchaseModel.k_class_period}.
+   *   the same pair {@link Wl_Book_Process_Purchase_PurchaseModel.dt_date_gmt} and {@link Wl_Book_Process_Purchase_PurchaseModel.k_class_period}.
    * * If promotions are shared, the system will try to determine if there are enough sessions left for the next
-   * client who has the same promotion.
+   *   client who has the same promotion.
    * * A very simple check is carried out based on a comparison of the remaining sessions for the promotion
-   * with the number of times it was selected.
+   *   with the number of times it was selected.
    * * Can affect the list of available login promotions {@link Wl_Book_Process_Purchase_PurchaseModel.a_login_promotion}.
-   * If a given client is eligible for such a promotion, but the remaining sessions (minus those previously
-   * selected) in it do not allow it to be applied to the selected session, then such promotion will simply
-   * not be returned for the client.
+   *   If a given client is eligible for such a promotion, but the remaining sessions (minus those previously
+   *   selected) in it do not allow it to be applied to the selected session, then such promotion will simply
+   *   not be returned for the client.
    * * The order of clients across all APIs must be the same to guarantee their results.
    *
    * Each element has the following structure:

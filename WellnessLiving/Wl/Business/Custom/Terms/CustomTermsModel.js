@@ -94,10 +94,10 @@ function Wl_Business_Custom_Terms_CustomTermsModel()
   /**
    * @typedef {{}} Wl_Business_Custom_Terms_CustomTermsModel_a_term_word
    * @property {number} id_term Term. One of {@link Wl_Business_Custom_Terms_CustomTermSid} constants.
-   * @property {?string} s_article The indefinite article of the word: `a` or `an`.
-   * @property {string} s_language The language of the word: `en`. Only English words are accepted now.
-   * @property {?string} s_many The plural of the word ("Athletes").
-   * @property {string} s_one The singular of the word ("Athlete"). 1 to 50 characters: letters, spaces, hyphens and apostrophes; the spaces at both ends are removed. A word of the list of the term, in any case, is saved as that word of the list, with its own plural and article.
+   * @property {string} s_language The language of the word: `en`. Only English words are accepted now. Required in a save: an entry without its language is refused, not taken for English.
+   * @property {?string} text_article The indefinite article of the word: `a` or `an`.
+   * @property {?string} text_plural The plural of the word ("Athletes").
+   * @property {string} text_singular The singular of the word ("Athlete"). 1 to 50 characters: letters, spaces, hyphens and apostrophes; the spaces at both ends are removed. A word of the list of the term, in any case, is saved as that word of the list, with its own plural and article.
    */
 
   /**

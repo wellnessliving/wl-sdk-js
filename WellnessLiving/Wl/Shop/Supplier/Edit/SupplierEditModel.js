@@ -117,7 +117,7 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
   this.k_shop_supplier = null;
 
   /**
-   * The address of the supplier, at most 255 characters.
+   * The address of the supplier, at most 255 bytes: a letter of several bytes counts as many.
    *
    * `null` keeps the stored address of an edited supplier, and gives a new supplier an empty one.
    *
@@ -146,7 +146,8 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
   this.text_country = undefined;
 
   /**
-   * The note about the supplier, in the language of the request, at most 10240 characters.
+   * The note about the supplier, in the language of the request, at most 4098 bytes: a letter of several bytes counts
+   * as many.
    *
    * `null` keeps the stored note of an edited supplier, and gives a new supplier an empty one.
    *
@@ -157,7 +158,7 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
   this.text_note = null;
 
   /**
-   * The postal code of the supplier, at most 128 characters.
+   * The postal code of the supplier, at most 128 bytes: a letter of several bytes counts as many.
    *
    * `null` keeps the stored postal code of an edited supplier, and gives a new supplier an empty one.
    *
@@ -178,7 +179,7 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
 
   /**
    * The name of the supplier, in the language of the request. The spaces at its start and at its end are removed,
-   * and the rest is at most 1024 characters.
+   * and the rest is at most 255 bytes: a letter of several bytes counts as many.
    *
    * Required for a new supplier. `null` keeps the stored name of an edited supplier.
    *
@@ -189,7 +190,7 @@ function Wl_Shop_Supplier_Edit_SupplierEditModel()
   this.text_title = null;
 
   /**
-   * The URL of the website of the supplier, at most 1024 characters, for example `https://example.com/`.
+   * The URL of the website of the supplier, at most 255 bytes, for example `https://example.com/`.
    *
    * `null` keeps the stored URL of an edited supplier, and gives a new supplier an empty one.
    *

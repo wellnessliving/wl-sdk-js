@@ -1287,7 +1287,7 @@ Thoth_WlPay_PayExceptionSid.INSTALLMENT_DATE_FORMAT = 82;
 Thoth_WlPay_PayExceptionSid.INSTALLMENT_DATE_FUTURE = 84;
 
 /**
- * Installment date is in the past (minimum is today).
+ * Installment date is in the past (minimum is today), or the day has changed since the payment form was opened.
  *
  * @type {number}
  */
