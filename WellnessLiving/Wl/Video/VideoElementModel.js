@@ -242,9 +242,9 @@ function Wl_Video_VideoElementModel()
    * @get result
    * @post post
    * @see Wl_Video_VideoSourceSid
-   * @type {?number}
+   * @type {number}
    */
-  this.id_source = null;
+  this.id_source = 0;
 
   /**
    * If `true`, the API is being used from backend. Otherwise, this will be `false`.

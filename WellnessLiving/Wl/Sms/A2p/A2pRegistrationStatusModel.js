@@ -14,7 +14,7 @@ function Wl_Sms_A2p_A2pRegistrationStatusModel()
   this._s_key = "k_business";
 
   /**
-   * Errors of the registration, each one an HTML text.
+   * Errors of the registration, each one a plain text.
    *
    * The details of the errors are shown to an administrator of the system alone. Another user gets one message
    * that the application is reviewed, if there are errors. An empty array if the registration has no errors.

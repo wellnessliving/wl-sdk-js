@@ -28,9 +28,9 @@ function Wl_Book_Process_Guest_GuestProfileModel()
    *
    * @post post
    * @see Wl_Mode_ModeSid
-   * @type {?number}
+   * @type {number}
    */
-  this.id_mode = null;
+  this.id_mode = 0;
 
   /**
    * Type of the service to book.

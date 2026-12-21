@@ -33,7 +33,7 @@ function Wl_Lead_LeadPageModel()
   /**
    * @typedef {{}} Wl_Lead_LeadPageModel_a_lead_source
    * @property {number} i_sort Sorting order. A positive number.
-   * @property {?number} id_lead_source System-defined Lead Source ID. One of the {@link Wl_Mode_ModeSid} constants. `null` if it is a custom Lead Source.
+   * @property {number} id_lead_source System-defined Lead Source ID. One of the {@link Wl_Mode_ModeSid} constants. `null` if it is a custom Lead Source.
    * @property {string} k_lead_source Key of the lead source. Empty for a new lead source.
    * @property {?string} k_skin Key of the skin of the lead capture widget. Required for a new lead source whose `id_lead_source` is {@link Wl_Mode_ModeSid}. Empty or `null` for other lead sources.
    * @property {string} s_id Identifier of the row on the client side. An error of the row names the field `[s_id]-text_title`.

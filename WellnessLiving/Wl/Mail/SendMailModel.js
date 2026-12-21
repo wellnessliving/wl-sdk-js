@@ -1801,7 +1801,7 @@ function Wl_Mail_SendMailModel()
 
   /**
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_159
-   * @property {?number} id_mode Mode ID. One of {@link Wl_Mode_ModeSid} constants.
+   * @property {number} id_mode Mode ID. One of {@link Wl_Mode_ModeSid} constants.
    * @property {number} id_pay_exception Transaction exception ID. One of {@link Thoth_WlPay_PayExceptionSid} constants.
    * @property {string} k_business Business key.
    * @property {string} k_pay_transaction Transaction ID.
@@ -1911,8 +1911,8 @@ function Wl_Mail_SendMailModel()
    * @property {number} f_account_amount Amount of account balance. Always negative otherwise this mail should not be sent.
    * @property {number} f_pay_amount Payment amount.
    * @property {string} k_currency Currency ID.
-   * @property {string} k_login_promotion ID of the purchased membership. If `k_pay_installment` not specified then this field is required otherwise is should not be specified.
-   * @property {string} k_pay_installment ID of an installment plan to charge for. If `k_login_promotion` not specified then this field is required otherwise is should not be specified.
+   * @property {string} k_login_promotion Key of the purchased membership. If `k_pay_installment` not specified then this field is required otherwise is should not be specified.
+   * @property {string} k_pay_installment Key of an installment plan to charge for. If `k_login_promotion` not specified then this field is required otherwise is should not be specified.
    * @property {string} uid_money Money owner of the charge. The e-mail is sent to this user. If not set, the e-mail is sent to the payer of the purchase option.
    */
 

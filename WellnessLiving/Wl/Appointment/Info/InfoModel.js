@@ -172,7 +172,7 @@ function Wl_Appointment_Info_InfoModel()
 
   /**
    * @typedef {{}} Wl_Appointment_Info_InfoModel_a_visit_note
-   * @property {number} id_note Type of the note. One of {@link Wl_Visit_Note_Sid_NoteSid} constants.
+   * @property {?number} id_note Type of the note. One of {@link Wl_Visit_Note_Sid_NoteSid} constants.
    * @property {string} text_preview Text of a quick note without HTML tags, shortened to 100 characters with three dots at the end . An empty string for a SOAP note and for a quick note without text.
    */
 

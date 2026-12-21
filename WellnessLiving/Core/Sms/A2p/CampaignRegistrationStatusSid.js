@@ -1,7 +1,5 @@
 /**
  * Campaign Registration status for A2P10DLC registration.
- *
- * Last used id: 7.
  */
 function Core_Sms_A2p_CampaignRegistrationStatusSid()
 {

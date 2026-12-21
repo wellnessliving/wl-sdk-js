@@ -20,9 +20,9 @@ function Thoth_WlPay_Form_Surcharge_SurchargeTenderModel()
    *
    * @get get
    * @see RsPayMethodSid
-   * @type {?number}
+   * @type {number}
    */
-  this.id_pay_method = null;
+  this.id_pay_method = 0;
 
   /**
    * Whether a surcharge is allowed for the card identified by
@@ -123,7 +123,7 @@ Thoth_WlPay_Form_Surcharge_SurchargeTenderModel.prototype.config=function()
 /**
  * @function
  * @name Thoth_WlPay_Form_Surcharge_SurchargeTenderModel.instanceGet
- * @param {?number} id_pay_method Payment method the card would be charged with. Must be {@link RsPayMethodSid} or {@link RsPayMethodSid}.
+ * @param {number} id_pay_method Payment method the card would be charged with. Must be {@link RsPayMethodSid} or {@link RsPayMethodSid}.
  * @param {string} k_business Business key.
  * @param {string} k_currency Currency key.
  * @param {string} k_location Location key. `null`/`'0'` to use the system-wide merchant.

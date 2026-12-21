@@ -76,9 +76,9 @@ function Wl_Log_Service_LogServiceElementModel()
    *
    * @post post
    * @see Wl_Mode_ModeSid
-   * @type {?number}
+   * @type {number}
    */
-  this.id_mode = null;
+  this.id_mode = 0;
 
   /**
    * The IP address, IPv4 or IPv6, of the person who made the change: the IP column of Edit Log shows it.

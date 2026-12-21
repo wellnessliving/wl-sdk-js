@@ -48,7 +48,7 @@ function Wl_Appointment_WaitList_AppointmentWaitListModel()
 
   /**
    * @typedef {{}} Wl_Appointment_WaitList_AppointmentWaitListModel_a_wait_a_note
-   * @property {number} id_note Type of note. One of {@link Wl_Visit_Note_Sid_NoteSid} constants.
+   * @property {?number} id_note Type of note. One of {@link Wl_Visit_Note_Sid_NoteSid} constants.
    * @property {string} sid_icon Icon class for a note by note type.
    */
 

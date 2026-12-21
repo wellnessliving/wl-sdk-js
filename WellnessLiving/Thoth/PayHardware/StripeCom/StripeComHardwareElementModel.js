@@ -31,7 +31,7 @@ function Thoth_PayHardware_StripeCom_StripeComHardwareElementModel()
    * @see Thoth_PayProcessor_Terminal_TerminalStatusSid
    * @type {number}
    */
-  this.id_status = 3;
+  this.id_status = 0;
 
   /**
    * IP address of terminal.

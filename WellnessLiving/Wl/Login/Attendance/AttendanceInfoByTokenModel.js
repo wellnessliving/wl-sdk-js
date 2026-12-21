@@ -184,9 +184,9 @@ function Wl_Login_Attendance_AttendanceInfoByTokenModel()
    *
    * @get result
    * @see Wl_Visit_Note_Sid_NoteSid
-   * @type {number}
+   * @type {?number}
    */
-  this.id_note = undefined;
+  this.id_note = null;
 
   /**
    * Service type, one of {@link RsServiceSid}.

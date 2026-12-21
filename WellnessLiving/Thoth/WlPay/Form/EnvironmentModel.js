@@ -36,7 +36,7 @@ function Thoth_WlPay_Form_EnvironmentModel()
 
   /**
    * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_method_support
-   * @property {?number} id_pay_method The ID of type of payment method. One of {@link RsPayMethodSid} constants.
+   * @property {number} id_pay_method The ID of type of payment method. One of {@link RsPayMethodSid} constants.
    * @property {boolean} is_client Determines whether this method is available for clients. This field is only returned for custom payment methods.
    * @property {?string} k_pay_method The key of the custom payment method. This will be `null` if this payment method isn't customized.
    * @property {string} s_method The name of payment method. This field is only returned for custom payment methods.
@@ -99,50 +99,6 @@ function Thoth_WlPay_Form_EnvironmentModel()
   /**
    * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location_a_terminal_a_terminal_elevate
    * @property {boolean} can_cancel_swipe_from_pos Whether swipe can be cancelled from the POS terminal.
-   * @property {number} id_model Terminal model. One of {@link Thoth_PayProcessor_StripeCom_Terminal_StripeReaderModelSid} constants.
-   * @property {number} id_status Terminal status. One of {@link Thoth_PayProcessor_Terminal_TerminalStatusSid} constants.
-   * @property {string} k_terminal Terminal key.
-   * @property {string} s_serial_number Terminal serial number.
-   * @property {string} text_id Terminal ID assigned by the gateway.
-   * @property {string} text_name Human-readable terminal label.
-   */
-
-  /**
-   * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location_a_terminal_a_terminal_web
-   * @property {boolean} can_cancel_swipe_from_pos Whether swipe can be cancelled from the POS terminal.
-   * @property {number} id_model Terminal model. One of {@link Thoth_PayProcessor_StripeCom_Terminal_StripeReaderModelSid} constants.
-   * @property {number} id_status Terminal status. One of {@link Thoth_PayProcessor_Terminal_TerminalStatusSid} constants.
-   * @property {number} id_type Terminal type. One of {@link Thoth_PayProcessor_StripeCom_Terminal_StripeTerminalTypeSid} constants.
-   * @property {string} k_terminal Terminal key.
-   * @property {string} s_serial_number Terminal serial number.
-   * @property {string} text_id Terminal ID assigned by the gateway.
-   * @property {string} text_name Human-readable terminal label.
-   */
-
-  /**
-   * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location_a_terminal
-   * @property {Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location_a_terminal_a_terminal_elevate} a_terminal_elevate Elevate-model terminals. Each element:
-   * @property {Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location_a_terminal_a_terminal_web} a_terminal_web Ethernet terminals. Each element:
-   */
-
-  /**
-   * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location
-   * @property {Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location_a_terminal} a_terminal Terminal lists grouped by connection type:
-   * @property {string} s_location_id Stripe location ID assigned by the gateway.
-   * @property {string} text_location_name Display name of the location.
-   */
-
-  /**
-   * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B
-   * @property {Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location} a_terminal_location Terminal configuration keyed by location key.
-   * @property {boolean} has_expire_date Whether the card expiry date entry is required.
-   * @property {boolean} has_readers_selection Whether the card reader selection UI is shown.
-   * @property {boolean} is_support_magtek Whether `MagTek` USB reader is supported.
-   */
-
-  /**
-   * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_C_a_terminal_location_a_terminal_a_terminal_elevate
-   * @property {boolean} can_cancel_swipe_from_pos Whether swipe can be cancelled from the POS terminal.
    * @property {number} id_model Terminal model. One of {@link Thoth_PayProcessor_DirectConnect_Terminal_DirectConnectReaderModelSid} constants.
    * @property {number} id_status Terminal status. One of {@link Thoth_PayProcessor_Terminal_TerminalStatusSid} constants.
    * @property {string} k_terminal Terminal key.
@@ -152,7 +108,7 @@ function Thoth_WlPay_Form_EnvironmentModel()
    */
 
   /**
-   * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_C_a_terminal_location_a_terminal_a_terminal_web
+   * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location_a_terminal_a_terminal_web
    * @property {boolean} can_cancel_swipe_from_pos Whether swipe can be cancelled from the POS terminal.
    * @property {number} id_model Terminal model. One of {@link Thoth_PayProcessor_DirectConnect_Terminal_DirectConnectReaderModelSid} constants. `null` for the synthetic `MagTek` USB entry.
    * @property {number} id_status Terminal status. One of {@link Thoth_PayProcessor_Terminal_TerminalStatusSid} constants.
@@ -164,24 +120,68 @@ function Thoth_WlPay_Form_EnvironmentModel()
    */
 
   /**
+   * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location_a_terminal
+   * @property {Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location_a_terminal_a_terminal_elevate} a_terminal_elevate Elevate-model terminals. Each element:
+   * @property {Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location_a_terminal_a_terminal_web} a_terminal_web Ethernet and USB terminals. Always includes one synthetic `MagTek` USB entry appended last. Each element:
+   */
+
+  /**
+   * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location
+   * @property {Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location_a_terminal} a_terminal Terminal lists grouped by connection type:
+   * @property {string} text_location_name Display name of the location.
+   */
+
+  /**
+   * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B
+   * @property {Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_B_a_terminal_location} a_terminal_location Terminal configuration keyed by location key.
+   * @property {boolean} can_cancel_swipe_from_pos Whether card swipe can be cancelled from the POS terminal.
+   * @property {boolean} has_expire_date Whether the card expiry date entry is required.
+   * @property {boolean} has_readers_selection Whether the card reader selection UI is shown.
+   * @property {number} id_device Device type identifier. One of {@link Thoth_WlPay_Cordova_CordovaCcrDeviceSid} constants.
+   * @property {boolean} is_support_magtek Whether `MagTek` USB reader is supported.
+   */
+
+  /**
+   * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_C_a_terminal_location_a_terminal_a_terminal_elevate
+   * @property {boolean} can_cancel_swipe_from_pos Whether swipe can be cancelled from the POS terminal.
+   * @property {number} id_model Terminal model. One of {@link Thoth_PayProcessor_StripeCom_Terminal_StripeReaderModelSid} constants.
+   * @property {number} id_status Terminal status. One of {@link Thoth_PayProcessor_Terminal_TerminalStatusSid} constants.
+   * @property {string} k_terminal Terminal key.
+   * @property {string} s_serial_number Terminal serial number.
+   * @property {string} text_id Terminal ID assigned by the gateway.
+   * @property {string} text_name Human-readable terminal label.
+   */
+
+  /**
+   * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_C_a_terminal_location_a_terminal_a_terminal_web
+   * @property {boolean} can_cancel_swipe_from_pos Whether swipe can be cancelled from the POS terminal.
+   * @property {number} id_model Terminal model. One of {@link Thoth_PayProcessor_StripeCom_Terminal_StripeReaderModelSid} constants.
+   * @property {number} id_status Terminal status. One of {@link Thoth_PayProcessor_Terminal_TerminalStatusSid} constants.
+   * @property {number} id_type Terminal type. One of {@link Thoth_PayProcessor_StripeCom_Terminal_StripeTerminalTypeSid} constants.
+   * @property {string} k_terminal Terminal key.
+   * @property {string} s_serial_number Terminal serial number.
+   * @property {string} text_id Terminal ID assigned by the gateway.
+   * @property {string} text_name Human-readable terminal label.
+   */
+
+  /**
    * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_C_a_terminal_location_a_terminal
    * @property {Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_C_a_terminal_location_a_terminal_a_terminal_elevate} a_terminal_elevate Elevate-model terminals. Each element:
-   * @property {Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_C_a_terminal_location_a_terminal_a_terminal_web} a_terminal_web Ethernet and USB terminals. Always includes one synthetic `MagTek` USB entry appended last. Each element:
+   * @property {Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_C_a_terminal_location_a_terminal_a_terminal_web} a_terminal_web Ethernet terminals. Each element:
    */
 
   /**
    * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_C_a_terminal_location
    * @property {Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_C_a_terminal_location_a_terminal} a_terminal Terminal lists grouped by connection type:
+   * @property {string} s_location_id Stripe location ID assigned by the gateway.
    * @property {string} text_location_name Display name of the location.
    */
 
   /**
    * @typedef {{}} Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_C
    * @property {Thoth_WlPay_Form_EnvironmentModel_a_mobile_config_C_a_terminal_location} a_terminal_location Terminal configuration keyed by location key.
-   * @property {boolean} can_cancel_swipe_from_pos Whether card swipe can be cancelled from the POS terminal.
    * @property {boolean} has_expire_date Whether the card expiry date entry is required.
    * @property {boolean} has_readers_selection Whether the card reader selection UI is shown.
-   * @property {number} id_device Device type identifier. One of {@link Thoth_WlPay_Cordova_CordovaCcrDeviceSid} constants.
    * @property {boolean} is_support_magtek Whether `MagTek` USB reader is supported.
    */
 

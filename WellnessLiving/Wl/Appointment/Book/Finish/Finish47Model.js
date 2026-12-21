@@ -239,9 +239,9 @@ function Wl_Appointment_Book_Finish_Finish47Model()
    *
    * @post post
    * @see Wl_Mode_ModeSid
-   * @type {?number}
+   * @type {number}
    */
-  this.id_mode = null;
+  this.id_mode = 0;
 
   /**
    * The payment type ID for the service.

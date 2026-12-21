@@ -63,9 +63,9 @@ function Wl_Book_Process_Relation_RelationModel()
    *
    * @post post
    * @see Wl_Mode_ModeSid
-   * @type {?number}
+   * @type {number}
    */
-  this.id_mode = null;
+  this.id_mode = 0;
 
   /**
    * The relation type.
@@ -73,9 +73,9 @@ function Wl_Book_Process_Relation_RelationModel()
    *
    * @post post
    * @see RsFamilyRelationSid
-   * @type {?number}
+   * @type {number}
    */
-  this.id_relation = null;
+  this.id_relation = 0;
 
   /**
    * Checking whether the client has a credit card (if configured in the business) will be skipped if this flag is set to `false`.

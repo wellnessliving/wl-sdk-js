@@ -16,7 +16,7 @@ function Wl_Contact_Member_History_MessageListModel()
   /**
    * @typedef {{}} Wl_Contact_Member_History_MessageListModel_a_message
    * @property {string} dtu_date Date and time of the message, in UTC. For a sent e-mail it is the time when the e-mail was sent.
-   * @property {number} id_channel Channel of the message: e-mail, SMS or push notification. One of {@link Wl_Contact_ContactSid} constants.
+   * @property {number} id_contact_method Channel of the message: e-mail, SMS or push notification. One of {@link Wl_Contact_ContactSid} constants.
    * @property {number} id_mail Type of the message. One of {@link RsMailSid} constants.
    * @property {?number} id_mail_history Status of an e-mail. One of {@link RsMailHistorySid} constants. `null` if the message is not an e-mail.
    * @property {?number} id_push_status Status of a push notification. One of {@link Core_Push_StatusSid} constants. `null` if the message is not a push notification.
@@ -42,9 +42,9 @@ function Wl_Contact_Member_History_MessageListModel()
    * `PERIOD_DAY_MAX` days long.
    *
    * @get get
-   * @type {?string}
+   * @type {string}
    */
-  this.dl_end = null;
+  this.dl_end = "";
 
   /**
    * First day of the period of the messages, in the format `YYYY-MM-DD`, the day included.
@@ -52,15 +52,17 @@ function Wl_Contact_Member_History_MessageListModel()
    * The days are the days of the business. Required.
    *
    * @get get
-   * @type {?string}
+   * @type {string}
    */
-  this.dl_start = null;
+  this.dl_start = "";
 
   /**
    * Number of the messages of the period, the page not applied.
    *
    * A client knows by it how many pages the list has, see `PAGE_SIZE`. `0` while the client
-   * has no messages in the period.
+   * has no messages in the period. The history of one channel is read up to
+   * `i_limit` messages, the newest first, so a longer history is cut: the count is the
+   * number of the messages read, and the older messages of that channel are not listed.
    *
    * @get result
    * @type {number}

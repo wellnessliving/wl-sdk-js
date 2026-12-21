@@ -201,9 +201,9 @@ function Wl_Schedule_Page_PageElementModel()
    *
    * @get result
    * @see Wl_Visit_Note_Sid_NoteSid
-   * @type {number}
+   * @type {?number}
    */
-  this.id_note = undefined;
+  this.id_note = null;
 
   /**
    * The virtual provider ID. One of the {@link Wl_Virtual_VirtualProviderSid} constants.
@@ -237,6 +237,9 @@ function Wl_Schedule_Page_PageElementModel()
 
   /**
    * This will be `true` if clients can cancel the session. Otherwise, this will be `false`.
+   *
+   * An appointment of a service bundle is cancelled by the policy of the bundle, and only the first appointment of the
+   * bundle can be cancelled: it cancels the whole bundle (WL-97068).
    *
    * @get result
    * @type {boolean}
@@ -297,6 +300,15 @@ function Wl_Schedule_Page_PageElementModel()
    * @type {?string}
    */
   this.k_appointment = null;
+
+  /**
+   * Key of the booking of the service bundle this appointment belongs to. Empty string if the appointment belongs to no
+   * bundle, or to a bundle that was broken.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.k_appointment_bundle = undefined;
 
   /**
    * Key of the business to which the visit belongs.
@@ -364,6 +376,14 @@ function Wl_Schedule_Page_PageElementModel()
    * @type {string}
    */
   this.s_title = undefined;
+
+  /**
+   * Name of the service bundle this appointment belongs to. Empty string if `k_appointment_bundle` is empty.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.text_bundle = undefined;
 
   /**
    * Location title. If the visit is assigned a resource whose category is {@link Wl_Resource_ResourceCategoryEnum},
@@ -436,7 +456,7 @@ WlSdk_ModelAbstract.extend(Wl_Schedule_Page_PageElementModel);
  */
 Wl_Schedule_Page_PageElementModel.prototype.config=function()
 {
-  return {"a_field":{"a_appointment_visit_info":{"get":{"result":true}},"a_asset":{"get":{"result":true}},"a_class_info":{"get":{"result":true}},"a_resource_image":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"dt_cancel":{"get":{"result":true}},"dt_date_global":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"dtl_location":{"get":{"result":true}},"html_description":{"get":{"result":true}},"html_special":{"get":{"result":true}},"i_capacity":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_wait_spot":{"get":{"result":true}},"id_note":{"get":{"result":true}},"id_virtual_provider":{"get":{"result":true}},"id_visit":{"get":{"result":true}},"is_checkin":{"get":{"result":true}},"is_enable_client_cancel":{"get":{"result":true}},"is_event":{"get":{"result":true}},"is_in_progress":{"get":{"result":true}},"is_paid":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_virtual":{"get":{"result":true}},"k_appointment":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_class":{"get":{"result":true}},"k_class_period":{"get":{"result":true}},"k_location":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_service":{"get":{"result":true}},"k_visit":{"get":{"get":true}},"s_title":{"get":{"result":true}},"text_location":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_room":{"get":{"result":true}},"text_timezone":{"get":{"result":true}},"uid":{"get":{"result":true}},"url_image":{"get":{"result":true}},"url_virtual_join":{"get":{"result":true}}}};
+  return {"a_field":{"a_appointment_visit_info":{"get":{"result":true}},"a_asset":{"get":{"result":true}},"a_class_info":{"get":{"result":true}},"a_resource_image":{"get":{"result":true}},"a_staff":{"get":{"result":true}},"dt_cancel":{"get":{"result":true}},"dt_date_global":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"dtl_location":{"get":{"result":true}},"html_description":{"get":{"result":true}},"html_special":{"get":{"result":true}},"i_capacity":{"get":{"result":true}},"i_duration":{"get":{"result":true}},"i_wait_spot":{"get":{"result":true}},"id_note":{"get":{"result":true}},"id_virtual_provider":{"get":{"result":true}},"id_visit":{"get":{"result":true}},"is_checkin":{"get":{"result":true}},"is_enable_client_cancel":{"get":{"result":true}},"is_event":{"get":{"result":true}},"is_in_progress":{"get":{"result":true}},"is_paid":{"get":{"result":true}},"is_phone_call":{"get":{"result":true}},"is_virtual":{"get":{"result":true}},"k_appointment":{"get":{"result":true}},"k_appointment_bundle":{"get":{"result":true}},"k_business":{"get":{"get":true}},"k_class":{"get":{"result":true}},"k_class_period":{"get":{"result":true}},"k_location":{"get":{"result":true}},"k_resource":{"get":{"result":true}},"k_service":{"get":{"result":true}},"k_visit":{"get":{"get":true}},"s_title":{"get":{"result":true}},"text_bundle":{"get":{"result":true}},"text_location":{"get":{"result":true}},"text_phone":{"get":{"result":true}},"text_room":{"get":{"result":true}},"text_timezone":{"get":{"result":true}},"uid":{"get":{"result":true}},"url_image":{"get":{"result":true}},"url_virtual_join":{"get":{"result":true}}}};
 };
 
 /**

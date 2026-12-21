@@ -103,9 +103,9 @@ function Wl_Visit_Note_Edit_EditModel()
    * @get result
    * @post post
    * @see Wl_Visit_Note_Sid_NoteSid
-   * @type {number}
+   * @type {?number}
    */
-  this.id_note = 0;
+  this.id_note = null;
 
   /**
    * `true` - if visit notes are new, `false` - otherwise.

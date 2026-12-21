@@ -71,9 +71,9 @@ function Thoth_WlPay_Bank_Card_Widget_WidgetSelectModel()
    *
    * @get get
    * @see RsPayMethodSid
-   * @type {?number}
+   * @type {number}
    */
-  this.id_pay_method = null;
+  this.id_pay_method = 0;
 
   /**
    * Payment mode.
@@ -145,7 +145,7 @@ Thoth_WlPay_Bank_Card_Widget_WidgetSelectModel.prototype.config=function()
 /**
  * @function
  * @name Thoth_WlPay_Bank_Card_Widget_WidgetSelectModel.instanceGet
- * @param {?number} id_pay_method Payment method.
+ * @param {number} id_pay_method Payment method.
  * @param {number} id_pay_owner Payment owner kind. Must be {@link RsPayOwnerSid} or {@link RsPayOwnerSid}.
  * @param {string} k_id Payment owner. Must be primary key of a business or a user.
  * @param {string} k_business Business key. `null` if use system business.

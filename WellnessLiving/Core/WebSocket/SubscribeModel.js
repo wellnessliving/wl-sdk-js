@@ -11,20 +11,26 @@ function Core_WebSocket_SubscribeModel()
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_A
-   * @property {string} uid The user whose access has changed.
+   * @property {string} dtu_start Start of the session, in UTC and MySQL format.
+   * @property {string} k_business Business key.
+   * @property {string} k_class_period Key of the class period the session belongs to.
    */
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_B
+   * @property {number} id_visit Visit status ID. One of {@link Wl_Visit_VisitSid} constants.
    * @property {string} k_business Key of a business.
-   * @property {string} uid_receiver Key of the user.
+   * @property {string} uid Key of the user.
    */
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_C
-   * @property {number} id_visit Visit status ID. One of {@link Wl_Visit_VisitSid} constants.
-   * @property {string} k_business Key of a business.
-   * @property {string} uid Key of the user.
+   * @property {string} dtu_class_period Class schedule session date.
+   * @property {string} k_appointment Appointment key.
+   * @property {string} k_business Business key.
+   * @property {string} k_class_period Class schedule key.
+   * @property {string} k_visit Visit key.
+   * @property {string} s_secret Visit secret key.
    */
 
   /**
@@ -35,9 +41,8 @@ function Core_WebSocket_SubscribeModel()
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_E
-   * @property {string} dtu_start Start of the session, in UTC and MySQL format.
-   * @property {string} k_business Business key.
-   * @property {string} k_class_period Key of the class period the session belongs to.
+   * @property {string} k_business Key of a business.
+   * @property {string} uid_receiver Key of the user.
    */
 
   /**
@@ -47,19 +52,14 @@ function Core_WebSocket_SubscribeModel()
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_G
-   * @property {string} dtu_class_period Class schedule session date.
-   * @property {string} k_appointment Appointment key.
    * @property {string} k_business Business key.
-   * @property {string} k_class_period Class schedule key.
-   * @property {string} k_visit Visit key.
-   * @property {string} s_secret Visit secret key.
+   * @property {string} k_ticket_item Key of the ticket the pass is made for.
+   * @property {string} s_sign Signature of the ticket, see {@link Core_WebSocket_ChannelBroadcast}.
    */
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_H
-   * @property {string} k_business Business key.
-   * @property {string} k_ticket_item Key of the ticket the pass is made for.
-   * @property {string} s_sign Signature of the ticket, see {@link Core_WebSocket_ChannelBroadcast}.
+   * @property {string} uid The user whose access has changed.
    */
 
   /**
@@ -70,19 +70,18 @@ function Core_WebSocket_SubscribeModel()
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_J
-   * @property {string} k_business Business key.
+   * @property {string} k_business Key of the business.
+   * @property {string} uid_actor Key of the actor.
    */
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_K
-   * @property {string} k_business Business key.
-   * @property {string} uid User key.
+   * @property {string} k_location Location where session booked or cancelled.
    */
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_L
    * @property {string} k_business Business key.
-   * @property {string} uid User key.
    */
 
   /**
@@ -97,24 +96,26 @@ function Core_WebSocket_SubscribeModel()
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_O
-   * @property {string} k_business Key of the business.
-   * @property {string} uid UID of the client for which failed to send SMS.
+   * @property {string} k_business Business key.
+   * @property {string} uid User key.
    */
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_P
    * @property {string} k_business Business key.
+   * @property {string} uid User key.
    */
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_Q
-   * @property {string} k_business Key of the business.
-   * @property {string} uid_actor Key of the actor.
+   * @property {string} k_business Business in which the report was generated.
+   * @property {string} uid User who requested the report generation.
    */
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_R
-   * @property {string} k_location Location where session booked or cancelled.
+   * @property {number} id_report ID of the report.
+   * @property {string} k_business Business key in which the report was monitoring.
    */
 
   /**
@@ -124,25 +125,25 @@ function Core_WebSocket_SubscribeModel()
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_T
+   * @property {string} k_business Key of the business.
+   * @property {string} uid UID of the client for which failed to send SMS.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_U
    * @property {string} k_business Business key.
    * @property {string} k_location Key of the location of the kiosk.
    */
 
   /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_U
-   * @property {string} k_business Key of a business.
-   */
-
-  /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_V
-   * @property {string} k_business Business in which the report was generated.
-   * @property {string} uid User who requested the report generation.
+   * @property {number} id_import_custom ID of custom import process. One of {@link Wl_Import_Custom_CustomSid} constants.
+   * @property {string} k_business Business key within which import is progressing.
    */
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_W
-   * @property {number} id_report ID of the report.
-   * @property {string} k_business Business key in which the report was monitoring.
+   * @property {string} k_business Key of a business.
    */
 
   /**
@@ -152,8 +153,7 @@ function Core_WebSocket_SubscribeModel()
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_Y
-   * @property {number} id_import_custom ID of custom import process. One of {@link Wl_Import_Custom_CustomSid} constants.
-   * @property {string} k_business Business key within which import is progressing.
+   * @property {string} k_business Business key.
    */
 
   /**
@@ -166,31 +166,31 @@ function Core_WebSocket_SubscribeModel()
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_26
+   * @property {string} k_business Business key.
+   * @property {string} uid User key.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_27
    * @property {string} k_business Key of the business.
    * @property {string} uid_actor Key of the actor.
    */
 
   /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_27
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_28
    * @property {string} uid_response Key of user who can grant access to location.
    */
 
   /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_28
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_29
    * @property {string} k_location Location key.
    * @property {string} uid User-receiver of response.
    */
 
   /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_29
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_30
    * @property {string} k_location Key of location access to which was requested.
    * @property {string} uid_request Key of user who requested access to location.
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_30
-   * @property {string} k_business Business key.
-   * @property {string} uid User key.
    */
 
   /**
@@ -209,8 +209,7 @@ function Core_WebSocket_SubscribeModel()
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_33
-   * @property {string} k_business Key of the business.
-   * @property {string} uid_receiver Key of the user.
+   * @property {string} k_business Business key.
    */
 
   /**
@@ -221,7 +220,8 @@ function Core_WebSocket_SubscribeModel()
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_key_35
-   * @property {string} k_business Business key.
+   * @property {string} k_business Key of the business.
+   * @property {string} uid_receiver Key of the user.
    */
 
   /**
@@ -233,17 +233,17 @@ function Core_WebSocket_SubscribeModel()
    * Subscriber will only receive notifications about events in which all these values equal values specified here.
    *
    * @post post
-   * @type {Core_WebSocket_SubscribeModel_a_key_A|Core_WebSocket_SubscribeModel_a_key_B|Core_WebSocket_SubscribeModel_a_key_C|Core_WebSocket_SubscribeModel_a_key_D|Core_WebSocket_SubscribeModel_a_key_E|Core_WebSocket_SubscribeModel_a_key_F|{}|Core_WebSocket_SubscribeModel_a_key_G|Core_WebSocket_SubscribeModel_a_key_H|Core_WebSocket_SubscribeModel_a_key_I|Core_WebSocket_SubscribeModel_a_key_J|Core_WebSocket_SubscribeModel_a_key_K|Core_WebSocket_SubscribeModel_a_key_L|Core_WebSocket_SubscribeModel_a_key_M|Core_WebSocket_SubscribeModel_a_key_N|Core_WebSocket_SubscribeModel_a_key_O|Core_WebSocket_SubscribeModel_a_key_P|Core_WebSocket_SubscribeModel_a_key_Q|Core_WebSocket_SubscribeModel_a_key_R|Core_WebSocket_SubscribeModel_a_key_S|Core_WebSocket_SubscribeModel_a_key_T|Core_WebSocket_SubscribeModel_a_key_U|Core_WebSocket_SubscribeModel_a_key_V|Core_WebSocket_SubscribeModel_a_key_W|Core_WebSocket_SubscribeModel_a_key_X|Core_WebSocket_SubscribeModel_a_key_Y|Core_WebSocket_SubscribeModel_a_key_Z|Core_WebSocket_SubscribeModel_a_key_26|Core_WebSocket_SubscribeModel_a_key_27|Core_WebSocket_SubscribeModel_a_key_28|Core_WebSocket_SubscribeModel_a_key_29|Core_WebSocket_SubscribeModel_a_key_30|Core_WebSocket_SubscribeModel_a_key_31|Core_WebSocket_SubscribeModel_a_key_32|Core_WebSocket_SubscribeModel_a_key_33|Core_WebSocket_SubscribeModel_a_key_34|Core_WebSocket_SubscribeModel_a_key_35}
+   * @type {Core_WebSocket_SubscribeModel_a_key_A|Core_WebSocket_SubscribeModel_a_key_B|{}|Core_WebSocket_SubscribeModel_a_key_C|Core_WebSocket_SubscribeModel_a_key_D|Core_WebSocket_SubscribeModel_a_key_E|Core_WebSocket_SubscribeModel_a_key_F|Core_WebSocket_SubscribeModel_a_key_G|Core_WebSocket_SubscribeModel_a_key_H|Core_WebSocket_SubscribeModel_a_key_I|Core_WebSocket_SubscribeModel_a_key_J|Core_WebSocket_SubscribeModel_a_key_K|Core_WebSocket_SubscribeModel_a_key_L|Core_WebSocket_SubscribeModel_a_key_M|Core_WebSocket_SubscribeModel_a_key_N|Core_WebSocket_SubscribeModel_a_key_O|Core_WebSocket_SubscribeModel_a_key_P|Core_WebSocket_SubscribeModel_a_key_Q|Core_WebSocket_SubscribeModel_a_key_R|Core_WebSocket_SubscribeModel_a_key_S|Core_WebSocket_SubscribeModel_a_key_T|Core_WebSocket_SubscribeModel_a_key_U|Core_WebSocket_SubscribeModel_a_key_V|Core_WebSocket_SubscribeModel_a_key_W|Core_WebSocket_SubscribeModel_a_key_X|Core_WebSocket_SubscribeModel_a_key_Y|Core_WebSocket_SubscribeModel_a_key_Z|Core_WebSocket_SubscribeModel_a_key_26|Core_WebSocket_SubscribeModel_a_key_27|Core_WebSocket_SubscribeModel_a_key_28|Core_WebSocket_SubscribeModel_a_key_29|Core_WebSocket_SubscribeModel_a_key_30|Core_WebSocket_SubscribeModel_a_key_31|Core_WebSocket_SubscribeModel_a_key_32|Core_WebSocket_SubscribeModel_a_key_33|Core_WebSocket_SubscribeModel_a_key_34|Core_WebSocket_SubscribeModel_a_key_35}
    */
   this.a_key = undefined;
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_A
-   * @property {number} i_unread_alert The count with unread alert for the user.
-   * @property {boolean} is_active Whether message is active. This is needed to avoid showing previous messages on page reload.
-   * @property {boolean} is_message Whether this is an alert for an SMS message
-   * @property {boolean} is_sound Whether the user should hear a sound when a notification is sent.
-   * @property {?string} k_alert Key of the alert that was just sent.
+   * @property {?string} dtu_attend Time when the ticket has been checked in, in UTC and MySQL format.
+   * @property {number} i_attend Number of the tickets checked in for the session, including this one.
+   * @property {number} i_sold Number of the tickets sold for the session.
+   * @property {number} id_visit Status of the visit of the ticket after the check-in. One of {@link Wl_Visit_VisitSid}.
+   * @property {string} k_ticket_item Key of the ticket that has been checked in.
    */
 
   /**
@@ -253,29 +253,39 @@ function Core_WebSocket_SubscribeModel()
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_C
+   * @property {?string} k_business Business key.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_D
+   * @property {string} url_redirect Url link to redirect to join virtual meeting.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_E
    * @property {number} i_overdue Number of overdue tasks.
    * @property {number} id_task_status New task status of the changed task.
    * @property {string} k_task Key of the changed task.
    */
 
   /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_D
-   * @property {?string} dtu_attend Time when the ticket has been checked in, in UTC and MySQL format.
-   * @property {number} i_attend Number of the tickets checked in for the session, including this one.
-   * @property {number} i_sold Number of the tickets sold for the session.
-   * @property {number} id_visit Status of the visit of the ticket after the check-in. One of {@link Wl_Visit_VisitSid}.
-   * @property {string} k_ticket_item Key of the ticket that has been checked in.
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_F
+   * @property {number} i_unread_alert The count with unread alert for the user.
+   * @property {boolean} is_active Whether message is active. This is needed to avoid showing previous messages on page reload.
+   * @property {boolean} is_message Whether this is an alert for an SMS message
+   * @property {boolean} is_sound Whether the user should hear a sound when a notification is sent.
+   * @property {?string} k_alert Key of the alert that was just sent.
    */
 
   /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_E_a_data_message
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_G_a_data_message
    * @property {number} id Message key.
    * @property {string} message Message text.
    * @property {string} updated_at Date/time when the message has been posted.
    */
 
   /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_E_a_data_user_profile
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_G_a_data_user_profile
    * @property {number} id_gender User gender. One of {@link Wl_Gender_GenderSid} constants.
    * @property {string} s_first_name User first name.
    * @property {string} s_last_name User last name.
@@ -284,24 +294,14 @@ function Core_WebSocket_SubscribeModel()
    */
 
   /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_E_a_data
-   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_E_a_data_message} message Message information:
-   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_E_a_data_user_profile} user_profile User's information:
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_E
-   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_E_a_data} a_data New information for messenger.
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_F
-   * @property {?string} k_business Business key.
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_G_a_data
+   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_G_a_data_message} message Message information:
+   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_G_a_data_user_profile} user_profile User's information:
    */
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_G
-   * @property {string} url_redirect Url link to redirect to join virtual meeting.
+   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_G_a_data} a_data New information for messenger.
    */
 
   /**
@@ -317,11 +317,52 @@ function Core_WebSocket_SubscribeModel()
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_J
-   * @property {string} text_title New title of the business.
+   * @property {boolean} is_active Whether message is active. This is needed to avoid showing previous messages on page reload.
+   * @property {?boolean} is_booking_in_progress Whether booking is in progress.
    */
 
   /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_K_a_visit
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_K
+   * @property {string} dtl_end Session end date/time.
+   * @property {string} dtl_start Session start date/time.
+   * @property {?string} k_appointment Key of the changed appointment. Is set only if changed session is appointment.
+   * @property {?string} k_class_period Key of the changed class session. Is set only if changed session is class.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_L
+   * @property {string} dt_end_local End of change interval.
+   * @property {string} dt_start_local Start of change interval.
+   * @property {?string} k_class_tab_new New "Book now" tab primary key in {@link Wl_Classes_Tab_TabSid} table.
+   * @property {?string} k_class_tab_old Old "Book now" tab primary key in {@link Wl_Classes_Tab_TabSid} table.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_M_a_domain_token
+   * @property {number} id_status Status of the token. One of {@link Wl_Mail_Domain_DomainVerifyStatusSid} constants.
+   * @property {string} text_host Host part of the token, which should be added to the DNS records.
+   * @property {string} text_icon_class CSS class for the icon representing the token status.
+   * @property {string} text_status Text representation of the token status.
+   * @property {string} text_type Type of the token. One of {@link Wl_Mail_Domain_DomainTokenTypeSid} constants in text representation.
+   * @property {string} text_value Value of the token, which should be added to the DNS records.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_M
+   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_M_a_domain_token} a_domain_token List of email domain tokens:
+   * @property {number} i_reset_month Number of resets of the domain that the staff of the business made in its current calendar month.
+   * @property {number} id_domain_status Email domain status.
+   * @property {string} text_domain_status_icon CSS class for the icon representing the email domain status.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_N
+   * @property {number} id_mail_verify_status Status of mail verification. One of the {@link Wl_Mail_Verify_MailVerifyStatusSid} constants. Or {@link Wl_Business_Config_Option_OptionSidAbstract} if option "Enable Custom Reply To Emails" in Business -> Feature is disabled.
+   * @property {string} text_email Email address to check.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_O_a_visit
    * @property {string} dtl_end Date/time of end.
    * @property {string} dtl_start Date/time of start.
    * @property {boolean} is_cancel `true` if book was canceled; `false` otherwise.
@@ -334,85 +375,12 @@ function Core_WebSocket_SubscribeModel()
    */
 
   /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_K
-   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_K_a_visit} a_visit New data of changes schedule item:
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_L_a_domain_token
-   * @property {number} id_status Status of the token. One of {@link Wl_Mail_Domain_DomainVerifyStatusSid} constants.
-   * @property {string} text_host Host part of the token, which should be added to the DNS records.
-   * @property {string} text_icon_class CSS class for the icon representing the token status.
-   * @property {string} text_status Text representation of the token status.
-   * @property {string} text_type Type of the token. One of {@link Wl_Mail_Domain_DomainTokenTypeSid} constants in text representation.
-   * @property {string} text_value Value of the token, which should be added to the DNS records.
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_L
-   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_L_a_domain_token} a_domain_token List of email domain tokens:
-   * @property {number} i_reset_month Number of resets of the domain that the staff of the business made in its current calendar month.
-   * @property {number} id_domain_status Email domain status.
-   * @property {string} text_domain_status_icon CSS class for the icon representing the email domain status.
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_M
-   * @property {number} id_mail_verify_status Status of mail verification. One of the {@link Wl_Mail_Verify_MailVerifyStatusSid} constants. Or {@link Wl_Business_Config_Option_OptionSidAbstract} if option "Enable Custom Reply To Emails" in Business -> Feature is disabled.
-   * @property {string} text_email Email address to check.
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_N
-   * @property {string} html_error_message The text of the error.
-   * @property {string} s_key The unique key of the sent SMS.
-   * @property {number} tl_send The time in UNIX format when socket message was sent.
-   */
-
-  /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_O
-   * @property {string} text_title New title of the business.
+   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_O_a_visit} a_visit New data of changes schedule item:
    */
 
   /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_P
-   * @property {boolean} is_active Whether message is active. This is needed to avoid showing previous messages on page reload.
-   * @property {?boolean} is_booking_in_progress Whether booking is in progress.
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_Q
-   * @property {string} dtl_end Session end date/time.
-   * @property {string} dtl_start Session start date/time.
-   * @property {?string} k_appointment Key of the changed appointment. Is set only if changed session is appointment.
-   * @property {?string} k_class_period Key of the changed class session. Is set only if changed session is class.
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_R
-   * @property {string} dt_end_local End of change interval.
-   * @property {string} dt_start_local Start of change interval.
-   * @property {?string} k_class_tab_new New "Book now" tab primary key in {@link Wl_Classes_Tab_TabSid} table.
-   * @property {?string} k_class_tab_old Old "Book now" tab primary key in {@link Wl_Classes_Tab_TabSid} table.
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_S
-   * @property {string} dtu_attempt Time of the attempt (of the check-in for a visit), in UTC and MySQL format, for example `2026-11-05 14:30:00`.
-   * @property {number} id_deny_reason Reason of the failure. One of {@link Wl_Visit_VisitDenyReasonSid} constants. `0` for a check-in.
-   * @property {?number} id_mode Source of the attempt. One of {@link Wl_Mode_ModeSid} constants. `null` if the source of the check-in is not recorded.
-   * @property {boolean} is_fail `true` for a failed attempt, `false` for a check-in.
-   * @property {?string} k_visit Key of the checked-in visit. `null` for a failed attempt.
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_T
-   * @property {?string} k_login_type Key of the client type.
-   * @property {string} uid Key of the user.
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_U
    * @property {number} i_generation Duration of the generation of the report in seconds.
    * @property {number} id_report ID of the report that was generated. One of the {@link RsReportSid} constants.
    * @property {boolean} is_need_show Whether need to display a message about report generation, regardless of the generation time.
@@ -421,12 +389,44 @@ function Core_WebSocket_SubscribeModel()
    */
 
   /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_V
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_Q
+   * @property {string} text_title New title of the business.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_R
+   * @property {string} html_error_message The text of the error.
+   * @property {string} s_key The unique key of the sent SMS.
+   * @property {number} tl_send The time in UNIX format when socket message was sent.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_S
+   * @property {string} dtu_attempt Time of the attempt (of the check-in for a visit), in UTC and MySQL format, for example `2026-11-05 14:30:00`.
+   * @property {number} id_deny_reason Reason of the failure. One of {@link Wl_Visit_VisitDenyReasonSid} constants. `0` for a check-in.
+   * @property {number} id_mode Source of the attempt. One of {@link Wl_Mode_ModeSid} constants. `null` if the source of the check-in is not recorded.
+   * @property {boolean} is_fail `true` for a failed attempt, `false` for a check-in.
+   * @property {?string} k_visit Key of the checked-in visit. `null` for a failed attempt.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_T
    * @property {number} i_complete Number of successfully processed items.
    * @property {number} i_fail Number of failed items.
    * @property {number} i_left Number of items left to process.
    * @property {string} k_import Key of the import being processing.
    * @property {string} url_log Url link to download log file with import progress.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_U
+   * @property {?string} k_login_type Key of the client type.
+   * @property {string} uid Key of the user.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_V
+   * @property {string} text_title New title of the business.
    */
 
   /**
@@ -442,33 +442,7 @@ function Core_WebSocket_SubscribeModel()
    */
 
   /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_X
-   * @property {number} i_unread_sms The count with unread SMS in the business.
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_Y
-   * @property {boolean} is_close `true` if the request has been already processed (question window must not be shown); `false` otherwise (question window must be shown).
-   * @property {string} k_location Location key.
-   * @property {string} text_full_name Name of the user requesting access.
-   * @property {string} text_location Location title.
-   * @property {string} uid_request Key of user who request access to location.
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_Z
-   * @property {boolean} is_grant `true` - access is granted; `false` - denied.
-   * @property {string} text_full_name Full name of user-receiver of response.
-   * @property {number} tu_send The time in seconds with fractional part in UNIX format when socket message was sent.
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_26
-   * @property {boolean} is_inactive `true` if a new assess request has been sent (question window must be not closed); `false` otherwise (question window must be closed).
-   */
-
-  /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_27_a_visit
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_X_a_visit
    * @property {string} dtl_end Date/time of end.
    * @property {string} dtl_start Date/time of start.
    * @property {boolean} is_cancel `true` if book was canceled; `false` otherwise.
@@ -480,8 +454,34 @@ function Core_WebSocket_SubscribeModel()
    */
 
   /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_X
+   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_X_a_visit} a_visit New data of changes schedule item:
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_Y
+   * @property {number} i_unread_sms The count with unread SMS in the business.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_Z
+   * @property {boolean} is_close `true` if the request has been already processed (question window must not be shown); `false` otherwise (question window must be shown).
+   * @property {string} k_location Location key.
+   * @property {string} text_full_name Name of the user requesting access.
+   * @property {string} text_location Location title.
+   * @property {string} uid_request Key of user who request access to location.
+   */
+
+  /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_26
+   * @property {boolean} is_grant `true` - access is granted; `false` - denied.
+   * @property {string} text_full_name Full name of user-receiver of response.
+   * @property {number} tu_send The time in seconds with fractional part in UNIX format when socket message was sent.
+   */
+
+  /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_27
-   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_27_a_visit} a_visit New data of changes schedule item:
+   * @property {boolean} is_inactive `true` if a new assess request has been sent (question window must be not closed); `false` otherwise (question window must be closed).
    */
 
   /**
@@ -549,18 +549,8 @@ function Core_WebSocket_SubscribeModel()
    */
 
   /**
-   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_30_a_info
-   * @property {string} dtl_last_activity The date and time of the last SMS in the dialog.
-   * @property {number} i_unread_sms A count of unread messages.
-   * @property {boolean} is_inbound Whether the last SMS is inbound or not.
-   * @property {string} text_last_sms The text of last sms.
-   * @property {string} uid The UID of the client.
-   */
-
-  /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_30
-   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_30_a_info} a_info An array with information about dialog:
-   * @property {number} tl_send The time in UNIX format when socket message was sent.
+   * @property {number} f_progress Accumulation process progress.
    */
 
   /**
@@ -586,8 +576,18 @@ function Core_WebSocket_SubscribeModel()
    */
 
   /**
+   * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_32_a_info
+   * @property {string} dtl_last_activity The date and time of the last SMS in the dialog.
+   * @property {number} i_unread_sms A count of unread messages.
+   * @property {boolean} is_inbound Whether the last SMS is inbound or not.
+   * @property {string} text_last_sms The text of last sms.
+   * @property {string} uid The UID of the client.
+   */
+
+  /**
    * @typedef {{}} Core_WebSocket_SubscribeModel_a_message_broadcast_32
-   * @property {number} f_progress Accumulation process progress.
+   * @property {Core_WebSocket_SubscribeModel_a_message_broadcast_32_a_info} a_info An array with information about dialog:
+   * @property {number} tl_send The time in UNIX format when socket message was sent.
    */
 
   /**
@@ -597,7 +597,7 @@ function Core_WebSocket_SubscribeModel()
    * This is needed to send message that were generated before a client has subscribed.
    *
    * @post result
-   * @type {({}|Core_WebSocket_SubscribeModel_a_message_broadcast_A|Core_WebSocket_SubscribeModel_a_message_broadcast_B|Core_WebSocket_SubscribeModel_a_message_broadcast_C|Core_WebSocket_SubscribeModel_a_message_broadcast_D|Core_WebSocket_SubscribeModel_a_message_broadcast_E|Core_WebSocket_SubscribeModel_a_message_broadcast_F|Core_WebSocket_SubscribeModel_a_message_broadcast_G|Core_WebSocket_SubscribeModel_a_message_broadcast_H|Core_WebSocket_SubscribeModel_a_message_broadcast_I|Core_WebSocket_SubscribeModel_a_message_broadcast_J|Core_WebSocket_SubscribeModel_a_message_broadcast_K|Core_WebSocket_SubscribeModel_a_message_broadcast_L|Core_WebSocket_SubscribeModel_a_message_broadcast_M|Core_WebSocket_SubscribeModel_a_message_broadcast_N|Core_WebSocket_SubscribeModel_a_message_broadcast_O|Core_WebSocket_SubscribeModel_a_message_broadcast_P|Core_WebSocket_SubscribeModel_a_message_broadcast_Q|Core_WebSocket_SubscribeModel_a_message_broadcast_R|Core_WebSocket_SubscribeModel_a_message_broadcast_S|Core_WebSocket_SubscribeModel_a_message_broadcast_T|Core_WebSocket_SubscribeModel_a_message_broadcast_U|Core_WebSocket_SubscribeModel_a_message_broadcast_V|Core_WebSocket_SubscribeModel_a_message_broadcast_W|Core_WebSocket_SubscribeModel_a_message_broadcast_X|Core_WebSocket_SubscribeModel_a_message_broadcast_Y|Core_WebSocket_SubscribeModel_a_message_broadcast_Z|Core_WebSocket_SubscribeModel_a_message_broadcast_26|Core_WebSocket_SubscribeModel_a_message_broadcast_27|Core_WebSocket_SubscribeModel_a_message_broadcast_28|Core_WebSocket_SubscribeModel_a_message_broadcast_29|Core_WebSocket_SubscribeModel_a_message_broadcast_30|Core_WebSocket_SubscribeModel_a_message_broadcast_31|Core_WebSocket_SubscribeModel_a_message_broadcast_32)[]}
+   * @type {(Core_WebSocket_SubscribeModel_a_message_broadcast_A|Core_WebSocket_SubscribeModel_a_message_broadcast_B|Core_WebSocket_SubscribeModel_a_message_broadcast_C|Core_WebSocket_SubscribeModel_a_message_broadcast_D|Core_WebSocket_SubscribeModel_a_message_broadcast_E|Core_WebSocket_SubscribeModel_a_message_broadcast_F|Core_WebSocket_SubscribeModel_a_message_broadcast_G|Core_WebSocket_SubscribeModel_a_message_broadcast_H|{}|Core_WebSocket_SubscribeModel_a_message_broadcast_I|Core_WebSocket_SubscribeModel_a_message_broadcast_J|Core_WebSocket_SubscribeModel_a_message_broadcast_K|Core_WebSocket_SubscribeModel_a_message_broadcast_L|Core_WebSocket_SubscribeModel_a_message_broadcast_M|Core_WebSocket_SubscribeModel_a_message_broadcast_N|Core_WebSocket_SubscribeModel_a_message_broadcast_O|Core_WebSocket_SubscribeModel_a_message_broadcast_P|Core_WebSocket_SubscribeModel_a_message_broadcast_Q|Core_WebSocket_SubscribeModel_a_message_broadcast_R|Core_WebSocket_SubscribeModel_a_message_broadcast_S|Core_WebSocket_SubscribeModel_a_message_broadcast_T|Core_WebSocket_SubscribeModel_a_message_broadcast_U|Core_WebSocket_SubscribeModel_a_message_broadcast_V|Core_WebSocket_SubscribeModel_a_message_broadcast_W|Core_WebSocket_SubscribeModel_a_message_broadcast_X|Core_WebSocket_SubscribeModel_a_message_broadcast_Y|Core_WebSocket_SubscribeModel_a_message_broadcast_Z|Core_WebSocket_SubscribeModel_a_message_broadcast_26|Core_WebSocket_SubscribeModel_a_message_broadcast_27|Core_WebSocket_SubscribeModel_a_message_broadcast_28|Core_WebSocket_SubscribeModel_a_message_broadcast_29|Core_WebSocket_SubscribeModel_a_message_broadcast_30|Core_WebSocket_SubscribeModel_a_message_broadcast_31|Core_WebSocket_SubscribeModel_a_message_broadcast_32)[]}
    */
   this.a_message_broadcast = undefined;
 

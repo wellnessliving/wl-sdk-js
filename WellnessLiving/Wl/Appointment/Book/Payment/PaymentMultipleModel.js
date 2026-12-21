@@ -334,9 +334,9 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    * @get get
    * @post get
    * @see Wl_Mode_ModeSid
-   * @type {?number}
+   * @type {number}
    */
-  this.id_mode = null;
+  this.id_mode = 0;
 
   /**
    * `true` if the price of the service is unknown for any appointment from the batch, so

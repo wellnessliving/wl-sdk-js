@@ -1,7 +1,5 @@
 /**
  * Brand Registration status for A2P10DLC registration.
- *
- * Last used id: 10.
  */
 function Core_Sms_A2p_BrandRegistrationStatusSid()
 {

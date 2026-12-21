@@ -1,7 +1,5 @@
 /**
  * A list of SMS status.
- *
- * Last used id: 9
  */
 function Core_Sms_SmsStatusSid()
 {

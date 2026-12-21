@@ -3,8 +3,7 @@
  *
  * A cancel by staff has no reason, so it has no case here.
  *
- * The reason is given to the clients of {@link Wl_Mail_SendMailModel} in the data of the notification of a cancel, so
- * the enumeration is in the SDK.
+ * The reason is given to the clients of {@link Wl_Mail_SendMailModel} in the data of the notification of a cancel.
  */
 function Wl_Classes_Cancel_CancelReasonEnum()
 {

@@ -95,8 +95,8 @@ function Wl_Business_Custom_Terms_CustomTermsModel()
    * @typedef {{}} Wl_Business_Custom_Terms_CustomTermsModel_a_term_word
    * @property {number} id_term Term. One of {@link Wl_Business_Custom_Terms_CustomTermSid} constants.
    * @property {string} s_language The language of the word: `en`. Only English words are accepted now. Required in a save: an entry without its language is refused, not taken for English.
-   * @property {?string} text_article The indefinite article of the word: `a` or `an`.
-   * @property {?string} text_plural The plural of the word ("Athletes").
+   * @property {?string} text_article The indefinite article of the word: `a` or `an`. Empty for {@link Wl_Business_Custom_Terms_CustomTermSid}, which has no article; a save ignores it there.
+   * @property {?string} text_plural The plural of the word ("Athletes"). Empty for {@link Wl_Business_Custom_Terms_CustomTermSid}, which has no plural; a save ignores it there.
    * @property {string} text_singular The singular of the word ("Athlete"). 1 to 50 characters: letters, spaces, hyphens and apostrophes; the spaces at both ends are removed. A word of the list of the term, in any case, is saved as that word of the list, with its own plural and article.
    */
 
@@ -170,13 +170,15 @@ Wl_Business_Custom_Terms_CustomTermsModel.prototype.config=function()
  *
  * A save may post only some of the slots: the slots that are not posted keep their current words. A slot is posted
  * once, in one of the two fields; a slot posted in both is accepted only with the same word. A new word typed by a
- * person needs its plural; its article, if not given, is suggested by the first letter. A posted word that is
+ * person needs its plural; its article, if not given, is suggested by the first letter. The word of
+ * {@link Wl_Business_Custom_Terms_CustomTermSid} has no plural and no article: they are ignored for it. A posted word that is
  * the word saved before keeps the plural and the article that are not posted. A word of the list of a term, posted
  * in {@link Wl_Business_Custom_Terms_CustomTermsModel.a_term_word}, is that word of the list, with its own plural and article.
  *
  * Each posted slot is checked against the other posted slots and against the current terms of the business (the
  * saved words, and the platform words of the slots that were never saved): two terms may not share a word,
- * compared without the case, except {@link Wl_Business_Custom_Terms_CustomTermSid} and {@link Wl_Business_Custom_Terms_CustomTermSid}.
+ * compared without the case, except Appointment and Class, Staff and Instructor, and the "Enroll now" button with
+ * any term.
  *
  * @function
  * @name Wl_Business_Custom_Terms_CustomTermsModel.post

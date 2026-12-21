@@ -269,9 +269,9 @@ function Wl_Appointment_Book_Purchase_PurchaseModel()
    *
    * @get get
    * @see Wl_Mode_ModeSid
-   * @type {?number}
+   * @type {number}
    */
-  this.id_mode = null;
+  this.id_mode = 0;
 
   /**
    * `true` - get all Purchase Options suitable for appointment.

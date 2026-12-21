@@ -85,7 +85,7 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
 
   /**
    * @typedef {{}} Wl_Business_Config_Edit_StoreSetting_StoreSettingModel_a_pay_method_standard
-   * @property {?number} id_pay_method The payment method. One of {@link RsPayMethodSid} constants.
+   * @property {number} id_pay_method The payment method. One of {@link RsPayMethodSid} constants.
    * @property {boolean} is_editable `true` if the payment method has settings of its own, such as the payment from the account balance; `false` otherwise.
    * @property {string} text_title The name of the payment method, in the language of the user.
    */

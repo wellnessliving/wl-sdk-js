@@ -601,9 +601,9 @@ function Wl_Quiz_Response_ResponseModel()
    *
    * @delete get
    * @see Wl_Mode_ModeSid
-   * @type {?number}
+   * @type {number}
    */
-  this.id_mode = null;
+  this.id_mode = 0;
 
   /**
    * Response source. One of {@link Wl_Quiz_Response_SourceSid} constants.

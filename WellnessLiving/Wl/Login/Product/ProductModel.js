@@ -69,9 +69,9 @@ function Wl_Login_Product_ProductModel()
    *
    * @get get
    * @see RsPayMethodSid
-   * @type {?number}
+   * @type {number}
    */
-  this.id_pay_method = null;
+  this.id_pay_method = 0;
 
   /**
    * Business key.
@@ -143,7 +143,7 @@ Wl_Login_Product_ProductModel.prototype.config=function()
  * @param {string} dtu_start Minimal date and time of purchase in UTC. Empty string means no filter by minimal date.
  * @param {number} i_page Number of the page to get.
  * @param {number} i_page_size Page size.
- * @param {?number} id_pay_method ID of the payment method. One of the {@link RsPayMethodSid} constants. Zero means no filter by payment method.
+ * @param {number} id_pay_method ID of the payment method. One of the {@link RsPayMethodSid} constants. Zero means no filter by payment method.
  * @param {string} k_location Location key. Empty string means no filter by location.
  * @param {string} k_shop_product_option Product option key. Empty string means no filter by product option.
  * @param {string} m_price_max Maximum price of the product. 0 means no filter by maximum price.

@@ -32,7 +32,7 @@ function Thoth_WlPay_Method_Edit_MethodEditModel()
   /**
    * @typedef {{}} Thoth_WlPay_Method_Edit_MethodEditModel_a_method
    * @property {boolean} can_remove Whether the method may be deleted: `false` if any payment was ever recorded with it.
-   * @property {?number} id_pay_method The standard payment method that this one works like. One of {@link RsPayMethodSid} constants.
+   * @property {number} id_pay_method The standard payment method that this one works like. One of {@link RsPayMethodSid} constants.
    * @property {boolean} is_account_negative Whether clients may go into a negative account balance with this method. Always `false` while `is_client` is `false`.
    * @property {boolean} is_active Whether the method is turned on.
    * @property {boolean} is_client Whether clients may pay with this method in the online store.

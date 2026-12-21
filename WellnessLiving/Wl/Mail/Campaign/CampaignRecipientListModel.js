@@ -16,7 +16,7 @@ function Wl_Mail_Campaign_CampaignRecipientListModel()
   /**
    * @typedef {{}} Wl_Mail_Campaign_CampaignRecipientListModel_a_recipient
    * @property {string} dtu_date Date and time of the message record, in UTC.
-   * @property {number} id_channel Channel of the message: e-mail, SMS or push notification. One of {@link Wl_Contact_ContactSid} constants.
+   * @property {number} id_contact_method Channel of the message: e-mail, SMS or push notification. One of {@link Wl_Contact_ContactSid} constants.
    * @property {?number} id_mail_history Status of an e-mail. One of {@link RsMailHistorySid} constants. `null` if the message is not an e-mail.
    * @property {?number} id_push_status Status of a push notification. One of {@link Core_Push_StatusSid} constants. `null` if the message is not a push notification.
    * @property {?number} id_sms_status Status of an SMS. One of {@link Core_Sms_SmsStatusSid} constants. `null` if the message is not an SMS.
@@ -38,7 +38,9 @@ function Wl_Mail_Campaign_CampaignRecipientListModel()
    * Number of the messages of the campaign, the page not applied.
    *
    * A client knows by it how many pages the list has, see `PAGE_SIZE`. `0` while
-   * the campaign sent no message.
+   * the campaign sent no message. The history of one channel is read up to `i_limit`
+   * messages, the newest first, so a longer history is cut: the count is the number of the messages read, and the
+   * older messages of that channel are not listed.
    *
    * @get result
    * @type {number}

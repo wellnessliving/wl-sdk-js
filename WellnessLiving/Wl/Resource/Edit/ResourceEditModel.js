@@ -86,7 +86,7 @@ function Wl_Resource_Edit_ResourceEditModel()
    * @property {number} id_image Kind of the image of the asset. One of {@link Wl_Resource_Image_ImageSid} constants.
    * @property {number} id_image_icon Icon of the asset, while `id_image` is {@link Wl_Resource_Image_ImageSid}. One of {@link Wl_Resource_Image_ImageIconSid} constants.
    * @property {number} id_image_shape Shape of the asset, while `id_image` is {@link Wl_Resource_Image_ImageSid}. One of {@link Wl_Resource_Image_ImageShapeSid} constants.
-   * @property {number} id_note Kind of the notes of the visits. One of {@link Wl_Visit_Note_Sid_NoteSid} constants. `0` if not set.
+   * @property {?number} id_note Kind of the notes of the visits. One of {@link Wl_Visit_Note_Sid_NoteSid} constants. `0` if not set.
    * @property {number} id_promote Unit of `i_promote`. One of {@link ADurationSid} constants.
    * @property {number} id_promote_fastest_response Unit of `i_promote_fastest_response`. One of {@link ADurationSid} constants.
    * @property {number} id_promote_require_confirm Unit of `i_promote_require_confirm`. One of {@link ADurationSid} constants.

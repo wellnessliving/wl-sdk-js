@@ -125,9 +125,9 @@ function Wl_Pay_Transaction_DetailModel()
    *
    * @get result
    * @see RsPayMethodSid
-   * @type {?number}
+   * @type {number}
    */
-  this.id_pay_method = null;
+  this.id_pay_method = undefined;
 
   /**
    * Payment processor of the transaction. One of {@link Thoth_PayProcessor_PayProcessorSid} constants.
