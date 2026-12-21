@@ -26,6 +26,20 @@ function Wl_Task_Manager_TaskManagerOptionModel()
   this.a_column = null;
 
   /**
+   * The widths that the staff member gave the columns by the resize of the table, in pixels, keyed by the IDs of
+   * {@link Wl_Task_Manager_TaskManagerColumnEnum}; a column that is not in it takes the width of its content.
+   *
+   * The answer of `get` always holds it, empty when no column was resized. For `put`: `null` to keep the widths as they
+   * are; to take every width away use {@link Wl_Task_Manager_TaskManagerOptionModel.is_width_clear}, because a browser does not send
+   * an empty list.
+   *
+   * @get result
+   * @put post
+   * @type {?{}}
+   */
+  this.a_width = null;
+
+  /**
    * How many tasks a page of the table has: 25, 50 or 100.
    *
    * The answer of `get` always holds it. For `put`: `null` to keep the size as it is.
@@ -43,6 +57,16 @@ function Wl_Task_Manager_TaskManagerOptionModel()
    * @type {?boolean}
    */
   this.is_reset = null;
+
+  /**
+   * Whether `put` takes every width of the columns away, so each column takes the width of its content.
+   * {@link Wl_Task_Manager_TaskManagerOptionModel.a_width} is not given then. `false` or `null` to leave the widths as
+   * {@link Wl_Task_Manager_TaskManagerOptionModel.a_width} sets them, or as they are.
+   *
+   * @put post
+   * @type {?boolean}
+   */
+  this.is_width_clear = null;
 
   /**
    * Key of the business whose Task Manager the settings belong to.
@@ -63,7 +87,7 @@ WlSdk_ModelAbstract.extend(Wl_Task_Manager_TaskManagerOptionModel);
  */
 Wl_Task_Manager_TaskManagerOptionModel.prototype.config=function()
 {
-  return {"a_field":{"a_column":{"get":{"result":true},"put":{"post":true}},"i_page_size":{"get":{"result":true},"put":{"post":true}},"is_reset":{"put":{"post":true}},"k_business":{"get":{"get":true},"put":{"get":true}}}};
+  return {"a_field":{"a_column":{"get":{"result":true},"put":{"post":true}},"a_width":{"get":{"result":true},"put":{"post":true}},"i_page_size":{"get":{"result":true},"put":{"post":true}},"is_reset":{"put":{"post":true}},"is_width_clear":{"put":{"post":true}},"k_business":{"get":{"get":true},"put":{"get":true}}}};
 };
 
 /**
@@ -77,8 +101,9 @@ Wl_Task_Manager_TaskManagerOptionModel.prototype.config=function()
 /**
  * Returns the settings of the table of the Task Manager of the signed-in staff member.
  *
- * Gives the shown columns in their order and the size of a page that the staff member chose in the business, or
- * the defaults when they changed nothing: every column but Date created, and 25 tasks a page.
+ * Gives the shown columns in their order, the widths of the columns and the size of a page that the staff member
+ * chose in the business, or the defaults when they changed nothing: every column but Date created, no width (each
+ * column takes the width of its content), and 25 tasks a page.
  *
  * @function
  * @name Wl_Task_Manager_TaskManagerOptionModel.get
@@ -89,8 +114,9 @@ Wl_Task_Manager_TaskManagerOptionModel.prototype.config=function()
 /**
  * Saves the settings of the table of the Task Manager of the signed-in staff member.
  *
- * Saves the shown columns in their order, or sets them back to the default, and the size of a page. A setting
- * that is not given stays as it is. The settings are kept per staff member and business.
+ * Saves the shown columns in their order, or sets them back to the default with their widths, the widths of the
+ * columns, and the size of a page. A setting that is not given stays as it is. The settings are kept per staff
+ * member and business.
  *
  * @function
  * @name Wl_Task_Manager_TaskManagerOptionModel.put

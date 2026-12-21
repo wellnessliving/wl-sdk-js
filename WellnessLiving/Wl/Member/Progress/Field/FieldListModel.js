@@ -64,7 +64,7 @@ Wl_Member_Progress_Field_FieldListModel.prototype.config=function()
  * and type, as the page of the measurements in the back office does. The user must be able to enter the backend
  * of the business (a staff member or a user of the system allowed there, from an allowed IP address, while the
  * business is active and not removed) and have the privilege to manage the Progress Log there, or be an
- * administrator of the system.
+ * admin of the project.
  *
  * @function
  * @name Wl_Member_Progress_Field_FieldListModel.get
