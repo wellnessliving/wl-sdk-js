@@ -72,7 +72,7 @@ function Thoth_ReportCore_QueryEngine_Report_Customization_ReportQueryCustomizat
   this.k_business = "";
 
   /**
-   * SQL query primary key. Primary key in ReportQuerySql.
+   * SQL query primary key. 
    *
    * Scopes the customization record to a specific SQL query.
    * `null` loads the generic shared row as a backward-compatible fallback.
@@ -132,7 +132,7 @@ Thoth_ReportCore_QueryEngine_Report_Customization_ReportQueryCustomizationFormMo
  * @param {number} cid_page Report page CID.
  * @param {number} cid_report Report CID.
  * @param {string} k_business Business primary key.
- * @param {?string} k_report_query SQL query primary key. Primary key in ReportQuerySql. Scopes the customization record to a specific SQL query. `null` loads the generic shared row as a backward-compatible fallback.
+ * @param {?string} k_report_query SQL query primary key. Scopes the customization record to a specific SQL query. `null` loads the generic shared row as a backward-compatible fallback.
  * @param {?string} k_report_save Primary key of a saved report. `null` means that report is not saved.
  * @param {string} s_report Report CID list to that page customization form must be converted. String separated with `,`. May be specified only if {@link Wl_Report_Customization_CustomizationFormModel.cid_page} in not empty.
  * @param {string} uid_actor Current user's primary key.

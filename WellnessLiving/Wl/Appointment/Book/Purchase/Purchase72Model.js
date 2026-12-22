@@ -255,6 +255,20 @@ function Wl_Appointment_Book_Purchase_Purchase72Model()
   this.i_height = null;
 
   /**
+   * The number of visits of a Purchase Option that one booking of the requested service or asset takes: the Visit
+   * Session Value of the service or of the asset.
+   *
+   * The service is {@link Wl_Appointment_Book_Purchase_PurchaseModel.k_service}, or the last service of {@link Wl_Appointment_Book_Purchase_PurchaseModel.a_service} if
+   * {@link Wl_Appointment_Book_Purchase_PurchaseModel.k_service} is not set. The asset is {@link Wl_Appointment_Book_Purchase_PurchaseModel.k_resource}.
+   *
+   * `1` if the service or the asset has no custom value. `0` if the booking takes no visits.
+   *
+   * @get result
+   * @type {number}
+   */
+  this.i_visit = 1;
+
+  /**
    * Image width in pixels. Please specify this value if you need image to be returned in specific size.
    * In case this value is not specified returned image will have default thumbnail size.
    *
@@ -395,7 +409,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Purchase_Purchase72Model);
  */
 Wl_Appointment_Book_Purchase_Purchase72Model.prototype.config=function()
 {
-  return {"a_field":{"a_login_prize":{"get":{"result":true}},"a_login_promotion":{"get":{"result":true}},"a_purchase":{"get":{"result":true}},"a_reward_prize":{"get":{"result":true}},"a_service":{"get":{"get":true}},"a_session_pass":{"get":{"result":true}},"a_uid":{"get":{"get":true}},"dt_date":{"get":{"get":true}},"i_duration":{"get":{"get":true}},"i_height":{"get":{"get":true}},"i_width":{"get":{"get":true}},"id_mode":{"get":{"get":true}},"is_backend":{"get":{"get":true}},"is_single_default":{"get":{"result":true}},"is_walk_in":{"get":{"get":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_login_promotion":{"get":{"get":true,"result":true}},"k_promotion_default":{"get":{"result":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_timezone":{"get":{"get":true}},"text_login_promotion":{"get":{"result":true}},"uid":{"get":{"get":true}}}};
+  return {"a_field":{"a_login_prize":{"get":{"result":true}},"a_login_promotion":{"get":{"result":true}},"a_purchase":{"get":{"result":true}},"a_reward_prize":{"get":{"result":true}},"a_service":{"get":{"get":true}},"a_session_pass":{"get":{"result":true}},"a_uid":{"get":{"get":true}},"dt_date":{"get":{"get":true}},"i_duration":{"get":{"get":true}},"i_height":{"get":{"get":true}},"i_visit":{"get":{"result":true}},"i_width":{"get":{"get":true}},"id_mode":{"get":{"get":true}},"is_backend":{"get":{"get":true}},"is_single_default":{"get":{"result":true}},"is_walk_in":{"get":{"get":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_login_promotion":{"get":{"get":true,"result":true}},"k_promotion_default":{"get":{"result":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_timezone":{"get":{"get":true}},"text_login_promotion":{"get":{"result":true}},"uid":{"get":{"get":true}}}};
 };
 
 /**
@@ -420,7 +434,8 @@ Wl_Appointment_Book_Purchase_Purchase72Model.prototype.config=function()
  * Extends `get()` to also support rescheduling an existing appointment by
  * accepting an optional appointment key. When a key is provided, the existing appointment is
  * validated and its current Purchase Option usage is taken into account when calculating
- * eligibility for available options.
+ * eligibility for available options. Also returns the number of visits of a Purchase Option that one booking
+ * of the requested service or asset takes.
  *
  * @function
  * @name Wl_Appointment_Book_Purchase_Purchase72Model.get

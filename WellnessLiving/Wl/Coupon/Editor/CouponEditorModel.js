@@ -21,12 +21,13 @@ function Wl_Coupon_Editor_CouponEditorModel()
    * refused when sent for them.
    *
    * `null` if it is not sent: the saved amounts are kept.
+   * An empty string is an empty list: the post of a form of a page drops an empty array.
    *
    * @get result
    * @post post
-   * @type {?number[]}
+   * @type {string[]|string|?*}
    */
-  this.a_amount = null;
+  this.a_amount = undefined;
 
   /**
    * @typedef {{}} Wl_Coupon_Editor_CouponEditorModel_a_component
@@ -44,12 +45,32 @@ function Wl_Coupon_Editor_CouponEditorModel()
    * refused when sent for them.
    *
    * `null` if it is not sent: the saved items are kept.
+   * An empty string is an empty list: the post of a form of a page drops an empty array.
    *
    * @get result
    * @post post
-   * @type {?Wl_Coupon_Editor_CouponEditorModel_a_component[]}
+   * @type {?Wl_Coupon_Editor_CouponEditorModel_a_component}
    */
   this.a_component = null;
+
+  /**
+   * @typedef {{}} Wl_Coupon_Editor_CouponEditorModel_a_component_list
+   * @property {number} id_purchase_item The kind of the item. One of {@link RsPurchaseItemSid} constants: an event ({@link RsPurchaseItemSid}), a product ({@link RsPurchaseItemSid}) or a purchase option ({@link RsPurchaseItemSid}).
+   * @property {boolean} is_active `true` if the item is active, `false` if it is an inactive item of the Gift Card.
+   * @property {string} k_id The key of the item, as in {@link Wl_Coupon_Editor_CouponEditorModel.a_component}.
+   * @property {string} m_price The price of one item in the currency of the business, for example `25.00`.
+   * @property {string} text_title The title of the item, plain text: an event has its dates in it.
+   */
+
+  /**
+   * The items that may be included in a Gift Card of the type {@link Wl_Coupon_TypeSid}, to pick from: the events,
+   * the products and the purchase options of the business that the old page offers, and the items of the Gift Card
+   * among them. An empty list for the other types. Each item has the following structure:
+   *
+   * @get result
+   * @type {Wl_Coupon_Editor_CouponEditorModel_a_component_list[]}
+   */
+  this.a_component_list = undefined;
 
   /**
    * Keys of the franchise regions where the Gift Card is sold.
@@ -59,36 +80,119 @@ function Wl_Coupon_Editor_CouponEditorModel()
    * Gift Card. A franchisee may not change them: a list that differs from the saved one is refused then.
    *
    * `null` if it is not sent: the saved regions are kept.
+   * An empty string is an empty list: the post of a form of a page drops an empty array.
    *
    * @get result
    * @post post
+   * @type {string[]|string|?*}
+   */
+  this.a_franchise_region = undefined;
+
+  /**
+   * @typedef {{}} Wl_Coupon_Editor_CouponEditorModel_a_image
+   * @property {number} i_index The place of the image in the gallery, from `0`. The places may have gaps.
+   * @property {string} s_link The link of the image on the drive, which the image upload control of the page takes.
+   * @property {string} url_thumbnail The URL of the thumbnail of the image.
+   */
+
+  /**
+   * The images of the gallery of the Gift Cards of the business, in the order of their places.
+   *
+   * The gallery belongs to the business and is shared by all its Gift Cards, as on the old page; images of a Gift
+   * Card of its own are WL-68106. Each image has the following structure:
+   *
+   * @get result
+   * @type {Wl_Coupon_Editor_CouponEditorModel_a_image[]}
+   */
+  this.a_image = undefined;
+
+  /**
+   * The commands of the image upload controls of the images of the gallery, applied after the Gift Card is saved.
+   *
+   * Keys are the places of the images in the gallery (`i_index` of {@link Wl_Coupon_Editor_CouponEditorModel.a_image}, or a new place
+   * after them), values are the commands of the image upload control (`delete`, `upload ...`). An empty command
+   * leaves the image as it is.
+   *
+   * `null` if it is not sent: the images stay as they are.
+   *
+   * @post post
    * @type {?string[]}
    */
-  this.a_franchise_region = null;
+  this.a_image_command = null;
 
   /**
    * Keys of the login types that may buy the Gift Card. An empty list if any login type may buy it.
    *
    *
    * `null` if it is not sent: the saved list is kept.
+   * An empty string is an empty list: the post of a form of a page drops an empty array.
    *
    * @get result
    * @post post
-   * @type {?string[]}
+   * @type {string[]|string|?*}
    */
-  this.a_login_type = null;
+  this.a_login_type = undefined;
+
+  /**
+   * @typedef {{}} Wl_Coupon_Editor_CouponEditorModel_a_login_type_list
+   * @property {number} id_client_type The kind of the clients of the type. One of {@link Wl_Login_Type_ClientTypeSid} constants.
+   * @property {string} k_login_type Key of the type.
+   * @property {string} text_title Title of the type, plain text.
+   */
+
+  /**
+   * The client types that may be picked to buy the Gift Card: the active types of the business, the ones of the
+   * clients, the members and the prospects together, in the order of their priority, from the highest. Each type has
+   * the following structure:
+   *
+   * @get result
+   * @type {Wl_Coupon_Editor_CouponEditorModel_a_login_type_list[]}
+   */
+  this.a_login_type_list = undefined;
 
   /**
    * Keys of the client groups that may buy the Gift Card. An empty list if any client may buy it.
    *
    *
    * `null` if it is not sent: the saved list is kept.
+   * An empty string is an empty list: the post of a form of a page drops an empty array.
    *
    * @get result
    * @post post
-   * @type {?string[]}
+   * @type {string[]|string|?*}
    */
-  this.a_member_group = null;
+  this.a_member_group = undefined;
+
+  /**
+   * @typedef {{}} Wl_Coupon_Editor_CouponEditorModel_a_member_group_list
+   * @property {string} k_member_group Key of the group.
+   * @property {string} text_title Title of the group, plain text.
+   */
+
+  /**
+   * The client groups that may be picked to buy the Gift Card: the groups of the business. Each group has the
+   * following structure:
+   *
+   * @get result
+   * @type {Wl_Coupon_Editor_CouponEditorModel_a_member_group_list[]}
+   */
+  this.a_member_group_list = undefined;
+
+  /**
+   * @typedef {{}} Wl_Coupon_Editor_CouponEditorModel_a_region_list
+   * @property {string} k_franchise_region Key of the region.
+   * @property {string} text_title Title of the region, plain text.
+   */
+
+  /**
+   * The franchise regions that the Gift Card may be sold in, to pick from, in the order of their titles; an empty
+   * list when the regions are not available for the Gift Card ({@link Wl_Coupon_Editor_CouponEditorModel.has_region}). Each region
+   * has the following structure:
+   *
+   * @get result
+   * @type {Wl_Coupon_Editor_CouponEditorModel_a_region_list[]}
+   */
+  this.a_region_list = undefined;
 
   /**
    * Keys of the store categories where the Gift Card is shown.
@@ -98,12 +202,29 @@ function Wl_Coupon_Editor_CouponEditorModel()
    * sent for it.
    *
    * `null` if it is not sent: the saved list is kept.
+   * An empty string is an empty list: the post of a form of a page drops an empty array.
    *
    * @get result
    * @post post
-   * @type {?number[]}
+   * @type {string[]|string|?*}
    */
-  this.a_shop_category = null;
+  this.a_shop_category = undefined;
+
+  /**
+   * @typedef {{}} Wl_Coupon_Editor_CouponEditorModel_a_shop_category_list
+   * @property {string} k_shop_category Key of the category.
+   * @property {string} text_title Title of the category, plain text.
+   */
+
+  /**
+   * The store categories that the Gift Card may be shown in, to pick from, in the order of the store: the active
+   * categories of the business. An empty list for a Gift Card of the type {@link Wl_Coupon_TypeSid}, which is not sold in
+   * the store. Each category has the following structure:
+   *
+   * @get result
+   * @type {Wl_Coupon_Editor_CouponEditorModel_a_shop_category_list[]}
+   */
+  this.a_shop_category_list = undefined;
 
   /**
    * @typedef {{}} Wl_Coupon_Editor_CouponEditorModel_a_tag
@@ -115,10 +236,11 @@ function Wl_Coupon_Editor_CouponEditorModel()
    * The revenue categories of the Gift Card. Each of them has the following structure: 
    *
    * `null` if it is not sent: the saved list is kept.
+   * An empty string is an empty list: the post of a form of a page drops an empty array.
    *
    * @get result
    * @post post
-   * @type {?Wl_Coupon_Editor_CouponEditorModel_a_tag[]}
+   * @type {?Wl_Coupon_Editor_CouponEditorModel_a_tag}
    */
   this.a_tag = null;
 
@@ -150,6 +272,15 @@ function Wl_Coupon_Editor_CouponEditorModel()
    * @type {?string}
    */
   this.dl_start = null;
+
+  /**
+   * `true` if the franchise regions are available for the Gift Card and the business: the business is in a
+   * franchise, and the page shows the regional access.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.has_region = undefined;
 
   /**
    * The number of the periods of {@link Wl_Coupon_Editor_CouponEditorModel.id_duration} that the Gift Card lasts, when it expires
@@ -265,6 +396,23 @@ function Wl_Coupon_Editor_CouponEditorModel()
   this.is_online_sell = null;
 
   /**
+   * `true` if the Gift Card was ever purchased: it cannot be removed, and the page hides its Delete. `false` for a
+   * new Gift Card.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_purchased = undefined;
+
+  /**
+   * `true` if the business may not change the franchise regions of the Gift Card: a franchisee sees them only.
+   *
+   * @get result
+   * @type {boolean}
+   */
+  this.is_region_readonly = true;
+
+  /**
    * Key of the business of the Gift Card.
    *
    * @get get
@@ -293,7 +441,7 @@ function Wl_Coupon_Editor_CouponEditorModel()
   this.k_coupon_save = undefined;
 
   /**
-   * The title of the Gift Card, at most 1024 characters. It must not be empty.
+   * The title of the Gift Card, at most 127 characters. It must not be empty.
    *
    * `null` if it is not sent: the saved title is kept.
    *
@@ -302,6 +450,24 @@ function Wl_Coupon_Editor_CouponEditorModel()
    * @type {?string}
    */
   this.text_title = null;
+
+  /**
+   * The link of the Gift Card in the online store (the product details link). An empty string for a new Gift Card
+   * and for a Gift Card of the type {@link Wl_Coupon_TypeSid}, which the page shows no link for.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.url_details = undefined;
+
+  /**
+   * The address of the old setup page of the Gift Card while the new one is switched off for the business: the new
+   * page sends staff there. An empty string while the new page is on.
+   *
+   * @get result
+   * @type {string}
+   */
+  this.url_legacy = undefined;
 
   /**
    * The advertisement of the Gift Card in HTML, at most 2048 characters.
@@ -341,7 +507,7 @@ WlSdk_ModelAbstract.extend(Wl_Coupon_Editor_CouponEditorModel);
  */
 Wl_Coupon_Editor_CouponEditorModel.prototype.config=function()
 {
-  return {"a_field":{"a_amount":{"get":{"result":true},"post":{"post":true}},"a_component":{"get":{"result":true},"post":{"post":true}},"a_franchise_region":{"get":{"result":true},"post":{"post":true}},"a_login_type":{"get":{"result":true},"post":{"post":true}},"a_member_group":{"get":{"result":true},"post":{"post":true}},"a_shop_category":{"get":{"result":true},"post":{"post":true}},"a_tag":{"get":{"result":true},"post":{"post":true}},"dl_expire":{"get":{"result":true},"post":{"post":true}},"dl_start":{"get":{"result":true},"post":{"post":true}},"i_duration":{"get":{"result":true},"post":{"post":true}},"id_activation":{"get":{"result":true},"post":{"post":true}},"id_duration":{"get":{"result":true},"post":{"post":true}},"id_duration_type":{"get":{"result":true},"post":{"post":true}},"id_restriction":{"get":{"result":true},"post":{"post":true}},"id_type":{"get":{"get":true,"result":true},"post":{"get":true}},"is_active":{"get":{"result":true},"post":{"post":true}},"is_custom":{"get":{"result":true},"post":{"post":true}},"is_online_sell":{"get":{"result":true},"post":{"post":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_coupon":{"get":{"get":true},"post":{"get":true}},"k_coupon_save":{"post":{"result":true}},"text_title":{"get":{"result":true},"post":{"post":true}},"xml_advertisement":{"get":{"result":true},"post":{"post":true}},"xml_description":{"get":{"result":true},"post":{"post":true}}}};
+  return {"a_field":{"a_amount":{"get":{"result":true},"post":{"post":true}},"a_component":{"get":{"result":true},"post":{"post":true}},"a_component_list":{"get":{"result":true}},"a_franchise_region":{"get":{"result":true},"post":{"post":true}},"a_image":{"get":{"result":true}},"a_image_command":{"post":{"post":true}},"a_login_type":{"get":{"result":true},"post":{"post":true}},"a_login_type_list":{"get":{"result":true}},"a_member_group":{"get":{"result":true},"post":{"post":true}},"a_member_group_list":{"get":{"result":true}},"a_region_list":{"get":{"result":true}},"a_shop_category":{"get":{"result":true},"post":{"post":true}},"a_shop_category_list":{"get":{"result":true}},"a_tag":{"get":{"result":true},"post":{"post":true}},"dl_expire":{"get":{"result":true},"post":{"post":true}},"dl_start":{"get":{"result":true},"post":{"post":true}},"has_region":{"get":{"result":true}},"i_duration":{"get":{"result":true},"post":{"post":true}},"id_activation":{"get":{"result":true},"post":{"post":true}},"id_duration":{"get":{"result":true},"post":{"post":true}},"id_duration_type":{"get":{"result":true},"post":{"post":true}},"id_restriction":{"get":{"result":true},"post":{"post":true}},"id_type":{"get":{"get":true,"result":true},"post":{"get":true}},"is_active":{"get":{"result":true},"post":{"post":true}},"is_custom":{"get":{"result":true},"post":{"post":true}},"is_online_sell":{"get":{"result":true},"post":{"post":true}},"is_purchased":{"get":{"result":true}},"is_region_readonly":{"get":{"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_coupon":{"get":{"get":true},"post":{"get":true}},"k_coupon_save":{"post":{"result":true}},"text_title":{"get":{"result":true},"post":{"post":true}},"url_details":{"get":{"result":true}},"url_legacy":{"get":{"result":true}},"xml_advertisement":{"get":{"result":true},"post":{"post":true}},"xml_description":{"get":{"result":true},"post":{"post":true}}}};
 };
 
 /**

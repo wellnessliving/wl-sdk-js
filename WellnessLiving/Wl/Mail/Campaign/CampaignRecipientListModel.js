@@ -38,9 +38,9 @@ function Wl_Mail_Campaign_CampaignRecipientListModel()
    * Number of the messages of the campaign, the page not applied.
    *
    * A client knows by it how many pages the list has, see `PAGE_SIZE`. `0` while
-   * the campaign sent no message. The history of one channel is read up to `i_limit`
-   * messages, the newest first, so a longer history is cut: the count is the number of the messages read, and the
-   * older messages of that channel are not listed.
+   * the campaign sent no message. The history of one channel is read up to 40000 messages, the newest first, so a
+   * longer history is cut: the count is the number of the messages read, and the older messages of that channel are
+   * not listed.
    *
    * @get result
    * @type {number}

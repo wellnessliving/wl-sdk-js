@@ -60,9 +60,9 @@ function Wl_Contact_Member_History_MessageListModel()
    * Number of the messages of the period, the page not applied.
    *
    * A client knows by it how many pages the list has, see `PAGE_SIZE`. `0` while the client
-   * has no messages in the period. The history of one channel is read up to
-   * `i_limit` messages, the newest first, so a longer history is cut: the count is the
-   * number of the messages read, and the older messages of that channel are not listed.
+   * has no messages in the period. The history of one channel is read up to 40000 messages, the newest first, so a
+   * longer history is cut: the count is the number of the messages read, and the older messages of that channel are
+   * not listed.
    *
    * @get result
    * @type {number}

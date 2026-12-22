@@ -29,12 +29,15 @@ function Wl_Tuition_Enrollment_TuitionEnrollmentListModel()
    * @property {?number} i_payments_left Number of payments left.
    * @property {number} i_payments_total Number of payments total at the moment of enrollment.
    * @property {?number} id_installment_status Installment plan status.
+   * @property {?number} id_payer_relation Relationship between the payer and the user who purchased the tuition.
+   * @property {boolean} is_payer_default Whether the payer is the default payer of the user who purchased the tuition.
    * @property {string} k_purchase_item_tuition Key of the tuition purchase item. This is enrollment key, which can be used to modify and cancel the enrollment.
    * @property {string} m_paid Rest amount has been already paid.
    * @property {string} m_payment One payment amount.
    * @property {?string} m_rest Rest amount to be paid.
    * @property {?string} m_total Total initial amount to be paid.
    * @property {string} uid_payer Payer for this enrollment.
+   * @property {string} uid_purchase User who purchased the tuition.
    */
 
   /**

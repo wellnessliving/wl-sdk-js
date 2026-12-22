@@ -1,7 +1,7 @@
 /**
  * Manages identifiers of user activity.
  *
- * Last ID: 71.
+ * Last ID: 71. The IDs 6 and 9 belonged to the types "favorite staff" removed in wl-88041 and are not given again.
  */
 function RsLoginActivityTypeSid()
 {
@@ -205,13 +205,6 @@ RsLoginActivityTypeSid.FAVORITE_ADD_CLASS = 4;
 RsLoginActivityTypeSid.FAVORITE_ADD_LOCATION = 5;
 
 /**
- * Client added a staff member to favorites.
- *
- * @type {number}
- */
-RsLoginActivityTypeSid.FAVORITE_ADD_STAFF = 6;
-
-/**
  * Client removed a class from favorites.
  *
  * @type {number}
@@ -224,13 +217,6 @@ RsLoginActivityTypeSid.FAVORITE_REMOVE_CLASS = 7;
  * @type {number}
  */
 RsLoginActivityTypeSid.FAVORITE_REMOVE_LOCATION = 8;
-
-/**
- * Client removed a staff member from favorites.
- *
- * @type {number}
- */
-RsLoginActivityTypeSid.FAVORITE_REMOVE_STAFF = 9;
 
 /**
  * Client added a friend.

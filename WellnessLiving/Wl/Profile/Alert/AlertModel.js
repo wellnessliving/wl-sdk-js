@@ -38,6 +38,7 @@ function Wl_Profile_Alert_AlertModel()
    * @property {boolean} dt_date The date and time in MySQL format in local time when the warning was last modified.
    * @property {boolean} is_book_restricted `true` means that client is restricted to make bookings, `false` - otherwise.
    * @property {boolean} is_flag This will be `true` if the client is flagged. Otherwise, this will be `false`.
+   * @property {boolean} is_icon `true` if the note is shown when hovering over the note icon or the appointment on the schedule, `false` otherwise.
    * @property {boolean} is_purchase_restricted `true` means that client is restricted to make purchases. Otherwise, this will be `false`.
    * @property {boolean} is_today This will be `true` if the warning was added today. Otherwise, this will be `false`.
    * @property {string} s_text The text of the warning.
