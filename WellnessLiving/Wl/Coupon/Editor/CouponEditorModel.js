@@ -57,7 +57,7 @@ function Wl_Coupon_Editor_CouponEditorModel()
    * @typedef {{}} Wl_Coupon_Editor_CouponEditorModel_a_component_list
    * @property {number} id_purchase_item The kind of the item. One of {@link RsPurchaseItemSid} constants: an event ({@link RsPurchaseItemSid}), a product ({@link RsPurchaseItemSid}) or a purchase option ({@link RsPurchaseItemSid}).
    * @property {boolean} is_active `true` if the item is active, `false` if it is an inactive item of the Gift Card.
-   * @property {string} k_id The key of the item, as in {@link Wl_Coupon_Editor_CouponEditorModel.a_component}.
+   * @property {string} k_id The key of the item: the key of the event, of the option of the product, or of the purchase option.
    * @property {string} m_price The price of one item in the currency of the business, for example `25.00`.
    * @property {string} text_title The title of the item, plain text: an event has its dates in it.
    */
@@ -91,15 +91,14 @@ function Wl_Coupon_Editor_CouponEditorModel()
   /**
    * @typedef {{}} Wl_Coupon_Editor_CouponEditorModel_a_image
    * @property {number} i_index The place of the image in the gallery, from `0`. The places may have gaps.
-   * @property {string} s_link The link of the image on the drive, which the image upload control of the page takes.
+   * @property {string} s_link The link of the image on the drive, which the image upload control of the page takes, for example `rs.coupon.image.list::123-0`.
    * @property {string} url_thumbnail The URL of the thumbnail of the image.
    */
 
   /**
    * The images of the gallery of the Gift Cards of the business, in the order of their places.
    *
-   * The gallery belongs to the business and is shared by all its Gift Cards, as on the old page; images of a Gift
-   * Card of its own are WL-68106. Each image has the following structure:
+   * The gallery belongs to the business and is shared by all its Gift Cards.  Each image has the following structure:
    *
    * @get result
    * @type {Wl_Coupon_Editor_CouponEditorModel_a_image[]}
@@ -110,7 +109,9 @@ function Wl_Coupon_Editor_CouponEditorModel()
    * The commands of the image upload controls of the images of the gallery, applied after the Gift Card is saved.
    *
    * Keys are the places of the images in the gallery (`i_index` of {@link Wl_Coupon_Editor_CouponEditorModel.a_image}, or a new place
-   * after them), values are the commands of the image upload control (`delete`, `upload ...`). An empty command
+   * after them), values are the commands of the image upload control (`delete`, `upload 0 0 200 122 0`). A key is
+   * smaller than the last taken place of the gallery plus one plus the size of a gallery, so the list is bounded. A
+   * command is 56 characters at most, of the form of `IMAGE_COMMAND_PATTERN`. An empty command
    * leaves the image as it is.
    *
    * `null` if it is not sent: the images stay as they are.
@@ -119,6 +120,15 @@ function Wl_Coupon_Editor_CouponEditorModel()
    * @type {?string[]}
    */
   this.a_image_command = null;
+
+  /**
+   * The errors of the images that could not be written after the Gift Card was saved, plain text. The Gift Card is
+   * saved anyway, as on the old page, and the page shows these errors. An empty list if every image is written.
+   *
+   * @post result
+   * @type {string[]}
+   */
+  this.a_image_error = undefined;
 
   /**
    * Keys of the login types that may buy the Gift Card. An empty list if any login type may buy it.
@@ -507,7 +517,7 @@ WlSdk_ModelAbstract.extend(Wl_Coupon_Editor_CouponEditorModel);
  */
 Wl_Coupon_Editor_CouponEditorModel.prototype.config=function()
 {
-  return {"a_field":{"a_amount":{"get":{"result":true},"post":{"post":true}},"a_component":{"get":{"result":true},"post":{"post":true}},"a_component_list":{"get":{"result":true}},"a_franchise_region":{"get":{"result":true},"post":{"post":true}},"a_image":{"get":{"result":true}},"a_image_command":{"post":{"post":true}},"a_login_type":{"get":{"result":true},"post":{"post":true}},"a_login_type_list":{"get":{"result":true}},"a_member_group":{"get":{"result":true},"post":{"post":true}},"a_member_group_list":{"get":{"result":true}},"a_region_list":{"get":{"result":true}},"a_shop_category":{"get":{"result":true},"post":{"post":true}},"a_shop_category_list":{"get":{"result":true}},"a_tag":{"get":{"result":true},"post":{"post":true}},"dl_expire":{"get":{"result":true},"post":{"post":true}},"dl_start":{"get":{"result":true},"post":{"post":true}},"has_region":{"get":{"result":true}},"i_duration":{"get":{"result":true},"post":{"post":true}},"id_activation":{"get":{"result":true},"post":{"post":true}},"id_duration":{"get":{"result":true},"post":{"post":true}},"id_duration_type":{"get":{"result":true},"post":{"post":true}},"id_restriction":{"get":{"result":true},"post":{"post":true}},"id_type":{"get":{"get":true,"result":true},"post":{"get":true}},"is_active":{"get":{"result":true},"post":{"post":true}},"is_custom":{"get":{"result":true},"post":{"post":true}},"is_online_sell":{"get":{"result":true},"post":{"post":true}},"is_purchased":{"get":{"result":true}},"is_region_readonly":{"get":{"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_coupon":{"get":{"get":true},"post":{"get":true}},"k_coupon_save":{"post":{"result":true}},"text_title":{"get":{"result":true},"post":{"post":true}},"url_details":{"get":{"result":true}},"url_legacy":{"get":{"result":true}},"xml_advertisement":{"get":{"result":true},"post":{"post":true}},"xml_description":{"get":{"result":true},"post":{"post":true}}}};
+  return {"a_field":{"a_amount":{"get":{"result":true},"post":{"post":true}},"a_component":{"get":{"result":true},"post":{"post":true}},"a_component_list":{"get":{"result":true}},"a_franchise_region":{"get":{"result":true},"post":{"post":true}},"a_image":{"get":{"result":true}},"a_image_command":{"post":{"post":true}},"a_image_error":{"post":{"result":true}},"a_login_type":{"get":{"result":true},"post":{"post":true}},"a_login_type_list":{"get":{"result":true}},"a_member_group":{"get":{"result":true},"post":{"post":true}},"a_member_group_list":{"get":{"result":true}},"a_region_list":{"get":{"result":true}},"a_shop_category":{"get":{"result":true},"post":{"post":true}},"a_shop_category_list":{"get":{"result":true}},"a_tag":{"get":{"result":true},"post":{"post":true}},"dl_expire":{"get":{"result":true},"post":{"post":true}},"dl_start":{"get":{"result":true},"post":{"post":true}},"has_region":{"get":{"result":true}},"i_duration":{"get":{"result":true},"post":{"post":true}},"id_activation":{"get":{"result":true},"post":{"post":true}},"id_duration":{"get":{"result":true},"post":{"post":true}},"id_duration_type":{"get":{"result":true},"post":{"post":true}},"id_restriction":{"get":{"result":true},"post":{"post":true}},"id_type":{"get":{"get":true,"result":true},"post":{"get":true}},"is_active":{"get":{"result":true},"post":{"post":true}},"is_custom":{"get":{"result":true},"post":{"post":true}},"is_online_sell":{"get":{"result":true},"post":{"post":true}},"is_purchased":{"get":{"result":true}},"is_region_readonly":{"get":{"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_coupon":{"get":{"get":true},"post":{"get":true}},"k_coupon_save":{"post":{"result":true}},"text_title":{"get":{"result":true},"post":{"post":true}},"url_details":{"get":{"result":true}},"url_legacy":{"get":{"result":true}},"xml_advertisement":{"get":{"result":true},"post":{"post":true}},"xml_description":{"get":{"result":true},"post":{"post":true}}}};
 };
 
 /**
