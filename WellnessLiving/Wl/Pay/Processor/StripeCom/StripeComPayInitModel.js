@@ -165,6 +165,19 @@ function Wl_Pay_Processor_StripeCom_StripeComPayInitModel()
   this.is_pos = false;
 
   /**
+   * `true` if the card of a payment at a card reader must be saved to the account of the client, `false` otherwise
+   * .
+   *
+   * Only a staff member can ask for it, for a client with a profile, when the client agreed. Stripe makes a card for the
+   * later payments then. While it is `false`, nothing is saved at Stripe. Used only together with
+   * {@link Thoth_PayProcessor_StripeCom_StripeComPayInitModel.is_pos}.
+   *
+   * @post post
+   * @type {boolean}
+   */
+  this.is_save = false;
+
+  /**
    * `true` if Stripe Payment Element form (@link https://stripe.com/docs/payments/elements) is used, `false` otherwise.
    *
    * @post post
@@ -189,8 +202,9 @@ function Wl_Pay_Processor_StripeCom_StripeComPayInitModel()
   /**
    * `true` if the payment is taken by Tap to Pay on the phone of the staff, `false` otherwise.
    *
-   * Sent only by the Elevate Staff app, together with `is_pos`: Tap to Pay is a payment of a card reader in which the
-   * phone is the reader. A request with this flag is refused without `is_pos`, and from an actor other than
+   * Sent only by the Elevate Staff app, together with {@link Thoth_PayProcessor_StripeCom_StripeComPayInitModel.is_pos}: Tap to Pay is a payment of
+   * a card reader in which the phone is the reader. A request with this flag is refused without
+   * {@link Thoth_PayProcessor_StripeCom_StripeComPayInitModel.is_pos}, and from an actor other than
    * {@link RsPayActorSid}.
    *
    * @post post
@@ -352,7 +366,7 @@ WlSdk_ModelAbstract.extend(Wl_Pay_Processor_StripeCom_StripeComPayInitModel);
  */
 Wl_Pay_Processor_StripeCom_StripeComPayInitModel.prototype.config=function()
 {
-  return {"a_field":{"a_card":{"post":{"post":true}},"a_line_item":{"post":{"post":true}},"i_mandate_version":{"post":{"post":true}},"id_currency":{"post":{"post":true}},"id_pay_actor":{"post":{"post":true}},"id_pay_method":{"post":{"post":true}},"id_status":{"post":{"result":true}},"is_authorize":{"post":{"post":true}},"is_checkout_session":{"post":{"post":true}},"is_pos":{"post":{"post":true}},"is_stripe_elements":{"post":{"post":true}},"is_surcharge_raised":{"post":{"result":true}},"is_tap_to_pay":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_business_merchant":{"post":{"post":true}},"k_pay_bank":{"post":{"post":true}},"k_pay_method":{"post":{"post":true}},"k_pay_transaction":{"post":{"result":true}},"m_amount":{"post":{"post":true,"result":true}},"m_surcharge":{"post":{"post":true,"result":true}},"s_checkout_session":{"post":{"result":true}},"s_client_secret":{"post":{"result":true}},"s_payment_intent":{"post":{"result":true}},"s_payment_method":{"post":{"post":true}},"text_mail_payer":{"post":{"result":true}},"text_message":{"post":{"result":true}},"uid_purchase":{"post":{"post":true}}}};
+  return {"a_field":{"a_card":{"post":{"post":true}},"a_line_item":{"post":{"post":true}},"i_mandate_version":{"post":{"post":true}},"id_currency":{"post":{"post":true}},"id_pay_actor":{"post":{"post":true}},"id_pay_method":{"post":{"post":true}},"id_status":{"post":{"result":true}},"is_authorize":{"post":{"post":true}},"is_checkout_session":{"post":{"post":true}},"is_pos":{"post":{"post":true}},"is_save":{"post":{"post":true}},"is_stripe_elements":{"post":{"post":true}},"is_surcharge_raised":{"post":{"result":true}},"is_tap_to_pay":{"post":{"post":true}},"k_business":{"post":{"post":true}},"k_business_merchant":{"post":{"post":true}},"k_pay_bank":{"post":{"post":true}},"k_pay_method":{"post":{"post":true}},"k_pay_transaction":{"post":{"result":true}},"m_amount":{"post":{"post":true,"result":true}},"m_surcharge":{"post":{"post":true,"result":true}},"s_checkout_session":{"post":{"result":true}},"s_client_secret":{"post":{"result":true}},"s_payment_intent":{"post":{"result":true}},"s_payment_method":{"post":{"post":true}},"text_mail_payer":{"post":{"result":true}},"text_message":{"post":{"result":true}},"uid_purchase":{"post":{"post":true}}}};
 };
 
 /**

@@ -12,14 +12,14 @@ function Wl_Promotion_Editor_List_ListCreateTypeEnum()
 }
 
 /**
- * A guest pass: lets members bring a guest.
+ * A guest pass: a pass that lets a client bring a guest.
  *
  * @type {number}
  */
 Wl_Promotion_Editor_List_ListCreateTypeEnum.GUEST_PASS = 4;
 
 /**
- * A membership: recurring access, billed on a schedule.
+ * A membership: recurring access, billed on a set schedule, such as monthly.
  *
  * @type {number}
  */
@@ -33,7 +33,7 @@ Wl_Promotion_Editor_List_ListCreateTypeEnum.MEMBERSHIP = 1;
 Wl_Promotion_Editor_List_ListCreateTypeEnum.PACKAGE = 2;
 
 /**
- * A session pass: a set number of visits or sessions.
+ * A session pass: a set number of visits.
  *
  * @type {number}
  */

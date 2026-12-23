@@ -172,7 +172,7 @@ function Thoth_WlPay_Form_EnvironmentUserModel()
   /**
    * @typedef {{}} Thoth_WlPay_Form_EnvironmentUserModel_a_mobile_config_C_a_terminal_location
    * @property {Thoth_WlPay_Form_EnvironmentUserModel_a_mobile_config_C_a_terminal_location_a_terminal} a_terminal Terminal lists grouped by connection type:
-   * @property {?string} s_account The connected account of `stripe.com` of the merchant of this location, which the Tap to Pay of the Elevate Staff app connects to, for example `acct_1AbCdEfGhIjKlMnO`. The locations of one business may have merchants of different accounts. `null` only for a merchant that has lost its connected account after the location was synchronized: it is broken data, and an entry of the error log names it.
+   * @property {?string} s_account The connected account of `stripe.com` of the merchant of this location, which the Tap to Pay of the Elevate Staff app connects to, for example `acct_1AbCdEfGhIjKlMnO`. The locations of one business may have merchants of different accounts. `null` when the merchant has no connected account.
    * @property {string} s_location_id Stripe location ID assigned by the gateway.
    * @property {string} text_location_name Display name of the location.
    */

@@ -243,8 +243,9 @@ function Wl_Mail_SendMailModel()
 
   /**
    * @typedef {{}} Wl_Mail_SendMailModel_a_data_V
-   * @property {string[]} a_appointment_repeat Keys of the series to list.  Required, the list is not empty and every value is a key of a series of the business. A series that is cancelled or has no session is left out. If no series is left, the e-mail is not formed and `false` is returned.
+   * @property {string[]} a_appointment_repeat Keys of the series to list.  Required, the list is not empty and every value is a key of a series of the business. The 20 series that end first are read and listed, the others are only counted. A series among the read ones that is cancelled or has no session is left out. If none of the read ones is left, the e-mail is not formed and `false` is returned.
    * @property {string[]} a_dl_last The date of the last session of every series, as the task decided on it, in the MySQL format, in the time zone of the location of the session. Keys - the keys of the series. Required for every series of `a_appointment_repeat`. The list shows this date and is sorted by it, so a series that was extended after the task ran is listed with the end that the subject counts.
+   * @property {number} i_day The number of days that the task counted with, from 1 to 365. Required. The setting of the business is not read again: it may have changed since the task ran.
    * @property {string} k_business Business key.  Required.
    * @property {string} uid_staff User key of the staff member who receives the e-mail.  Required. If the user is not an active staff member of the business, `false` is returned.
    */

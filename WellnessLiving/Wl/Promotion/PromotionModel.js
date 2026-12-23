@@ -35,7 +35,7 @@ function Wl_Promotion_PromotionModel()
 
   /**
    * @typedef {{}} Wl_Promotion_PromotionModel_a_promotion_a_access
-   * @property {Wl_Promotion_PromotionModel_a_promotion_a_access_a_class} a_class A list of available classes.
+   * @property {Wl_Promotion_PromotionModel_a_promotion_a_access_a_class} a_class A list of available classes. For a package (`id_program` is {@link RsProgramSid}), the POST method saves only events that are not removed. A removed event is refused with the error `class-remove`, a class that is not an event with the error `class-event-wrong`, and a class that does not exist with the error `class-nx`. An edit replaces the whole list of the events of the package: an empty list removes all of them. An old package may still store a class that is not an event. Such a class is never sold with the package, and any edit of the package removes it.
    * @property {Wl_Promotion_PromotionModel_a_promotion_a_access_a_event} a_event A list of available events.
    * @property {Wl_Promotion_PromotionModel_a_promotion_a_access_a_resource} a_resource A list of available assets.
    * @property {Wl_Promotion_PromotionModel_a_promotion_a_access_a_service} a_service A list of available appointment types.
