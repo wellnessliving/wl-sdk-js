@@ -149,6 +149,9 @@ function Wl_Book_Process_Payment_PaymentModel()
   /**
    * A list of assets being booked. Every element has the next keys:
    *
+   * If the session goes to the wait list, the value is ignored, and the later sessions of a recurring booking get any
+   * free assets.
+   *
    * @post post
    * @type {Wl_Book_Process_Payment_PaymentModel_a_resource}
    */

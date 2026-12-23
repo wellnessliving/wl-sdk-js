@@ -62,7 +62,7 @@ function Wl_Book_Process_ProcessGroupModel()
    * @property {Wl_Book_Process_ProcessGroupModel_a_client_a_purchase_item} a_purchase_item Purchase option information. Required if the service requires online payment. Elements have next keys:
    * @property {string[]} a_quiz_response Answers for questions.     Required if the service requires answers for questions.     Keys are quiz keys.      Values are response keys.      Or the `skip` to skip the quiz.
    * @property {Wl_Book_Process_ProcessGroupModel_a_client_a_repeat} a_repeat Recurring booking configuration:
-   * @property {Wl_Book_Process_ProcessGroupModel_a_client_a_resource} a_resource Asset information. Required if the service requires asset booking. Each element has next keys:
+   * @property {Wl_Book_Process_ProcessGroupModel_a_client_a_resource} a_resource Asset information. Required if the service requires asset booking, unless the session goes to the wait     list: then the value is ignored, and the later sessions of a recurring booking get any free assets.     Each element has next keys:
    * @property {string} k_login_promotion Login promotion key.     Specify only if you want to pay by already purchased option.
    * @property {string} k_login_promotion_guest_pass Guest pass login promotion key.     Specify only if you want to pay with guest pass granted by this login promotion.
    * @property {string} k_session_pass Session pass to be used to book a session.
