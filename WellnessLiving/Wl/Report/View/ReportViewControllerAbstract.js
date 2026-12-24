@@ -214,7 +214,7 @@ Wl_Report_View_ReportViewControllerAbstract.ExampleReportController = 920;
 Wl_Report_View_ReportViewControllerAbstract.FeeLocationReportController = 1704;
 
 /**
- * "Membership Details by Location" report of a franchisor on the Next-Gen Dashboard.
+ * "Memberships by Location" report of a franchisor on the Next-Gen Dashboard.
  * Is developed as microservice. This class only provides access validation and URL generation.
  *
  * @type {number}

@@ -225,11 +225,14 @@ Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.FeeLocationReport = 170
 Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.FilterLimiterClient_FilterLimiterReport = 1261;
 
 /**
- * "Membership Details by Location" report of a franchisor on the Next-Gen Dashboard.
+ * "Memberships by Location" report of a franchisor on the Next-Gen Dashboard.
  *
  * Is developed as microservice. This class only provides access validation and URL generation.
- * The old report with the same title is {@link \Thoth\Report\SalesReport\Franchise\Membership\MembershipDetailReport}: it is not changed and stays in the list of
- * reports beside this one, and the access to each of them is set by the role separately.
+ * The report replaces the new reports "Memberships Summary by Location" ({@link \Wl\Purchase\Franchise\Membership\FranchiseSummaryReport}) and
+ * "Membership Details by Location" and is their merge. Its CIDs stay the same, because the privileges of the roles,
+ * the saved reports, the favorites and the widgets of the dashboard refer to them.
+ * The old report "Membership Details by Location" is {@link \Thoth\Report\SalesReport\Franchise\Membership\MembershipDetailReport}: it is not changed and stays in
+ * the list of reports beside this one, and the access to each of them is set by the role separately.
  *
  * @type {number}
  */
@@ -239,8 +242,11 @@ Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.FranchiseDetailReport =
  * "Memberships Summary by Location" report of a franchisor on the Next-Gen Dashboard.
  *
  * Is developed as microservice. This class only provides access validation and URL generation.
+ * The report is merged into "Memberships by Location" ({@link \Wl\Purchase\Franchise\Membership\FranchiseDetailReport}) and is hidden from the list of
+ * reports, from the menu and from the privileges of a role (WL-98124). The class stays, so that the saved reports,
+ * the favorites and the widgets of the dashboard that refer to its CID do not break.
  * The old report with the same title is {@link \Thoth\Report\SalesReport\Franchise\Membership\MembershipSummaryReport}: it is not changed and stays in the list of
- * reports beside this one, and the access to each of them is set by the role separately.
+ * reports, and the access to each of them is set by the role separately.
  *
  * @type {number}
  */

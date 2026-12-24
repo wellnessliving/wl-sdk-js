@@ -48,7 +48,7 @@ function Wl_Appointment_Book_Finish_ClientChangeModel()
    * @property {number} i_index New asset index.
    * @property {number} id_conflict Solution type. One of {@link RsAppointmentEditConflictSid} constants.
    * @property {string} k_resource New asset.
-   * @property {?string} k_staff New staff member.  `null` in a case of asset booking.
+   * @property {?string} k_staff New staff member.  `null` in a case of asset booking. Ignored when `uid_staff` is given.
    * @property {?string} uid_staff New staff member.  `null` in a case of asset booking.
    */
 
