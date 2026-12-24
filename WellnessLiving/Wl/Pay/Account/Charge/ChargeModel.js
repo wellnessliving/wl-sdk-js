@@ -150,7 +150,9 @@ function Wl_Pay_Account_Charge_ChargeModel()
 
   /**
    * The text that the refill waits for a payment by a Stripe bank account, with the clearing time of its method: up to
-   * five business days for the Canadian pre-authorized debit (EFT), up to four for the US bank debit (ACH).
+   * five business days for the Canadian pre-authorized debit (EFT), up to four for the US bank debit (ACH). Where the
+   * bank account of the payment waits for the verification by micro-deposits, the text ends with what the client has
+   * to do about it (SAL-1538).
    *
    * Empty for a card, for the ACH of other processors and for a manual credit or debit.
    *

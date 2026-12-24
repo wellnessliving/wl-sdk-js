@@ -480,7 +480,7 @@ function Wl_Appointment_Info_InfoModel()
 
   /**
    * The absolute URL of the profile of the staff member named in `text_cancel_name`, for example
-   * `https://example.com/rs/staff-edit.html?k_staff=12345`.
+   * `https://example.com/rs/staff-edit.html?uid_staff=12345`.
    *
    * An empty string if `text_cancel_name` is not the name of an active staff member of the business, if the
    * appointment is not marked as cancelled (early or late) or as a no-show, and if the current user has no staff
