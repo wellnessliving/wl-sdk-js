@@ -249,6 +249,25 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
   this.a_quiz_response = undefined;
 
   /**
+   * @typedef {{}} Wl_Appointment_Book_Finish_FinishMultipleModel_a_recurring_clash
+   * @property {string} text_client The full name of the client.
+   * @property {string} text_message The warning to show to the staff member. It holds the name of the client.
+   */
+
+  /**
+   * The clients of the booking who already have a recurring appointment at the time of a new series without an end. The
+   * staff member is asked whether to book anyway.
+   *
+   * Filled only if `is_clash_check` is `true`. If it is not empty, nothing is booked and no client is created. To book
+   * anyway, the same request is sent without `is_clash_check`.
+   * Every element has the keys:
+   *
+   * @post result
+   * @type {Wl_Appointment_Book_Finish_FinishMultipleModel_a_recurring_clash[]}
+   */
+  this.a_recurring_clash = undefined;
+
+  /**
    * List of user keys to book appointments.
    * There may be empty values in this list, which means that this is a walk-in.
    *
@@ -325,6 +344,18 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
    * @type {boolean}
    */
   this.is_back_to_back = false;
+
+  /**
+   * `true` to check a new series without an end against the other recurring appointments of its client before anything
+   * is booked. If they overlap, nothing is booked, and `a_recurring_clash` holds the warnings.
+   * `false` to book without the check.
+   *
+   * Works only in the staff modes: in another mode the request is refused with the error `clash-check-access`.
+   *
+   * @post post
+   * @type {boolean}
+   */
+  this.is_clash_check = false;
 
   /**
    * This will be `true` when trying to make a test booking and rollback should be applied.
@@ -420,7 +451,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Finish_FinishMultipleModel);
  */
 Wl_Appointment_Book_Finish_FinishMultipleModel.prototype.config=function()
 {
-  return {"a_field":{"a_answer":{"post":{"post":true}},"a_appointment":{"post":{"result":true}},"a_book_data":{"post":{"post":true}},"a_login_activity_visit":{"post":{"result":true}},"a_notification":{"post":{"post":true}},"a_paid":{"post":{"post":true}},"a_pay":{"post":{"get":true}},"a_pay_form":{"post":{"post":true}},"a_payment_data":{"post":{"post":true}},"a_purchase_item":{"post":{"post":true}},"a_quiz_response":{"post":{"post":true}},"a_uid":{"post":{"get":true}},"a_user":{"post":{"get":true}},"a_visit":{"post":{"result":true}},"a_visit_provider":{"post":{"result":true}},"i_provider_error":{"post":{"result":true,"error":true}},"id_mode":{"post":{"post":true}},"is_back_to_back":{"post":{"post":true}},"is_try":{"post":{"post":true}},"is_walk_in":{"post":{"get":true}},"k_appointment":{"post":{"get":true}},"k_business":{"post":{"get":true}},"k_location":{"post":{"get":true}},"k_skip":{"post":{"post":true}},"s_id":{"post":{"post":true}},"uid":{"post":{"get":true}}}};
+  return {"a_field":{"a_answer":{"post":{"post":true}},"a_appointment":{"post":{"result":true}},"a_book_data":{"post":{"post":true}},"a_login_activity_visit":{"post":{"result":true}},"a_notification":{"post":{"post":true}},"a_paid":{"post":{"post":true}},"a_pay":{"post":{"get":true}},"a_pay_form":{"post":{"post":true}},"a_payment_data":{"post":{"post":true}},"a_purchase_item":{"post":{"post":true}},"a_quiz_response":{"post":{"post":true}},"a_recurring_clash":{"post":{"result":true}},"a_uid":{"post":{"get":true}},"a_user":{"post":{"get":true}},"a_visit":{"post":{"result":true}},"a_visit_provider":{"post":{"result":true}},"i_provider_error":{"post":{"result":true,"error":true}},"id_mode":{"post":{"post":true}},"is_back_to_back":{"post":{"post":true}},"is_clash_check":{"post":{"post":true}},"is_try":{"post":{"post":true}},"is_walk_in":{"post":{"get":true}},"k_appointment":{"post":{"get":true}},"k_business":{"post":{"get":true}},"k_location":{"post":{"get":true}},"k_skip":{"post":{"post":true}},"s_id":{"post":{"post":true}},"uid":{"post":{"get":true}}}};
 };
 
 /**
@@ -433,6 +464,8 @@ Wl_Appointment_Book_Finish_FinishMultipleModel.prototype.config=function()
  * When the phone number of an entry is refused with the `phone-invalid` error, by the check of its format or by
  * the check of Twilio Lookup, {@link Wl_Appointment_Book_Finish_FinishMultipleModel.i_provider_error} gives the position of that entry with
  * the error.
+ * With {@link Wl_Appointment_Book_Finish_FinishMultipleModel.is_clash_check} a new series without an end that overlaps another recurring
+ * appointment of its client is not booked, and {@link Wl_Appointment_Book_Finish_FinishMultipleModel.a_recurring_clash} holds the warnings.
  *
  * @function
  * @name Wl_Appointment_Book_Finish_FinishMultipleModel.post
