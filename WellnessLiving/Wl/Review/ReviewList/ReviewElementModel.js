@@ -24,6 +24,7 @@ function Wl_Review_ReviewList_ReviewElementModel()
    * @property {Wl_Review_ReviewList_ReviewElementModel_a_review_a_review_staff} a_review_staff The staff members of the visit whom the review is about, sorted by name. Empty for a review of a location. A staff member of the business or an admin of the project gets the full names, anybody else the names as the business shows the staff members to the clients. Each element:
    * @property {string} dt_add Date when review was added by user.
    * @property {number} f_rate Review rate.
+   * @property {number} id_mode The source the review was written from. One of {@link Wl_Mode_ModeSid} constants. {@link Wl_Mode_ModeSid} for a review written before the source of a review was saved.
    * @property {?number} id_review_status Status of the Review. One of {@link RsReviewStatusSid} constants.
    * @property {boolean} is_featured If `true`, the review is featured. Otherwise, this will be `false`.
    * @property {boolean} is_verify `true` if review is verified, `false` otherwise.

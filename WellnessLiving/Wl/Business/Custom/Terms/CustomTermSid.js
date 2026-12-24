@@ -74,6 +74,8 @@ Wl_Business_Custom_Terms_CustomTermSid.INSTRUCTOR = 8;
 /**
  * Level: the step of a rank system, such as a belt.
  *
+ * A text that the terms are put into names it "belt" or "rank", never "level": the rules look for these words.
+ *
  * @type {number}
  */
 Wl_Business_Custom_Terms_CustomTermSid.LEVEL = 12;

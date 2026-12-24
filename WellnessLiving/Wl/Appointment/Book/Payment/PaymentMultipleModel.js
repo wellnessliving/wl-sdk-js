@@ -102,7 +102,8 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    * unpaid. The client pays the service and its add-ons at the visit, so they are not in
    * {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_total}. No discount is applied to this amount. An appointment without add-ons
    * and the balance of a deposit are not included. The service booked as an add-on of another appointment is paid at
-   * booking by the extra cost of the add-on, so only its add-ons are due at the appointment.
+   * booking by the extra cost of the add-on, so only its add-ons are due at the appointment. When
+   * {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.k_visit} is passed, nothing is due at the appointment: the values are `0.00`.
    *
    * * Keys are provider indexes from {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}.
    * * Values are the amount due at the appointment, or `0.00` if nothing is due at the appointment.
@@ -114,6 +115,7 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
 
   /**
    * The list of amounts of tax that the client pays at the appointments from the batch.
+   * When {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.k_visit} is passed, the values are `0.00`.
    *
    * * Keys are provider indexes from {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}.
    * * Values are the tax in the amount of {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit}, or `0.00` if nothing is due at
@@ -375,6 +377,28 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
   this.k_login_activity_purchase = undefined;
 
   /**
+   * The key of an appointment visit that is already booked, to price the payment for this visit.
+   * Empty to price the payment for a new booking.
+   *
+   * When it is passed, the payment is priced as {@link Wl_Catalog_Payment_PaymentModel} charges this visit:
+   * * The drop-in of the service is the appointment of the visit. It is listed in
+   *   {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_purchase} and {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_purchase_provider} under the key
+   *   in the format `id_purchase_item-k_id`, where `id_purchase_item` is {@link RsPurchaseItemSid}
+   *   and `k_id` is the key of the appointment of the visit. Its price is the price of the appointment, minus the
+   *   deposit paid for it.
+   * * The add-ons are charged at booking and listed at their price.
+   * * Nothing is due at the visit.
+   *
+   * The visit must belong to the client of {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.uid}, and its appointment must be of the
+   * service of the only item of `a_provider` of {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}. A service that is paid only
+   * at the visit can be paid this way in a backend mode only.
+   *
+   * @get get
+   * @type {string}
+   */
+  this.k_visit = "";
+
+  /**
    * The gift card amount.
    *
    * @get result
@@ -394,6 +418,7 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    * The amount that the client pays at the appointments from the batch, with taxes.
    *
    * It is the sum of {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit}. No discount is applied to this amount.
+   * When {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.k_visit} is passed, it is `0.00`.
    *
    * @get result
    * @type {string}
@@ -404,6 +429,7 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    * The amount of tax that the client pays at the appointments from the batch.
    *
    * It is the sum of {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit_tax}.
+   * When {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.k_visit} is passed, it is `0.00`.
    *
    * @get result
    * @type {string}
@@ -526,7 +552,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Payment_PaymentMultipleModel);
  */
 Wl_Appointment_Book_Payment_PaymentMultipleModel.prototype.config=function()
 {
-  return {"a_field":{"a_book_data":{"get":{"get":true}},"a_book_data_post":{"post":{"post":true}},"a_due_visit":{"get":{"result":true}},"a_due_visit_tax":{"get":{"result":true}},"a_due_visit_unknown":{"get":{"result":true}},"a_login_prize":{"post":{"result":true}},"a_pay":{"post":{"result":true}},"a_pay_form":{"post":{"post":true}},"a_promotion_data":{"get":{"result":true}},"a_purchase":{"get":{"result":true}},"a_purchase_item":{"post":{"result":true}},"a_purchase_provider":{"get":{"result":true}},"a_quiz_response":{"post":{"post":true}},"a_total":{"get":{"result":true}},"a_uid":{"get":{"get":true},"post":{"get":true}},"id_mode":{"get":{"get":true},"post":{"get":true}},"is_due_visit_unknown":{"get":{"result":true}},"is_walk_in":{"get":{"get":true},"post":{"get":true}},"k_location":{"get":{"get":true,"result":true},"post":{"get":true}},"k_login_activity_purchase":{"post":{"result":true}},"m_coupon":{"get":{"result":true}},"m_discount":{"get":{"result":true}},"m_due_visit":{"get":{"result":true}},"m_due_visit_tax":{"get":{"result":true}},"m_order_discount":{"get":{"result":true}},"m_order_subtotal":{"get":{"result":true}},"m_order_tax":{"get":{"result":true}},"m_order_total":{"get":{"result":true}},"m_surcharge":{"get":{"result":true}},"m_surcharge_ach":{"get":{"result":true}},"m_tax":{"get":{"result":true}},"m_total":{"get":{"result":true}},"text_coupon_code":{"get":{"get":true},"post":{"get":true}},"text_discount_code":{"get":{"get":true},"post":{"get":true}},"uid":{"get":{"get":true},"post":{"get":true}}}};
+  return {"a_field":{"a_book_data":{"get":{"get":true}},"a_book_data_post":{"post":{"post":true}},"a_due_visit":{"get":{"result":true}},"a_due_visit_tax":{"get":{"result":true}},"a_due_visit_unknown":{"get":{"result":true}},"a_login_prize":{"post":{"result":true}},"a_pay":{"post":{"result":true}},"a_pay_form":{"post":{"post":true}},"a_promotion_data":{"get":{"result":true}},"a_purchase":{"get":{"result":true}},"a_purchase_item":{"post":{"result":true}},"a_purchase_provider":{"get":{"result":true}},"a_quiz_response":{"post":{"post":true}},"a_total":{"get":{"result":true}},"a_uid":{"get":{"get":true},"post":{"get":true}},"id_mode":{"get":{"get":true},"post":{"get":true}},"is_due_visit_unknown":{"get":{"result":true}},"is_walk_in":{"get":{"get":true},"post":{"get":true}},"k_location":{"get":{"get":true,"result":true},"post":{"get":true}},"k_login_activity_purchase":{"post":{"result":true}},"k_visit":{"get":{"get":true}},"m_coupon":{"get":{"result":true}},"m_discount":{"get":{"result":true}},"m_due_visit":{"get":{"result":true}},"m_due_visit_tax":{"get":{"result":true}},"m_order_discount":{"get":{"result":true}},"m_order_subtotal":{"get":{"result":true}},"m_order_tax":{"get":{"result":true}},"m_order_total":{"get":{"result":true}},"m_surcharge":{"get":{"result":true}},"m_surcharge_ach":{"get":{"result":true}},"m_tax":{"get":{"result":true}},"m_total":{"get":{"result":true}},"text_coupon_code":{"get":{"get":true},"post":{"get":true}},"text_discount_code":{"get":{"get":true},"post":{"get":true}},"uid":{"get":{"get":true},"post":{"get":true}}}};
 };
 
 /**

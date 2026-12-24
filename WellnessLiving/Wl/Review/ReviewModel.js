@@ -55,6 +55,19 @@ function Wl_Review_ReviewModel()
   this.i_score_twitter = undefined;
 
   /**
+   * The source the review is written from.
+   *
+   * One of {@link Wl_Mode_ModeSid}, {@link Wl_Mode_ModeSid}, {@link Wl_Mode_ModeSid},
+   * {@link Wl_Mode_ModeSid}, {@link Wl_Mode_ModeSid} and {@link Wl_Mode_ModeSid}. Any other value is
+   * refused with the error `mode-invalid`. `0` or not sent to take the mode of the current request.
+   *
+   * @post post
+   * @see Wl_Mode_ModeSid
+   * @type {number}
+   */
+  this.id_mode = 0;
+
+  /**
    * If a reward score for leaving a review exists.
    *
    * @post result
@@ -165,7 +178,7 @@ WlSdk_ModelAbstract.extend(Wl_Review_ReviewModel);
  */
 Wl_Review_ReviewModel.prototype.config=function()
 {
-  return {"a_field":{"a_uid_staff":{"post":{"post":true}},"i_rate":{"post":{"post":true}},"i_score":{"post":{"result":true}},"i_score_facebook":{"post":{"result":true}},"i_score_twitter":{"post":{"result":true}},"is_score":{"post":{"result":true}},"is_score_facebook":{"post":{"result":true}},"is_score_twitter":{"post":{"result":true}},"is_share_points":{"post":{"result":true}},"is_share_points_none":{"post":{"result":true}},"k_location":{"post":{"post":true}},"k_login_activity":{"post":{"result":true}},"k_review":{"post":{"result":true}},"k_visit":{"post":{"post":true}},"s_text":{"post":{"post":true}},"uid":{"post":{"result":true}},"url_share":{"post":{"result":true}}}};
+  return {"a_field":{"a_uid_staff":{"post":{"post":true}},"i_rate":{"post":{"post":true}},"i_score":{"post":{"result":true}},"i_score_facebook":{"post":{"result":true}},"i_score_twitter":{"post":{"result":true}},"id_mode":{"post":{"post":true}},"is_score":{"post":{"result":true}},"is_score_facebook":{"post":{"result":true}},"is_score_twitter":{"post":{"result":true}},"is_share_points":{"post":{"result":true}},"is_share_points_none":{"post":{"result":true}},"k_location":{"post":{"post":true}},"k_login_activity":{"post":{"result":true}},"k_review":{"post":{"result":true}},"k_visit":{"post":{"post":true}},"s_text":{"post":{"post":true}},"uid":{"post":{"result":true}},"url_share":{"post":{"result":true}}}};
 };
 
 /**

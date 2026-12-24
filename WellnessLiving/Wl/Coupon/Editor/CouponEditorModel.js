@@ -111,8 +111,9 @@ function Wl_Coupon_Editor_CouponEditorModel()
    * Keys are the places of the images in the gallery (`i_index` of {@link Wl_Coupon_Editor_CouponEditorModel.a_image}, or a new place
    * after them), values are the commands of the image upload control (`delete`, `upload 0 0 200 122 0`). A key is
    * smaller than the last taken place of the gallery plus one plus the size of a gallery, so the list is bounded. A
-   * command is 56 characters at most, of the form of `IMAGE_COMMAND_PATTERN`. An empty command
-   * leaves the image as it is.
+   * command is 56 characters at most: `copy`, `delete`, `save`, or `upload` with five whole numbers (the left, the
+   * top, the width, the height and the turn of the crop). 
+   * An empty command leaves the image as it is.
    *
    * `null` if it is not sent: the images stay as they are.
    *
@@ -123,7 +124,7 @@ function Wl_Coupon_Editor_CouponEditorModel()
 
   /**
    * The errors of the images that could not be written after the Gift Card was saved, plain text. The Gift Card is
-   * saved anyway, as on the old page, and the page shows these errors. An empty list if every image is written.
+   * saved anyway.  The page shows these errors. An empty list if every image is written.
    *
    * @post result
    * @type {string[]}

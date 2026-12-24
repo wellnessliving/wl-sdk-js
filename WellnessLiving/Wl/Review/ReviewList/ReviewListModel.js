@@ -26,6 +26,7 @@ function Wl_Review_ReviewList_ReviewListModel()
    * @property {string} dl_reply Date when staff reply to review. Can be empty string if no one replied.
    * @property {string} dt_add Date when review added.
    * @property {number} f_rate Rate of review.
+   * @property {number} id_mode The source the review was written from. One of {@link Wl_Mode_ModeSid} constants. {@link Wl_Mode_ModeSid} for a review written before the source of a review was saved.
    * @property {boolean} is_featured `true` if review is featured, `false` otherwise.
    * @property {boolean} is_verify `true` if review is verify, `false` otherwise.
    * @property {?string} k_class The class or the event of the visit of the review.  `null` if the review is not of a class or an event.
@@ -47,7 +48,8 @@ function Wl_Review_ReviewList_ReviewListModel()
    */
 
   /**
-   * List of reviews. If passed {@link Wl_Review_ReviewList_ReviewListModel.i_page} then the result will be full, otherwise in result will be keys: `k_review`, `uid`.
+   * List of reviews. If passed {@link Wl_Review_ReviewList_ReviewListModel.i_page} then the result will be full,
+   * otherwise in result will be keys: `id_mode`, `k_review`, `uid`.
    *
    * @get result
    * @type {Wl_Review_ReviewList_ReviewListModel_a_review[]}
