@@ -394,6 +394,9 @@ function Wl_Staff_StaffElementModel()
    * This property is populated from {@link Wl_Staff_StaffElementModel.uid_staff} in `post()` and
    * returned in API result for compatibility.
    *
+   * Deprecated: returned only for a limited list of applications to keep backward compatibility, the others get
+   * `null`. Use {@link Wl_Staff_StaffElementModel.uid_staff} instead.
+   *
    * Passing `k_staff` in request payload is not supported and causes an error.
    *
    * @post get,result

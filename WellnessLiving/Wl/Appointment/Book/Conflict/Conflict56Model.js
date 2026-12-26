@@ -162,6 +162,21 @@ function Wl_Appointment_Book_Conflict_Conflict56Model()
   this.id_edit_range = 0;
 
   /**
+   * The mode type. One of the {@link Wl_Mode_ModeSid} constants.
+   *
+   * Send the same mode as the booking gets. A mode of the backend needs the access to the backend of the business
+   * and allows a new recurring series that ends after a number of sessions to have up to 255 of them.
+   *
+   * `0` if the mode is not given. In this and in any other mode such a series has up to 104 sessions, also for a
+   * staff member. The mode does not limit a series that ends on a date.
+   *
+   * @get get
+   * @see Wl_Mode_ModeSid
+   * @type {number}
+   */
+  this.id_mode = 0;
+
+  /**
    * If `true`, the client is a walk-in. Otherwise, this will be `false`.
    *
    * @get get
@@ -242,7 +257,7 @@ WlSdk_ModelAbstract.extend(Wl_Appointment_Book_Conflict_Conflict56Model);
  */
 Wl_Appointment_Book_Conflict_Conflict56Model.prototype.config=function()
 {
-  return {"a_field":{"a_conflict":{"get":{"result":true}},"a_product":{"get":{"get":true}},"a_repeat":{"get":{"get":true}},"a_resource":{"get":{"get":true}},"a_uid":{"get":{"get":true}},"a_week":{"get":{"get":true}},"dl_edit_from":{"get":{"get":true}},"dl_edit_to":{"get":{"get":true}},"dt_date":{"get":{"get":true}},"i_duration":{"get":{"get":true}},"id_edit_range":{"get":{"get":true}},"is_walk_in":{"get":{"get":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_staff":{"get":{"get":true}},"uid":{"get":{"get":true}},"uid_staff":{"get":{"get":true}}}};
+  return {"a_field":{"a_conflict":{"get":{"result":true}},"a_product":{"get":{"get":true}},"a_repeat":{"get":{"get":true}},"a_resource":{"get":{"get":true}},"a_uid":{"get":{"get":true}},"a_week":{"get":{"get":true}},"dl_edit_from":{"get":{"get":true}},"dl_edit_to":{"get":{"get":true}},"dt_date":{"get":{"get":true}},"i_duration":{"get":{"get":true}},"id_edit_range":{"get":{"get":true}},"id_mode":{"get":{"get":true}},"is_walk_in":{"get":{"get":true}},"k_appointment":{"get":{"get":true}},"k_location":{"get":{"get":true,"result":true}},"k_resource":{"get":{"get":true}},"k_service":{"get":{"get":true}},"k_staff":{"get":{"get":true}},"uid":{"get":{"get":true}},"uid_staff":{"get":{"get":true}}}};
 };
 
 /**

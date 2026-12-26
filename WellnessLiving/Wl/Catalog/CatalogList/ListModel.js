@@ -157,6 +157,19 @@ function Wl_Catalog_CatalogList_ListModel()
   this.a_item_post = undefined;
 
   /**
+   * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_product_a_data
+   * @property {string} dt_end Local date of the end of the event in MySQL format.
+   * @property {string} dt_start Local date of the start of the event in MySQL format.
+   */
+
+  /**
+   * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_product_a_image
+   * @property {number} i_height Height of the image in pixels.
+   * @property {number} i_width Width of the image in pixels.
+   * @property {string} s_url URL of the image.
+   */
+
+  /**
    * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_product_a_ticket_inventory
    * @property {number} i_capacity Total number of tickets that can be sold for the event.
    * @property {number} i_order_limit Maximum number of tickets that can be ordered in one purchase. `0` if there is no limit.
@@ -172,13 +185,20 @@ function Wl_Catalog_CatalogList_ListModel()
 
   /**
    * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_product
+   * @property {Wl_Catalog_CatalogList_ListModel_a_product_a_data} a_data Dates of an event. Returned for items with `id_sale` equal to {@link RsSaleSid} only.
+   * @property {Wl_Catalog_CatalogList_ListModel_a_product_a_image} a_image Image of the item. The keys that every type of the items has are below; a type may have more.
    * @property {string[]} a_location The list of location keys where the sale item is available.
+   * @property {string[]} a_option_keys Keys of the options of a product. Returned for items with `id_sale` equal to {@link RsSaleSid} only.
    * @property {string[]} a_shop_category Shop category keys the item belongs to.
    * @property {Wl_Catalog_CatalogList_ListModel_a_product_a_ticket_inventory} a_ticket_inventory How many tickets can be sold for the event and how many of those are still available. Empty if the item is not a ticketed event.  Returned for items with `id_sale` equal to {@link RsSaleSid} only.
    * @property {Wl_Catalog_CatalogList_ListModel_a_product_a_tickets} a_tickets List of ticket options available for booking the event. Empty if the item is not a ticketed event.  Each element contains the following keys:
    * @property {string} dtu_create UTC creation date of the item in MySQL format.
    * @property {string} f_price The item price.
+   * @property {string} f_price_from The lowest price of a product whose options have different prices, instead of `f_price`. In the fast mode, also the lowest ticket price of a ticketed event whose ticket prices differ.
+   * @property {string} f_price_to The highest price of a product whose options have different prices, instead of `f_price`. In the fast mode, also the highest ticket price of a ticketed event whose ticket prices differ.
    * @property {boolean} hide_application `true` if the item should be hidden from the application, `false` otherwise.
+   * @property {number} id_program Kind of a purchase option. One of {@link RsProgramSid} constants. Returned only in the fast mode, for the purchase options.
+   * @property {number} id_program_type Type of the kind of a purchase option: a membership, a pass and so on. One of {@link RsProgramTypeSid} constants. Returned only in the fast mode, for the purchase options.
    * @property {?number} id_sale The sale category ID. One of the {@link RsSaleSid} constants.
    * @property {boolean} is_direct `true` if the item was accessed via a direct purchase link, `false` otherwise.
    * @property {boolean} is_introductory `true` if the item is an introductory offer, `false` otherwise.
@@ -193,13 +213,28 @@ function Wl_Catalog_CatalogList_ListModel()
 
   /**
    * The list of all sale items (de-duplicated). In the paged mode, only the items of the page or the found
-   * items, see {@link Wl_Catalog_CatalogList_ListModel.i_last} and {@link Wl_Catalog_CatalogList_ListModel.a_item}. Each element has the following keys:
+   * items, see {@link Wl_Catalog_CatalogList_ListModel.i_last} and {@link Wl_Catalog_CatalogList_ListModel.a_item}. In the fast mode
+   * ({@link Wl_Catalog_CatalogList_ListModel.is_fast}), every item that the requester may see comes once, in the order of the custom sort.
+   * Each element has the following keys:
    *
    * @get result
    * @post result
    * @type {Wl_Catalog_CatalogList_ListModel_a_product[]}
    */
   this.a_product = undefined;
+
+  /**
+   * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_product_duplicate_a_data
+   * @property {string} dt_end Local date of the end of the event in MySQL format.
+   * @property {string} dt_start Local date of the start of the event in MySQL format.
+   */
+
+  /**
+   * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_product_duplicate_a_image
+   * @property {number} i_height Height of the image in pixels.
+   * @property {number} i_width Width of the image in pixels.
+   * @property {string} s_url URL of the image.
+   */
 
   /**
    * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_product_duplicate_a_ticket_inventory
@@ -217,13 +252,20 @@ function Wl_Catalog_CatalogList_ListModel()
 
   /**
    * @typedef {{}} Wl_Catalog_CatalogList_ListModel_a_product_duplicate
+   * @property {Wl_Catalog_CatalogList_ListModel_a_product_duplicate_a_data} a_data Dates of an event. Returned for items with `id_sale` equal to {@link RsSaleSid} only.
+   * @property {Wl_Catalog_CatalogList_ListModel_a_product_duplicate_a_image} a_image Image of the item. The keys that every type of the items has are below; a type may have more.
    * @property {string[]} a_location The list of location keys where the sale item is available.
+   * @property {string[]} a_option_keys Keys of the options of a product. Returned for items with `id_sale` equal to {@link RsSaleSid} only.
    * @property {string[]} a_shop_category Shop category keys the item belongs to.
    * @property {Wl_Catalog_CatalogList_ListModel_a_product_duplicate_a_ticket_inventory} a_ticket_inventory How many tickets can be sold for the event and how many of those are still available. Empty if the item is not a ticketed event.  Returned for items with `id_sale` equal to {@link RsSaleSid} only.
    * @property {Wl_Catalog_CatalogList_ListModel_a_product_duplicate_a_tickets} a_tickets List of ticket options available for booking the event. Empty if the item is not a ticketed event.  Each element contains the following keys:
    * @property {string} dtu_create UTC creation date of the item in MySQL format.
    * @property {string} f_price The item price.
+   * @property {string} f_price_from The lowest price of a product whose options have different prices, instead of `f_price`. In the fast mode, also the lowest ticket price of a ticketed event whose ticket prices differ.
+   * @property {string} f_price_to The highest price of a product whose options have different prices, instead of `f_price`. In the fast mode, also the highest ticket price of a ticketed event whose ticket prices differ.
    * @property {boolean} hide_application `true` if the item should be hidden from the application, `false` otherwise.
+   * @property {number} id_program Kind of a purchase option. One of {@link RsProgramSid} constants. Returned only in the fast mode, for the purchase options.
+   * @property {number} id_program_type Type of the kind of a purchase option: a membership, a pass and so on. One of {@link RsProgramTypeSid} constants. Returned only in the fast mode, for the purchase options.
    * @property {?number} id_sale The sale category ID. One of the {@link RsSaleSid} constants.
    * @property {boolean} is_direct `true` if the item was accessed via a direct purchase link, `false` otherwise.
    * @property {boolean} is_introductory `true` if the item is an introductory offer, `false` otherwise.
@@ -241,7 +283,8 @@ function Wl_Catalog_CatalogList_ListModel()
    *
    * Products have their own order within every shop category, and they can be related to several categories.
    * As a design decision, products are sorted in the backend using duplicates for every category.
-   * Empty in the paged mode, see {@link Wl_Catalog_CatalogList_ListModel.i_last} and {@link Wl_Catalog_CatalogList_ListModel.a_item}.
+   * Empty in the paged mode, see {@link Wl_Catalog_CatalogList_ListModel.i_last} and {@link Wl_Catalog_CatalogList_ListModel.a_item}, and in the fast mode, see
+   * {@link Wl_Catalog_CatalogList_ListModel.is_fast}.
    *
    * @get result
    * @post result
@@ -261,7 +304,8 @@ function Wl_Catalog_CatalogList_ListModel()
    * Categories of the sidebar of the paged mode, sorted by their order. Only the categories that have items
    * after the filters `a_sale_id`, `a_schema`, `a_settings`, `is_application_hide` and `k_location` of
    * {@link Wl_Catalog_CatalogList_ListModel.a_filter}, with the category `0` when there are items without a category. Returned only
-   * when {@link Wl_Catalog_CatalogList_ListModel.i_last} is `0`, empty otherwise.
+   * when {@link Wl_Catalog_CatalogList_ListModel.i_last} is `0`, empty otherwise. Also returned in the fast mode
+   * ({@link Wl_Catalog_CatalogList_ListModel.is_fast}): the categories of the items of {@link Wl_Catalog_CatalogList_ListModel.a_product}.
    *
    * Each element has the following keys:
    *
@@ -298,7 +342,7 @@ function Wl_Catalog_CatalogList_ListModel()
    *
    * `true` if no item is left after the filters `a_sale_id`, `a_schema`, `a_settings` and `is_application_hide`
    * of {@link Wl_Catalog_CatalogList_ListModel.a_filter}, `false` otherwise. The category, the search and `k_location` of the filter
-   * do not change it. Always `false` when the paged mode is not used.
+   * do not change it. Always `false` when the paged mode is not used: in the full mode and in the fast mode.
    *
    * @get result
    * @post result
@@ -318,10 +362,30 @@ function Wl_Catalog_CatalogList_ListModel()
   this.is_credit_card_check = true;
 
   /**
+   * Whether to return all the items of the business at once, in the fast mode.
+   *
+   * `true` returns all the items of the business at once in {@link Wl_Catalog_CatalogList_ListModel.a_product}, from a list cached per
+   * business and language for 10 minutes and filtered for the requester: the items for some client types or
+   * groups, the private events and the events with an age limit that is not public are left out when the
+   * requester may not see them. {@link Wl_Catalog_CatalogList_ListModel.uid} and {@link Wl_Catalog_CatalogList_ListModel.is_visitor} choose the requester as in
+   * the other modes and keep their validation. {@link Wl_Catalog_CatalogList_ListModel.is_credit_card_check} is ignored. The request is
+   * refused when it also has {@link Wl_Catalog_CatalogList_ListModel.i_last}, a non-empty {@link Wl_Catalog_CatalogList_ListModel.a_item} or
+   * {@link Wl_Catalog_CatalogList_ListModel.a_item_post}, a non-empty {@link Wl_Catalog_CatalogList_ListModel.a_filter} or {@link Wl_Catalog_CatalogList_ListModel.a_filter_post}, a
+   * non-empty {@link Wl_Catalog_CatalogList_ListModel.a_direct_link} or a non-empty {@link Wl_Catalog_CatalogList_ListModel.k_location}.
+   *
+   * `false` to use the full mode or the paged mode.
+   *
+   * @get get
+   * @post get
+   * @type {boolean}
+   */
+  this.is_fast = false;
+
+  /**
    * Whether there are more items after the page of the paged mode.
    *
    * `true` if more items follow the page, `false` if the page is the last one, if the items were looked up by
-   * {@link Wl_Catalog_CatalogList_ListModel.a_item} or if the paged mode is not used.
+   * {@link Wl_Catalog_CatalogList_ListModel.a_item} or if the paged mode is not used (the full mode and the fast mode).
    *
    * @get result
    * @post result
@@ -381,7 +445,7 @@ WlSdk_ModelAbstract.extend(Wl_Catalog_CatalogList_ListModel);
  */
 Wl_Catalog_CatalogList_ListModel.prototype.config=function()
 {
-  return {"a_field":{"a_direct_link":{"get":{"get":true},"post":{"get":true}},"a_filter":{"get":{"get":true}},"a_filter_post":{"post":{"post":true}},"a_item":{"get":{"get":true}},"a_item_post":{"post":{"post":true}},"a_product":{"get":{"result":true},"post":{"result":true}},"a_product_duplicate":{"get":{"result":true},"post":{"result":true}},"a_shop_category":{"get":{"result":true},"post":{"result":true}},"i_last":{"get":{"get":true},"post":{"get":true}},"i_limit":{"get":{"get":true},"post":{"get":true}},"is_catalog_empty":{"get":{"result":true},"post":{"result":true}},"is_credit_card_check":{"get":{"get":true},"post":{"get":true}},"is_load_more":{"get":{"result":true},"post":{"result":true}},"is_visitor":{"get":{"get":true},"post":{"get":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_location":{"get":{"get":true},"post":{"get":true}},"uid":{"get":{"get":true},"post":{"get":true}}}};
+  return {"a_field":{"a_direct_link":{"get":{"get":true},"post":{"get":true}},"a_filter":{"get":{"get":true}},"a_filter_post":{"post":{"post":true}},"a_item":{"get":{"get":true}},"a_item_post":{"post":{"post":true}},"a_product":{"get":{"result":true},"post":{"result":true}},"a_product_duplicate":{"get":{"result":true},"post":{"result":true}},"a_shop_category":{"get":{"result":true},"post":{"result":true}},"i_last":{"get":{"get":true},"post":{"get":true}},"i_limit":{"get":{"get":true},"post":{"get":true}},"is_catalog_empty":{"get":{"result":true},"post":{"result":true}},"is_credit_card_check":{"get":{"get":true},"post":{"get":true}},"is_fast":{"get":{"get":true},"post":{"get":true}},"is_load_more":{"get":{"result":true},"post":{"result":true}},"is_visitor":{"get":{"get":true},"post":{"get":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_location":{"get":{"get":true},"post":{"get":true}},"uid":{"get":{"get":true},"post":{"get":true}}}};
 };
 
 /**
@@ -407,6 +471,10 @@ Wl_Catalog_CatalogList_ListModel.prototype.config=function()
  * 10 minutes, filtered and sorted by `a_filter`, and one page of them is returned with the categories of the
  * sidebar; or the items of `a_item` are looked up.
  *
+ * In the fast mode, when `is_fast` is set, all the items of the business are returned at once, from a list cached
+ * per business and language for 10 minutes and filtered for the requester. The inputs of the paged mode, a direct
+ * link and a location are refused in this mode.
+ *
  * POST does the same with `a_filter_post` and `a_item_post`, sent in the body of the request.
  *
  * @function
@@ -422,7 +490,8 @@ Wl_Catalog_CatalogList_ListModel.prototype.config=function()
  * paged mode ({@link Wl_Catalog_CatalogList_ListModel.a_filter_post}) and the items to look up ({@link Wl_Catalog_CatalogList_ListModel.a_item_post}) can be
  * sent in the body of the request instead of the URL, which avoids the limit of the length of the URL. They
  * replace {@link Wl_Catalog_CatalogList_ListModel.a_filter} and {@link Wl_Catalog_CatalogList_ListModel.a_item}, which are not read from a POST request; the
- * other inputs stay in the URL.
+ * other inputs stay in the URL. In the fast mode ({@link Wl_Catalog_CatalogList_ListModel.is_fast}) a non-empty
+ * {@link Wl_Catalog_CatalogList_ListModel.a_filter_post} or {@link Wl_Catalog_CatalogList_ListModel.a_item_post} is refused.
  *
  * @function
  * @name Wl_Catalog_CatalogList_ListModel.post

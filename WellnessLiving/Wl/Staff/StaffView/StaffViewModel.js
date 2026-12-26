@@ -70,7 +70,7 @@ function Wl_Staff_StaffView_StaffViewModel()
    * @property {number} i_width Width of image.
    * @property {number} id_gender One of {@link Wl_Gender_GenderSid}.
    * @property {boolean} is_empty Whether is empty.
-   * @property {string} k_staff Staff key.
+   * @property {string} k_staff Staff key. Only the applications that still use the staff key get it in an answer of an API.
    * @property {string} s_url Path to image.
    * @property {string} text_name Staff name.
    * @property {string} uid User key.
@@ -134,7 +134,7 @@ function Wl_Staff_StaffView_StaffViewModel()
    * @property {number} i_width Width of image.
    * @property {number} id_gender One of {@link Wl_Gender_GenderSid}.
    * @property {boolean} is_empty Whether is empty.
-   * @property {string} k_staff Staff key.
+   * @property {string} k_staff Staff key. Only the applications that still use the staff key get it in an answer of an API.
    * @property {string} s_url Path to image.
    * @property {string} text_name Staff name.
    * @property {string} uid User key.

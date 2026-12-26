@@ -94,7 +94,7 @@ function Wl_Event_Book_EventView_ElementModel()
    * Contains the same structure as {@link Wl_Business_Config_BusinessConfigModel.a_business_policy}.
    *
    * If the event has custom overrides, those policies are used; otherwise, the default
-   *  business policies are returned.
+   * business policies are returned.
    *
    * @get result
    * @type {Wl_Event_Book_EventView_ElementModel_a_business_policy}
@@ -370,7 +370,9 @@ function Wl_Event_Book_EventView_ElementModel()
    */
 
   /**
-   * Photos of staff members. Keys are the keys of staff members. The values are the following:
+   * Photos of staff members. Keys are the user keys of staff members, as `uid_staff` of a staff member in
+   * `a_schedule`; only applications from allow-list get the legacy staff keys as the keys instead (**DEPRECATED**).
+   * The values are the following:
    *
    * @get result
    * @type {Wl_Event_Book_EventView_ElementModel_a_staff_logo}
@@ -448,8 +450,8 @@ function Wl_Event_Book_EventView_ElementModel()
   /**
    * The last available date for booking.
    * If this is set and {@link Wl_Event_Book_EventView_ElementModel.dl_book_available_start} is a set list of
-   *   sessions available for booking, {@link Wl_Event_Book_EventView_ElementModel.a_book_available}
-   *   should match given date range.
+   * sessions available for booking, {@link Wl_Event_Book_EventView_ElementModel.a_book_available}
+   * should match given date range.
    *
    * @get get
    * @type {?string}
@@ -459,8 +461,8 @@ function Wl_Event_Book_EventView_ElementModel()
   /**
    * The first available date for booking.
    * If this is set and {@link Wl_Event_Book_EventView_ElementModel.dl_book_available_end} is a set list of
-   *   sessions available for booking {@link Wl_Event_Book_EventView_ElementModel.a_book_available}
-   *   should match given date range.
+   * sessions available for booking {@link Wl_Event_Book_EventView_ElementModel.a_book_available}
+   * should match given date range.
    *
    * @get get
    * @type {?string}
@@ -631,7 +633,7 @@ function Wl_Event_Book_EventView_ElementModel()
 
   /**
    * Default required value for {@link Wl_Classes_RequirePaySid} payment mode,
-   *  one of {@link Wl_Classes_RequirePaySid} or {@link Wl_Classes_RequirePaySid}.
+   * one of {@link Wl_Classes_RequirePaySid} or {@link Wl_Classes_RequirePaySid}.
    *
    * `null` means default value not selected.
    *
@@ -663,7 +665,7 @@ function Wl_Event_Book_EventView_ElementModel()
 
   /**
    * `true` if the event availability was checked; `false` if the event has too many sessions, and calculating
-   *  the availability of each one takes a lot of time.
+   * the availability of each one takes a lot of time.
    *
    * @get result
    * @type {boolean}

@@ -64,8 +64,8 @@ function Wl_Staff_Role_StaffRoleElementModel()
 
   /**
    * @typedef {{}} Wl_Staff_Role_StaffRoleElementModel_a_staff_move
-   * @property {string} k_staff Key of the staff member.
    * @property {string} text_name Name of the staff member.
+   * @property {string} uid_staff User key of the staff member.
    */
 
   /**
