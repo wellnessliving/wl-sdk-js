@@ -23,7 +23,7 @@ function Wl_Classes_ClassView_ElementModel()
    * @typedef {{}} Wl_Classes_ClassView_ElementModel_a_class_list_a_schedule
    * @property {Wl_Classes_ClassView_ElementModel_a_class_list_a_schedule_a_repeat} a_repeat Schedule repeat options:
    * @property {string[]} a_staff_key A list of staff member keys that provide sessions for this schedule. Deprecated: returned only for a limited list of applications to keep backward compatibility. Use `a_uid_staff_key` instead.
-   * @property {string[]} a_uid_staff_key A list of staff member keys UID that provide sessions for this schedule.
+   * @property {string[]} a_uid_staff_key User keys of the staff members that provide sessions for this schedule.
    * @property {string} dl_end The end date of the schedule in the location's time zone. This will be empty or zero if the schedule is ongoing.
    * @property {string} dl_start The start date of the schedule in location's time zone.
    * @property {?string} dtl_publish The date and time from which clients see the schedule, in the local time of the location, in the MySQL format (for example, `2026-05-25 09:00:00`). `null` if the schedule has no publish date. Returned only to staff members with backend access to the business, absent for other users.

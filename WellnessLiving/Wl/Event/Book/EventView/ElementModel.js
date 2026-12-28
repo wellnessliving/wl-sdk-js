@@ -371,7 +371,9 @@ function Wl_Event_Book_EventView_ElementModel()
 
   /**
    * Photos of staff members. Keys are the user keys of staff members, as `uid_staff` of a staff member in
-   * `a_schedule`; only applications from allow-list get the legacy staff keys as the keys instead (**DEPRECATED**).
+   * `a_schedule`. 
+   * Only applications from allow-list get the legacy staff keys as the keys instead (**DEPRECATED**).
+   *
    * The values are the following:
    *
    * @get result

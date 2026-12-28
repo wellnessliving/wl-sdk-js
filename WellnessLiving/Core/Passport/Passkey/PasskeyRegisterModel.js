@@ -42,6 +42,16 @@ function Core_Passport_Passkey_PasskeyRegisterModel()
   this.json_options = undefined;
 
   /**
+   * Key of the new passkey.
+   *
+   * Filled in when finishing the ceremony.
+   *
+   * @post result
+   * @type {string}
+   */
+  this.k_passkey_credential = undefined;
+
+  /**
    * Friendly label of the passkey being registered, for example `"MacBook Touch ID"`.
    *
    * Optional and only used to finish the ceremony. When empty, the backend names the passkey itself: after its
@@ -65,7 +75,7 @@ WlSdk_ModelAbstract.extend(Core_Passport_Passkey_PasskeyRegisterModel);
  */
 Core_Passport_Passkey_PasskeyRegisterModel.prototype.config=function()
 {
-  return {"a_field":{"json_context":{"get":{"get":true},"post":{"get":true}},"json_credential":{"post":{"post":true}},"json_options":{"get":{"result":true}},"text_device":{"post":{"post":true}}}};
+  return {"a_field":{"json_context":{"get":{"get":true},"post":{"get":true}},"json_credential":{"post":{"post":true}},"json_options":{"get":{"result":true}},"k_passkey_credential":{"post":{"result":true}},"text_device":{"post":{"post":true}}}};
 };
 
 /**
