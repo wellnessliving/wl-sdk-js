@@ -34,6 +34,8 @@ function Wl_Drive_ProductImageUploadModel()
    * @property {Wl_Drive_ProductImageUploadModel_a_image_a_text_empty} a_text_empty Information about the text on the empty upload image.
    * @property {number} i_height_max The maximum height of the image.
    * @property {number} i_height_min The minimum height of the image.
+   * @property {?number} i_image_height The actual height of the thumbnail of the uploaded image. `null` if no image is uploaded.
+   * @property {?number} i_image_width The actual width of the thumbnail of the uploaded image. `null` if no image is uploaded.
    * @property {number} i_thumbnail_height The height of the thumbnail image.
    * @property {number} i_thumbnail_width The width of thumbnail image.
    * @property {number} i_width_max The maximum width of image.
@@ -96,6 +98,30 @@ function Wl_Drive_ProductImageUploadModel()
    * @type {?number}
    */
   this.i_height_min = null;
+
+  /**
+   * The actual height of the thumbnail of the uploaded image, in pixels. An image of another shape is fitted into the
+   * thumbnail, so it may be less than {@link Core_Drive_ImageUpload_ImageUploadModel.i_thumbnail_height}.
+   *
+   * This will be `null` if no image is uploaded.
+   *
+   * @get result
+   * @put result
+   * @type {?number}
+   */
+  this.i_image_height = null;
+
+  /**
+   * The actual width of the thumbnail of the uploaded image, in pixels. An image of another shape is fitted into the
+   * thumbnail, so it may be less than {@link Core_Drive_ImageUpload_ImageUploadModel.i_thumbnail_width}.
+   *
+   * This will be `null` if no image is uploaded.
+   *
+   * @get result
+   * @put result
+   * @type {?number}
+   */
+  this.i_image_width = null;
 
   /**
    * The height of the thumbnail image.
@@ -267,7 +293,7 @@ WlSdk_ModelAbstract.extend(Wl_Drive_ProductImageUploadModel);
  */
 Wl_Drive_ProductImageUploadModel.prototype.config=function()
 {
-  return {"a_field":{"a_config":{"get":{"get":true},"post":{"get":true},"put":{"get":true}},"a_image":{"post":{"result":true}},"a_text_empty":{"get":{"result":true},"put":{"result":true}},"html_image_hint":{"get":{"result":true},"put":{"result":true}},"i_height_max":{"get":{"result":true},"put":{"result":true}},"i_height_min":{"get":{"result":true},"put":{"result":true}},"i_thumbnail_height":{"get":{"result":true},"put":{"result":true}},"i_thumbnail_width":{"get":{"result":true},"put":{"result":true}},"i_width_max":{"get":{"result":true},"put":{"result":true}},"i_width_min":{"get":{"result":true},"put":{"result":true}},"is_circular":{"get":{"result":true},"put":{"result":true}},"is_delete_allow":{"get":{"result":true},"put":{"result":true}},"is_temporary":{"get":{"get":true},"put":{"get":true}},"k_id":{"get":{"get":true},"put":{"get":true}},"s_class":{"get":{"get":true},"post":{"get":true},"put":{"get":true}},"s_code":{"get":{"result":true},"put":{"result":true}},"s_command":{"put":{"post":true}},"s_link":{"get":{"result":true},"put":{"result":true}},"text_id":{"post":{"post":true}},"url_empty":{"get":{"result":true},"put":{"result":true}},"url_thumbnail":{"get":{"result":true},"put":{"result":true}},"url_upload":{"get":{"result":true},"put":{"result":true}},"url_view":{"get":{"result":true},"put":{"result":true}}}};
+  return {"a_field":{"a_config":{"get":{"get":true},"post":{"get":true},"put":{"get":true}},"a_image":{"post":{"result":true}},"a_text_empty":{"get":{"result":true},"put":{"result":true}},"html_image_hint":{"get":{"result":true},"put":{"result":true}},"i_height_max":{"get":{"result":true},"put":{"result":true}},"i_height_min":{"get":{"result":true},"put":{"result":true}},"i_image_height":{"get":{"result":true},"put":{"result":true}},"i_image_width":{"get":{"result":true},"put":{"result":true}},"i_thumbnail_height":{"get":{"result":true},"put":{"result":true}},"i_thumbnail_width":{"get":{"result":true},"put":{"result":true}},"i_width_max":{"get":{"result":true},"put":{"result":true}},"i_width_min":{"get":{"result":true},"put":{"result":true}},"is_circular":{"get":{"result":true},"put":{"result":true}},"is_delete_allow":{"get":{"result":true},"put":{"result":true}},"is_temporary":{"get":{"get":true},"put":{"get":true}},"k_id":{"get":{"get":true},"put":{"get":true}},"s_class":{"get":{"get":true},"post":{"get":true},"put":{"get":true}},"s_code":{"get":{"result":true},"put":{"result":true}},"s_command":{"put":{"post":true}},"s_link":{"get":{"result":true},"put":{"result":true}},"text_id":{"post":{"post":true}},"url_empty":{"get":{"result":true},"put":{"result":true}},"url_thumbnail":{"get":{"result":true},"put":{"result":true}},"url_upload":{"get":{"result":true},"put":{"result":true}},"url_view":{"get":{"result":true},"put":{"result":true}}}};
 };
 
 /**

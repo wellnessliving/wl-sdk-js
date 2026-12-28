@@ -534,9 +534,10 @@ function Wl_Profile_PurchaseList_PurchaseListElementModel()
    * it.
    *
    * `null` if the item is not a purchase option (a pass, a membership, a package or a purchase option inside a
-   * package), if {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_business} is not given or is not the business of the purchase, or
-   * if the current user is not a staff member of that business with the privilege {@link Wl_Privilege_PrivilegeSid}
-   * and access to the profile of the client there. In these cases {@link Wl_Profile_PurchaseList_PurchaseListElementModel.dtu_edit},
+   * package), if the purchase option has no client, if {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_business} is not given or is
+   * not the business of the purchase, or if the current user is not a staff member of that business with the privilege
+   * {@link Wl_Privilege_PrivilegeSid} and access to the profile of the client there. In these cases
+   * {@link Wl_Profile_PurchaseList_PurchaseListElementModel.dtu_edit},
    * {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_promotion}, {@link Wl_Profile_PurchaseList_PurchaseListElementModel.k_promotion_base} and
    * {@link Wl_Profile_PurchaseList_PurchaseListElementModel.uid_edit} are `null` too.
    *

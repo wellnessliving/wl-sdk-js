@@ -578,9 +578,6 @@ Wl_Video_VideoElementModel.prototype.config=function()
  * progress for the current user. In frontend mode, access is restricted to videos the current
  * user is allowed to watch based on their membership and login type.
  *
- * The query of the video is old and holds a subquery that finds the last watch of the user, so the rule of the
- * subqueries is off in this method alone.
- *
  * @function
  * @name Wl_Video_VideoElementModel.get
  * @returns {WlSdk_Deferred_Promise}
