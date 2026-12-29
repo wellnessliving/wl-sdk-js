@@ -10,7 +10,7 @@ function Wl_Business_BusinessModel()
 
   /**
    * @typedef {{}} Wl_Business_BusinessModel_a_staff_member
-   * @property {boolean} is_enter Should created staff member be automatically signed in or not.
+   * @property {boolean} is_enter Should created staff member be automatically signed in or not. Not signed in if the key is not set.
    * @property {string} text_mail Email address to be used to sign in.
    * @property {string} text_name_first The first name of the staff member.
    * @property {string} text_name_last The last name of the staff member.

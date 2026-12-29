@@ -1,5 +1,6 @@
 /**
- * Schedules or immediately sends a notification to clients of the specified business or location.
+ * Schedules or immediately sends a notification to clients of the specified business or location, or to its staff
+ * members when the notification is meant for them and {@link Wl_Notification_Send_NotificationSendModel.s_uid} is empty.
  *
  * @augments WlSdk_ModelAbstract
  * @constructor
@@ -51,7 +52,8 @@ function Wl_Notification_Send_NotificationSendModel()
 
   /**
    * Key of the location.
-   * If it's not empty, only clients from this location will get notification.
+   * If it's not empty, only clients from this location will get notification. A notification that is meant for staff
+   * members is sent only to staff members who have access to this location.
    * `null` to not limit recipients with a certain location.
    *
    * @post post
@@ -61,7 +63,9 @@ function Wl_Notification_Send_NotificationSendModel()
 
   /**
    * List of UIDs joined with comma, if notification should be sent to certain recipients.
-   * Empty string means to send to all clients of the business or location with proper subscription level.
+   * Empty string means to send to all clients of the business or location with proper subscription level. For a
+   * notification that is meant for staff members it means to send to all active staff members of the business or
+   * location.
    *
    * Every UID must be an active client of the business, otherwise API returns an error.
    * No more than 1000 UIDs are allowed (`RECIPIENT_MAX`).
@@ -85,7 +89,8 @@ Wl_Notification_Send_NotificationSendModel.prototype.config=function()
 };
 
 /**
- * Schedules or immediately sends a notification to clients of the specified business or location.
+ * Schedules or immediately sends a notification to clients of the specified business or location, or to its staff
+ * members when the notification is meant for them and {@link Wl_Notification_Send_NotificationSendModel.s_uid} is empty.
  *
  * Validates the business, optional location, and notification ID, then either dispatches the notification
  * immediately or schedules it at the UTC date and time provided in `$dtu_send` (must be within 7 days).
@@ -98,7 +103,7 @@ Wl_Notification_Send_NotificationSendModel.prototype.config=function()
  * <li>`notification-unavailable`: the notification cannot be sent for the business (it is disabled, the business
  * is a lost customer, or no delivery channel works);</li>
  * <li>`recipient-empty`: {@link Wl_Notification_Send_NotificationSendModel.s_uid} is empty and the business or location has no active
- * clients;</li>
+ * clients, or no active staff members for a notification that is meant for staff members;</li>
  * <li>`recipient-invalid`: a UID of {@link Wl_Notification_Send_NotificationSendModel.s_uid} is not an active client of the business;
  * </li>
  * <li>`recipient-syntax`: a UID of {@link Wl_Notification_Send_NotificationSendModel.s_uid} is not a key;</li>

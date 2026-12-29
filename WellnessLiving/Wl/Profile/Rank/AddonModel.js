@@ -21,7 +21,6 @@ function Wl_Profile_Rank_AddonModel()
    * @property {string} s_rank Rank name.
    * @property {string} s_rank_category Rank category name.
    * @property {string} uid User's key.
-   * @property {string} z_addon Compressed and serialised list of addons, that client has.
    */
 
   /**

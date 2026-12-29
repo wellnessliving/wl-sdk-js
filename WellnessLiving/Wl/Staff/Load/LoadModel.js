@@ -49,7 +49,8 @@ function Wl_Staff_Load_LoadModel()
 
   /**
    * Staff work information.
-   * Empty array if the staff member is currently clocked out.
+   * Empty array if the staff member is currently clocked out, or if another person is clocked in at another business
+   * where the current user may not clock the staff members in. The own open shift is always returned.
    *
    * @get result
    * @put result
@@ -152,7 +153,9 @@ Wl_Staff_Load_LoadModel.prototype.config=function()
  *
  * Resolves the staff identifier, checks access, and returns the current open clock-in record
  * for the staff member, if any, together with its resolved location and localized start time
- * and start message. Also returns the hourly pay rates available to the staff member.
+ * and start message. A record of another business is returned only to the staff member and to a
+ * user who may clock staff members in there. Also returns the hourly pay rates available to the
+ * staff member.
  *
  * @function
  * @name Wl_Staff_Load_LoadModel.get
