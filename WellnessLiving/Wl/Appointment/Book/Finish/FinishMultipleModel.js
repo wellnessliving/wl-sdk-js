@@ -157,6 +157,11 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
   /**
    * Information for sending an appointment notification.
    *
+   * The staff application sends every key of this list; a request of a client sends the channels of the
+   * notification - `is_mail`, `is_push` and `is_sms` - and every other key is refused with the error
+   * `notification-backend-only`, because the text of a notification, the file of the calendar and the tracking of
+   * a campaign are set in the staff application only.
+   *
    * @post post
    * @type {Wl_Appointment_Book_Finish_FinishMultipleModel_a_notification}
    */
@@ -259,8 +264,8 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
    * The clients of the booking who already have a recurring appointment at the time of a new series without an end. The
    * staff member is asked whether to book anyway.
    *
-   * Filled only if `is_clash_check` is `true`. If it is not empty, nothing is booked and no client is created. To book
-   * anyway, the same request is sent without `is_clash_check`.
+   * Filled only if {@link Wl_Appointment_Book_Finish_FinishMultipleModel.is_clash_check} is `true`. If it is not empty, nothing is booked and no client is created. To book
+   * anyway, the same request is sent without this flag.
    * Every element has the keys:
    *
    * @post result
@@ -348,7 +353,7 @@ function Wl_Appointment_Book_Finish_FinishMultipleModel()
 
   /**
    * `true` to check a new series without an end against the other recurring appointments of its client before anything
-   * is booked. If they overlap, nothing is booked, and `a_recurring_clash` holds the warnings.
+   * is booked. If they overlap, nothing is booked, and {@link Wl_Appointment_Book_Finish_FinishMultipleModel.a_recurring_clash} holds the warnings.
    * `false` to book without the check.
    *
    * Works only in the staff modes: in another mode the request is refused with the error `clash-check-access`.

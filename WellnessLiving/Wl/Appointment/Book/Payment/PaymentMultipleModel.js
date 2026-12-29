@@ -119,7 +119,7 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    *
    * * Keys are provider indexes from {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}.
    * * Values are the tax in the amount of {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit}, or `0.00` if nothing is due at
-   *   the appointment.
+   * the appointment.
    *
    * @get result
    * @type {string[]}
@@ -313,7 +313,7 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    *
    * * Keys are provider indexes from {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}.
    * * Values are the total amount for the corresponding provider, or `0.00` if the provider has nothing to pay.
-   *   The amount due at the appointment is in {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit}.
+   * The amount due at the appointment is in {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit}.
    *
    * @get result
    * @type {string[]}
@@ -388,7 +388,7 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    *   . Its price is the price of the appointment, minus
    *   the deposit paid for it.
    * * The deposit ({@link RsPurchaseItemSid}) is the deposit of the appointment of the visit. It
-   *   is listed in the same way, `k_id` is the key of the appointment.
+   * is listed in the same way, `k_id` is the key of the appointment.
    * * The add-ons are charged at booking and listed at their price.
    * * Nothing is due at the visit.
    *
