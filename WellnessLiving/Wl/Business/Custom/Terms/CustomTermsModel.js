@@ -30,8 +30,11 @@ function Wl_Business_Custom_Terms_CustomTermsModel()
    *
    * The rules are ready to use: they are built for the terms the business has chosen, with the singular, the plural
    * and the article of every word, so the client does not need {@link Wl_Business_Custom_Terms_CustomTermsModel.a_term_option} to apply them.
-   * The list is empty if every term of the business is the system default (or the business does not exist), or if the
-   * business does not use its own words now: then there is nothing to replace and the texts are shown as they are.
+   *
+   * A business that chose no words of its own, or does not use them now, has rules too: the texts say "belt" and
+   * "rank", and the default word of the system for them is "Level". The list is empty if custom terms are not available
+   * for the business, if the business does not exist, or if its word is "Belt" and every other term is the system
+   * default: then there is nothing to replace and the texts are shown as they are.
    *
    * How to apply the rules to a text:
    * - The terms are English words, so apply the rules only to texts in English. Never apply them to a translation
