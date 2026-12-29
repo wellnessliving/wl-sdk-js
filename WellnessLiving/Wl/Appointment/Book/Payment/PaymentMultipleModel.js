@@ -385,7 +385,7 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    *   {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_purchase} and {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_purchase_provider} under the key
    *   in the format `id_purchase_item-k_id`, where `id_purchase_item` is {@link RsPurchaseItemSid}
    *   and `k_id` is the key of the appointment of the visit
-   *   (). Its price is the price of the appointment, minus
+   *   . Its price is the price of the appointment, minus
    *   the deposit paid for it.
    * * The deposit ({@link RsPurchaseItemSid}) is the deposit of the appointment of the visit. It
    *   is listed in the same way, `k_id` is the key of the appointment.
@@ -399,7 +399,8 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    * and an item {@link RsPurchaseItemSid} may be any of these two.
    *
    * The flags `is_pay_later`, `is_purchase_previous` and `is_wait_list_unpaid` of the provider describe a new
-   * booking. They are refused, because they would leave a part of the payment out of the total.
+   * booking. They are refused, because they would leave a part of the payment out of the total. The flag
+   * `is_purchase_previous` is allowed if the provider has no purchase item.
    *
    * The current user must have the access to the client that the store requires: be this client or a relative, have
    * the access to the profile, or have the privilege to sell in the store.
