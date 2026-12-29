@@ -243,10 +243,11 @@ Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.FranchiseDetailReport =
  *
  * Is developed as microservice. This class only provides access validation and URL generation.
  * The report is merged into "Memberships by Location" ({@link \Wl\Purchase\Franchise\Membership\FranchiseDetailReport}) and is hidden from the list of
- * reports, from the menu and from the privileges of a role (WL-98124). The class stays, so that the saved reports,
- * the favorites and the widgets of the dashboard that refer to its CID do not break.
+ * reports, from the menu and from the privileges of a role (WL-98124). Its micro-frontend is closed for every
+ * business, so that no role and no direct link opens the report. The class stays, so that the code that refers to its
+ * CID finds it.
  * The old report with the same title is {@link \Thoth\Report\SalesReport\Franchise\Membership\MembershipSummaryReport}: it is not changed and stays in the list of
- * reports, and the access to each of them is set by the role separately.
+ * reports, and the role sets the access to it separately.
  *
  * @type {number}
  */

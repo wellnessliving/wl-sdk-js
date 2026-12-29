@@ -132,7 +132,7 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    * * Keys are provider indexes from {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}.
    * * Values are `true` if the price of the service is hidden or varies, so
    *   {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_due_visit} has only the add-ons, and the client pays the service at the visit
-   *   as well. Otherwise, `false`.
+   *   as well. Otherwise, `false`. When {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.k_visit} is passed, the values are `false`.
    *
    * @get result
    * @type {boolean[]}
@@ -384,8 +384,9 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    * * The drop-in of the service is the appointment of the visit. It is listed in
    *   {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_purchase} and {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_purchase_provider} under the key
    *   in the format `id_purchase_item-k_id`, where `id_purchase_item` is {@link RsPurchaseItemSid}
-   *   and `k_id` is the key of the appointment of the visit. Its price is the price of the appointment, minus the
-   *   deposit paid for it.
+   *   and `k_id` is the key of the appointment of the visit
+   *   (). Its price is the price of the appointment, minus
+   *   the deposit paid for it.
    * * The deposit ({@link RsPurchaseItemSid}) is the deposit of the appointment of the visit. It
    *   is listed in the same way, `k_id` is the key of the appointment.
    * * The add-ons are charged at booking and listed at their price.
@@ -394,7 +395,11 @@ function Wl_Appointment_Book_Payment_PaymentMultipleModel()
    * The visit must belong to the client of {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.uid}, and its appointment must be of the
    * service of the only item of `a_provider` of {@link Wl_Appointment_Book_Payment_PaymentMultipleModel.a_book_data}. A service that is paid only
    * at the visit can be paid this way in a backend mode only. An item {@link RsPurchaseItemSid} must be
-   * the appointment of the visit.
+   * the appointment of the visit, an item {@link RsPurchaseItemSid} must be the service of the provider,
+   * and an item {@link RsPurchaseItemSid} may be any of these two.
+   *
+   * The flags `is_pay_later`, `is_purchase_previous` and `is_wait_list_unpaid` of the provider describe a new
+   * booking. They are refused, because they would leave a part of the payment out of the total.
    *
    * The current user must have the access to the client that the store requires: be this client or a relative, have
    * the access to the profile, or have the privilege to sell in the store.
