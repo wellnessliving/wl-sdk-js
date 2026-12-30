@@ -206,7 +206,7 @@ function Wl_Appointment_Book_Finish_FinishModel()
 
   /**
    * Data to create new user.
-   * Specify this if `uid` is empty.
+   * Specify this if {@link Wl_Appointment_Book_Finish_FinishModel.uid} is empty.
    * Must contain the following keys:
    *
    * @post get
@@ -320,7 +320,7 @@ function Wl_Appointment_Book_Finish_FinishModel()
   /**
    * Key of timezone.
    *
-   * `null` if not set then use default timezone client.
+   * `null` if not set then use default timezone client. An empty string and `0` mean the same.
    *
    * @post get
    * @type {?string}

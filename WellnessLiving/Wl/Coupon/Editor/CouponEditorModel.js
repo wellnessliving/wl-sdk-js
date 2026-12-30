@@ -90,15 +90,16 @@ function Wl_Coupon_Editor_CouponEditorModel()
 
   /**
    * @typedef {{}} Wl_Coupon_Editor_CouponEditorModel_a_image
-   * @property {number} i_index The place of the image in the gallery, from `0`. The places may have gaps.
-   * @property {string} s_link The link of the image on the drive, which the image upload control of the page takes, for example `rs.coupon.image.list::123-0`.
+   * @property {number} i_index The index of the image in its ID for the image upload control, `<k_coupon>-<index>`. It is not the place of the image in the order.
+   * @property {string} s_link The link of the image on the drive, for example `wl.coupon.image::123-0`.
    * @property {string} url_thumbnail The URL of the thumbnail of the image.
    */
 
   /**
-   * The images of the gallery of the Gift Cards of the business, in the order of their places.
+   * The images of the Gift Card that a client chooses from, in their order. The first one is the default image.
    *
-   * The gallery belongs to the business and is shared by all its Gift Cards.  Each image has the following structure:
+   * An empty list for a new Gift Card. A Gift Card whose images were never changed shows the old gallery of the business,
+   * which all its Gift Cards shared.  Each image has the following structure:
    *
    * @get result
    * @type {Wl_Coupon_Editor_CouponEditorModel_a_image[]}
@@ -106,11 +107,12 @@ function Wl_Coupon_Editor_CouponEditorModel()
   this.a_image = undefined;
 
   /**
-   * The commands of the image upload controls of the images of the gallery, applied after the Gift Card is saved.
+   * The commands of the image upload controls of the images, applied after the Gift Card is saved.
    *
-   * Keys are the places of the images in the gallery (`i_index` of {@link Wl_Coupon_Editor_CouponEditorModel.a_image}, or a new place
-   * after them), values are the commands of the image upload control (`delete`, `upload 0 0 200 122 0`). A key is
-   * smaller than the last taken place of the gallery plus one plus the size of a gallery, so the list is bounded. A
+   * Keys are the indexes of the images (`i_index` of {@link Wl_Coupon_Editor_CouponEditorModel.a_image}, or a new index), values are the
+   * commands of the image upload control (`delete`, `upload 0 0 200 122 0`). For a new Gift Card with
+   * {@link Wl_Coupon_Editor_CouponEditorModel.k_coupon_source}, the image number `n` of the source has the index `n`. A key is smaller than the
+   * last taken index plus seven, so the list is bounded. A
    * command is 56 characters at most: `copy`, `delete`, `save`, or `upload` with five whole numbers (the left, the
    * top, the width, the height and the turn of the crop). 
    * An empty command leaves the image as it is.
@@ -130,6 +132,18 @@ function Wl_Coupon_Editor_CouponEditorModel()
    * @type {string[]}
    */
   this.a_image_error = undefined;
+
+  /**
+   * The order of the images: the indexes of all the images that the Gift Card has after the commands of
+   * {@link Wl_Coupon_Editor_CouponEditorModel.a_image_command}, the new ones too. The first one is the default image.
+   *
+   * `null` if it is not sent: the order is kept, and new images go to the end.
+   * An empty string is an empty list: the post of a form of a page drops an empty array.
+   *
+   * @post post
+   * @type {?number[]|string|?*}
+   */
+  this.a_image_order = null;
 
   /**
    * Keys of the login types that may buy the Gift Card. An empty list if any login type may buy it.
@@ -452,6 +466,18 @@ function Wl_Coupon_Editor_CouponEditorModel()
   this.k_coupon_save = undefined;
 
   /**
+   * Key of the Gift Card that the new one is a copy of (Duplicate): the new Gift Card gets its images and their order.
+   *  It is a Gift Card of the same business that is not removed. The other
+   * settings are not copied from it: they come with the request.
+   *
+   * `null` if the Gift Card is not a copy, always for a saved Gift Card.
+   *
+   * @post post
+   * @type {?string}
+   */
+  this.k_coupon_source = null;
+
+  /**
    * The title of the Gift Card, at most 127 characters. It must not be empty.
    *
    * `null` if it is not sent: the saved title is kept.
@@ -518,7 +544,7 @@ WlSdk_ModelAbstract.extend(Wl_Coupon_Editor_CouponEditorModel);
  */
 Wl_Coupon_Editor_CouponEditorModel.prototype.config=function()
 {
-  return {"a_field":{"a_amount":{"get":{"result":true},"post":{"post":true}},"a_component":{"get":{"result":true},"post":{"post":true}},"a_component_list":{"get":{"result":true}},"a_franchise_region":{"get":{"result":true},"post":{"post":true}},"a_image":{"get":{"result":true}},"a_image_command":{"post":{"post":true}},"a_image_error":{"post":{"result":true}},"a_login_type":{"get":{"result":true},"post":{"post":true}},"a_login_type_list":{"get":{"result":true}},"a_member_group":{"get":{"result":true},"post":{"post":true}},"a_member_group_list":{"get":{"result":true}},"a_region_list":{"get":{"result":true}},"a_shop_category":{"get":{"result":true},"post":{"post":true}},"a_shop_category_list":{"get":{"result":true}},"a_tag":{"get":{"result":true},"post":{"post":true}},"dl_expire":{"get":{"result":true},"post":{"post":true}},"dl_start":{"get":{"result":true},"post":{"post":true}},"has_region":{"get":{"result":true}},"i_duration":{"get":{"result":true},"post":{"post":true}},"id_activation":{"get":{"result":true},"post":{"post":true}},"id_duration":{"get":{"result":true},"post":{"post":true}},"id_duration_type":{"get":{"result":true},"post":{"post":true}},"id_restriction":{"get":{"result":true},"post":{"post":true}},"id_type":{"get":{"get":true,"result":true},"post":{"get":true}},"is_active":{"get":{"result":true},"post":{"post":true}},"is_custom":{"get":{"result":true},"post":{"post":true}},"is_online_sell":{"get":{"result":true},"post":{"post":true}},"is_purchased":{"get":{"result":true}},"is_region_readonly":{"get":{"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_coupon":{"get":{"get":true},"post":{"get":true}},"k_coupon_save":{"post":{"result":true}},"text_title":{"get":{"result":true},"post":{"post":true}},"url_details":{"get":{"result":true}},"url_legacy":{"get":{"result":true}},"xml_advertisement":{"get":{"result":true},"post":{"post":true}},"xml_description":{"get":{"result":true},"post":{"post":true}}}};
+  return {"a_field":{"a_amount":{"get":{"result":true},"post":{"post":true}},"a_component":{"get":{"result":true},"post":{"post":true}},"a_component_list":{"get":{"result":true}},"a_franchise_region":{"get":{"result":true},"post":{"post":true}},"a_image":{"get":{"result":true}},"a_image_command":{"post":{"post":true}},"a_image_error":{"post":{"result":true}},"a_image_order":{"post":{"post":true}},"a_login_type":{"get":{"result":true},"post":{"post":true}},"a_login_type_list":{"get":{"result":true}},"a_member_group":{"get":{"result":true},"post":{"post":true}},"a_member_group_list":{"get":{"result":true}},"a_region_list":{"get":{"result":true}},"a_shop_category":{"get":{"result":true},"post":{"post":true}},"a_shop_category_list":{"get":{"result":true}},"a_tag":{"get":{"result":true},"post":{"post":true}},"dl_expire":{"get":{"result":true},"post":{"post":true}},"dl_start":{"get":{"result":true},"post":{"post":true}},"has_region":{"get":{"result":true}},"i_duration":{"get":{"result":true},"post":{"post":true}},"id_activation":{"get":{"result":true},"post":{"post":true}},"id_duration":{"get":{"result":true},"post":{"post":true}},"id_duration_type":{"get":{"result":true},"post":{"post":true}},"id_restriction":{"get":{"result":true},"post":{"post":true}},"id_type":{"get":{"get":true,"result":true},"post":{"get":true}},"is_active":{"get":{"result":true},"post":{"post":true}},"is_custom":{"get":{"result":true},"post":{"post":true}},"is_online_sell":{"get":{"result":true},"post":{"post":true}},"is_purchased":{"get":{"result":true}},"is_region_readonly":{"get":{"result":true}},"k_business":{"get":{"get":true},"post":{"get":true}},"k_coupon":{"get":{"get":true},"post":{"get":true}},"k_coupon_save":{"post":{"result":true}},"k_coupon_source":{"post":{"post":true}},"text_title":{"get":{"result":true},"post":{"post":true}},"url_details":{"get":{"result":true}},"url_legacy":{"get":{"result":true}},"xml_advertisement":{"get":{"result":true},"post":{"post":true}},"xml_description":{"get":{"result":true},"post":{"post":true}}}};
 };
 
 /**

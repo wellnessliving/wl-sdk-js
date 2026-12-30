@@ -152,7 +152,7 @@ function Wl_Appointment_Book_Staff_ListModel()
   /**
    * User's timezone.
    *
-   * `null` until initialized or to use location timezone.
+   * `null` until initialized or to use location timezone. An empty string and `0` mean the same.
    *
    * @get get
    * @type {?string}
@@ -203,7 +203,7 @@ Wl_Appointment_Book_Staff_ListModel.prototype.config=function()
  * @param {boolean} is_unavailable `true` - returns service categories that have no staff members available to conduct them. `false` - returns only service categories that have staff members available to conduct them.
  * @param {number} id_role User role by whom this api called. For different roles different results might be generated. {@link Wl_Login_LoginRoleSid} also gives the full names of the staff in `s_staff` of {@link Wl_Appointment_Book_Staff_ListModel.a_staff} to a user who has the access to the back office of the business.
  * @param {string} k_appointment_ignore Key of appointment which must be ignored when searches available staff. The appointment that is rescheduled. A staff member who sees the own appointments only gets the list of the staff member alone, except for an appointment of several staff members where the staff member is one of them (WL-27036): then every staff member can be picked for every row of the Reschedule drawer.
- * @param {?string} k_timezone User's timezone. `null` until initialized or to use location timezone.
+ * @param {?string} k_timezone User's timezone. `null` until initialized or to use location timezone. An empty string and `0` mean the same.
  * @param {?string} uid The user key for whom the service is booking. `null` when not set.
  * @returns {Wl_Appointment_Book_Staff_ListModel}
  * @see WlSdk_ModelAbstract.instanceGet()

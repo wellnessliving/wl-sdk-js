@@ -315,7 +315,7 @@ function Wl_Appointment_Book_Schedule_DayTime78Model()
   /**
    * Key of timezone.
    *
-   * `null` if not set then use default timezone client.
+   * `null` if not set then use default timezone client. An empty string and `0` mean the same.
    *
    * @get get
    * @type {?string}
@@ -395,7 +395,7 @@ Wl_Appointment_Book_Schedule_DayTime78Model.prototype.config=function()
  * @param {string} s_appointment The staff key to show what days are available for booking. For back-to-back booking ({@link Wl_Appointment_Book_Schedule_DayTimeModel.is_back_to_back} == `true`): array of appointments for back-to-back booking. Converted to JSON string to be usable as model key. Each item is an array with next structure:
  * @param {boolean} is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored. `false` if the request is made by client; booking policy restrictions are applied.
  * @param {boolean} is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
- * @param {?string} k_timezone Key of timezone. `null` if not set then use default timezone client.
+ * @param {?string} k_timezone Key of timezone. `null` if not set then use default timezone client. An empty string and `0` mean the same.
  * @param {?string} k_class_tab Current booking tab. Only used for asset booking with "Allow clients to select a date and time, then the available asset" booking policy enabled. Cannot be set simultaneously with {DayTimeApi::$is_tab_all}.
  * @param {boolean} is_tab_all `true` - search in all tabs. `false` - search only for the selected bookable tab. Cannot be set simultaneously with {DayTimeApi::$k_class_tab}.
  * @param {string} uid_staff The staff user key used for showing the available appointment booking schedule. In case of back-to-back booking - staff user key of first appointment. `0` means any available staff.

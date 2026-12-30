@@ -30,9 +30,18 @@ function Wl_Coupon_CouponList_ListModel()
    */
 
   /**
+   * @typedef {{}} Wl_Coupon_CouponList_ListModel_a_coupon_a_image
+   * @property {number} i_height The height of the original image, in pixels.
+   * @property {number} i_index The index of the image in the gift card. With the key of the gift card it names the image for the upload endpoint: `k_coupon`, `-` and the index, `123-0`. The order of the images is not the order of the indexes.
+   * @property {number} i_width The width of the original image, in pixels.
+   * @property {string} url_view The URL of the original image.
+   */
+
+  /**
    * @typedef {{}} Wl_Coupon_CouponList_ListModel_a_coupon
    * @property {Wl_Coupon_CouponList_ListModel_a_coupon_a_amount} a_amount The amounts that a client chooses from when buying a gift card of the type {@link Wl_Coupon_TypeSid}, sorted by the amount, the smallest first. An empty list when the gift card has no amounts. Every element has the following keys:
    * @property {Wl_Coupon_CouponList_ListModel_a_coupon_a_component} a_component The items included in a gift card of the type {@link Wl_Coupon_TypeSid}: the classes and events first, then the products, then the purchase options. An empty list for a gift card of another type. Every element has the following keys:
+   * @property {Wl_Coupon_CouponList_ListModel_a_coupon_a_image} a_image The images from which a client chooses one when buying the gift card, in their order: the first one is chosen by default. They are the original images. An empty list when the gift card has no images. Every element has the following keys:
    * @property {string[]} a_login_type The keys of the client types that may buy the gift card when `id_restriction` is {@link Wl_Coupon_PurchaseRestrictionSid}.
    * @property {string[]} a_member_group The keys of the client groups that may buy the gift card when `id_restriction` is {@link Wl_Coupon_PurchaseRestrictionSid}.
    * @property {string[]} a_shop_category The keys of the store categories of the gift card.
@@ -65,23 +74,6 @@ function Wl_Coupon_CouponList_ListModel()
   this.a_coupon = undefined;
 
   /**
-   * @typedef {{}} Wl_Coupon_CouponList_ListModel_a_image
-   * @property {number} i_height The height of the original image, in pixels.
-   * @property {number} i_width The width of the original image, in pixels.
-   * @property {string} url_view The URL of the original image.
-   */
-
-  /**
-   * The gift card images of the business. They belong to the business, not to one gift card: they are the
-   * original images, in the order in which the Gift Cards page of the business shows them. An empty list when
-   * {@link Wl_Coupon_CouponList_ListModel.is_setup} is `false`. Every element has the following keys:
-   *
-   * @get result
-   * @type {Wl_Coupon_CouponList_ListModel_a_image[]}
-   */
-  this.a_image = undefined;
-
-  /**
    * Whether to return franchisee-created coupons (if business is franchisor).
    * `true` to include franchisee-created coupons.
    *
@@ -107,8 +99,8 @@ function Wl_Coupon_CouponList_ListModel()
   this.is_inactive_include = false;
 
   /**
-   * `true` to add the setup of each gift card to {@link Wl_Coupon_CouponList_ListModel.a_coupon} and to return the gift card images of
-   * the business in {@link Wl_Coupon_CouponList_ListModel.a_image}. `false` to return the list without them.
+   * `true` to add the setup of each gift card, with its images, to {@link Wl_Coupon_CouponList_ListModel.a_coupon}. `false` to return the
+   * list without it.
    *
    * For staff members only: `true` is refused together with {@link Wl_Coupon_CouponList_ListModel.is_frontend} and with
    * {@link Wl_Coupon_CouponList_ListModel.is_franchise}, and needs the privilege to manage the gift cards of the business and an account
@@ -137,7 +129,7 @@ WlSdk_ModelAbstract.extend(Wl_Coupon_CouponList_ListModel);
  */
 Wl_Coupon_CouponList_ListModel.prototype.config=function()
 {
-  return {"a_field":{"a_coupon":{"get":{"result":true}},"a_image":{"get":{"result":true}},"is_franchise":{"get":{"get":true}},"is_frontend":{"get":{"get":true}},"is_inactive_include":{"get":{"get":true}},"is_setup":{"get":{"get":true}},"k_business":{"get":{"get":true}}}};
+  return {"a_field":{"a_coupon":{"get":{"result":true}},"is_franchise":{"get":{"get":true}},"is_frontend":{"get":{"get":true}},"is_inactive_include":{"get":{"get":true}},"is_setup":{"get":{"get":true}},"k_business":{"get":{"get":true}}}};
 };
 
 /**
@@ -156,8 +148,8 @@ Wl_Coupon_CouponList_ListModel.prototype.config=function()
  *
  * Used to populate the gift card picker in the store and booking flows. Returns all gift card types
  * offered by the business. In franchise mode, gift cards from all franchise locations are included.
- * With `is_setup`, also returns the setup of each gift card and the gift card images of the business, as the
- * Gift Cards page of the backend shows them.
+ * With `is_setup`, also returns the setup of each gift card with its images, as the page of the gift card in the
+ * backend shows it.
  *
  * @function
  * @name Wl_Coupon_CouponList_ListModel.get
