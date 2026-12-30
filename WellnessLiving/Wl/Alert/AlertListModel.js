@@ -53,8 +53,8 @@ function Wl_Alert_AlertListModel()
 
   /**
    * The tasks that are pinned to the top of the Alert Center: the open tasks that are overdue by 24 hours or more, the
-   * oldest due date first, at most 5. Empty unless {@link Wl_Alert_AlertListModel.is_pinned} is set, and for a user who gets no
-   * "Task due" alert.
+   * oldest due date first, at most 5. Empty when {@link Wl_Alert_AlertListModel.is_pinned} is not set, when the user has turned
+   * the alert "Task due" off, or when the business has no task alerts.
    *
    * @get result
    * @type {Wl_Alert_AlertListModel_a_pinned[]}

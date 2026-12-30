@@ -48,6 +48,7 @@ function Wl_Schedule_ScheduleList_StaffApp_ScheduleListModel()
    * @property {number} id_visit Visit id. One of {@link Wl_Visit_VisitSid} constants.
    * @property {boolean} is_confirmed `true` means that appointment was requested and confirmed by the staff.
    * @property {boolean} is_deny `true` means that appointment was requested and denied by the staff.
+   * @property {boolean} is_makeup_cancel `true` means that the visit was cancelled as Early Cancel (Make-up), with or without an issued make-up pass. `id_visit` is {@link Wl_Visit_VisitSid} in this case, as for a regular early cancel. `false` for any other status of the visit.
    * @property {boolean} is_notify_request_accept `true` means that the client will receive a notification, if appointment will be confirmed by the staff.
    * @property {boolean} is_notify_request_deny `true` means that the client will receive a notification, if appointment will be denied by the staff.
    * @property {boolean} is_request `true` means that appointment was requested, but not confirmed by the staff.

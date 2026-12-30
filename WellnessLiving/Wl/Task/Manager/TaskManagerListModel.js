@@ -61,6 +61,7 @@ function Wl_Task_Manager_TaskManagerListModel()
    * @property {string} url_duplicate The address of the form of a new task that is a copy of the task, filled in from the saved task. It is the address of `url_edit` with  in the query in place of `k_task`: `<address>?k_task_duplicate=<key of the task>`.
    * @property {string} url_edit The address of the form that edits the task.
    * @property {string} url_staff The address of the profile of the staff member the task is assigned to, as the old report linked it. An empty string when that user is no staff member of the business of the page: a staff member of another location of a franchise has no profile here.
+   * @property {string} url_view The address of the panel "Task details" of the task, which changes the status only: the name of the task opens it for a staff member who may not edit tasks.
    */
 
   /**

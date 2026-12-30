@@ -1,7 +1,7 @@
 /**
  * Manages mails groups.
  *
- * Last used ID: 49.
+ * Last used ID: 50.
  */
 function RsMailGroupSid()
 {
@@ -56,6 +56,16 @@ RsMailGroupSid.ATTENDANCE = 4;
  * @type {number}
  */
 RsMailGroupSid.AUTOMATION = 5;
+
+/**
+ * Belt notification mails for staff.
+ *
+ * The title says "Belts", never "Levels": the custom terms turn it into the word of the business, "Levels" by
+ * default.
+ *
+ * @type {number}
+ */
+RsMailGroupSid.BELT_STAFF = 50;
 
 /**
  * Billing mails fo client.

@@ -120,7 +120,7 @@ function Wl_Catalog_Payment_PaymentModel()
    * @property {string} m_checkout Staff-only: ignored when sent by a client. Total amount to charge for the tuition item at checkout (Mode 1). Distributed proportionally across `a_event_list` entries based on their own final cost. Ignored when all entries in `a_event_list` already contain `m_checkout` values (Mode 2).
    * @property {string} m_prorate_custom The custom prorate price, used only for memberships. This is only used if `is_prorate_fix` is `true`.
    * @property {string} s_code The gift card code. This is required for gift cards.
-   * @property {string} s_image The key of the image for the gift card. If it is empty or is not an image of this gift card, the first image of the gift card will be used. Specify this only for gift cards.
+   * @property {string} s_image The link of the chosen image for the gift card: `s_id` of an image of the gift card. If it is empty or is not an image of this gift card, the first image of the gift card will be used. Specify this only for gift cards.
    * @property {string} s_mail The gift card receiver email. This is required for gift cards.
    * @property {string} s_recipient The gift card receiver name. This is required for gift cards.
    * @property {string} s_sender The gift card sender name. This is required for gift cards.
