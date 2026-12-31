@@ -768,8 +768,10 @@ function Wl_Business_Config_Edit_StoreSetting_StoreSettingModel()
   this.text_currency_sign = undefined;
 
   /**
-   * The current date and time in the timezone of the batch report, in the format of the locale of the business, with
-   * the abbreviation of the timezone, for example `Dec 10, 2026, 1:30 PM EST`. Empty if the business has no such timezone.
+   * The current date and time in the timezone of the batch report, with the abbreviation of the timezone, for example
+   * `Dec 10, 2026, 1:30 PM EST`: the date is in the format of the locale of the business, the time in the format of
+   * this page (the capital AM or PM after a space, not the `1:30pm` of the locale). Empty if the business has no such
+   * timezone.
    *
    * @get result
    * @post result
