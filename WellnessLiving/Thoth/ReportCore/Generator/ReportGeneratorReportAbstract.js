@@ -615,9 +615,6 @@ Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.Tip_FilterLimiter_Filte
  * The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
  * the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
  *
- * The documentation of All Sales: `Thoth/Report/SalesReport/Transaction/doc/README.md`; Total Net Sales of the sales
- * made with "Prices include tax": `Thoth/Report/SalesReport/Transaction/doc/tax-include-net-sales-intro.md`.
- *
  * @type {number}
  */
 Thoth_ReportCore_Generator_ReportGeneratorReportAbstract.TransactionAllItemReport = 739;

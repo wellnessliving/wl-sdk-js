@@ -235,6 +235,9 @@ function Wl_Member_Info_InfoModel()
   /**
    * `true` - if API is being used from backend, `false` - otherwise.
    *
+   * In the backend, a client who is a staff member is returned with the photo from the client profile. Otherwise the
+   * photo from the staff profile is returned, if there is one.
+   *
    * @get get
    * @type {boolean}
    */

@@ -38,7 +38,7 @@ function Wl_Login_Promotion_GuestPass_GuestPassListModel()
    * @property {Wl_Login_Promotion_GuestPass_GuestPassListModel_a_list_a_settings} a_settings Guest pass settings. Empty array when the guest pass has no settings (class-type passes).
    * @property {boolean} can_invite `true` if the guest pass is invite-type (the member sends invitations to guests).
    * @property {boolean} can_send `true` if the member can currently send a guest pass (eligible and within quota).
-   * @property {?string} dl_reset Date on which the pass resets or expires, in MySQL date format. `null` if no expiry date is determined.
+   * @property {?string} dl_reset Date on which the pass resets or expires, in MySQL date format. It is the nearest of the next reset, the end and the termination of the host. The reset of a renewal is shown on the day after the end of the host, and the reset of a payment on the day before the payment. There is one exception: the termination is the first day without the pass, so a reset whose real day (the day after its date) is not before the termination is dropped, and the termination date is returned even where the end of the host is nearer. `null` if no expiry date is determined.
    * @property {boolean} has_service `true` if the guest pass is service-type (not invite-type). Inverse of `can_invite`.
    * @property {?number} i_cap_day Maximum guest passes that can be sent per day. `null` if there is no daily cap.
    * @property {?number} i_limit Total number of guest passes initially granted. `null` if the supply is unlimited.
@@ -52,7 +52,7 @@ function Wl_Login_Promotion_GuestPass_GuestPassListModel()
    * @property {boolean} is_expire_note `true` if the pass is close enough to its reset or expiry date that the UI should display a warning.
    * @property {boolean} is_kept `true` if the client keeps the guest passes that are left of a session pass whose guest passes were turned off. They are not renewed. Such a guest pass has no period and no reset date, and `i_limit` is the number that is left.
    * @property {boolean} is_regional `true` if regional access is enabled for the guest pass, i.e. it may be redeemed at other businesses within the franchise region, not only the business that granted it.
-   * @property {boolean} is_reset `true` if the remaining count resets on `dl_reset`; `false` if the pass expires on that date.
+   * @property {boolean} is_reset `true` if the remaining count resets on `dl_reset`, whatever the reset type is; `false` if the pass expires on that date.
    * @property {string} k_business Business key.
    * @property {string} k_login_promotion Login promotion key of the host membership.
    * @property {string} k_promotion Guest promotion key.

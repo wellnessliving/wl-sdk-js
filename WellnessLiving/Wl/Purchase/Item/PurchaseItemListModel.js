@@ -80,7 +80,7 @@ function Wl_Purchase_Item_PurchaseItemListModel()
    * @property {boolean} is_logo_empty Whether item picture exists. This key doesn't returned when {@link Wl_Purchase_Item_PurchaseItemListModel.is_web} is `false`
    * @property {string} m_price Item price. This key doesn't returned when {@link Wl_Purchase_Item_PurchaseItemListModel.is_web} is `true`
    * @property {string} s_logo_url Item picture URL. This key doesn't returned when {@link Wl_Purchase_Item_PurchaseItemListModel.is_web} is `false`
-   * @property {string} text_title Item title. This key doesn't returned when {@link Wl_Purchase_Item_PurchaseItemListModel.is_web} is `true`
+   * @property {string} text_title Item title. For a later payment of a payment plan it is `Payment plan: ` and the titles of the items paid by the plan, without their counts. This key doesn't returned when {@link Wl_Purchase_Item_PurchaseItemListModel.is_web} is `true`
    */
 
   /**
@@ -98,6 +98,19 @@ function Wl_Purchase_Item_PurchaseItemListModel()
    * @type {string}
    */
   this.dt_date_local = undefined;
+
+  /**
+   * Accounting method selected in the All Sales report from which the purchase is opened.
+   *
+   * It matters only when {@link Wl_Purchase_Item_PurchaseItemListModel.is_web} is `false` and the purchase has a payment plan and money
+   * was paid at its checkout, usually the first payment of the plan: with {@link Wl_Report_Filter_Purchase_AccrualCashSid} the amounts
+   * are those of the whole purchase, with any other method they are those of the money paid at checkout only.
+   *
+   * @get get
+   * @see Wl_Report_Filter_Purchase_AccrualCashSid
+   * @type {number}
+   */
+  this.id_accrual_cash = 2;
 
   /**
    * Define a different type result of API. For economy of traffic `false` it means in response will less data.
@@ -143,6 +156,10 @@ function Wl_Purchase_Item_PurchaseItemListModel()
   /**
    * Discount amount.
    *
+   * If {@link Wl_Purchase_Item_PurchaseItemListModel.is_web} is `false`, it is zero for a payment of a payment plan, because the
+   * subtotal of such a payment is given after the discount. The money paid at checkout is such a payment too, unless
+   * {@link Wl_Purchase_Item_PurchaseItemListModel.id_accrual_cash} is {@link Wl_Report_Filter_Purchase_AccrualCashSid}.
+   *
    * @get result
    * @type {string}
    */
@@ -150,6 +167,15 @@ function Wl_Purchase_Item_PurchaseItemListModel()
 
   /**
    * Subtotal amount.
+   *
+   * If {@link Wl_Purchase_Item_PurchaseItemListModel.is_web} is `true`, it is the sum of the prices of all items before the discount,
+   * with the appointment tips.
+   *
+   * If {@link Wl_Purchase_Item_PurchaseItemListModel.is_web} is `false`, it is the sum of the prices of the items before the discount
+   * and of the late payment fee. The appointment tips are in {@link Wl_Purchase_Item_PurchaseItemListModel.m_tip}, the surcharge is in
+   * {@link Wl_Purchase_Item_PurchaseItemListModel.m_surcharge}. For a payment of a payment plan it is the share of this payment: its
+   * amount without the surcharge, the tax and the tips. The money paid at checkout is such a payment too, unless
+   * {@link Wl_Purchase_Item_PurchaseItemListModel.id_accrual_cash} is {@link Wl_Report_Filter_Purchase_AccrualCashSid}.
    *
    * @get result
    * @type {string}
@@ -169,6 +195,10 @@ function Wl_Purchase_Item_PurchaseItemListModel()
   /**
    * Tax amount.
    *
+   * If {@link Wl_Purchase_Item_PurchaseItemListModel.is_web} is `false`, for a payment of a payment plan it is the share of this
+   * payment in the taxes of the plan. The money paid at checkout is such a payment too, unless
+   * {@link Wl_Purchase_Item_PurchaseItemListModel.id_accrual_cash} is {@link Wl_Report_Filter_Purchase_AccrualCashSid}.
+   *
    * @get result
    * @type {string}
    */
@@ -177,6 +207,14 @@ function Wl_Purchase_Item_PurchaseItemListModel()
   /**
    * Tips amount.
    *
+   * If {@link Wl_Purchase_Item_PurchaseItemListModel.is_web} is `true`, it has only the tip added to the purchase as a whole.
+   *
+   * If {@link Wl_Purchase_Item_PurchaseItemListModel.is_web} is `false`, it also has the tips purchased as items, the appointment
+   * tips. For a payment of a payment plan it is the share of this payment in the tip added to the purchase paid by
+   * the plan, and the tip added to this payment itself; an appointment tip paid by the plan stays in
+   * {@link Wl_Purchase_Item_PurchaseItemListModel.m_subtotal}. The money paid at checkout is such a payment too, unless
+   * {@link Wl_Purchase_Item_PurchaseItemListModel.id_accrual_cash} is {@link Wl_Report_Filter_Purchase_AccrualCashSid}.
+   *
    * @get result
    * @type {string}
    */
@@ -184,6 +222,10 @@ function Wl_Purchase_Item_PurchaseItemListModel()
 
   /**
    * Total amount.
+   *
+   * If {@link Wl_Purchase_Item_PurchaseItemListModel.is_web} is `false`, and the purchase has a payment plan and money was paid at its
+   * checkout, it is the amount of this money with the surcharge, unless {@link Wl_Purchase_Item_PurchaseItemListModel.id_accrual_cash}
+   * is {@link Wl_Report_Filter_Purchase_AccrualCashSid}.
    *
    * @get result
    * @type {string}
@@ -216,7 +258,7 @@ WlSdk_ModelAbstract.extend(Wl_Purchase_Item_PurchaseItemListModel);
  */
 Wl_Purchase_Item_PurchaseItemListModel.prototype.config=function()
 {
-  return {"a_field":{"a_additional_info":{"get":{"result":true}},"a_logo":{"get":{"result":true}},"a_purchase_item":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"is_web":{"get":{"get":true}},"k_business":{"get":{"result":true}},"k_currency":{"get":{"result":true}},"k_location":{"get":{"result":true}},"k_purchase":{"get":{"get":true}},"m_discount":{"get":{"result":true}},"m_subtotal":{"get":{"result":true}},"m_surcharge":{"get":{"result":true}},"m_tax":{"get":{"result":true}},"m_tip":{"get":{"result":true}},"m_total":{"get":{"result":true}},"text_pay_method":{"get":{"result":true}},"uid":{"get":{"result":true}}}};
+  return {"a_field":{"a_additional_info":{"get":{"result":true}},"a_logo":{"get":{"result":true}},"a_purchase_item":{"get":{"result":true}},"dt_date_local":{"get":{"result":true}},"id_accrual_cash":{"get":{"get":true}},"is_web":{"get":{"get":true}},"k_business":{"get":{"result":true}},"k_currency":{"get":{"result":true}},"k_location":{"get":{"result":true}},"k_purchase":{"get":{"get":true}},"m_discount":{"get":{"result":true}},"m_subtotal":{"get":{"result":true}},"m_surcharge":{"get":{"result":true}},"m_tax":{"get":{"result":true}},"m_tip":{"get":{"result":true}},"m_total":{"get":{"result":true}},"text_pay_method":{"get":{"result":true}},"uid":{"get":{"result":true}}}};
 };
 
 /**
@@ -237,6 +279,11 @@ Wl_Purchase_Item_PurchaseItemListModel.prototype.config=function()
  * plain amounts, or a fully formatted set of items and totals (discount, subtotal, surcharge,
  * tax, tip, total) with `HTML`-formatted money values and additional business and client
  * contact information for receipts.
+ *
+ * The compact answer gives the amounts as the All Sales report does, except that the surcharge is not a part of the
+ * subtotal: the appointment tips are counted as tips, and a payment of a payment plan shows its own share of the
+ * subtotal, the tax and the tips. If money was paid at checkout of a purchase with a payment plan,
+ * {@link Wl_Purchase_Item_PurchaseItemListModel.id_accrual_cash} tells whether this money or the whole purchase is shown.
  *
  * @function
  * @name Wl_Purchase_Item_PurchaseItemListModel.get
