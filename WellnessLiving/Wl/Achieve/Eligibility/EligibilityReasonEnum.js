@@ -2,9 +2,7 @@
  * The reason a health-offer eligibility check returned not eligible (WL-95593).
  *
  * One reason is given with every not-eligible answer. The reasons of the policy of an offer (the operating states, the
- * category and the type of the business and the like) belong to the Offer Manager. The numbers 4, 5, 7, 9, 10, 12, 13,
- * 14, 18, 19, 21 and 22 were given to such reasons here before 2026-12-29 and are not used again. Neither is 8, which stood
- * for a rule that could not run: that is an error now and not a reason.
+ * category and the type of the business and the like) belong to the Offer Manager.
  */
 function Wl_Achieve_Eligibility_EligibilityReasonEnum()
 {

@@ -9,6 +9,11 @@ function Wl_Achieve_Eligibility_Api_EligibilityModel()
   WlSdk_ModelAbstract.apply(this);
 
   /**
+   * @inheritDoc
+   */
+  this._s_key = "k_business,uid";
+
+  /**
    * @typedef {{}} Wl_Achieve_Eligibility_Api_EligibilityModel_a_fact
    * @property {string[]} a_state The two-letter codes of all the states of the United States that the client is recorded in, at least one. An offer fits the client only if it operates in every one of them.
    * @property {?number} dc_paid The number of days that the business has been a paying customer. `null` if it has never paid or the date is not known; an offer that sets a minimum does not fit then.
@@ -73,6 +78,15 @@ Wl_Achieve_Eligibility_Api_EligibilityModel.prototype.config=function()
 {
   return {"a_field":{"a_fact":{"get":{"result":true}},"id_reason":{"get":{"result":true}},"is_eligible":{"get":{"result":true}},"k_business":{"get":{"get":true}},"uid":{"get":{"get":true}}}};
 };
+
+/**
+ * @function
+ * @name Wl_Achieve_Eligibility_Api_EligibilityModel.instanceGet
+ * @param {string} k_business Business the client is viewing, which an offer would be shown on.
+ * @param {string} uid The client an offer would be shown to. It must be the signed-in user.
+ * @returns {Wl_Achieve_Eligibility_Api_EligibilityModel}
+ * @see WlSdk_ModelAbstract.instanceGet()
+ */
 
 /**
  * Answers whether the client passes the platform rules, and gives the facts for the policy of an offer.
